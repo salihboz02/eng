@@ -43,6 +43,22 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 4),
+                              spacing: 14) {
+                        ForEach(WordTheme.allCases) { theme in
+                            ThemeSwatch(theme: theme, selected: model.settings.theme == theme) {
+                                model.settings.theme = theme
+                            }
+                        }
+                    }
+                    .padding(.vertical, 6)
+                } header: {
+                    Text("Tema")
+                } footer: {
+                    Text("Ana ekran widget'ında, kelime kartında ve paylaşımda görünür. Kilit ekranı widget'larını iOS tek renk gösterir.")
+                }
+
+                Section {
                     Picker("Kelime değişimi", selection: $model.settings.intervalMinutes) {
                         ForEach(AppSettings.intervalOptions, id: \.self) { minutes in
                             Text(intervalText(minutes)).tag(minutes)
@@ -100,6 +116,46 @@ struct SettingsView: View {
 
     private func intervalText(_ minutes: Int) -> String {
         minutes < 60 ? "\(minutes) dakikada bir" : "\(minutes / 60) saatte bir"
+    }
+}
+
+private struct ThemeSwatch: View {
+    let theme: WordTheme
+    let selected: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: 6) {
+                Circle()
+                    .fill(theme.swatch)
+                    .frame(width: 46, height: 46)
+                    .overlay {
+                        if theme == .auto {
+                            Image(systemName: "sparkles")
+                                .font(.callout.weight(.semibold))
+                                .foregroundStyle(.white)
+                        } else if selected {
+                            Image(systemName: "checkmark")
+                                .font(.callout.weight(.bold))
+                                .foregroundStyle(.white)
+                        }
+                    }
+                    .overlay(
+                        Circle()
+                            .stroke(selected ? Theme.accent : Color.clear, lineWidth: 3)
+                            .padding(-5)
+                    )
+                Text(theme.title)
+                    .font(.caption2)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .foregroundStyle(.primary)
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.plain)
+        .sensoryFeedback(.selection, trigger: selected)
     }
 }
 

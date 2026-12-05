@@ -1,0 +1,87 @@
+# Aşk & Duygular — Başlangıç (A1–A2)
+# biçim: kelime|tür|türkçe|örnek cümle
+love|n|aşk, sevgi|Love is the quiet light that stays on for you.
+heart|n|kalp, gönül|My heart knew your name before I did.
+kiss|n|öpücük|She left a kiss on his cheek and a smile in his day.
+hug|n|sarılma, kucaklama|Some hugs feel like coming home.
+miss|v|özlemek|I miss you most when the city goes quiet.
+dream|n|rüya, hayal|You were the dream I didn't want to wake up from.
+smile|n|gülümseme|Your smile is my favorite part of the morning.
+tear|n|gözyaşı|A single tear said what words could not.
+together|adv|birlikte|Even the rain feels warm when we walk together.
+forever|adv|sonsuza dek|I don't need forever, just every ordinary day with you.
+darling|n|sevgilim, canım|Goodnight, darling, I'll see you in my dreams.
+sweetheart|n|tatlım, sevgili|He still calls her sweetheart after forty years.
+beautiful|adj|güzel|You are beautiful, especially when you laugh.
+lonely|adj|yalnız, kimsesiz hisseden|The night was long and a little lonely without you.
+alone|adj|yalnız, tek başına|I like being alone with my thoughts of you.
+happy|adj|mutlu|I am happiest in the little moments with you.
+sad|adj|üzgün|Even sad songs sound softer when you sing them.
+hope|n|umut|Hope kept her looking at the door every evening.
+promise|n|söz, vaat|A promise whispered at midnight is still a promise.
+trust|n|güven|Love grows slowly where trust is planted.
+care|v|önemsemek, değer vermek|I care about you more than I know how to say.
+gentle|adj|nazik, yumuşak|Be gentle with hearts; they remember everything.
+warm|adj|sıcak|Your hand was warm, and the winter disappeared.
+moon|n|ay|We looked at the same moon from different cities.
+star|n|yıldız|Every star tonight is a wish I made for you.
+sky|n|gökyüzü|The sky turned pink as if it knew we were in love.
+sunset|n|gün batımı|Let's watch one more sunset before we say goodbye.
+sunrise|n|gün doğumu|I want to see every sunrise of my life next to you.
+rain|n|yağmur|We danced in the rain and forgot about the world.
+letter|n|mektup|I keep your old letters in a box under my bed.
+memory|n|anı, hatıra|Some memories smell like coffee and your perfume.
+home|n|yuva, ev|Home is not a place; it's the way you look at me.
+friend|n|arkadaş, dost|A true friend hears the song in your heart.
+first love|phr|ilk aşk|You never forget your first love or the songs you shared.
+hold hands|phr|el ele tutuşmak|We held hands and walked without a destination.
+goodbye|int|elveda, hoşça kal|Goodbye is just a word; my heart stays here.
+wait|v|beklemek|I would wait a thousand winters for one spring with you.
+remember|v|hatırlamak|I remember the exact color of the sky that day.
+forget|v|unutmak|How can I forget the first time you said my name?
+feel|v|hissetmek|I feel you near me, even when you are far away.
+dear|adj|sevgili, aziz|Dear you, I wrote this letter at three in the morning.
+honey|n|tatlım; bal|Honey, come and look at the stars with me.
+sweet|adj|tatlı|It was a sweet goodbye with the promise of hello.
+kind|adj|nazik, iyi kalpli|Your kind words stayed with me all winter.
+soft|adj|yumuşak|Her voice was soft like the end of a song.
+quiet|adj|sessiz, sakin|We sat in a quiet room and said everything without words.
+flower|n|çiçek|He brought her one flower every Friday.
+rose|n|gül|A red rose dried between the pages of my diary.
+song|n|şarkı|This song will always remind me of you.
+dance|v|dans etmek|Dance with me in the kitchen while the soup is cooking.
+laugh|v|gülmek|I fell for you the first time you made me laugh.
+cry|v|ağlamak|It's okay to cry; the sky does it too.
+night|n|gece|The night is long when your heart is somewhere else.
+far|adj|uzak|You are far away, but never far from my mind.
+close|adj|yakın|Stay close to me tonight.
+wish|n|dilek|I made a wish on a falling star, and it was you.
+gift|n|hediye|Your time is the most beautiful gift you can give.
+shy|adj|utangaç|She gave him a shy smile across the room.
+special|adj|özel|You make ordinary days feel special.
+perfect|adj|mükemmel, kusursuz|It wasn't a perfect day, but it was perfect with you.
+again|adv|yeniden, tekrar|If I could live my life again, I would find you sooner.
+always|adv|her zaman|I will always save you a seat beside me.
+never|adv|asla, hiç|I never knew silence could be so comfortable.
+eye|n|göz|Your eyes told me everything I needed to know.
+voice|n|ses|I could listen to your voice all night.
+heartbeat|n|kalp atışı|I fell asleep listening to your heartbeat.
+sea|n|deniz|We sat by the sea and let the waves talk for us.
+window|n|pencere|She waited by the window, watching the road.
+candle|n|mum|We talked by candlelight until the candle burned out.
+lover|n|sevgili, âşık|Two lovers walked slowly along the empty beach.
+couple|n|çift|The old couple still holds hands at the bus stop.
+wedding|n|düğün|Their wedding was small, simple and full of love.
+ring|n|yüzük|He hid the ring inside a book of poems.
+marry|v|evlenmek|Will you marry me under these same stars?
+date|n|randevu, buluşma|Our first date was a long walk and a cheap coffee.
+boyfriend|n|erkek arkadaş, sevgili|Her boyfriend writes her a note every morning.
+girlfriend|n|kız arkadaş, sevgili|His girlfriend laughed at all his terrible jokes.
+calm|adj|sakin, huzurlu|You make the noise in my head calm.
+hurt|v|incitmek, acıtmak|Words can hurt, but they can also heal.
+sorry|adj|üzgün, pişman|I'm sorry; I should have listened to my heart.
+light|n|ışık|You are the light I look for in a dark room.
+shadow|n|gölge|Our shadows held hands before we did.
+breath|n|nefes|You still take my breath away after all these years.
+soul|n|ruh|Some people touch your soul without touching your hand.
+believe|v|inanmak|I believe in us, even on the hard days.

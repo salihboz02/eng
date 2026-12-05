@@ -68,6 +68,13 @@ final class AppModel: ObservableObject {
         settings.shift += 1
     }
 
+    /// Kamerayla bulunan kelimeyi koleksiyonun başına ekler.
+    func addHunted(english: String, turkish: String) {
+        var list = settings.hunted.filter { !$0.hasPrefix(english + "|") }
+        list.insert("\(english)|\(turkish)", at: 0)
+        settings.hunted = list
+    }
+
     func markKnown(_ word: Word) {
         settings.known.insert(word.id)
     }

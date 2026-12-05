@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WORDS = ROOT / "words"
-TOPICS = ["daily", "business", "engineering", "academic", "travel", "health"]
+TOPICS = ["daily", "business", "engineering", "academic", "travel", "health", "love"]
 POS = {"n", "v", "adj", "adv", "phr", "prep", "conj", "pron", "int", "abbr"}
 
 

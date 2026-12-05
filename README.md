@@ -10,7 +10,7 @@ Kilit ekranında ve ana ekranda sürekli yeni bir İngilizce kelime (tür, Türk
 
 ## Kelimeler
 
-6 kategori × 3 seviye, toplam **~6000 kelime** (her kategoride ~1000):
+7 kategori × 3 seviye, toplam **~6300 kelime**:
 
 | Kategori | Klasör |
 |---|---|
@@ -20,6 +20,7 @@ Kilit ekranında ve ana ekranda sürekli yeni bir İngilizce kelime (tür, Türk
 | Akademik & Sınav (YDS/YÖKDİL/IELTS) | `words/academic/` |
 | Seyahat | `words/travel/` |
 | Sağlık & Tıp | `words/health/` |
+| Aşk & Duygular (~275 seçme, şiirsel kelime) | `words/love/` |
 
 Her satır: `kelime|tür|türkçe|örnek cümle`. Dosya adı (`1.txt`, `2.txt`, `3.txt`) seviyeyi
 belirler; `extra.txt` gibi dosyalarda `@1` / `@2` / `@3` satırları seviyeyi değiştirir.
@@ -38,8 +39,14 @@ Bu komut kelimeleri doğrular, `ios/Resources/words/*.json` (uygulama) ve
 
 - **İlk açılış:** hoş geldin → seviye → kategoriler (birden fazla seçilebilir)
 - **Ana ekran:** o anki kelime, sesli okunuş, "Biliyorum" (bir daha gösterme), "Sonraki"
-- **Ayarlar:** seviye, kategoriler, widget'ın kelime değiştirme sıklığı, ilerleme
-- **Widget'lar:** kilit ekranı (dikdörtgen, tek satır, yuvarlak), ana ekran (küçük, orta)
+  (widget da değişir)
+- **Telaffuz koçu:** kelimeyi söylersin, telefon (internetsiz) dinleyip 0–100 puanlar
+- **Kelime avı:** kamerayı bir nesneye tut, İngilizcesi + Türkçesi; koleksiyona ekle
+  (sözlükte yoksa iOS 18+ Apple çevirisi)
+- **Hikaye kartı:** kelimeyi 1080×1920 görsel olarak Instagram/WhatsApp'ta paylaş
+- **Temalar:** 7 renk + "kategoriye göre" (Aşk → gül kurusu); widget, kart ve paylaşımda
+- **Ayarlar:** seviye, kategoriler, tema, widget'ın kelime değiştirme sıklığı, ilerleme
+- **Widget'lar:** kilit ekranı (dikdörtgen, tek satır, yuvarlak), ana ekran (küçük, orta, büyük)
 
 Linux'ta derlenemez; **GitHub Actions'taki macOS** derler ve TestFlight'a yükler.
 - **Ücretsiz deneme (99 $ gerekmez):** her push'ta imzasız `Eng.ipa` üretilir; ücretsiz Apple ID
@@ -88,4 +95,5 @@ python3 tools/build_words.py --scriptable daily travel
 - [x] Swift/WidgetKit uygulaması, sesli okunuş, "Biliyorum" işaretleme
 - [ ] Aralıklı tekrar (bilinmeyen kelimeler daha sık gelsin)
 - [ ] Kelime arama ve favoriler
-- [ ] Renk temaları
+- [x] Renk temaları, büyük widget
+- [x] Aşk & Duygular kategorisi, telaffuz koçu, kamerayla kelime avı, hikaye kartı

@@ -23,6 +23,7 @@ struct WordWidget: Widget {
             .accessoryCircular,
             .systemSmall,
             .systemMedium,
+            .systemLarge,
         ])
     }
 }
@@ -32,6 +33,7 @@ struct WordWidget: Widget {
 struct WordEntry: TimelineEntry {
     let date: Date
     let word: Word?
+    var theme: WordTheme = .auto
 }
 
 struct WordProvider: TimelineProvider {
@@ -43,7 +45,7 @@ struct WordProvider: TimelineProvider {
         let settings = AppSettings.load()
         let word = WordStore.shared.word(at: settings.wordIndex(forSlot: settings.slot()),
                                          settings: settings) ?? .sample
-        completion(WordEntry(date: Date(), word: word))
+        completion(WordEntry(date: Date(), word: word, theme: settings.theme))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<WordEntry>) -> Void) {
@@ -55,7 +57,8 @@ struct WordProvider: TimelineProvider {
             let slot = first + i
             return WordEntry(date: settings.slotStart(slot),
                              word: WordStore.shared.word(at: settings.wordIndex(forSlot: slot),
-                                                         settings: settings))
+                                                         settings: settings),
+                             theme: settings.theme)
         }
         completion(Timeline(entries: entries, policy: .atEnd))
     }
@@ -78,12 +81,15 @@ struct WordWidgetView: View {
     private var content: some View {
         switch family {
         case .accessoryInline:
-            Text("\(word.text) · \(word.meaning)")
+            Text("\(Image(systemName: word.topic.symbol)) \(word.text) · \(word.meaning)")
 
         case .accessoryCircular:
-            VStack(spacing: 1) {
+            VStack(spacing: 0) {
+                Image(systemName: word.topic.symbol)
+                    .font(.system(size: 10, weight: .bold))
+                    .widgetAccentable()
                 Text(word.text)
-                    .font(.system(size: 13, weight: .semibold, design: .serif))
+                    .font(.system(size: 13, weight: .bold, design: .serif))
                     .minimumScaleFactor(0.5)
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
@@ -91,77 +97,119 @@ struct WordWidgetView: View {
             .padding(4)
 
         case .accessoryRectangular:
-            VStack(alignment: .leading, spacing: 1) {
-                Text(word.text)
-                    .font(.system(.headline, design: .serif))
-                    .widgetAccentable()
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(spacing: 4) {
+                    Image(systemName: word.topic.symbol)
+                        .font(.system(size: 11, weight: .bold))
+                    Text(word.text)
+                        .font(.system(size: 19, weight: .bold, design: .serif))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                }
+                .widgetAccentable()
                 Text(word.meaning)
-                    .font(.caption)
+                    .font(.system(size: 14, weight: .semibold))
                     .lineLimit(2)
-                    .minimumScaleFactor(0.8)
+                    .minimumScaleFactor(0.75)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
         case .systemMedium:
-            VStack(alignment: .leading, spacing: 6) {
-                topicRow
+            VStack(alignment: .leading, spacing: 4) {
+                header
                 Spacer(minLength: 0)
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(word.text)
-                        .font(.system(size: 30, weight: .bold, design: .serif))
+                        .font(.system(size: 34, weight: .heavy, design: .serif))
                         .lineLimit(1)
-                        .minimumScaleFactor(0.6)
+                        .minimumScaleFactor(0.55)
                     Text(word.posLabel)
                         .font(.caption.italic())
-                        .foregroundStyle(.white.opacity(0.6))
+                        .foregroundStyle(.white.opacity(0.65))
                 }
                 Text(word.meaning)
-                    .font(.headline)
-                    .foregroundStyle(.white.opacity(0.92))
+                    .font(.system(size: 17, weight: .semibold))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                 if !word.example.isEmpty {
-                    Text(word.example)
-                        .font(.caption)
+                    Text("“\(word.example)”")
+                        .font(.system(size: 12, design: .serif))
                         .italic()
-                        .foregroundStyle(.white.opacity(0.65))
+                        .foregroundStyle(.white.opacity(0.75))
                         .lineLimit(2)
+                        .padding(.top, 2)
                 }
             }
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
 
-        default: // systemSmall
-            VStack(alignment: .leading, spacing: 4) {
-                topicRow
+        case .systemLarge:
+            VStack(alignment: .leading, spacing: 10) {
+                header
                 Spacer(minLength: 0)
                 Text(word.text)
-                    .font(.system(size: 26, weight: .bold, design: .serif))
+                    .font(.system(size: 50, weight: .heavy, design: .serif))
                     .lineLimit(2)
                     .minimumScaleFactor(0.5)
+                Text("\(word.posLabel) · \(word.level.cefr)")
+                    .font(.subheadline.italic())
+                    .foregroundStyle(.white.opacity(0.7))
+                Capsule()
+                    .fill(.white.opacity(0.35))
+                    .frame(width: 44, height: 3)
+                Text(word.meaning)
+                    .font(.system(size: 24, weight: .semibold))
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.7)
+                if !word.example.isEmpty {
+                    Text("“\(word.example)”")
+                        .font(.system(size: 17, design: .serif))
+                        .italic()
+                        .foregroundStyle(.white.opacity(0.85))
+                        .lineLimit(4)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+                Text("eng · her gün yeni bir kelime")
+                    .font(.caption2.weight(.medium))
+                    .foregroundStyle(.white.opacity(0.5))
+            }
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+
+        default: // systemSmall
+            VStack(alignment: .leading, spacing: 3) {
+                header
+                Spacer(minLength: 0)
+                Text(word.text)
+                    .font(.system(size: 28, weight: .heavy, design: .serif))
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.5)
+                Text(word.meaning)
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(.white.opacity(0.95))
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.7)
                 Text(word.posLabel)
                     .font(.caption2.italic())
                     .foregroundStyle(.white.opacity(0.6))
-                Text(word.meaning)
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.white.opacity(0.92))
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.7)
             }
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         }
     }
 
-    private var topicRow: some View {
+    private var header: some View {
         HStack(spacing: 5) {
             Image(systemName: word.topic.symbol)
-            Text(word.topic.shortTitle)
+            Text(word.topic.shortTitle.uppercased())
+                .tracking(0.8)
         }
-        .font(.caption2.weight(.semibold))
-        .foregroundStyle(.white.opacity(0.7))
+        .font(.system(size: 10, weight: .bold))
+        .foregroundStyle(.white.opacity(0.9))
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
+        .background(.white.opacity(0.18), in: Capsule())
     }
 
     @ViewBuilder
@@ -171,12 +219,12 @@ struct WordWidgetView: View {
             AccessoryWidgetBackground()
         case .accessoryRectangular, .accessoryInline:
             Color.clear
+        case .systemLarge:
+            ThemedBackground(theme: entry.theme, topic: word.topic, symbolSize: 190)
+        case .systemMedium:
+            ThemedBackground(theme: entry.theme, topic: word.topic, symbolSize: 130)
         default:
-            LinearGradient(
-                colors: [Color(red: 0.20, green: 0.18, blue: 0.52), Color(red: 0.36, green: 0.27, blue: 0.78)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+            ThemedBackground(theme: entry.theme, topic: word.topic, symbolSize: 100)
         }
     }
 }

@@ -41,6 +41,7 @@ enum Topic: String, CaseIterable, Identifiable, Codable {
     case academic
     case travel
     case health
+    case love
 
     var id: String { rawValue }
 
@@ -52,6 +53,7 @@ enum Topic: String, CaseIterable, Identifiable, Codable {
         case .academic: return "Akademik & Sınav"
         case .travel: return "Seyahat"
         case .health: return "Sağlık & Tıp"
+        case .love: return "Aşk & Duygular"
         }
     }
 
@@ -63,6 +65,7 @@ enum Topic: String, CaseIterable, Identifiable, Codable {
         case .academic: return "Akademik"
         case .travel: return "Seyahat"
         case .health: return "Sağlık"
+        case .love: return "Aşk"
         }
     }
 
@@ -74,6 +77,7 @@ enum Topic: String, CaseIterable, Identifiable, Codable {
         case .academic: return "YDS, YÖKDİL, IELTS, TOEFL"
         case .travel: return "Havalimanı, otel, yol tarifi"
         case .health: return "Vücut, hastane, tedavi"
+        case .love: return "Özlem, sevgi, şiirsel kelimeler"
         }
     }
 
@@ -85,6 +89,7 @@ enum Topic: String, CaseIterable, Identifiable, Codable {
         case .academic: return "graduationcap.fill"
         case .travel: return "airplane"
         case .health: return "cross.case.fill"
+        case .love: return "heart.fill"
         }
     }
 }

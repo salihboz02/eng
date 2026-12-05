@@ -3,19 +3,26 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject private var model: AppModel
     @State private var showSettings = false
+    @State private var showCoach = false
+    @State private var showHunt = false
     @State private var knownTick = 0
+    @State private var shareImage: Image?
 
     private var slot: Int { model.settings.slot() }
     private var word: Word? {
         model.store.word(at: model.settings.wordIndex(forSlot: slot), settings: model.settings)
     }
     private var poolCount: Int { model.store.pool(for: model.settings).count }
+    private var shareKey: String { "\(word?.id ?? "")|\(model.settings.theme.rawValue)" }
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 20) {
                 if let word {
-                    WordCard(word: word) { model.speak(word.text) }
+                    WordCard(word: word,
+                             theme: model.settings.theme,
+                             onSpeak: { model.speak(word.text) },
+                             onPractice: { showCoach = true })
                         .id(word.id)
                         .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
                                                 removal: .move(edge: .leading).combined(with: .opacity)))
@@ -51,60 +58,91 @@ struct HomeView: View {
             .navigationTitle("Şu anki kelime")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { showHunt = true } label: {
+                        Image(systemName: "camera.viewfinder")
+                    }
+                    .accessibilityLabel("Kamerayla kelime avı")
+                }
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    if let word, let shareImage {
+                        ShareLink(item: shareImage,
+                                  preview: SharePreview(word.text, image: shareImage)) {
+                            Image(systemName: "square.and.arrow.up")
+                        }
+                        .accessibilityLabel("Kelime kartını paylaş")
+                    }
                     Button { showSettings = true } label: {
                         Image(systemName: "slider.horizontal.3")
                     }
+                    .accessibilityLabel("Ayarlar")
                 }
+            }
+            .onChange(of: shareKey, initial: true) {
+                refreshShareImage()
             }
             .sheet(isPresented: $showSettings) {
                 SettingsView()
                     .environmentObject(model)
             }
+            .sheet(isPresented: $showCoach) {
+                if let word {
+                    PronunciationView(word: word)
+                        .environmentObject(model)
+                }
+            }
+            .fullScreenCover(isPresented: $showHunt) {
+                CameraHuntView()
+                    .environmentObject(model)
+            }
         }
+    }
+
+    @MainActor
+    private func refreshShareImage() {
+        guard let word else {
+            shareImage = nil
+            return
+        }
+        shareImage = StoryCard.render(word: word, theme: model.settings.theme)
     }
 }
 
 struct WordCard: View {
     let word: Word
+    let theme: WordTheme
     let onSpeak: () -> Void
+    let onPractice: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             HStack(spacing: 8) {
                 Label(word.topic.shortTitle, systemImage: word.topic.symbol)
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(Theme.accent)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)
-                    .background(Theme.accentSoft, in: Capsule())
+                    .background(.white.opacity(0.18), in: Capsule())
                 Text(word.level.cefr)
                     .font(.caption.weight(.medium))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.white.opacity(0.7))
                 Spacer()
-                Button(action: onSpeak) {
-                    Image(systemName: "speaker.wave.2.fill")
-                        .font(.body)
-                        .foregroundStyle(Theme.accent)
-                        .frame(width: 40, height: 40)
-                        .background(Theme.accentSoft, in: Circle())
-                }
-                .accessibilityLabel("Okunuşu dinle")
+                CircleButton(symbol: "mic.fill", label: "Telaffuzunu dene", action: onPractice)
+                CircleButton(symbol: "speaker.wave.2.fill", label: "Okunuşu dinle", action: onSpeak)
             }
 
             VStack(alignment: .leading, spacing: 6) {
                 Text(word.text)
-                    .font(.system(size: 42, weight: .bold, design: .serif))
+                    .font(.system(size: 44, weight: .heavy, design: .serif))
                     .minimumScaleFactor(0.5)
                     .lineLimit(2)
                 Text(word.posLabel)
                     .font(.subheadline.italic())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.white.opacity(0.7))
             }
 
-            Rectangle()
-                .fill(Color.secondary.opacity(0.15))
-                .frame(height: 1)
+            Capsule()
+                .fill(.white.opacity(0.35))
+                .frame(width: 44, height: 3)
 
             Text(word.meaning)
                 .font(.title2.weight(.semibold))
@@ -112,17 +150,37 @@ struct WordCard: View {
 
             if !word.example.isEmpty {
                 Text("“\(word.example)”")
-                    .font(.body)
+                    .font(.system(.body, design: .serif))
                     .italic()
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.white.opacity(0.85))
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
+        .foregroundStyle(.white)
         .padding(24)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.secondarySystemGroupedBackground),
-                    in: RoundedRectangle(cornerRadius: 28, style: .continuous))
-        .shadow(color: .black.opacity(0.06), radius: 20, y: 8)
+        .background {
+            ThemedBackground(theme: theme, topic: word.topic, symbolSize: 150)
+                .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        }
+        .shadow(color: theme.colors(for: word.topic)[1].opacity(0.35), radius: 22, y: 10)
+    }
+}
+
+private struct CircleButton: View {
+    let symbol: String
+    let label: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.body)
+                .foregroundStyle(.white)
+                .frame(width: 40, height: 40)
+                .background(.white.opacity(0.2), in: Circle())
+        }
+        .accessibilityLabel(label)
     }
 }
 

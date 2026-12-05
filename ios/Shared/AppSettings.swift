@@ -10,6 +10,9 @@ struct AppSettings: Equatable {
     var known: Set<String> = []
     /// "Sonraki"ye her basışta bir artar; uygulama ve widget aynı kelimeyi gösterir.
     var shift: Int = 0
+    var theme: WordTheme = .auto
+    /// Kamerayla avlanan kelimeler, "english|türkçe" biçiminde, en yenisi başta.
+    var hunted: [String] = []
 
     static let intervalOptions = [5, 15, 30, 60, 120, 240]
 
@@ -91,7 +94,9 @@ struct AppSettings: Equatable {
         static let seed = "seed"
         static let known = "known"
         static let shift = "shift"
-        static let all = [onboarded, level, topics, interval, seed, known, shift]
+        static let theme = "theme"
+        static let hunted = "hunted"
+        static let all = [onboarded, level, topics, interval, seed, known, shift, theme, hunted]
     }
 
     static func load() -> AppSettings {
@@ -115,6 +120,10 @@ struct AppSettings: Equatable {
         }
         s.known = Set(d.stringArray(forKey: Key.known) ?? [])
         s.shift = d.integer(forKey: Key.shift)
+        if let raw = d.string(forKey: Key.theme), let theme = WordTheme(rawValue: raw) {
+            s.theme = theme
+        }
+        s.hunted = d.stringArray(forKey: Key.hunted) ?? []
         return s
     }
 
@@ -127,6 +136,8 @@ struct AppSettings: Equatable {
         d.set(String(seed), forKey: Key.seed)
         d.set(Array(known).sorted(), forKey: Key.known)
         d.set(shift, forKey: Key.shift)
+        d.set(theme.rawValue, forKey: Key.theme)
+        d.set(hunted, forKey: Key.hunted)
     }
 
     // MARK: - Zaman dilimi

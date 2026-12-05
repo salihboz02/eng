@@ -5,7 +5,28 @@ final class WordStore {
     static let shared = WordStore()
 
     private var cache: [Topic: [Word]] = [:]
+    private var index: [String: Word]?
     private let lock = NSLock()
+
+    /// Tüm kategorilerde kelimeyi arar (büyük/küçük harf duyarsız).
+    func lookup(_ text: String) -> Word? {
+        let key = text.lowercased()
+        lock.lock()
+        let ready = index
+        lock.unlock()
+        if let ready { return ready[key] }
+
+        var built: [String: Word] = [:]
+        for topic in Topic.allCases {
+            for word in words(in: topic) where built[word.text.lowercased()] == nil {
+                built[word.text.lowercased()] = word
+            }
+        }
+        lock.lock()
+        index = built
+        lock.unlock()
+        return built[key]
+    }
 
     func words(in topic: Topic) -> [Word] {
         lock.lock()
