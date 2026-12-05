@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       testflight:
-        description: "TestFlight'a yükle"
+        description: "TestFlight'a yükle (ücretli Apple Developer hesabı gerekir)"
         type: boolean
-        default: true
+        default: false
 
 jobs:
   build:
@@ -33,14 +33,46 @@ jobs:
           brew install xcodegen
           xcodegen generate
 
-      # Her push'ta: imzasız simülatör derlemesi (kod derleniyor mu?)
-      - name: Simülatör için derle
+      # Her push'ta: iPhone için imzasız derleme → Eng.ipa
+      # (ücretsiz Apple ID ile iloader/SideStore gibi araçlar telefonda imzalar)
+      - name: iPhone için imzasız derle
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.testflight) }}
         run: |
-          xcodebuild -project Eng.xcodeproj -scheme Eng \
-            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO build | tail -40
-          exit ${PIPESTATUS[0]}
+          set -o pipefail
+          xcodebuild -project Eng.xcodeproj -scheme Eng -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/dd \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tail -40
+
+      - name: IPA paketle
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.testflight) }}
+        run: |
+          set -e
+          APP=build/dd/Build/Products/Release-iphoneos/Eng.app
+          # İmzasız derlemede yetkiler (App Group) binary'ye gömülmez; yeniden
+          # imzalayan araç görebilsin diye ad-hoc imzayla ekliyoruz.
+          cat > build/ent.plist <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>com.apple.security.application-groups</key>
+            <array><string>group.com.example.eng</string></array>
+          </dict></plist>
+          EOF
+          codesign -f -s - --entitlements build/ent.plist "$APP/PlugIns/EngWidget.appex"
+          codesign -f -s - --entitlements build/ent.plist "$APP"
+          mkdir -p build/ipa/Payload
+          cp -R "$APP" build/ipa/Payload/
+          (cd build/ipa && zip -qry ../Eng.ipa Payload)
+          ls -lh build/Eng.ipa
+
+      - name: IPA'yı indirilebilir yap
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.testflight) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: Eng-ipa
+          path: ios/build/Eng.ipa
+          retention-days: 30
 
       # Elle tetiklenince: imzala, arşivle, TestFlight'a yükle
       - name: App Store Connect anahtarını yaz

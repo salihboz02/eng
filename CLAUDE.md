@@ -12,7 +12,8 @@ proje adım adım büyütülüyor (README'deki yol haritası). Android sürümü
   UserDefaults ile paylaşılır (`AppSettings`); grup adı Info.plist'teki `AppGroup` anahtarından okunur.
 - Derleme: bu makine Linux (Xcode, Swift, node yok). Swift kodu yalnızca GitHub Actions'ta
   (`.github/workflows/ios.yml`) derlenir — dikkatli yaz, CI loguna göre düzelt.
-  TestFlight kurulumu: `docs/BULUT_MAC.md`.
+  Her push'ta imzasız Eng.ipa artifact'i üretilir (ücretsiz deneme: `docs/TELEFONDA_DENE.md`);
+  TestFlight sadece elle tetiklenir (`docs/BULUT_MAC.md`). Kullanıcı şimdilik ücretsiz yolu seçti.
 - Scriptable sürümü (`scriptable/eng.template.js`) Mac'siz alternatif; JS'i Browser pane'de yerel
   http.server üzerinden sahte Scriptable API ile test et.
 - İkon: `python3 tools/make_icon.py`.

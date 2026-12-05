@@ -16,13 +16,25 @@ struct AppSettings: Equatable {
 
     // MARK: - Kalıcılık
 
-    static var defaults: UserDefaults {
-        if let group = Bundle.main.object(forInfoDictionaryKey: "AppGroup") as? String,
-           !group.isEmpty,
-           let shared = UserDefaults(suiteName: group) {
+    static let defaults: UserDefaults = {
+        if let group = AppSettings.appGroup, let shared = UserDefaults(suiteName: group) {
             return shared
         }
         return .standard
+    }()
+
+    /// Uygulamanın gerçekten yetkili olduğu App Group.
+    /// AltStore/SideStore gibi araçlar ücretsiz hesapla yeniden imzalarken grup adını
+    /// değiştirip yenisini Info.plist'e `ALTAppGroups` olarak yazar; önce onlara bakılır.
+    /// Yetki yoksa (containerURL nil) nil döner ve ayarlar sadece bu hedefte saklanır.
+    private static var appGroup: String? {
+        let info = Bundle.main.infoDictionary ?? [:]
+        var candidates = (info["ALTAppGroups"] as? [String]) ?? []
+        if let group = info["AppGroup"] as? String { candidates.append(group) }
+        return candidates.first { group in
+            !group.isEmpty &&
+                FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) != nil
+        }
     }
 
     private enum Key {

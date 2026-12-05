@@ -42,7 +42,9 @@ Bu komut kelimeleri doğrular, `ios/Resources/words/*.json` (uygulama) ve
 - **Widget'lar:** kilit ekranı (dikdörtgen, tek satır, yuvarlak), ana ekran (küçük, orta)
 
 Linux'ta derlenemez; **GitHub Actions'taki macOS** derler ve TestFlight'a yükler.
-Kurulum adımları: **[docs/BULUT_MAC.md](docs/BULUT_MAC.md)**.
+- **Ücretsiz deneme (99 $ gerekmez):** her push'ta imzasız `Eng.ipa` üretilir; ücretsiz Apple ID
+  ve iloader ile telefona kurulur (7 günde bir yenilenir) → **[docs/TELEFONDA_DENE.md](docs/TELEFONDA_DENE.md)**
+- **TestFlight (ücretli hesap):** → **[docs/BULUT_MAC.md](docs/BULUT_MAC.md)**
 
 ## Aşama 1 — Scriptable (Mac gerektirmeyen sürüm)
 
