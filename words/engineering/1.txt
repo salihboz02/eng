@@ -1,0 +1,252 @@
+# Mühendislik & Teknoloji — Başlangıç (A1–A2)
+# biçim: kelime|tür|türkçe|örnek cümle
+machine|n|makine|This machine makes bottles.
+tool|n|alet|Bring your tools.
+engine|n|motor|The car engine is very loud.
+motor|n|motor (elektrik)|The fan has a small motor.
+part|n|parça|We need a new part.
+piece|n|parça|Cut the wood into two pieces.
+metal|n|metal|The box is made of metal.
+steel|n|çelik|The bridge is made of steel.
+iron|n|demir|Iron gets rusty.
+wood|n|tahta, ahşap|The table is made of wood.
+plastic|n|plastik|This cup is plastic.
+glass|n|cam|Be careful, it's glass.
+rubber|n|kauçuk, lastik|The tires are made of rubber.
+stone|n|taş|The wall is stone.
+concrete|n|beton|They poured the concrete today.
+brick|n|tuğla|The house is built of brick.
+wire|n|tel, kablo|Don't touch the wire.
+cable|n|kablo|Plug in the cable.
+pipe|n|boru|The water pipe is broken.
+screw|n|vida|Tighten the screw.
+nail|n|çivi|Hit the nail with the hammer.
+bolt|n|cıvata|The bolt is loose.
+nut|n|somun|Put the nut on the bolt.
+hammer|n|çekiç|Pass me the hammer.
+screwdriver|n|tornavida|I need a screwdriver.
+wrench|n|anahtar (alet)|Use a wrench for the bolt.
+drill|n|matkap|The drill is very loud.
+saw|n|testere|Cut it with a saw.
+knife|n|bıçak|Use a sharp knife.
+ruler|n|cetvel|Measure it with a ruler.
+tape measure|n|şerit metre|Where's the tape measure?
+glue|n|yapıştırıcı|Fix it with glue.
+battery|n|pil|The battery is dead.
+power|n|güç, elektrik|The power is off.
+electricity|n|elektrik|The machine uses electricity.
+energy|n|enerji|Solar energy is clean.
+light|n|ışık|Turn on the light.
+switch|n|şalter, düğme|Press the switch.
+button|n|düğme|Press the red button.
+plug|n|fiş|Pull out the plug.
+socket|n|priz|Put the plug in the socket.
+lamp|n|lamba|The lamp is broken.
+bulb|n|ampul|Change the light bulb.
+fan|n|vantilatör, fan|The fan is too loud.
+heater|n|ısıtıcı|Turn on the heater.
+pump|n|pompa|The water pump stopped.
+valve|n|vana|Close the valve.
+tank|n|tank, depo|The water tank is full.
+wheel|n|tekerlek|The wheel is turning.
+gear|n|dişli|The gears are old.
+chain|n|zincir|The bike chain is broken.
+spring|n|yay|The spring is too strong.
+belt|n|kayış|The machine belt is loose.
+handle|n|sap, kol|Hold the handle.
+lid|n|kapak|Close the lid.
+box|n|kutu|Put the parts in the box.
+shape|n|şekil|What shape is it?
+size|n|boyut|What size is the screw?
+length|n|uzunluk|Measure the length.
+width|n|genişlik|The width is 2 meters.
+height|n|yükseklik|What's the height of the wall?
+weight|n|ağırlık|What's the weight of the box?
+meter|n|metre|The room is 5 meters long.
+centimeter|n|santimetre|It's 30 centimeters wide.
+kilogram|n|kilogram|It weighs 20 kilograms.
+liter|n|litre|The tank holds 50 liters.
+degree|n|derece|It's 100 degrees.
+temperature|n|sıcaklık|Check the temperature.
+speed|n|hız|What's the speed of the motor?
+number|n|sayı|Write the number here.
+line|n|çizgi; hat|Draw a straight line.
+circle|n|daire|Draw a circle.
+square|n|kare|It's a square box.
+corner|n|köşe|Put it in the corner.
+edge|n|kenar|The edge is sharp.
+surface|n|yüzey|Clean the surface.
+hole|n|delik|Drill a hole in the wall.
+top|n|üst|Put it on top.
+bottom|n|alt|Check the bottom of the tank.
+side|n|yan|Look at the side of the box.
+front|n|ön|The button is on the front.
+back|n|arka|The cable is at the back.
+inside|adv|içeride|Look inside the machine.
+outside|adv|dışarıda|Keep it outside.
+computer|n|bilgisayar|Turn off the computer.
+screen|n|ekran|The screen is too dark.
+keyboard|n|klavye|Type it on the keyboard.
+mouse|n|fare|Click with the mouse.
+printer|n|yazıcı|Connect the printer.
+phone|n|telefon|My phone needs charging.
+app|n|uygulama|Download the app.
+program|n|program|Open the program.
+file|n|dosya|Save the file.
+folder|n|klasör|Make a new folder.
+data|n|veri|Back up your data.
+internet|n|internet|Connect to the internet.
+website|n|web sitesi|Visit the website.
+email|n|e-posta|Check your email.
+password|n|şifre|Change your password.
+user|n|kullanıcı|Each user has an account.
+account|n|hesap|Create an account.
+icon|n|simge|Click the icon.
+window|n|pencere|Close the window.
+menu|n|menü|Open the menu.
+link|n|bağlantı|Click the link.
+code|n|kod|Write some code.
+error|n|hata|There's an error message.
+camera|n|kamera|The camera is broken.
+sensor|n|sensör|The sensor detects heat.
+robot|n|robot|The robot builds cars.
+car|n|araba|The car needs repair.
+truck|n|kamyon|The truck carries materials.
+bridge|n|köprü|They're building a new bridge.
+road|n|yol|The road is under construction.
+building|n|bina|It's a tall building.
+wall|n|duvar|Paint the wall.
+roof|n|çatı|The roof leaks.
+floor|n|zemin, kat|The floor is wet.
+door|n|kapı|The door is stuck.
+window frame|n|pencere çerçevesi|The window frame is metal.
+stairs|n|merdiven|Take the stairs.
+ladder|n|merdiven (portatif)|Hold the ladder.
+factory|n|fabrika|The factory makes phones.
+workshop|n|atölye|He works in a workshop.
+lab|n|laboratuvar|The test is in the lab.
+helmet|n|kask|Wear a helmet on site.
+gloves|n|eldiven|Wear gloves for safety.
+safety|n|güvenlik|Safety is our priority.
+danger|n|tehlike|Danger! High voltage.
+warning|n|uyarı|Read the warning sign.
+fire|n|yangın|In case of fire, use the stairs.
+smoke|n|duman|There's smoke from the engine.
+water|n|su|Water is leaking.
+air|n|hava|Check the air pressure.
+oil|n|yağ|The engine needs oil.
+gas|n|gaz|Smell for gas leaks.
+fuel|n|yakıt|The tank is out of fuel.
+noise|n|gürültü|The machine makes a strange noise.
+sound|n|ses|I heard a sound.
+plan|n|plan|Look at the building plan.
+drawing|n|çizim|Check the technical drawing.
+design|n|tasarım|I like the design.
+model|n|model|This is a new model.
+test|n|test|Run a test.
+problem|n|sorun|There's a problem with the pump.
+answer|n|cevap|Find the answer.
+build|v|inşa etmek|They build houses.
+make|v|yapmak, üretmek|The factory makes cars.
+fix|v|tamir etmek|Can you fix it?
+repair|v|onarmak|We repair phones.
+break|v|kırmak, bozulmak|Don't break it.
+cut|v|kesmek|Cut the wire.
+measure|v|ölçmek|Measure the wall.
+weigh|v|tartmak|Weigh the box.
+count|v|saymak|Count the screws.
+add|v|eklemek|Add some water.
+mix|v|karıştırmak|Mix the cement.
+fill|v|doldurmak|Fill the tank.
+empty|v|boşaltmak|Empty the box.
+turn|v|çevirmek, dönmek|Turn the handle.
+push|v|itmek|Push the button.
+pull|v|çekmek|Pull the lever.
+press|v|basmak|Press the button.
+lift|v|kaldırmak|Lift the box carefully.
+move|v|hareket etmek, taşımak|Move the machine.
+connect|v|bağlamak|Connect the cables.
+plug in|phr|fişe takmak|Plug in the charger.
+unplug|v|fişten çekmek|Unplug the machine first.
+turn on|phr|açmak|Turn on the motor.
+turn off|phr|kapatmak|Turn off the power.
+switch on|phr|açmak|Switch on the light.
+switch off|phr|kapatmak|Switch off the machine.
+start|v|çalıştırmak|Start the engine.
+stop|v|durdurmak|Stop the machine!
+open|v|açmak|Open the valve.
+close|v|kapatmak|Close the door.
+check|v|kontrol etmek|Check the oil.
+clean|v|temizlemek|Clean the filter.
+paint|v|boyamak|Paint the wall.
+drill|v|delmek|Drill a hole.
+install|v|kurmak, yüklemek|Install the program.
+download|v|indirmek|Download the file.
+upload|v|yüklemek|Upload the photo.
+save|v|kaydetmek|Save your work.
+delete|v|silmek|Delete the old file.
+copy|v|kopyalamak|Copy the file.
+paste|v|yapıştırmak|Paste the text here.
+print|v|yazdırmak|Print the drawing.
+click|v|tıklamak|Click the button.
+type|v|yazmak (klavye)|Type your name.
+search|v|aramak|Search the internet.
+send|v|göndermek|Send the file.
+charge|v|şarj etmek|Charge the battery.
+restart|v|yeniden başlatmak|Restart the computer.
+update|v|güncellemek|Update the app.
+test|v|test etmek|Test the machine.
+work|v|çalışmak|The machine doesn't work.
+use|v|kullanmak|Use the right tool.
+draw|v|çizmek|Draw a plan.
+design|v|tasarlamak|She designs bridges.
+heat|v|ısıtmak|Heat the metal.
+cool|v|soğutmak|Cool the engine.
+burn|v|yanmak, yakmak|Careful, it can burn you.
+leak|v|sızdırmak|The pipe is leaking.
+fall|v|düşmek|Don't let it fall.
+hold|v|tutmak|Hold this, please.
+carry|v|taşımak|Carry the tools.
+wait|v|beklemek|Wait for the machine to cool.
+strong|adj|güçlü, sağlam|Steel is very strong.
+weak|adj|zayıf|The signal is weak.
+heavy|adj|ağır|The machine is heavy.
+light|adj|hafif|Plastic is light.
+hard|adj|sert|Stone is hard.
+soft|adj|yumuşak|Rubber is soft.
+hot|adj|sıcak|The engine is hot.
+cold|adj|soğuk|The metal is cold.
+wet|adj|ıslak|Don't touch it with wet hands.
+dry|adj|kuru|Keep it dry.
+sharp|adj|keskin|The knife is sharp.
+long|adj|uzun|It's a long cable.
+short|adj|kısa|The cable is too short.
+wide|adj|geniş|The road is wide.
+narrow|adj|dar|The pipe is narrow.
+thick|adj|kalın|The wall is thick.
+thin|adj|ince|The wire is very thin.
+fast|adj|hızlı|It's a fast computer.
+slow|adj|yavaş|The internet is slow.
+loud|adj|gürültülü, yüksek sesli|The motor is loud.
+quiet|adj|sessiz|The new fan is quiet.
+safe|adj|güvenli|Is it safe?
+dangerous|adj|tehlikeli|This is dangerous.
+broken|adj|bozuk, kırık|The printer is broken.
+new|adj|yeni|We have a new machine.
+old|adj|eski|This computer is old.
+electric|adj|elektrikli|It's an electric car.
+digital|adj|dijital|Use a digital scale.
+automatic|adj|otomatik|The door is automatic.
+manual|adj|elle çalışan|It's a manual pump.
+online|adj|çevrimiçi|The system is online.
+offline|adj|çevrimdışı|The server is offline.
+empty|adj|boş|The tank is empty.
+full|adj|dolu|The memory is full.
+loose|adj|gevşek|The screw is loose.
+tight|adj|sıkı|Make sure it's tight.
+straight|adj|düz|Draw a straight line.
+flat|adj|düz; patlak|The tire is flat.
+round|adj|yuvarlak|It's a round table.
+correct|adj|doğru|The answer is correct.
+wrong|adj|yanlış|This size is wrong.
+simple|adj|basit|It's a simple design.

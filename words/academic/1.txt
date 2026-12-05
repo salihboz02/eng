@@ -1,0 +1,225 @@
+# Akademik & Sınav — Başlangıç (A1–A2)
+# biçim: kelime|tür|türkçe|örnek cümle
+school|n|okul|I go to school by bus.
+university|n|üniversite|She studies at Ankara University.
+college|n|yüksekokul, üniversite|He's in his first year of college.
+class|n|sınıf; ders|The class starts at nine.
+lesson|n|ders|Today's lesson is about animals.
+course|n|kurs, ders|I'm taking an English course.
+subject|n|ders, konu|Math is my favorite subject.
+teacher|n|öğretmen|Our teacher is very kind.
+student|n|öğrenci|There are 30 students in the class.
+professor|n|profesör|The professor gave a great lecture.
+classmate|n|sınıf arkadaşı|My classmate helped me.
+classroom|n|derslik|The classroom is on the second floor.
+library|n|kütüphane|I study in the library.
+book|n|kitap|Open your book to page 20.
+notebook|n|defter|Write it in your notebook.
+dictionary|n|sözlük|Look it up in the dictionary.
+page|n|sayfa|Read page ten.
+paper|n|kağıt; makale|Take out a piece of paper.
+pencil|n|kurşun kalem|Use a pencil for the test.
+eraser|n|silgi|Can I borrow your eraser?
+board|n|tahta|Look at the board.
+homework|n|ödev|Did you do your homework?
+exam|n|sınav|The exam is next Monday.
+test|n|test, sınav|We have a test tomorrow.
+quiz|n|kısa sınav|There's a quiz every Friday.
+question|n|soru|Answer all the questions.
+answer|n|cevap|Write your answer here.
+grade|n|not; sınıf|I got a good grade.
+mark|n|not, puan|What mark did you get?
+score|n|puan|My score was 85.
+result|n|sonuç|The results come out next week.
+mistake|n|hata|Check your mistakes.
+example|n|örnek|Can you give an example?
+exercise|n|alıştırma|Do exercise 3 on page 12.
+practice|n|pratik, alıştırma|Practice makes perfect.
+word|n|kelime|Learn ten new words a day.
+sentence|n|cümle|Write a sentence with this word.
+paragraph|n|paragraf|Read the first paragraph.
+text|n|metin|Read the text and answer.
+story|n|hikaye|Read the story aloud.
+title|n|başlık|What's the title of the book?
+topic|n|konu|Choose a topic for your essay.
+idea|n|fikir|What's the main idea?
+meaning|n|anlam|What's the meaning of this word?
+grammar|n|dilbilgisi|English grammar is not so hard.
+vocabulary|n|kelime bilgisi|Build your vocabulary.
+spelling|n|yazım|Check your spelling.
+pronunciation|n|telaffuz|Her pronunciation is great.
+language|n|dil|How many languages do you speak?
+noun|n|isim|"Book" is a noun.
+verb|n|fiil|"Run" is a verb.
+adjective|n|sıfat|"Big" is an adjective.
+adverb|n|zarf|"Quickly" is an adverb.
+tense|n|zaman (dilbilgisi)|Use the past tense.
+letter|n|harf; mektup|The word has five letters.
+number|n|sayı|Write the numbers in words.
+math|n|matematik|I'm good at math.
+science|n|fen bilimi|Science is interesting.
+history|n|tarih|We study Turkish history.
+geography|n|coğrafya|Geography is about places.
+biology|n|biyoloji|Biology is the study of life.
+chemistry|n|kimya|The chemistry lab is new.
+physics|n|fizik|Physics is difficult for me.
+art|n|sanat|She's good at art.
+music|n|müzik|We have music on Tuesday.
+map|n|harita|Find Turkey on the map.
+picture|n|resim|Look at the picture.
+chart|n|grafik, tablo|The chart shows the results.
+table|n|tablo|Complete the table.
+list|n|liste|Make a list of words.
+group|n|grup|Work in groups of four.
+pair|n|çift|Work in pairs.
+partner|n|eş, partner|Talk to your partner.
+team|n|takım|Our team won the quiz.
+project|n|proje|We have a science project.
+report|n|rapor|Write a short report.
+essay|n|kompozisyon|Write a 200-word essay.
+presentation|n|sunum|I gave a presentation.
+diploma|n|diploma|She got her diploma.
+degree|n|derece, diploma|He has a degree in law.
+term|n|dönem|The term ends in June.
+semester|n|yarıyıl|This semester is very busy.
+year|n|yıl, sınıf|I'm in my second year.
+timetable|n|ders programı|Check the timetable.
+break|n|teneffüs|We have a 10-minute break.
+uniform|n|okul üniforması|We wear a school uniform.
+desk|n|sıra|Sit at your desk.
+bag|n|çanta|Put your books in your bag.
+rule|n|kural|Follow the school rules.
+test paper|n|sınav kağıdı|Write your name on the test paper.
+learn|v|öğrenmek|We learn English at school.
+study|v|çalışmak (ders)|I study every evening.
+teach|v|öğretmek|She teaches biology.
+read|v|okumak|Read the text.
+write|v|yazmak|Write your name.
+listen|v|dinlemek|Listen and repeat.
+speak|v|konuşmak|Speak in English, please.
+repeat|v|tekrar etmek|Repeat after me.
+answer|v|cevaplamak|Answer the questions.
+ask|v|sormak|Ask your teacher.
+explain|v|açıklamak|Explain your answer.
+understand|v|anlamak|Do you understand?
+know|v|bilmek|I know the answer.
+think|v|düşünmek|Think before you answer.
+remember|v|hatırlamak|Remember the new words.
+forget|v|unutmak|Don't forget your homework.
+choose|v|seçmek|Choose the correct answer.
+match|v|eşleştirmek|Match the words with the pictures.
+complete|v|tamamlamak|Complete the sentences.
+fill in|phr|doldurmak|Fill in the blanks.
+circle|v|daire içine almak|Circle the right word.
+underline|v|altını çizmek|Underline the verbs.
+check|v|kontrol etmek|Check your answers.
+correct|v|düzeltmek|Correct the mistakes.
+spell|v|hecelemek|How do you spell your name?
+translate|v|çevirmek|Translate this sentence.
+count|v|saymak|Count to ten.
+draw|v|çizmek|Draw a picture.
+copy|v|kopyalamak|Copy the sentence.
+describe|v|tarif etmek|Describe the picture.
+discuss|v|tartışmak|Discuss with your partner.
+compare|v|karşılaştırmak|Compare the two pictures.
+practice|v|pratik yapmak|Practice speaking every day.
+pass|v|geçmek (sınav)|I passed the exam!
+fail|v|kalmak (sınav)|He failed the test.
+finish|v|bitirmek|Finish your work.
+begin|v|başlamak|Begin the test now.
+prepare|v|hazırlanmak|Prepare for the exam.
+revise|v|tekrar etmek (sınav için)|I'm revising for my exams.
+look up|phr|sözlükte bakmak|Look up the word.
+hand in|phr|teslim etmek|Hand in your homework.
+give back|phr|geri vermek|The teacher gave back our tests.
+work out|phr|çözmek|Work out the answer.
+find|v|bulmak|Find the mistake.
+try|v|denemek|Try again.
+help|v|yardım etmek|Can you help me with this?
+guess|v|tahmin etmek|Guess the meaning.
+mean|v|anlamına gelmek|What does this word mean?
+graduate|v|mezun olmak|She graduated last year.
+attend|v|katılmak, devam etmek|Attend all your classes.
+easy|adj|kolay|The test was easy.
+difficult|adj|zor|This question is difficult.
+hard|adj|zor|Physics is hard.
+correct|adj|doğru|That's the correct answer.
+right|adj|doğru|You're right.
+wrong|adj|yanlış|This answer is wrong.
+true|adj|doğru|True or false?
+false|adj|yanlış|This sentence is false.
+same|adj|aynı|These words mean the same.
+different|adj|farklı|Find the different word.
+important|adj|önemli|This is important for the exam.
+clear|adj|açık, net|Is that clear?
+simple|adj|basit|Use simple sentences.
+short|adj|kısa|Write a short answer.
+long|adj|uzun|The text is long.
+main|adj|ana|What's the main idea?
+next|adj|sonraki|Go to the next page.
+last|adj|son|The last question is hard.
+first|adj|ilk|Read the first paragraph.
+final|adj|final, son|The final exam is in June.
+missing|adj|eksik|Find the missing word.
+quiet|adj|sessiz|Be quiet, please.
+ready|adj|hazır|Are you ready for the test?
+late|adj|geç|Don't be late for class.
+absent|adj|devamsız, yok|He was absent today.
+present|adj|mevcut, burada|Everyone is present.
+clever|adj|zeki|She's a clever student.
+smart|adj|akıllı|He's very smart.
+good at|phr|-de iyi|I'm good at math.
+bad at|phr|-de kötü|I'm bad at drawing.
+interested in|phr|-e ilgili|I'm interested in history.
+in English|phr|İngilizce olarak|Say it in English.
+for example|phr|örneğin|For example, "cat" is a noun.
+in pairs|phr|ikili olarak|Work in pairs.
+out loud|phr|yüksek sesle|Read it out loud.
+by heart|phr|ezbere|Learn the poem by heart.
+on time|phr|zamanında|Hand it in on time.
+How do you say…?|phr|… nasıl söylenir?|How do you say "kalem" in English?
+What does … mean?|phr|… ne demek?|What does "huge" mean?
+Can you repeat that?|phr|Tekrar eder misiniz?|Sorry, can you repeat that?
+I don't understand|phr|Anlamadım|I don't understand the question.
+Can you speak slowly?|phr|Yavaş konuşabilir misiniz?|Can you speak slowly, please?
+pen|n|tükenmez kalem|Write with a blue pen.
+calculator|n|hesap makinesi|You can use a calculator.
+glue stick|n|yapıştırıcı|Pass me the glue stick.
+scissors|n|makas|Cut it with scissors.
+backpack|n|sırt çantası|My backpack is heavy.
+locker|n|dolap|Leave your books in your locker.
+canteen|n|kantin|Let's meet at the canteen.
+playground|n|oyun bahçesi|The kids are in the playground.
+principal|n|okul müdürü|The principal visited our class.
+headteacher|n|okul müdürü|The headteacher spoke to the parents.
+tutor|n|özel öğretmen|I have a math tutor.
+pupil|n|öğrenci (ilkokul)|There are 25 pupils in the class.
+lecture|n|ders (konferans)|The lecture lasts an hour.
+note|n|not|Take notes during the lecture.
+notes|n|ders notları|Can I borrow your notes?
+reading|n|okuma|Reading is good for you.
+writing|n|yazma|Writing is the hardest skill.
+listening|n|dinleme|The listening test was easy.
+speaking|n|konuşma|The speaking exam is tomorrow.
+skill|n|beceri|Reading is an important skill.
+level|n|seviye|What's your English level?
+beginner|n|başlangıç seviyesi|This book is for beginners.
+certificate|n|sertifika|I got a certificate.
+scholarship|n|burs|She won a scholarship.
+fee|n|ücret|The course fee is $200.
+form|n|form|Fill in the registration form.
+age|n|yaş|What age do children start school?
+education|n|eğitim|Education is very important.
+knowledge|n|bilgi|Knowledge is power.
+information|n|bilgi|Find more information online.
+fact|n|gerçek, olgu|That's an interesting fact.
+detail|n|ayrıntı|Read for details.
+part|n|bölüm|Part two is about grammar.
+section|n|bölüm|Read section B.
+unit|n|ünite|We're on unit five.
+chapter|n|bölüm (kitap)|Read chapter three.
+line|n|satır|Look at line four.
+blank|n|boşluk|Fill in the blanks.
+box|n|kutu|Tick the box.
+tick|v|işaretlemek (✓)|Tick the correct answer.
+cross out|phr|üstünü çizmek|Cross out the wrong word.

@@ -1,0 +1,137 @@
+import Foundation
+
+/// Kullanıcının İngilizce seviyesi.
+enum Level: Int, CaseIterable, Identifiable, Codable {
+    case beginner = 1
+    case intermediate = 2
+    case advanced = 3
+
+    var id: Int { rawValue }
+
+    var title: String {
+        switch self {
+        case .beginner: return "Başlangıç"
+        case .intermediate: return "Orta"
+        case .advanced: return "İleri"
+        }
+    }
+
+    var cefr: String {
+        switch self {
+        case .beginner: return "A1 – A2"
+        case .intermediate: return "B1 – B2"
+        case .advanced: return "C1 – C2"
+        }
+    }
+
+    var detail: String {
+        switch self {
+        case .beginner: return "Temel kelimeleri biliyorum, kendimi geliştirmek istiyorum."
+        case .intermediate: return "Konuşmaları anlıyorum, kelime dağarcığımı büyütmek istiyorum."
+        case .advanced: return "Rahat okuyorum, ileri seviye ve uzmanlık kelimeleri istiyorum."
+        }
+    }
+}
+
+/// Kelime kategorisi. rawValue, Resources/words/<rawValue>.json dosyasının adıdır.
+enum Topic: String, CaseIterable, Identifiable, Codable {
+    case daily
+    case business
+    case engineering
+    case academic
+    case travel
+    case health
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .daily: return "Günlük Konuşma"
+        case .business: return "İş & Ofis"
+        case .engineering: return "Mühendislik & Teknoloji"
+        case .academic: return "Akademik & Sınav"
+        case .travel: return "Seyahat"
+        case .health: return "Sağlık & Tıp"
+        }
+    }
+
+    var shortTitle: String {
+        switch self {
+        case .daily: return "Günlük"
+        case .business: return "İş"
+        case .engineering: return "Mühendislik"
+        case .academic: return "Akademik"
+        case .travel: return "Seyahat"
+        case .health: return "Sağlık"
+        }
+    }
+
+    var subtitle: String {
+        switch self {
+        case .daily: return "Sohbet, kalıplar, gündelik hayat"
+        case .business: return "Toplantı, e-posta, finans"
+        case .engineering: return "Yazılım, donanım, üretim"
+        case .academic: return "YDS, YÖKDİL, IELTS, TOEFL"
+        case .travel: return "Havalimanı, otel, yol tarifi"
+        case .health: return "Vücut, hastane, tedavi"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .daily: return "bubble.left.and.bubble.right.fill"
+        case .business: return "briefcase.fill"
+        case .engineering: return "gearshape.2.fill"
+        case .academic: return "graduationcap.fill"
+        case .travel: return "airplane"
+        case .health: return "cross.case.fill"
+        }
+    }
+}
+
+/// Bir kelime kaydı.
+struct Word: Hashable, Identifiable {
+    let text: String
+    let level: Level
+    let pos: String
+    let meaning: String
+    let example: String
+    let topic: Topic
+
+    var id: String { "\(topic.rawValue):\(text)" }
+
+    /// Kelime türünün Türkçe kısaltması.
+    var posLabel: String {
+        switch pos {
+        case "n": return "isim"
+        case "v": return "fiil"
+        case "adj": return "sıfat"
+        case "adv": return "zarf"
+        case "phr": return "kalıp"
+        case "prep": return "edat"
+        case "conj": return "bağlaç"
+        case "pron": return "zamir"
+        case "int": return "ünlem"
+        case "abbr": return "kısaltma"
+        default: return pos
+        }
+    }
+
+    static let sample = Word(
+        text: "resilient",
+        level: .intermediate,
+        pos: "adj",
+        meaning: "dayanıklı, çabuk toparlanan",
+        example: "Children are often more resilient than adults.",
+        topic: .daily
+    )
+}
+
+/// JSON'daki ham kayıt: {"w": ..., "l": 1, "p": "n", "t": ..., "e": ...}
+struct WordRecord: Decodable {
+    let w: String
+    let l: Int
+    let p: String
+    let t: String
+    let e: String
+}

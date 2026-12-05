@@ -1,0 +1,281 @@
+# Günlük Konuşma — Orta (B1–B2)
+# biçim: kelime|tür|türkçe|örnek cümle
+actually|adv|aslında|Actually, I prefer tea.
+anyway|adv|neyse, her neyse|Anyway, let's get back to work.
+apparently|adv|görünüşe göre|Apparently, the shop is closed today.
+basically|adv|temelde, kısacası|Basically, we need more time.
+definitely|adv|kesinlikle|I'll definitely come to your party.
+probably|adv|muhtemelen|It will probably rain later.
+obviously|adv|açıkça, belli ki|Obviously, he didn't listen.
+honestly|adv|dürüst olmak gerekirse|Honestly, I didn't like the film.
+hopefully|adv|umarım|Hopefully, we'll finish today.
+seriously|adv|ciddi olarak; cidden|Seriously? You won the lottery?
+recently|adv|son zamanlarda|I've been busy recently.
+lately|adv|son zamanlarda|Have you seen Ali lately?
+eventually|adv|sonunda|He eventually found a job.
+immediately|adv|hemen|Call me immediately if you need help.
+suddenly|adv|aniden|Suddenly, the lights went out.
+nearly|adv|neredeyse|I nearly missed the bus.
+hardly|adv|neredeyse hiç|I can hardly hear you.
+instead|adv|onun yerine|Let's stay in instead.
+otherwise|adv|aksi takdirde|Hurry, otherwise we'll be late.
+meanwhile|adv|bu arada|Meanwhile, I'll make some tea.
+afford|v|parası yetmek|I can't afford a new car.
+agree|v|aynı fikirde olmak|I totally agree with you.
+argue|v|tartışmak|They argue about money all the time.
+apologize|v|özür dilemek|You should apologize to her.
+admit|v|itiraf etmek, kabul etmek|He admitted his mistake.
+avoid|v|kaçınmak|I try to avoid sugar.
+borrow|v|ödünç almak|Can I borrow your pen?
+lend|v|ödünç vermek|Could you lend me some money?
+complain|v|şikayet etmek|He always complains about the food.
+convince|v|ikna etmek|She convinced me to join the gym.
+deserve|v|hak etmek|You deserve a break.
+expect|v|beklemek, ummak|I didn't expect to see you here.
+explain|v|açıklamak|Can you explain that again?
+forgive|v|affetmek|Please forgive me.
+guess|v|tahmin etmek|Guess who I saw today!
+hesitate|v|tereddüt etmek|Don't hesitate to call me.
+imagine|v|hayal etmek|Imagine living by the sea.
+improve|v|geliştirmek|I want to improve my English.
+invite|v|davet etmek|They invited us to their wedding.
+manage|v|başarmak; yönetmek|I managed to fix the bike.
+mention|v|bahsetmek|She mentioned you yesterday.
+miss|v|özlemek; kaçırmak|I miss my family.
+notice|v|fark etmek|Did you notice his new haircut?
+offer|v|teklif etmek|He offered me a ride home.
+persuade|v|ikna etmek|I persuaded him to stay.
+prefer|v|tercih etmek|I prefer walking to driving.
+pretend|v|-mış gibi yapmak|He pretended to be asleep.
+promise|v|söz vermek|I promise I'll be on time.
+realize|v|farkına varmak|I didn't realize it was so late.
+recognize|v|tanımak|I didn't recognize you with glasses.
+recommend|v|tavsiye etmek|Can you recommend a good restaurant?
+refuse|v|reddetmek|She refused to answer.
+regret|v|pişman olmak|I regret not studying harder.
+rely|v|güvenmek, bel bağlamak|You can always rely on me.
+remind|v|hatırlatmak|Remind me to call mom.
+suggest|v|önermek|I suggest we leave early.
+suppose|v|sanmak, varsaymak|I suppose you're right.
+trust|v|güvenmek|I trust you completely.
+worry|v|endişelenmek|Don't worry, everything will be fine.
+celebrate|v|kutlamak|Let's celebrate your new job!
+share|v|paylaşmak|Can we share a taxi?
+spend|v|harcamak; geçirmek|I spent the weekend at home.
+save|v|biriktirmek; kurtarmak|I'm saving money for a holiday.
+waste|v|boşa harcamak|Don't waste your time.
+earn|v|kazanmak (para)|He earns a good salary.
+cancel|v|iptal etmek|They canceled the concert.
+postpone|v|ertelemek|Let's postpone the meeting.
+arrange|v|düzenlemek, ayarlamak|I'll arrange a taxi for you.
+organize|v|organize etmek|She organized a surprise party.
+decide|v|karar vermek|I can't decide what to wear.
+choose|v|seçmek|Choose any seat you like.
+deal with|phr|ilgilenmek, başa çıkmak|I'll deal with it tomorrow.
+get along with|phr|iyi geçinmek|I get along well with my boss.
+look forward to|phr|dört gözle beklemek|I'm looking forward to the holiday.
+look after|phr|bakmak, ilgilenmek|Can you look after my cat?
+find out|phr|öğrenmek, keşfetmek|I found out the truth.
+figure out|phr|çözmek, anlamak|I can't figure out this puzzle.
+give up|phr|vazgeçmek, bırakmak|Don't give up!
+put off|phr|ertelemek|Stop putting off your homework.
+run out of|phr|tükenmek|We've run out of milk.
+catch up|phr|yetişmek; hasret gidermek|Let's meet and catch up.
+calm down|phr|sakinleşmek|Calm down, it's not a big deal.
+cheer up|phr|neşelenmek|Cheer up! It's Friday.
+show up|phr|ortaya çıkmak, gelmek|He didn't show up to the meeting.
+hang out|phr|takılmak, vakit geçirmek|We hang out at the mall.
+break up|phr|ayrılmak (ilişki)|They broke up last month.
+make up|phr|barışmak; uydurmak|They argued but made up quickly.
+come up with|phr|bulmak (fikir)|She came up with a great idea.
+get over|phr|atlatmak|It took him months to get over it.
+set up|phr|kurmak|Can you help me set up the TV?
+take care of|phr|ilgilenmek|I'll take care of the kids.
+turn down|phr|reddetmek; kısmak|He turned down the job offer.
+work out|phr|spor yapmak; çözülmek|I work out three times a week.
+end up|phr|sonunda kendini bulmak|We ended up staying at home.
+grow up|phr|büyümek|I grew up in Ankara.
+move in|phr|taşınmak (eve)|We moved in last week.
+drop by|phr|uğramak|Drop by anytime!
+fill in|phr|doldurmak (form)|Please fill in this form.
+sort out|phr|halletmek|Don't worry, we'll sort it out.
+throw away|phr|atmak (çöpe)|Don't throw away that box.
+get rid of|phr|kurtulmak|I need to get rid of old clothes.
+ashamed|adj|utanmış|I'm ashamed of what I said.
+embarrassed|adj|mahcup|I was so embarrassed!
+annoyed|adj|sinirli, rahatsız|I'm annoyed with my neighbor.
+anxious|adj|kaygılı|She's anxious about the exam.
+confused|adj|kafası karışmış|I'm confused. Can you explain?
+disappointed|adj|hayal kırıklığına uğramış|I was disappointed with the result.
+excited|adj|heyecanlı|I'm so excited about the trip!
+exhausted|adj|bitkin|I'm exhausted after work.
+grateful|adj|minnettar|I'm grateful for your help.
+jealous|adj|kıskanç|He's jealous of his brother.
+lonely|adj|yalnız (hisseden)|She feels lonely in the new city.
+nervous|adj|gergin|I'm nervous about the interview.
+proud|adj|gururlu|I'm proud of you.
+relaxed|adj|rahat|I feel relaxed on holiday.
+scared|adj|korkmuş|I'm scared of spiders.
+shocked|adj|şok olmuş|We were shocked by the news.
+upset|adj|üzgün, keyfi kaçmış|She's upset about the exam.
+awkward|adj|garip, tuhaf|There was an awkward silence.
+brave|adj|cesur|That was a brave decision.
+careful|adj|dikkatli|Be careful with that knife.
+careless|adj|dikkatsiz|It was careless of me.
+confident|adj|kendinden emin|She's very confident.
+friendly|adj|arkadaş canlısı|The staff are very friendly.
+generous|adj|cömert|He's very generous with his time.
+honest|adj|dürüst|Please be honest with me.
+lazy|adj|tembel|I feel lazy today.
+patient|adj|sabırlı|Be patient, it takes time.
+polite|adj|kibar|It's polite to say thank you.
+rude|adj|kaba|Don't be rude!
+selfish|adj|bencil|That was a selfish thing to do.
+shy|adj|utangaç|He's shy around new people.
+reliable|adj|güvenilir|My car is old but reliable.
+stubborn|adj|inatçı|Don't be so stubborn.
+sensitive|adj|hassas|She's sensitive to criticism.
+available|adj|müsait, mevcut|Are you available on Friday?
+comfortable|adj|rahat|This bed is very comfortable.
+convenient|adj|uygun|Is 5 o'clock convenient for you?
+crowded|adj|kalabalık|The metro is crowded in the morning.
+familiar|adj|tanıdık|Your face looks familiar.
+fair|adj|adil|That's not fair!
+huge|adj|devasa|They have a huge garden.
+tiny|adj|minicik|The apartment is tiny.
+obvious|adj|apaçık|The answer is obvious.
+ordinary|adj|sıradan|It was just an ordinary day.
+messy|adj|dağınık|My room is so messy.
+annoying|adj|sinir bozucu|That noise is annoying.
+amazing|adj|harika|The view was amazing.
+awful|adj|berbat|The weather was awful.
+delicious|adj|lezzetli|This soup is delicious.
+spicy|adj|acı, baharatlı|I love spicy food.
+fresh|adj|taze|The bread is fresh.
+weird|adj|tuhaf|That's a weird question.
+gorgeous|adj|çok güzel|What a gorgeous day!
+useful|adj|faydalı|This app is really useful.
+useless|adj|işe yaramaz|This old phone is useless.
+worth|adj|değer|The museum is worth visiting.
+advice|n|tavsiye|Can I give you some advice?
+appointment|n|randevu|I have a doctor's appointment.
+argument|n|tartışma|They had an argument.
+attitude|n|tutum|He has a positive attitude.
+behavior|n|davranış|His behavior was strange.
+budget|n|bütçe|We're on a tight budget.
+choice|n|seçim|You made the right choice.
+chore|n|ev işi|I hate doing chores.
+conversation|n|sohbet|We had a long conversation.
+decision|n|karar|It was a hard decision.
+experience|n|deneyim|It was a great experience.
+favor|n|iyilik|Can you do me a favor?
+habit|n|alışkanlık|Smoking is a bad habit.
+hobby|n|hobi|My hobby is photography.
+memory|n|anı; hafıza|I have good memories of that summer.
+mess|n|dağınıklık|Sorry about the mess.
+mistake|n|hata|Everyone makes mistakes.
+mood|n|ruh hali|I'm in a good mood today.
+opinion|n|fikir, görüş|In my opinion, it's too expensive.
+plan|n|plan|What are your plans for tonight?
+relationship|n|ilişki|They have a good relationship.
+rent|n|kira|The rent is too high.
+bill|n|fatura; hesap|Can we have the bill, please?
+receipt|n|fiş|Keep the receipt.
+discount|n|indirim|Is there a student discount?
+change|n|para üstü; değişiklik|Keep the change.
+reason|n|sebep|What's the reason?
+secret|n|sır|Can you keep a secret?
+skill|n|beceri|Cooking is a useful skill.
+stress|n|stres|I'm under a lot of stress.
+traffic|n|trafik|Sorry, I was stuck in traffic.
+neighborhood|n|mahalle|It's a quiet neighborhood.
+roommate|n|ev arkadaşı|My roommate is very tidy.
+colleague|n|iş arkadaşı|I had lunch with a colleague.
+stranger|n|yabancı (kişi)|Don't talk to strangers.
+couple|n|çift|They're a lovely couple.
+wedding|n|düğün|We're going to a wedding.
+engagement|n|nişan|They announced their engagement.
+gossip|n|dedikodu|I don't like gossip.
+joke|n|şaka|That's a good joke.
+nap|n|şekerleme, kısa uyku|I need a quick nap.
+leftovers|n|artık yemek|We're eating leftovers tonight.
+grocery|n|bakkal; market alışverişi|I need to do the grocery shopping.
+laundry|n|çamaşır|I have to do the laundry.
+dishes|n|bulaşık|Whose turn is it to do the dishes?
+remote|n|kumanda|Where's the remote?
+charger|n|şarj aleti|Can I borrow your charger?
+battery|n|pil, batarya|My battery is dying.
+password|n|şifre|What's the Wi-Fi password?
+It's up to you|phr|Sana kalmış|We can eat out or cook. It's up to you.
+I can't stand it|phr|Dayanamıyorum|I can't stand this heat.
+It's not a big deal|phr|Büyütecek bir şey değil|Relax, it's not a big deal.
+I'm on my way|phr|Yoldayım|I'm on my way, see you in 10 minutes.
+No way!|phr|Olamaz! / Hayatta olmaz!|No way! You met him?
+Fair enough|phr|Haklısın, makul|"I'm tired." "Fair enough, let's go home."
+Sounds good|phr|Kulağa iyi geliyor|"Dinner at 8?" "Sounds good."
+I'm into it|phr|Bundan hoşlanıyorum|I'm really into jazz these days.
+Make yourself at home|phr|Kendi evin gibi rahat ol|Come in, make yourself at home.
+It's on me|phr|Benden, ben ödüyorum|Put your wallet away, it's on me.
+Long time no see|phr|Görüşmeyeli uzun zaman oldu|Hey! Long time no see!
+Keep in touch|phr|İrtibatı koparmayalım|Good luck, and keep in touch!
+What a pity|phr|Ne yazık|You can't come? What a pity.
+I'm afraid|phr|Korkarım ki, maalesef|I'm afraid we're closed.
+You never know|phr|Belli olmaz|You never know, you might win.
+It's worth it|phr|Değer|It's expensive, but it's worth it.
+That makes sense|phr|Mantıklı|Oh, that makes sense now.
+Just in case|phr|Ne olur ne olmaz|Take an umbrella, just in case.
+By the way|phr|Bu arada|By the way, did you call your mom?
+To be honest|phr|Açıkçası|To be honest, I'm not sure.
+in a hurry|phr|aceleyle, acelesi olan|Sorry, I'm in a hurry.
+on purpose|phr|bilerek, kasıtlı|He did it on purpose.
+by accident|phr|yanlışlıkla|I deleted it by accident.
+at least|phr|en azından|At least it didn't rain.
+in fact|phr|aslında|In fact, I've never been there.
+as soon as|conj|-ır -maz|Call me as soon as you land.
+unless|conj|-madıkça|I won't go unless you come.
+although|conj|-e rağmen|Although it was late, we kept talking.
+whereas|conj|oysa|I like tea, whereas she likes coffee.
+however|adv|ancak, fakat|It's cheap. However, it's not good.
+therefore|adv|bu nedenle|It's raining; therefore, we'll stay in.
+whatever|pron|her ne|Do whatever you want.
+whenever|conj|ne zaman olursa|Call me whenever you're free.
+wherever|conj|nereye olursa|I'll follow you wherever you go.
+cozy|adj|sıcacık, rahat|What a cozy little café.
+fancy|adj|şık, gösterişli|Let's go to a fancy restaurant.
+picky|adj|seçici, titiz|My son is a picky eater.
+broke|adj|beş parasız|I can't come, I'm broke.
+sick|adj|hasta|I feel sick today.
+starving|adj|açlıktan ölmek üzere|I'm starving! Let's eat.
+soaked|adj|sırılsıklam|I got soaked in the rain.
+sleepy|adj|uykulu|I'm so sleepy this morning.
+moody|adj|huysuz, ruh hali değişken|He's moody in the mornings.
+chat|v|sohbet etmek|We chatted for hours.
+text|v|mesaj atmak|Text me when you get home.
+complain about|phr|-den şikayet etmek|She complains about her job.
+apologize for|phr|-den dolayı özür dilemek|I apologize for the delay.
+blame|v|suçlamak|Don't blame me!
+bother|v|rahatsız etmek|Sorry to bother you.
+interrupt|v|sözünü kesmek|Don't interrupt me, please.
+whisper|v|fısıldamak|She whispered something to me.
+shout|v|bağırmak|Don't shout, I can hear you.
+hug|v|sarılmak|She hugged her mother.
+kiss|v|öpmek|He kissed her on the cheek.
+cheat|v|hile yapmak; aldatmak|He cheated in the exam.
+lie|v|yalan söylemek|Don't lie to me.
+hurry|v|acele etmek|We need to hurry.
+rush|v|koşturmak, acele etmek|There's no need to rush.
+relax|v|dinlenmek|I just want to relax this weekend.
+enjoy|v|keyif almak|Enjoy your meal!
+taste|v|tadına bakmak; tadı olmak|This tastes amazing.
+smell|v|koklamak; kokmak|Something smells good.
+order|v|sipariş vermek|Let's order pizza.
+book|v|rezervasyon yapmak|I booked a table for two.
+rent|v|kiralamak|We rented a flat by the sea.
+repair|v|tamir etmek|I need to repair my bike.
+fix|v|düzeltmek, tamir etmek|Can you fix my laptop?
+iron|v|ütülemek|I have to iron my shirt.
+tidy up|phr|toplamak, düzenlemek|Tidy up your room, please.
+pack|v|bavul hazırlamak|Have you packed yet?
+upgrade|v|yükseltmek|I upgraded my phone.
+download|v|indirmek|Download the app first.
+charge|v|şarj etmek; ücret almak|I need to charge my phone.

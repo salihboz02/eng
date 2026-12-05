@@ -1,0 +1,225 @@
+# Mühendislik & Teknoloji — Orta (B1–B2)
+# biçim: kelime|tür|türkçe|örnek cümle
+component|n|bileşen|Each component is tested.
+device|n|cihaz|Connect the device to Wi-Fi.
+equipment|n|ekipman|The lab has modern equipment.
+material|n|malzeme|Choose the right material.
+structure|n|yapı|The structure must be strong.
+system|n|sistem|The cooling system failed.
+process|n|süreç|We improved the production process.
+method|n|yöntem|This method is faster.
+technique|n|teknik|Learn new welding techniques.
+technology|n|teknoloji|Technology changes fast.
+software|n|yazılım|Install the latest software.
+hardware|n|donanım|We need new hardware.
+network|n|ağ|The network is down.
+server|n|sunucu|The server is overloaded.
+database|n|veritabanı|Store the data in a database.
+storage|n|depolama|We need more storage.
+memory|n|bellek|The app uses too much memory.
+processor|n|işlemci|It has a fast processor.
+circuit|n|devre|There's a short circuit.
+voltage|n|voltaj, gerilim|Check the voltage.
+current|n|akım|Measure the current.
+resistance|n|direnç|Calculate the resistance.
+frequency|n|frekans|What's the signal frequency?
+signal|n|sinyal|The signal is weak here.
+pressure|n|basınç|Check the tire pressure.
+force|n|kuvvet|Apply more force.
+load|n|yük|The bridge can carry a heavy load.
+stress|n|gerilme|The beam is under stress.
+strength|n|dayanım|Test the strength of the steel.
+friction|n|sürtünme|Oil reduces friction.
+heat|n|ısı|The engine produces heat.
+motion|n|hareket|Newton's laws of motion.
+velocity|n|hız (vektörel)|Calculate the velocity.
+acceleration|n|ivme|The car's acceleration is impressive.
+mass|n|kütle|What's the mass of the object?
+density|n|yoğunluk|Water has a density of 1 g/cm³.
+volume|n|hacim|Measure the volume of the tank.
+area|n|alan|Calculate the area of the floor.
+diameter|n|çap|The pipe has a 10 cm diameter.
+radius|n|yarıçap|The radius is 5 meters.
+angle|n|açı|Cut it at a 45-degree angle.
+axis|n|eksen|It rotates around its axis.
+scale|n|ölçek|The drawing is at 1:100 scale.
+unit|n|birim|What unit is this in?
+accuracy|n|doğruluk|We need high accuracy.
+precision|n|hassasiyet|Precision is important here.
+tolerance|n|tolerans|The tolerance is ±0.1 mm.
+dimension|n|boyut, ölçü|Check the dimensions.
+specification|n|teknik özellik|Follow the specifications.
+standard|n|standart|It meets ISO standards.
+prototype|n|prototip|We built a prototype.
+blueprint|n|plan, tasarı|Study the blueprint.
+diagram|n|şema|Look at the wiring diagram.
+layout|n|yerleşim|The factory layout is efficient.
+assembly|n|montaj|Assembly takes two hours.
+installation|n|kurulum|Installation is free.
+maintenance|n|bakım|Regular maintenance is essential.
+inspection|n|denetim|The inspection is next week.
+failure|n|arıza|Engine failure caused the crash.
+fault|n|arıza, kusur|There's a fault in the system.
+defect|n|kusur|We found a defect in the product.
+damage|n|hasar|The storm caused damage.
+wear|n|aşınma|Check the tires for wear.
+corrosion|n|korozyon|Paint protects against corrosion.
+rust|n|pas|The pipe is covered in rust.
+crack|n|çatlak|There's a crack in the wall.
+leak|n|sızıntı|We found a gas leak.
+output|n|çıktı|The power output is 500 W.
+input|n|girdi|Enter the input values.
+efficiency|n|verim|The motor's efficiency is 90%.
+performance|n|performans|Test the performance.
+capacity|n|kapasite|The tank's capacity is 1000 liters.
+consumption|n|tüketim|Fuel consumption is low.
+emission|n|emisyon|Reduce CO2 emissions.
+waste|n|atık|Recycle industrial waste.
+sample|n|numune|Send a sample to the lab.
+measurement|n|ölçüm|Take another measurement.
+calculation|n|hesaplama|Check your calculations.
+formula|n|formül|Use this formula.
+equation|n|denklem|Solve the equation.
+variable|n|değişken|Define the variable.
+value|n|değer|Enter a value.
+result|n|sonuç|The results are good.
+experiment|n|deney|The experiment failed.
+simulation|n|simülasyon|Run a computer simulation.
+manual|n|kılavuz|Read the manual first.
+instructions|n|talimatlar|Follow the instructions.
+feature|n|özellik|The app has new features.
+function|n|işlev; fonksiyon|What's the function of this part?
+interface|n|arayüz|The interface is user-friendly.
+update|n|güncelleme|A new update is available.
+version|n|sürüm|Use the latest version.
+bug|n|yazılım hatası|We found a bug.
+backup|n|yedek|Make a backup.
+security|n|güvenlik|Improve network security.
+access|n|erişim|You don't have access.
+download|n|indirme|The download is slow.
+browser|n|tarayıcı|Open your browser.
+cloud|n|bulut|Store files in the cloud.
+algorithm|n|algoritma|The algorithm is efficient.
+application|n|uygulama|Build a web application.
+platform|n|platform|It works on every platform.
+developer|n|geliştirici|She's a software developer.
+programmer|n|programcı|We need more programmers.
+engineer|n|mühendis|He's a civil engineer.
+technician|n|teknisyen|Call a technician.
+operator|n|operatör|The machine operator is trained.
+supervisor|n|şef, amir|Ask your supervisor.
+contractor|n|yüklenici|The contractor finished on time.
+site|n|şantiye|Wear a helmet on site.
+construction|n|inşaat|The construction is delayed.
+foundation|n|temel|The foundation is solid.
+beam|n|kiriş|Steel beams support the roof.
+column|n|kolon|The building has concrete columns.
+slab|n|döşeme|They poured the floor slab.
+welding|n|kaynak|Welding requires skill.
+production|n|üretim|Production increased by 20%.
+manufacturing|n|imalat|We work in car manufacturing.
+quality control|n|kalite kontrol|Quality control checks every unit.
+raw material|n|hammadde|Raw material prices are rising.
+supply|n|tedarik|The supply of chips is limited.
+conveyor belt|n|taşıma bandı|Products move on a conveyor belt.
+mold|n|kalıp|The plastic is poured into a mold.
+alloy|n|alaşım|Aluminum alloy is light and strong.
+insulation|n|yalıtım|Good insulation saves energy.
+ventilation|n|havalandırma|The room needs ventilation.
+generator|n|jeneratör|Start the backup generator.
+transformer|n|transformatör|The transformer overheated.
+solar panel|n|güneş paneli|We installed solar panels.
+wind turbine|n|rüzgar türbini|Wind turbines produce clean energy.
+renewable|adj|yenilenebilir|Renewable energy is growing.
+efficient|adj|verimli|LED lights are efficient.
+reliable|adj|güvenilir|The system is very reliable.
+durable|adj|dayanıklı|This material is durable.
+flexible|adj|esnek|The cable is flexible.
+rigid|adj|sert, esnemez|The frame is rigid.
+stable|adj|kararlı, dengeli|The structure is stable.
+compatible|adj|uyumlu|Is it compatible with Mac?
+portable|adj|taşınabilir|It's a portable generator.
+wireless|adj|kablosuz|Use a wireless mouse.
+accurate|adj|kesin, doğru|The sensor is very accurate.
+precise|adj|hassas|We need precise measurements.
+technical|adj|teknik|It's a technical problem.
+mechanical|adj|mekanik|It's a mechanical failure.
+electrical|adj|elektriksel|Call an electrician for electrical work.
+electronic|adj|elektronik|Electronic devices need care.
+industrial|adj|endüstriyel|It's an industrial area.
+structural|adj|yapısal|There's structural damage.
+thermal|adj|ısıl, termal|Check the thermal insulation.
+chemical|adj|kimyasal|It's a chemical reaction.
+physical|adj|fiziksel|Physical properties of metals.
+maximum|adj|azami|The maximum load is 10 tons.
+minimum|adj|asgari|The minimum temperature is -20°C.
+average|adj|ortalama|The average speed is 60 km/h.
+total|adj|toplam|What's the total cost?
+optional|adj|isteğe bağlı|This feature is optional.
+default|adj|varsayılan|Use the default settings.
+faulty|adj|arızalı|We replaced the faulty part.
+overloaded|adj|aşırı yüklenmiş|The circuit is overloaded.
+calculate|v|hesaplamak|Calculate the load.
+estimate|v|tahmin etmek|Estimate the cost.
+analyze|v|analiz etmek|Analyze the data.
+design|v|tasarlamak|We designed a new engine.
+develop|v|geliştirmek|They developed new software.
+assemble|v|monte etmek|Assemble the parts.
+install|v|kurmak|Install the new system.
+maintain|v|bakımını yapmak|Maintain the machines regularly.
+inspect|v|denetlemek|Inspect the bridge every year.
+replace|v|değiştirmek|Replace the old battery.
+adjust|v|ayarlamak|Adjust the temperature.
+operate|v|çalıştırmak, işletmek|Only trained staff can operate it.
+produce|v|üretmek|The plant produces 1000 cars a day.
+manufacture|v|imal etmek|We manufacture spare parts.
+process|v|işlemek|The computer processes data.
+store|v|depolamak|Store the data safely.
+transfer|v|aktarmak|Transfer the files.
+convert|v|dönüştürmek|Convert AC to DC.
+generate|v|üretmek|Wind turbines generate power.
+supply|v|sağlamak|We supply parts to Ford.
+detect|v|tespit etmek|The sensor detects motion.
+monitor|v|izlemek|Monitor the temperature.
+control|v|kontrol etmek|Control the speed.
+measure|v|ölçmek|Measure the pressure.
+test|v|test etmek|Test the prototype.
+improve|v|iyileştirmek|Improve efficiency.
+reduce|v|azaltmak|Reduce energy use.
+increase|v|artırmak|Increase the pressure.
+prevent|v|önlemek|Prevent overheating.
+protect|v|korumak|Protect the cables.
+support|v|desteklemek|The beams support the roof.
+attach|v|tutturmak|Attach the bracket to the wall.
+fasten|v|sabitlemek|Fasten the bolts tightly.
+tighten|v|sıkmak|Tighten the screws.
+loosen|v|gevşetmek|Loosen the nut.
+weld|v|kaynak yapmak|Weld the two pipes.
+rotate|v|dönmek, döndürmek|The wheel rotates fast.
+vibrate|v|titreşmek|The machine vibrates.
+expand|v|genleşmek|Metal expands when heated.
+shrink|v|büzülmek|The material shrinks when cold.
+melt|v|erimek|Ice melts at 0°C.
+freeze|v|donmak|The pipes froze last winter.
+overheat|v|aşırı ısınmak|The engine overheated.
+crash|v|çökmek|The program crashed.
+reboot|v|yeniden başlatmak|Reboot the server.
+debug|v|hata ayıklamak|Debug the code.
+compile|v|derlemek|Compile the program.
+code|v|kod yazmak|She codes in Python.
+program|v|programlamak|Program the robot.
+configure|v|yapılandırmak|Configure the router.
+upgrade|v|yükseltmek|Upgrade the software.
+encrypt|v|şifrelemek|Encrypt your data.
+log in|phr|oturum açmak|Log in to the system.
+set up|phr|kurmak|Set up the equipment.
+break down|phr|bozulmak|The machine broke down.
+shut down|phr|kapatmak|Shut down the computer.
+plug into|phr|-e takmak|Plug it into the USB port.
+carry out|phr|gerçekleştirmek|Carry out the test.
+wear out|phr|aşınmak|The parts wear out over time.
+run on|phr|ile çalışmak|It runs on electricity.
+speed up|phr|hızlandırmak|Speed up the process.
+slow down|phr|yavaşlatmak|Slow down the motor.
+back up|phr|yedeklemek|Back up your files.
+cut off|phr|kesmek (enerji)|The power was cut off.

@@ -1,0 +1,252 @@
+# İş & Ofis — Başlangıç (A1–A2)
+# biçim: kelime|tür|türkçe|örnek cümle
+job|n|iş|She has a new job in a bank.
+work|n|iş, çalışma|I start work at nine.
+office|n|ofis|Our office is on the fifth floor.
+company|n|şirket|He works for a big company.
+boss|n|patron|My boss is very kind.
+manager|n|müdür|The manager is in a meeting.
+employee|n|çalışan|The company has 200 employees.
+colleague|n|iş arkadaşı|My colleagues are very helpful.
+team|n|ekip|Our team is small but strong.
+meeting|n|toplantı|We have a meeting at ten.
+customer|n|müşteri|The customer wants a refund.
+client|n|müşteri (hizmet)|I'm meeting a client today.
+desk|n|masa (çalışma)|His desk is near the window.
+computer|n|bilgisayar|My computer is very slow.
+email|n|e-posta|I'll send you an email.
+phone call|n|telefon görüşmesi|I have an important phone call.
+message|n|mesaj|Can I leave a message?
+document|n|belge|Please sign this document.
+file|n|dosya|Save the file on your desktop.
+paper|n|kağıt|The printer has no paper.
+printer|n|yazıcı|The printer isn't working.
+pen|n|kalem|Can I borrow a pen?
+schedule|n|program, takvim|My schedule is full this week.
+calendar|n|takvim|I'll check my calendar.
+appointment|n|randevu|I have an appointment at three.
+salary|n|maaş|Her salary is good.
+money|n|para|The company makes a lot of money.
+price|n|fiyat|What's the price of this product?
+cost|n|maliyet|The cost is too high.
+product|n|ürün|We sell three products.
+service|n|hizmet|Their customer service is excellent.
+shop|n|dükkan, mağaza|She owns a small shop.
+store|n|mağaza|The store opens at ten.
+factory|n|fabrika|He works in a car factory.
+business|n|iş, ticaret|How's business?
+lunch break|n|öğle arası|Let's talk during the lunch break.
+break|n|mola|Let's take a short break.
+holiday|n|tatil|I'm on holiday next week.
+day off|n|izin günü|Tomorrow is my day off.
+sick leave|n|hastalık izni|She's on sick leave.
+reception|n|resepsiyon|Please wait at reception.
+receptionist|n|resepsiyonist|Ask the receptionist.
+secretary|n|sekreter|The secretary booked the room.
+assistant|n|asistan|My assistant will call you.
+director|n|direktör, müdür|The director wants to see you.
+owner|n|sahip|He's the owner of the restaurant.
+worker|n|işçi|The workers are on strike.
+staff|n|personel|All staff must attend the meeting.
+department|n|departman|Which department do you work in?
+sales|n|satış|Sales are up this month.
+marketing|n|pazarlama|She works in marketing.
+finance|n|finans|The finance team checks the budget.
+accountant|n|muhasebeci|Our accountant prepares the taxes.
+lawyer|n|avukat|We need to talk to a lawyer.
+engineer|n|mühendis|He's an engineer at Ford.
+interview|n|mülakat|I have a job interview tomorrow.
+CV|n|özgeçmiş|Please send your CV.
+experience|n|deneyim|Do you have any experience?
+skill|n|beceri|Computer skills are important.
+career|n|kariyer|She has a great career.
+contract|n|sözleşme|Read the contract carefully.
+report|n|rapor|I need to finish this report.
+presentation|n|sunum|My presentation is on Monday.
+project|n|proje|We're working on a new project.
+task|n|görev|I have three tasks today.
+deadline|n|son teslim tarihi|The deadline is Friday.
+plan|n|plan|What's the plan for next year?
+goal|n|hedef|Our goal is to grow by 10%.
+problem|n|sorun|We have a problem with the order.
+idea|n|fikir|Do you have any ideas?
+question|n|soru|Any questions?
+answer|n|cevap|I'll give you an answer tomorrow.
+list|n|liste|Here's the list of tasks.
+form|n|form|Please fill in this form.
+signature|n|imza|We need your signature here.
+order|n|sipariş|Your order is on the way.
+delivery|n|teslimat|Delivery takes three days.
+invoice|n|fatura|I'll send the invoice today.
+receipt|n|makbuz, fiş|Keep the receipt.
+bank|n|banka|I need to go to the bank.
+account|n|hesap|Open a bank account.
+card|n|kart|Can I pay by card?
+cash|n|nakit|Do you accept cash?
+tax|n|vergi|Prices include tax.
+number|n|numara, sayı|What's your phone number?
+address|n|adres|What's the company address?
+website|n|web sitesi|Visit our website.
+internet|n|internet|The internet is down.
+password|n|şifre|Don't share your password.
+uniform|n|üniforma|Staff must wear a uniform.
+coffee machine|n|kahve makinesi|Let's chat at the coffee machine.
+elevator|n|asansör|Take the elevator to floor 6.
+parking|n|otopark|There's free parking for staff.
+work|v|çalışmak|I work from home on Fridays.
+call|v|aramak|I'll call you back.
+send|v|göndermek|Send me the file, please.
+receive|v|almak|Did you receive my email?
+reply|v|cevap vermek|Please reply by Monday.
+check|v|kontrol etmek|Can you check these numbers?
+sign|v|imzalamak|Sign here, please.
+print|v|yazdırmak|I need to print this report.
+copy|v|kopyalamak|Copy this page for me.
+save|v|kaydetmek|Don't forget to save the file.
+open|v|açmak|Open the attachment.
+close|v|kapatmak|We close at six.
+start|v|başlamak|The meeting starts at ten.
+finish|v|bitirmek|I finished the report.
+begin|v|başlamak|Let's begin the meeting.
+end|v|bitmek|The project ends in June.
+meet|v|buluşmak, görüşmek|Let's meet next week.
+write|v|yazmak|Write a short summary.
+read|v|okumak|Read the report before the meeting.
+plan|v|planlamak|We need to plan the event.
+help|v|yardım etmek|How can I help you?
+ask|v|sormak|Ask your manager.
+answer|v|cevaplamak|Please answer all the questions.
+explain|v|açıklamak|Can you explain the plan?
+understand|v|anlamak|I understand the problem.
+need|v|ihtiyacı olmak|We need more time.
+buy|v|satın almak|The company bought new laptops.
+sell|v|satmak|We sell software.
+pay|v|ödemek|They pay us every month.
+earn|v|kazanmak|He earns 5000 euros a month.
+spend|v|harcamak|We spend a lot on marketing.
+order|v|sipariş vermek|I ordered new chairs.
+deliver|v|teslim etmek|We deliver in 24 hours.
+hire|v|işe almak|We're hiring two new people.
+apply|v|başvurmak|I applied for the job.
+travel|v|seyahat etmek|I travel a lot for work.
+book|v|rezerve etmek|Book a room for the meeting.
+cancel|v|iptal etmek|They canceled the meeting.
+change|v|değiştirmek|Can we change the time?
+arrive|v|varmak|What time does he arrive?
+leave|v|ayrılmak|I leave the office at six.
+wait|v|beklemek|Please wait a moment.
+agree|v|kabul etmek|I agree with the plan.
+choose|v|seçmek|Choose a date for the meeting.
+decide|v|karar vermek|We need to decide today.
+try|v|denemek|Let's try a new idea.
+use|v|kullanmak|We use this app for chat.
+learn|v|öğrenmek|I'm learning new skills.
+teach|v|öğretmek|She teaches new staff.
+show|v|göstermek|Let me show you the office.
+give|v|vermek|Give him the documents.
+take|v|almak|Take notes, please.
+bring|v|getirmek|Bring your laptop to the meeting.
+forget|v|unutmak|I forgot the password.
+remember|v|hatırlamak|Remember to lock the door.
+busy|adj|meşgul|I'm very busy today.
+free|adj|boş, müsait|Are you free at 3?
+late|adj|geç|Sorry I'm late.
+early|adj|erken|The train was early.
+on time|phr|zamanında|Please be on time.
+important|adj|önemli|This is an important client.
+urgent|adj|acil|It's urgent. Call me now.
+ready|adj|hazır|Is the report ready?
+easy|adj|kolay|The new system is easy to use.
+difficult|adj|zor|This task is difficult.
+cheap|adj|ucuz|Their prices are cheap.
+expensive|adj|pahalı|This software is expensive.
+open|adj|açık|The bank is open until five.
+closed|adj|kapalı|The office is closed on Sunday.
+full-time|adj|tam zamanlı|It's a full-time job.
+part-time|adj|yarı zamanlı|I have a part-time job.
+new|adj|yeni|Welcome to our new colleague.
+next|adj|sonraki|See you next week.
+last|adj|son, geçen|Last month was very busy.
+first|adj|ilk|It's my first day.
+right|adj|doğru|That's the right answer.
+wrong|adj|yanlış|This number is wrong.
+correct|adj|doğru|Is this information correct?
+possible|adj|mümkün|Is it possible to meet today?
+quick|adj|hızlı|Can I ask a quick question?
+slow|adj|yavaş|The internet is slow today.
+big|adj|büyük|It's a big company.
+small|adj|küçük|We're a small team.
+Monday|n|pazartesi|The meeting is on Monday.
+Friday|n|cuma|We finish early on Friday.
+weekly|adj|haftalık|We have a weekly meeting.
+daily|adj|günlük|Write a daily report.
+monthly|adj|aylık|Check the monthly sales.
+yearly|adj|yıllık|Our yearly goal is ambitious.
+today|adv|bugün|I'll finish it today.
+tomorrow|adv|yarın|Let's talk tomorrow.
+soon|adv|yakında|I'll reply soon.
+now|adv|şimdi|I'm busy now.
+together|adv|birlikte|Let's work together.
+Good morning|phr|Günaydın|Good morning, everyone.
+How can I help you?|phr|Size nasıl yardımcı olabilirim?|Hello, how can I help you?
+Just a moment|phr|Bir dakika|Just a moment, please.
+Can I speak to…?|phr|… ile görüşebilir miyim?|Can I speak to Mr. Yılmaz?
+I'll call you back|phr|Sizi geri arayacağım|I'm busy. I'll call you back.
+See you on Monday|phr|Pazartesi görüşürüz|Have a nice weekend. See you on Monday.
+Thank you for your help|phr|Yardımınız için teşekkürler|Thank you for your help today.
+Nice to meet you|phr|Tanıştığımıza memnun oldum|Nice to meet you, Mr. Smith.
+Here you are|phr|Buyurun|Here you are, the documents you asked for.
+Sorry for the delay|phr|Gecikme için özür dilerim|Sorry for the delay in replying.
+Please find attached|phr|Ekte bulabilirsiniz|Please find attached the report.
+Best regards|phr|Saygılarımla|Best regards, Ahmet.
+Dear Sir or Madam|phr|Sayın Yetkili|Dear Sir or Madam, I'm writing to…
+Let me check|phr|Kontrol edeyim|Let me check my calendar.
+I'm in a meeting|phr|Toplantıdayım|I can't talk now, I'm in a meeting.
+take notes|phr|not almak|Please take notes during the meeting.
+make a call|phr|telefon etmek|I need to make a call.
+send an email|phr|e-posta göndermek|I'll send an email to the client.
+have a meeting|phr|toplantı yapmak|We have a meeting every Monday.
+work from home|phr|evden çalışmak|I work from home twice a week.
+fill in|phr|doldurmak|Fill in the form, please.
+log in|phr|giriş yapmak|Log in with your password.
+log out|phr|çıkış yapmak|Log out before you leave.
+set up|phr|kurmak|We set up the new office.
+hand in|phr|teslim etmek|Hand in your report by Friday.
+find out|phr|öğrenmek|I'll find out the price.
+look at|phr|bakmak|Let's look at the numbers.
+call back|phr|geri aramak|Can you call back later?
+office hours|n|mesai saatleri|Our office hours are 9 to 5.
+overtime|n|fazla mesai|I worked overtime yesterday.
+shift|n|vardiya|I work the night shift.
+promotion|n|terfi|She got a promotion.
+raise|n|zam|I asked for a raise.
+bonus|n|prim, ikramiye|We got a bonus this year.
+training|n|eğitim|There's a training on Friday.
+course|n|kurs|I'm taking an Excel course.
+certificate|n|sertifika|You get a certificate at the end.
+name card|n|kartvizit|Here's my name card.
+business card|n|kartvizit|Can I have your business card?
+laptop|n|dizüstü bilgisayar|Bring your laptop.
+screen|n|ekran|Look at the screen, please.
+keyboard|n|klavye|My keyboard is broken.
+folder|n|klasör|Put it in the blue folder.
+note|n|not|I left a note on your desk.
+notice|n|duyuru|There's a notice on the board.
+rule|n|kural|Follow the company rules.
+safety|n|güvenlik (iş)|Safety comes first.
+lunch|n|öğle yemeği|Let's have lunch together.
+canteen|n|yemekhane|The canteen opens at noon.
+visitor|n|ziyaretçi|Visitors must sign in.
+guest|n|misafir|We have guests from Germany.
+partner|n|ortak|He's my business partner.
+supplier|n|tedarikçi|We need a new supplier.
+brand|n|marka|It's a famous brand.
+advert|n|reklam|We put an advert online.
+market|n|pazar|The market is growing.
+profit|n|kâr|We made a profit this year.
+loss|n|zarar|The company had a loss.
+price list|n|fiyat listesi|Send me your price list.
+stock|n|stok|This item is out of stock.
+warehouse|n|depo|The goods are in the warehouse.
+box|n|kutu|Put the files in the box.
+package|n|paket|A package arrived for you.

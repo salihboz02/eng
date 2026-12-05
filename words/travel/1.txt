@@ -1,0 +1,195 @@
+# Seyahat — Başlangıç (A1–A2)
+# biçim: kelime|tür|türkçe|örnek cümle
+travel|v|seyahat etmek|I love to travel.
+trip|n|gezi|We're going on a trip.
+holiday|n|tatil|Have a nice holiday!
+vacation|n|tatil|We're on vacation in Spain.
+tourist|n|turist|The city is full of tourists.
+passport|n|pasaport|Don't forget your passport.
+visa|n|vize|Do I need a visa?
+ticket|n|bilet|I bought two tickets.
+airport|n|havalimanı|The airport is far from the city.
+plane|n|uçak|The plane leaves at six.
+flight|n|uçuş|My flight is delayed.
+seat|n|koltuk|Is this seat free?
+window seat|n|cam kenarı koltuk|I'd like a window seat.
+aisle seat|n|koridor koltuğu|Can I have an aisle seat?
+gate|n|kapı (havalimanı)|Go to gate 12.
+bag|n|çanta|My bag is heavy.
+suitcase|n|bavul|Pack your suitcase.
+luggage|n|bagaj|Where can I get my luggage?
+backpack|n|sırt çantası|I travel with a backpack.
+hotel|n|otel|We stayed at a nice hotel.
+room|n|oda|I booked a double room.
+key|n|anahtar|Here's your room key.
+reception|n|resepsiyon|Ask at reception.
+single room|n|tek kişilik oda|A single room, please.
+double room|n|çift kişilik oda|Do you have a double room?
+bed|n|yatak|The bed is comfortable.
+shower|n|duş|The shower doesn't work.
+towel|n|havlu|Can I have another towel?
+breakfast|n|kahvaltı|Breakfast is included.
+night|n|gece|We're staying for three nights.
+train|n|tren|Let's take the train.
+station|n|istasyon|Where's the train station?
+bus|n|otobüs|The bus is late.
+bus stop|n|otobüs durağı|The bus stop is over there.
+taxi|n|taksi|Let's take a taxi.
+car|n|araba|We rented a car.
+boat|n|tekne|We took a boat to the island.
+ship|n|gemi|The ship leaves at noon.
+ferry|n|feribot|Take the ferry to the other side.
+metro|n|metro|The metro is fast.
+bike|n|bisiklet|Let's rent bikes.
+map|n|harita|Do you have a map?
+road|n|yol|This road goes to the beach.
+street|n|sokak|What's the name of this street?
+city|n|şehir|Paris is a beautiful city.
+town|n|kasaba|It's a small town.
+village|n|köy|We visited a small village.
+country|n|ülke|Which country are you from?
+beach|n|plaj|Let's go to the beach.
+sea|n|deniz|The sea is warm.
+mountain|n|dağ|We climbed a mountain.
+lake|n|göl|We swam in the lake.
+river|n|nehir|The river is very long.
+island|n|ada|We stayed on an island.
+park|n|park|Let's walk in the park.
+museum|n|müze|The museum opens at nine.
+castle|n|kale, şato|We visited an old castle.
+church|n|kilise|The church is very old.
+mosque|n|cami|The mosque is beautiful.
+market|n|pazar|Let's go to the market.
+shop|n|dükkan|The shops close at eight.
+restaurant|n|restoran|Let's eat at that restaurant.
+café|n|kafe|Let's have coffee at a café.
+menu|n|menü|Can I see the menu?
+bill|n|hesap|Can I have the bill, please?
+tip|n|bahşiş|Leave a tip for the waiter.
+waiter|n|garson|The waiter is very friendly.
+money|n|para|I need to change money.
+cash|n|nakit|Do you take cash?
+credit card|n|kredi kartı|Can I pay by credit card?
+price|n|fiyat|What's the price?
+souvenir|n|hediyelik eşya|I bought some souvenirs.
+photo|n|fotoğraf|Can you take a photo of us?
+camera|n|kamera|I forgot my camera.
+guide|n|rehber|Our guide speaks English.
+tour|n|tur|We joined a city tour.
+toilet|n|tuvalet|Where's the toilet?
+information|n|bilgi|Where's the information desk?
+sign|n|tabela|Follow the signs.
+left|n|sol|Turn left.
+right|n|sağ|Turn right at the corner.
+straight on|phr|dümdüz|Go straight on.
+corner|n|köşe|It's on the corner.
+near|adj|yakın|Is it near here?
+far|adj|uzak|Is it far?
+north|n|kuzey|The city is in the north.
+south|n|güney|We're going south.
+east|n|doğu|The sun rises in the east.
+west|n|batı|The beach is to the west.
+weather|n|hava|The weather is lovely.
+sun|n|güneş|Lots of sun today.
+rain|n|yağmur|Take an umbrella for the rain.
+umbrella|n|şemsiye|I forgot my umbrella.
+sunglasses|n|güneş gözlüğü|Don't forget your sunglasses.
+sunscreen|n|güneş kremi|Put on some sunscreen.
+swimsuit|n|mayo|I need a new swimsuit.
+hat|n|şapka|Wear a hat in the sun.
+water|n|su|A bottle of water, please.
+food|n|yemek|The food was great.
+day|n|gün|We stayed for five days.
+week|n|hafta|We're here for a week.
+morning|n|sabah|The tour starts in the morning.
+time|n|saat, zaman|What time does it open?
+go|v|gitmek|Let's go to the beach.
+come|v|gelmek|Come with us!
+arrive|v|varmak|We arrived in Rome at night.
+leave|v|ayrılmak, kalkmak|The bus leaves at ten.
+stay|v|kalmak|We stayed at a hotel.
+visit|v|ziyaret etmek|We visited the museum.
+see|v|görmek|I want to see the castle.
+walk|v|yürümek|Let's walk to the old town.
+fly|v|uçmak|We fly to London tomorrow.
+drive|v|araba sürmek|We drove to the coast.
+swim|v|yüzmek|Let's swim in the sea.
+book|v|rezervasyon yapmak|I booked a hotel.
+pay|v|ödemek|Can I pay by card?
+buy|v|satın almak|I want to buy a ticket.
+change|v|bozdurmak; değiştirmek|I need to change money.
+rent|v|kiralamak|Let's rent a car.
+carry|v|taşımak|Can you carry my bag?
+pack|v|bavul toplamak|I need to pack tonight.
+wait|v|beklemek|Wait for the bus here.
+take|v|binmek; almak|Take the number 5 bus.
+get on|phr|binmek|Get on the train.
+get off|phr|inmek|Get off at the next stop.
+check in|phr|giriş yapmak (otel/uçuş)|We checked in at 2 p.m.
+check out|phr|çıkış yapmak (otel)|We check out tomorrow.
+take off|phr|kalkmak (uçak)|The plane took off on time.
+land|v|inmek (uçak)|We landed in Antalya.
+find|v|bulmak|I can't find my hotel.
+ask|v|sormak|Ask for directions.
+help|v|yardım etmek|Can you help me?
+open|adj|açık|Is the museum open today?
+closed|adj|kapalı|The shop is closed.
+free|adj|ücretsiz; boş|Entry is free.
+cheap|adj|ucuz|The hostel is cheap.
+expensive|adj|pahalı|This hotel is expensive.
+beautiful|adj|güzel|What a beautiful beach!
+old|adj|eski|It's an old city.
+famous|adj|ünlü|It's a famous museum.
+busy|adj|kalabalık|The streets are busy.
+crowded|adj|kalabalık|The beach is crowded.
+quiet|adj|sakin|It's a quiet village.
+hot|adj|sıcak|It's very hot today.
+sunny|adj|güneşli|It's sunny in Antalya.
+rainy|adj|yağmurlu|It's rainy in London.
+delicious|adj|lezzetli|The food is delicious.
+lost|adj|kaybolmuş|I'm lost. Can you help me?
+tired|adj|yorgun|I'm tired after the flight.
+late|adj|geç|The train is late.
+early|adj|erken|We arrived early.
+Where is…?|phr|… nerede?|Where is the station?
+How much is it?|phr|Ne kadar?|How much is it?
+How do I get to…?|phr|…a nasıl giderim?|How do I get to the beach?
+A ticket to…, please|phr|…a bir bilet lütfen|A ticket to Izmir, please.
+I have a reservation|phr|Rezervasyonum var|Hello, I have a reservation.
+Do you speak English?|phr|İngilizce biliyor musunuz?|Excuse me, do you speak English?
+Can you help me?|phr|Bana yardım edebilir misiniz?|Excuse me, can you help me?
+I'd like…|phr|… istiyorum|I'd like a coffee, please.
+Is it far?|phr|Uzak mı?|Is it far from here?
+What time does it open?|phr|Saat kaçta açılıyor?|What time does the museum open?
+Can I pay by card?|phr|Kartla ödeyebilir miyim?|Can I pay by card here?
+The bill, please|phr|Hesap lütfen|The bill, please.
+one-way ticket|n|tek yön bilet|A one-way ticket to Paris.
+return ticket|n|gidiş-dönüş bilet|A return ticket, please.
+timetable|n|tarife|Check the train timetable.
+platform|n|peron|The train leaves from platform 3.
+stop|n|durak|Get off at the next stop.
+departure|n|kalkış|Departure is at 9:30.
+arrival|n|varış|Arrival time is 11:00.
+delay|n|gecikme|There's a two-hour delay.
+queue|n|kuyruk|There's a long queue.
+entrance|n|giriş|The entrance is on the left.
+exit|n|çıkış|Where's the exit?
+lift|n|asansör|Take the lift to the 4th floor.
+floor|n|kat|My room is on the third floor.
+hostel|n|hostel|We stayed in a cheap hostel.
+campsite|n|kamp alanı|We stayed at a campsite.
+tent|n|çadır|We slept in a tent.
+pool|n|havuz|The hotel has a pool.
+view|n|manzara|The view is amazing.
+sea view|n|deniz manzarası|A room with a sea view, please.
+holiday home|n|tatil evi|We rented a holiday home.
+trip|n|yolculuk|How was your trip?
+journey|n|yolculuk|The journey took five hours.
+adventure|n|macera|It was a great adventure.
+postcard|n|kartpostal|Send me a postcard!
+gift|n|hediye|I bought a gift for my mom.
+local|adj|yerel|Try the local food.
+foreign|adj|yabancı|I love foreign countries.
+abroad|adv|yurt dışında|I've never been abroad.
+everywhere|adv|her yerde|There are tourists everywhere.
+together|adv|birlikte|We travel together.

@@ -1,0 +1,186 @@
+# Seyahat — İleri (C1–C2)
+# biçim: kelime|tür|türkçe|örnek cümle
+wanderlust|n|gezme tutkusu|Her wanderlust took her to 40 countries.
+globetrotter|n|dünya gezgini|He's a true globetrotter.
+expatriate|n|yurt dışında yaşayan kişi|Many expatriates live in this area.
+nomad|n|göçebe|Digital nomads work while traveling.
+pilgrimage|n|hac, kutsal yolculuk|They made a pilgrimage to Mecca.
+odyssey|n|uzun maceralı yolculuk|Our trip turned into an odyssey.
+sojourn|n|kısa süreli kalış|A brief sojourn in Paris.
+trek|n|zorlu yürüyüş|A three-day trek through the mountains.
+expedition|n|keşif gezisi|An expedition to Antarctica.
+voyage|n|deniz yolculuğu|A long voyage across the Atlantic.
+escapade|n|macera, kaçamak|Our weekend escapade to the coast.
+getaway|n|kaçamak tatil|A romantic getaway.
+staycation|n|evde/yakında geçirilen tatil|We had a staycation this year.
+detour|n|yol değişikliği, sapma|We took a detour to avoid traffic.
+shortcut|n|kestirme|I know a shortcut.
+stopover|n|ara konaklama|A stopover in Istanbul.
+transit|n|transit geçiş|Passengers in transit.
+hub|n|merkez (ulaşım)|Istanbul is a major aviation hub.
+red-eye flight|n|gece uçuşu|We took a red-eye flight to New York.
+overbooked|adj|kapasite üstü satılmış|The flight was overbooked.
+bumped|adj|uçuştan çıkarılmış|We got bumped to a later flight.
+standby|n|yedek yolcu listesi|We're on standby for the next flight.
+stranded|adj|mahsur kalmış|We were stranded at the airport.
+itinerary change|n|plan değişikliği|There's an itinerary change.
+compensation|n|tazminat|We claimed compensation for the delay.
+reimbursement|n|masraf iadesi|Ask for reimbursement.
+travel advisory|n|seyahat uyarısı|There's a travel advisory for the region.
+quarantine|n|karantina|Travelers had to quarantine for ten days.
+vaccination certificate|n|aşı sertifikası|Bring your vaccination certificate.
+residence permit|n|oturma izni|She applied for a residence permit.
+border crossing|n|sınır kapısı|We waited hours at the border crossing.
+checkpoint|n|kontrol noktası|There's a police checkpoint ahead.
+contraband|n|kaçak mal|Customs seized the contraband.
+customs declaration|n|gümrük beyannamesi|Fill in the customs declaration.
+duty|n|gümrük vergisi|You have to pay duty on cigarettes.
+hospitality|n|misafirperverlik|Turkish hospitality is famous.
+courteous|adj|nazik|The staff were courteous.
+attentive|adj|ilgili, özenli|The waiters were very attentive.
+impeccable|adj|kusursuz|The service was impeccable.
+lackluster|adj|sönük, vasat|The hotel breakfast was lackluster.
+dilapidated|adj|harap|A dilapidated old hotel.
+rustic|adj|rustik, kırsal|A rustic stone cottage.
+quaint|adj|eski ve şirin|A quaint little village.
+idyllic|adj|cennet gibi|An idyllic beach.
+secluded|adj|ıssız, gizli|A secluded bay.
+unspoiled|adj|bozulmamış|Unspoiled nature.
+pristine|adj|el değmemiş|Pristine white sand.
+panoramic|adj|panoramik|Panoramic views of the city.
+majestic|adj|görkemli|Majestic mountains.
+awe-inspiring|adj|hayranlık uyandıran|An awe-inspiring cathedral.
+vibrant|adj|canlı|A vibrant street market.
+cosmopolitan|adj|kozmopolit|Istanbul is a cosmopolitan city.
+bustling|adj|hareketli|A bustling bazaar.
+sprawling|adj|yayılmış, geniş|A sprawling metropolis.
+labyrinthine|adj|labirent gibi|Labyrinthine streets.
+off-the-grid|adj|şebekeden uzak|An off-the-grid cabin.
+overrated|adj|abartılmış|The tower is overrated.
+underrated|adj|hak ettiği değeri görmeyen|An underrated destination.
+tourist trap|n|turist tuzağı|That restaurant is a tourist trap.
+hidden gem|n|keşfedilmemiş güzellik|This café is a hidden gem.
+must-see|n|mutlaka görülmesi gereken|The museum is a must-see.
+bucket list|n|ölmeden yapılacaklar listesi|Seeing the Northern Lights is on my bucket list.
+heritage site|n|miras alanı|A UNESCO World Heritage Site.
+archaeological|adj|arkeolojik|An archaeological site.
+excavation|n|kazı|The excavation revealed a Roman city.
+artifact|n|eser|Ancient artifacts in the museum.
+fresco|n|fresk|Byzantine frescoes.
+mosaic|n|mozaik|The floor mosaics are beautiful.
+citadel|n|iç kale|The citadel overlooks the city.
+fortress|n|kale|A medieval fortress.
+aqueduct|n|su kemeri|The Roman aqueduct.
+amphitheater|n|amfi tiyatro|The amphitheater seats 25,000.
+bazaar|n|çarşı|The Grand Bazaar.
+caravanserai|n|kervansaray|A restored caravanserai.
+promenade|n|sahil yolu, gezinti yolu|We walked along the promenade.
+boardwalk|n|tahta yürüyüş yolu|A wooden boardwalk by the beach.
+esplanade|n|sahil düzlüğü|Cafés along the esplanade.
+cove|n|koy|We swam in a small cove.
+lagoon|n|lagün|A blue lagoon.
+reef|n|resif|A coral reef.
+fjord|n|fiyort|The Norwegian fjords.
+glacier|n|buzul|We hiked on a glacier.
+canyon|n|kanyon|The Grand Canyon.
+gorge|n|boğaz, dar vadi|A deep gorge.
+plateau|n|plato|The Anatolian plateau.
+summit|n|zirve|We reached the summit at dawn.
+trailhead|n|parkur başlangıcı|Park at the trailhead.
+altitude|n|rakım|Altitude sickness.
+altitude sickness|n|yükseklik hastalığı|I got altitude sickness in Peru.
+terrain|n|arazi|Rough terrain.
+wilderness|n|vahşi doğa|Alaskan wilderness.
+wildlife|n|yaban hayatı|We saw lots of wildlife.
+safari|n|safari|A safari in Kenya.
+excursion|n|gezi|A boat excursion.
+guided hike|n|rehberli yürüyüş|Join a guided hike.
+hitchhike|v|otostop yapmak|We hitchhiked across Europe.
+backpack|v|sırt çantasıyla gezmek|I backpacked through Asia.
+couch-surf|v|ücretsiz konaklamak (tanımadığın evde)|We couch-surfed in Berlin.
+haggle|v|pazarlık yapmak|Haggle at the market.
+acclimatize|v|alışmak (iklim)|Take a day to acclimatize.
+disembark|v|inmek (gemi/uçak)|Passengers may now disembark.
+embark|v|binmek; başlamak|We embarked on a long journey.
+navigate|v|yolunu bulmak|It's hard to navigate the old town.
+meander|v|kıvrılarak ilerlemek|The river meanders through the valley.
+roam|v|dolaşmak|Goats roam the hills.
+venture|v|cesaret edip gitmek|We ventured into the jungle.
+immerse|v|kendini kaptırmak|Immerse yourself in the local culture.
+indulge|v|kendini şımartmak|Indulge in local sweets.
+savor|v|tadını çıkarmak|Savor every moment.
+unwind|v|gevşemek|Unwind at the spa.
+recuperate|v|toparlanmak|I need a week to recuperate.
+reroute|v|güzergah değiştirmek|The flight was rerouted.
+divert|v|başka yöne çevirmek|The plane was diverted to Ankara.
+commute|v|gidip gelmek|I commute by ferry.
+ply|v|düzenli sefer yapmak|Ferries ply between the islands.
+outskirts|n|kenar mahalle, şehir dışı|A hotel on the outskirts of town.
+suburb|n|banliyö|They live in a quiet suburb.
+neighborhood|n|semt|A trendy neighborhood.
+district|n|ilçe, semt|The historic district.
+quarter|n|mahalle|The old Jewish quarter.
+enclave|n|yerleşim adası|A small cultural enclave.
+thoroughfare|n|ana cadde|The main thoroughfare.
+alleyway|n|ara sokak|Narrow alleyways.
+cobblestone|n|parke taşı|Cobblestone streets.
+vantage point|n|seyir noktası|A great vantage point for photos.
+skyline|n|silüet|The city skyline at night.
+gondola|n|gondol; teleferik kabini|Take the gondola to the top.
+cable car|n|teleferik|Ride the cable car.
+funicular|n|füniküler|The funicular goes up the hill.
+tram|n|tramvay|Take the tram to the old town.
+shuttle|n|servis aracı|A free airport shuttle.
+chauffeur|n|özel şoför|A chauffeur picked us up.
+charter flight|n|charter uçuş|A charter flight to Bodrum.
+first class|n|birinci sınıf|They flew first class.
+economy class|n|ekonomi sınıfı|I always fly economy class.
+legroom|n|bacak mesafesi|There's no legroom on this plane.
+frequent flyer|n|sık uçan yolcu|A frequent flyer program.
+loyalty program|n|sadakat programı|Join the hotel's loyalty program.
+complimentary|adj|ücretsiz, ikram|Complimentary breakfast.
+surcharge|n|ek ücret|A fuel surcharge.
+gratuity|n|bahşiş, servis ücreti|Gratuity is included.
+non-refundable|adj|iade edilemez|The ticket is non-refundable.
+flexible ticket|n|esnek bilet|Buy a flexible ticket.
+peak season|n|yoğun sezon|Prices double in peak season.
+shoulder season|n|ara sezon|Travel in shoulder season.
+off-peak|adj|yoğun olmayan|Off-peak fares are cheaper.
+last-minute|adj|son dakika|A last-minute deal.
+self-catering|adj|mutfaklı (konaklama)|Self-catering apartments.
+half board|n|yarım pansiyon|Half board includes breakfast and dinner.
+full board|n|tam pansiyon|We chose full board.
+bed and breakfast|n|oda kahvaltı|We stayed at a bed and breakfast.
+boutique hotel|n|butik otel|A charming boutique hotel.
+eco-lodge|n|ekolojik konaklama|An eco-lodge in the rainforest.
+homestay|n|ev sahibinin yanında konaklama|We did a homestay in Japan.
+etiquette|n|görgü kuralları|Learn the local etiquette.
+cultural norms|n|kültürel normlar|Respect cultural norms.
+dress code|n|kıyafet kuralı|There's a dress code in the mosque.
+taboo|n|tabu|It's taboo to point your feet at people.
+faux pas|n|gaf|Tipping in Japan is a faux pas.
+culture shock|n|kültür şoku|I experienced culture shock.
+homesick|adj|memleket hasreti çeken|I felt homesick.
+jet-lagged|adj|jet lag yaşayan|I'm still jet-lagged.
+travel-weary|adj|yolculuktan yorgun|Travel-weary passengers.
+seasoned traveler|n|deneyimli gezgin|A seasoned traveler packs light.
+travel light|phr|az eşyayla seyahat etmek|I always travel light.
+hit the road|phr|yola koyulmak|Time to hit the road.
+off the beaten path|phr|bilinmedik yerlerde|We love going off the beaten path.
+catch some rays|phr|güneşlenmek|Let's catch some rays on the beach.
+live out of a suitcase|phr|sürekli yolda olmak|I've been living out of a suitcase for months.
+in the middle of nowhere|phr|ıssız bir yerde|The hotel is in the middle of nowhere.
+take the scenic route|phr|manzaralı yoldan gitmek|Let's take the scenic route.
+get itchy feet|phr|gezme isteği duymak|I get itchy feet after a few months at home.
+a home away from home|phr|ikinci ev gibi|The hotel felt like a home away from home.
+watering hole|n|bar, mekan|A popular local watering hole.
+nightlife|n|gece hayatı|The city has great nightlife.
+gastronomy|n|gastronomi|A gastronomy tour.
+delicacy|n|özel lezzet|Snails are a local delicacy.
+tasting menu|n|tadım menüsü|Try the tasting menu.
+vineyard|n|bağ|We toured a vineyard.
+souvenir stall|n|hediyelik eşya tezgahı|Souvenir stalls lined the street.
+memorabilia|n|hatıra eşyalar|Football memorabilia.
+keepsake|n|hatıra|A small keepsake from the trip.
+travelogue|n|gezi yazısı|She writes a travelogue.
+travel itinerary|n|seyahat programı|Share your travel itinerary.

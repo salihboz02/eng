@@ -1,0 +1,85 @@
+# Mühendislik & Teknoloji — ek liste 2
+@1
+shelf|n|raf|Put the tools on the shelf.
+cupboard|n|dolap|The fuses are in the cupboard.
+rope|n|halat|Tie it with a rope.
+string|n|ip|A piece of string.
+magnet|n|mıknatıs|A strong magnet.
+mirror|n|ayna|The laser hits a mirror.
+lens|n|mercek|A camera lens.
+torch|n|el feneri|Use a torch in the dark.
+spare|adj|yedek|A spare battery.
+useful|adj|kullanışlı|A useful tool.
+heavy-duty|adj|ağır hizmet tipi|A heavy-duty cable.
+waterproof|adj|su geçirmez|A waterproof phone.
+@2
+specification sheet|n|teknik veri sayfası|Check the specification sheet.
+datasheet|n|veri sayfası|Read the chip's datasheet.
+tolerance range|n|tolerans aralığı|Within the tolerance range.
+load test|n|yük testi|Run a load test.
+stress test|n|stres testi|The server failed the stress test.
+pressure test|n|basınç testi|A pipe pressure test.
+leak test|n|sızdırmazlık testi|Do a leak test.
+quality assurance|n|kalite güvence|The quality assurance team.
+defect rate|n|hata oranı|Reduce the defect rate.
+batch|n|parti, seri|A batch of 500 units.
+unit cost|n|birim maliyet|Lower the unit cost.
+production line|n|üretim hattı|The production line stopped.
+assembly line|n|montaj hattı|Cars on the assembly line.
+shift supervisor|n|vardiya amiri|Report to the shift supervisor.
+work order|n|iş emri|Create a work order.
+lockout|n|kilitleme (bakım güvenliği)|Follow lockout procedures.
+protective equipment|n|koruyucu ekipman|Wear protective equipment.
+safety goggles|n|koruyucu gözlük|Put on safety goggles.
+ear protection|n|kulak koruyucu|Wear ear protection.
+hard hat|n|baret|A hard hat is mandatory.
+fire extinguisher|n|yangın söndürücü|Where's the fire extinguisher?
+emergency stop|n|acil durdurma|Press the emergency stop.
+hazard|n|tehlike|A fire hazard.
+hazardous|adj|tehlikeli|Hazardous materials.
+toxic fumes|n|zehirli dumanlar|Avoid toxic fumes.
+ventilate|v|havalandırmak|Ventilate the room.
+dismantle|v|sökmek|Dismantle the machine.
+disassemble|v|parçalarına ayırmak|Disassemble the engine.
+reassemble|v|yeniden monte etmek|Reassemble the parts.
+align|v|hizalamak|Align the wheels.
+mount|v|monte etmek|Mount the camera on the wall.
+insert|v|takmak, yerleştirmek|Insert the card.
+remove|v|çıkarmak|Remove the cover.
+seal|v|sızdırmaz hale getirmek|Seal the joint.
+coat|v|kaplamak|Coat the metal with paint.
+polish|v|parlatmak|Polish the surface.
+grind|v|taşlamak|Grind the edge.
+bend|v|bükmek|Bend the pipe.
+cut to size|phr|ölçüye göre kesmek|Cut the panel to size.
+plot|v|grafiğini çizmek|Plot the results.
+sketch|v|eskiz çizmek|Sketch the design.
+draft|v|taslak çizmek|Draft the plans.
+scale up|phr|ölçeği büyütmek|Scale up production.
+power supply|n|güç kaynağı|The power supply failed.
+voltage drop|n|gerilim düşümü|A voltage drop in the cable.
+overcurrent|n|aşırı akım|Overcurrent protection.
+grounding wire|n|topraklama kablosu|Connect the grounding wire.
+live wire|n|canlı kablo|Don't touch the live wire.
+neutral|adj|nötr|The neutral wire is blue.
+@3
+fatigue life|n|yorulma ömrü|Estimate the fatigue life.
+stress concentration|n|gerilme yığılması|Sharp corners cause stress concentration.
+moment of inertia|n|eylemsizlik momenti|Calculate the moment of inertia.
+center of gravity|n|ağırlık merkezi|A low center of gravity.
+natural frequency|n|doğal frekans|Avoid the natural frequency.
+resonance|n|rezonans|Resonance destroyed the bridge.
+damping|n|sönümleme|Add damping to reduce vibration.
+transfer function|n|transfer fonksiyonu|Derive the transfer function.
+PID controller|n|PID denetleyici|Tune the PID controller.
+setpoint|n|ayar noktası|Change the temperature setpoint.
+steady state|n|kararlı durum|The system reaches steady state.
+transient response|n|geçici rejim tepkisi|Analyze the transient response.
+boundary condition|n|sınır koşulu|Define the boundary conditions.
+mesh|n|ağ (sonlu eleman)|Refine the mesh.
+convergence|n|yakınsama|Check for convergence.
+numerical method|n|sayısal yöntem|Use a numerical method.
+differential equation|n|diferansiyel denklem|Solve the differential equation.
+matrix|n|matris|Invert the matrix.
+vector|n|vektör|A force vector.
+eigenvalue|n|özdeğer|Find the eigenvalues.

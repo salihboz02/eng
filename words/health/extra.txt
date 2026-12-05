@@ -1,0 +1,302 @@
+# Sağlık & Tıp — ek liste
+# biçim: kelime|tür|türkçe|örnek cümle   (@1/@2/@3 seviyeyi değiştirir)
+@1
+cheek|n|yanak|Her cheeks are red.
+chin|n|çene ucu|He has a cut on his chin.
+eyebrow|n|kaş|She has thick eyebrows.
+eyelash|n|kirpik|Long eyelashes.
+thumb|n|başparmak|I hurt my thumb.
+palm|n|avuç içi|The palm of your hand.
+waist|n|bel|My waist is sore.
+bottom|n|kalça, popo|The baby has a rash on its bottom.
+heel|n|topuk|My heel hurts when I walk.
+lips|n|dudaklar|My lips are cracked.
+belly|n|karın|My belly hurts.
+tummy|n|karın (çocuk dili)|I have a tummy ache.
+wrist|n|el bileği|She hurt her wrist.
+ankle|n|ayak bileği|My ankle is swollen.
+throat|n|boğaz|My throat is sore.
+forehead|n|alın|Put your hand on his forehead.
+sweat|v|terlemek|I sweat a lot at night.
+shiver|v|titremek|I'm shivering with cold.
+yawn|v|esnemek|He keeps yawning.
+cry|v|ağlamak|The baby cries at night.
+smile|v|gülümsemek|Smiling is good for you.
+relax|v|rahatlamak|Try to relax.
+worry|v|endişelenmek|Don't worry, it's not serious.
+hurt|adj|yaralı|Are you hurt?
+ill|adj|hasta|He's been ill for a week.
+fine|adj|iyi|I'm fine now, thanks.
+OK|adj|iyi, tamam|Are you OK?
+bad|adj|kötü|I feel bad today.
+awake|adj|uyanık|I was awake all night.
+asleep|adj|uykuda|The patient is asleep.
+hungry|adj|aç|You can eat if you're hungry.
+thirsty|adj|susamış|Drink if you're thirsty.
+sleepy|adj|uykulu|The medicine makes me sleepy.
+young|adj|genç|Young people need more sleep.
+old|adj|yaşlı|Old people need care.
+clean|adj|temiz|Keep the wound clean.
+dirty|adj|kirli|Don't touch it with dirty hands.
+fresh air|n|temiz hava|Get some fresh air.
+sun|n|güneş|Too much sun is bad for your skin.
+sleep|n|uyku|You need more sleep.
+dream|n|rüya|I had a bad dream.
+nightmare|n|kabus|The child had a nightmare.
+life|n|hayat|A healthy life.
+death|n|ölüm|The cause of death.
+age|n|yaş|At your age, you should exercise.
+height|n|boy|What's your height?
+size|n|beden|What size are your shoes?
+meal|n|öğün|Eat three meals a day.
+snack|n|atıştırmalık|A healthy snack.
+juice|n|meyve suyu|Orange juice has vitamin C.
+milk|n|süt|Drink milk for strong bones.
+egg|n|yumurta|Eggs are good for you.
+fish|n|balık|Eat fish twice a week.
+nuts|n|kuruyemiş|Nuts are healthy.
+honey|n|bal|Honey is good for a sore throat.
+lemon|n|limon|Tea with lemon.
+soup|n|çorba|Chicken soup helps a cold.
+tea|n|çay|Drink some herbal tea.
+coffee|n|kahve|Too much coffee is bad for sleep.
+cigarette|n|sigara|He smokes ten cigarettes a day.
+smoke|v|sigara içmek|Don't smoke.
+quit|v|bırakmak|I quit smoking last year.
+lose weight|phr|kilo vermek|I want to lose weight.
+put on weight|phr|kilo almak|I put on weight in winter.
+keep fit|phr|formda kalmak|I swim to keep fit.
+go for a walk|phr|yürüyüşe çıkmak|Let's go for a walk.
+ride a bike|phr|bisiklete binmek|I ride a bike every day.
+lift weights|phr|ağırlık kaldırmak|He lifts weights at the gym.
+take a break|phr|mola vermek|Take a break from work.
+dentist's|n|dişçi muayenehanesi|I'm at the dentist's.
+doctor's|n|doktor muayenehanesi|She's at the doctor's.
+health center|n|sağlık ocağı|Go to the health center.
+bed|n|yatak|Stay in bed.
+blanket|n|battaniye|Bring a blanket, he's cold.
+pillow|n|yastık|Put a pillow under his head.
+ice|n|buz|Put ice on your knee.
+hot water bottle|n|sıcak su torbası|A hot water bottle helps the pain.
+scale|n|tartı|Step on the scale.
+gloves|n|eldiven|The nurse wears gloves.
+needle|n|iğne ucu|I'm scared of needles.
+spoon|n|kaşık|Take one spoon of syrup.
+bottle|n|şişe|A bottle of medicine.
+box|n|kutu|A box of tablets.
+label|n|etiket|Read the label.
+pain|n|acı|Is the pain bad?
+help|n|yardım|I need help!
+danger|n|tehlike|He's in danger.
+accident|n|kaza|He had a car accident.
+blood type|n|kan grubu|What's your blood type?
+shot|n|iğne, aşı|I had a flu shot.
+chickenpox|n|su çiçeği|The kids have chickenpox.
+measles|n|kızamık|Measles is very contagious.
+@2
+wellness|n|esenlik, sağlıklı olma hali|A wellness program.
+hydration|n|vücut sıvı dengesi|Hydration is important in summer.
+check your weight|phr|kilonu kontrol etmek|Check your weight every week.
+sleep schedule|n|uyku düzeni|Keep a regular sleep schedule.
+screen time|n|ekran süresi|Limit your screen time.
+self-care|n|öz bakım|Self-care is not selfish.
+routine|n|rutin|A morning routine.
+meditation|n|meditasyon|Meditation calms the mind.
+relaxation|n|gevşeme|Relaxation techniques.
+massage|n|masaj|A back massage.
+sauna|n|sauna|Relax in the sauna.
+pilates|n|pilates|Pilates strengthens your core.
+cardio|n|kardiyo|Do 30 minutes of cardio.
+treadmill|n|koşu bandı|Run on the treadmill.
+stretching|n|esneme hareketleri|Stretching prevents injuries.
+sit-up|n|mekik|Do 20 sit-ups.
+push-up|n|şınav|Can you do 50 push-ups?
+personal trainer|n|kişisel antrenör|My personal trainer is strict.
+heart rate|n|kalp atış hızı|My heart rate is 70.
+step count|n|adım sayısı|My step count today was 10,000.
+fasting|n|oruç, aç kalma|Intermittent fasting.
+portion|n|porsiyon|Eat smaller portions.
+whole grain|adj|tam tahıl|Whole grain bread.
+processed food|n|işlenmiş gıda|Avoid processed food.
+junk food|n|abur cubur|Too much junk food.
+saturated fat|n|doymuş yağ|Reduce saturated fat.
+sodium|n|sodyum|High sodium increases blood pressure.
+caffeine|n|kafein|Caffeine keeps me awake.
+antioxidant|n|antioksidan|Berries are full of antioxidants.
+probiotic|n|probiyotik|Yogurt contains probiotics.
+gluten|n|glüten|She can't eat gluten.
+lactose intolerant|adj|laktoz intoleransı olan|I'm lactose intolerant.
+vegan|adj|vegan|A vegan diet.
+dietitian|n|diyetisyen|See a dietitian.
+craving|n|aşerme, şiddetli istek|I have a craving for chocolate.
+appetite|n|iştah|I've lost my appetite.
+digestion|n|sindirim|Ginger helps digestion.
+heartburn|n|mide ekşimesi|Spicy food gives me heartburn.
+bloating|n|şişkinlik|Bloating after meals.
+cramp|n|kramp|I got a cramp while swimming.
+stiffness|n|tutulma|Morning stiffness in the joints.
+numbness|n|uyuşma|Numbness in my fingers.
+tingling|n|karıncalanma|A tingling in my feet.
+dizziness|n|baş dönmesi|Dizziness and nausea.
+shortness of breath|n|nefes darlığı|Shortness of breath is a warning sign.
+palpitations|n|çarpıntı|I sometimes have palpitations.
+chest pain|n|göğüs ağrısı|Chest pain needs urgent care.
+lump|n|şişlik, yumru|I found a lump.
+mole|n|ben|Check your moles.
+wart|n|siğil|A wart on my finger.
+acne|n|sivilce|Teenagers often have acne.
+pimple|n|sivilce|I have a pimple on my nose.
+dandruff|n|kepek|Shampoo for dandruff.
+eczema|n|egzama|Eczema makes the skin itchy.
+bite|n|ısırık|A mosquito bite.
+sting|n|sokma|A bee sting.
+splinter|n|kıymık|I have a splinter in my finger.
+graze|n|sıyrık|Just a graze on the knee.
+dislocate|v|çıkmak (eklem)|He dislocated his shoulder.
+pull a muscle|phr|kas çekmek|I pulled a muscle at the gym.
+black eye|n|morarmış göz|He came home with a black eye.
+nosebleed|n|burun kanaması|Children often get nosebleeds.
+hiccups|n|hıçkırık|I have the hiccups.
+snore|v|horlamak|My husband snores.
+sleepwalk|v|uyurgezerlik yapmak|He sleepwalks at night.
+eyesight|n|görme yeteneği|My eyesight is getting worse.
+hearing|n|işitme|His hearing is poor.
+contact lenses|n|kontakt lens|I wear contact lenses.
+hearing aid|n|işitme cihazı|Grandpa wears a hearing aid.
+filling|n|dolgu (diş)|I need a filling.
+braces|n|diş teli|My son has braces.
+gums|n|diş etleri|Bleeding gums.
+cavity|n|diş çürüğü|You have a cavity.
+root canal|n|kanal tedavisi|I need a root canal.
+floss|v|diş ipi kullanmak|Floss every day.
+optician|n|gözlükçü|Get your eyes tested at the optician.
+midwife|n|ebe|The midwife delivered the baby.
+surgeon general|n|başhekim (ABD sağlık bakanlığı)|The Surgeon General warned about smoking.
+caregiver|n|bakıcı|She's her mother's caregiver.
+nursing home|n|huzurevi|My grandma lives in a nursing home.
+maternity ward|n|doğumhane|The maternity ward is on floor 3.
+operating room|n|ameliyathane|The patient is in the operating room.
+waiting list|n|bekleme listesi|There's a long waiting list.
+visiting hours|n|ziyaret saatleri|Visiting hours are from 2 to 4.
+stretcher|n|sedye|They carried him on a stretcher.
+syringe|n|şırınga|A disposable syringe.
+gauze|n|gazlı bez|Cover the wound with gauze.
+antiseptic|n|antiseptik|Clean the cut with antiseptic.
+painkiller|n|ağrı kesici|Over-the-counter painkillers.
+inhaler|n|inhaler, nefes açıcı|She always carries her inhaler.
+EpiPen|n|adrenalin kalemi|He carries an EpiPen for allergies.
+blood donor|n|kan bağışçısı|Become a blood donor.
+donate blood|phr|kan bağışlamak|I donate blood twice a year.
+check-up|n|check-up|An annual check-up.
+screening|n|tarama|Cancer screening.
+mammogram|n|mamografi|Women over 40 should get a mammogram.
+cholesterol test|n|kolesterol testi|A cholesterol test.
+urine sample|n|idrar örneği|Give a urine sample.
+test results|n|test sonuçları|The test results are back.
+positive|adj|pozitif|The test was positive.
+negative|adj|negatif|Good news, it's negative.
+normal range|n|normal aralık|Your levels are in the normal range.
+deficient|adj|eksik|You're deficient in vitamin D.
+risk factor|n|risk faktörü|Smoking is a major risk factor.
+genes|n|genler|It runs in your genes.
+run in the family|phr|ailede olmak|Heart disease runs in the family.
+long-term|adj|uzun vadeli|Long-term effects.
+short-term|adj|kısa vadeli|Short-term memory.
+@3
+hypochondriac|n|hastalık hastası|He's a real hypochondriac.
+psychosomatic|adj|psikosomatik|Some pain is psychosomatic.
+placebo effect|n|plasebo etkisi|It's just the placebo effect.
+circadian rhythm|n|sirkadiyen ritim|Night shifts disrupt the circadian rhythm.
+sleep apnea|n|uyku apnesi|Sleep apnea causes daytime fatigue.
+fibromyalgia|n|fibromiyalji|Fibromyalgia causes widespread pain.
+irritable bowel syndrome|n|irritabl bağırsak sendromu|Stress worsens irritable bowel syndrome.
+celiac disease|n|çölyak hastalığı|People with celiac disease avoid gluten.
+Crohn's disease|n|Crohn hastalığı|Crohn's disease affects the gut.
+multiple sclerosis|n|multipl skleroz|Multiple sclerosis affects the nerves.
+lupus|n|lupus|Lupus is an autoimmune disease.
+psoriasis|n|sedef hastalığı|Psoriasis causes red patches.
+glaucoma|n|glokom, göz tansiyonu|Glaucoma can cause blindness.
+cataract|n|katarakt|Cataract surgery.
+tinnitus|n|kulak çınlaması|Tinnitus after the concert.
+vertigo|n|vertigo|Vertigo makes the room spin.
+scoliosis|n|skolyoz|Scoliosis is a curved spine.
+hernia|n|fıtık|A disc hernia.
+gallstones|n|safra taşı|Gallstones cause severe pain.
+kidney stones|n|böbrek taşı|Kidney stones are very painful.
+ulcer|n|ülser|A stomach ulcer.
+reflux|n|reflü|Acid reflux.
+jaundice|n|sarılık|Newborn jaundice.
+dehydrated|adj|susuz kalmış|The patient is dehydrated.
+feverish|adj|ateşli|He feels feverish.
+nauseous|adj|midesi bulanan|I feel nauseous.
+inflamed|adj|iltihaplı|The joint is inflamed.
+infected|adj|enfekte|The wound is infected.
+bedridden|adj|yatağa bağımlı|She's been bedridden for months.
+immunocompromised|adj|bağışıklığı baskılanmış|Immunocompromised patients.
+geriatric|adj|geriatrik, yaşlılarla ilgili|Geriatric care.
+neonatal|adj|yenidoğan|The neonatal unit.
+prenatal|adj|doğum öncesi|Prenatal vitamins.
+postnatal|adj|doğum sonrası|Postnatal depression.
+obstetrics|n|doğum bilimi|She works in obstetrics.
+gynecology|n|jinekoloji|The gynecology clinic.
+orthopedics|n|ortopedi|The orthopedics department.
+neurology|n|nöroloji|She specializes in neurology.
+radiology|n|radyoloji|Radiology reviewed the scan.
+anesthesiologist|n|anestezi uzmanı|The anesthesiologist explained the risks.
+pathologist|n|patolog|The pathologist examined the tissue.
+neurosurgeon|n|beyin cerrahı|A leading neurosurgeon.
+orthodontist|n|ortodontist|The orthodontist fitted braces.
+ophthalmologist|n|göz doktoru|See an ophthalmologist.
+general practitioner|n|pratisyen hekim|Visit your general practitioner.
+resident|n|asistan doktor|The resident worked a 24-hour shift.
+attending physician|n|sorumlu hekim|Ask the attending physician.
+bedside manner|n|hastaya yaklaşım|She has a great bedside manner.
+malpractice|n|hekim hatası|A malpractice lawsuit.
+negligence|n|ihmal|Medical negligence.
+confidentiality|n|gizlilik|Patient confidentiality.
+euthanasia|n|ötanazi|Euthanasia is illegal in many countries.
+autopsy|n|otopsi|An autopsy was performed.
+forensic|adj|adli|Forensic medicine.
+genome|n|genom|The human genome.
+mutation|n|mutasyon|A genetic mutation.
+stem cell|n|kök hücre|Stem cell therapy.
+gene therapy|n|gen tedavisi|Gene therapy for rare diseases.
+immunotherapy|n|immünoterapi|Immunotherapy for cancer.
+precision medicine|n|kişiselleştirilmiş tıp|The future of precision medicine.
+telemedicine|n|uzaktan sağlık hizmeti|Telemedicine grew during the pandemic.
+wearable|n|giyilebilir cihaz|Wearables track your sleep.
+pacemaker|n|kalp pili|He has a pacemaker.
+prosthesis|n|protez|A leg prosthesis.
+implant|n|implant|A dental implant.
+bypass surgery|n|bypass ameliyatı|Heart bypass surgery.
+keyhole surgery|n|kapalı ameliyat|Keyhole surgery leaves small scars.
+laser surgery|n|lazer ameliyatı|Laser eye surgery.
+cesarean section|n|sezaryen|She had a cesarean section.
+epidural|n|epidural|She had an epidural during labor.
+general anesthesia|n|genel anestezi|The surgery is under general anesthesia.
+local anesthesia|n|lokal anestezi|Stitches under local anesthesia.
+post-operative|adj|ameliyat sonrası|Post-operative care.
+pre-existing condition|n|önceden var olan hastalık|Insurance doesn't cover pre-existing conditions.
+underlying condition|n|altta yatan hastalık|Patients with underlying conditions.
+quality of life|n|yaşam kalitesi|The treatment improves quality of life.
+side-effect profile|n|yan etki profili|The drug has a mild side-effect profile.
+tolerance|n|tolerans|You can build up tolerance to painkillers.
+dependence|n|bağımlılık|Physical dependence on opioids.
+opioid|n|opioid|The opioid crisis.
+overdose|n|aşırı doz|He died of an overdose.
+detox|n|arınma, detoks|A detox program.
+sobriety|n|ayıklık|Two years of sobriety.
+relapse prevention|n|nüks önleme|A relapse prevention plan.
+self-harm|n|kendine zarar verme|Signs of self-harm.
+suicidal thoughts|n|intihar düşünceleri|Seek help for suicidal thoughts.
+counseling|n|danışmanlık|Grief counseling.
+cognitive behavioral therapy|n|bilişsel davranışçı terapi|CBT helps anxiety.
+stigma|n|damgalama|The stigma of mental illness.
+coping mechanism|n|başa çıkma mekanizması|Healthy coping mechanisms.
+trauma|n|travma|Childhood trauma.
+grief|n|yas|Grief takes time.
+panic attack|n|panik atak|She had a panic attack.
+phobia|n|fobi|A phobia of needles.
+attention deficit|n|dikkat eksikliği|Attention deficit disorder.
+autism spectrum|n|otizm spektrumu|Children on the autism spectrum.
+neurodivergent|adj|nöroçeşitli|Neurodivergent people think differently.

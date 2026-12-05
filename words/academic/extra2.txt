@@ -1,0 +1,110 @@
+# Akademik & Sınav — ek liste 2
+@1
+study hard|phr|çok çalışmak|Study hard for the exam.
+get a good grade|phr|iyi not almak|I want to get a good grade.
+take an exam|phr|sınava girmek|I'm taking an exam tomorrow.
+learn by heart|phr|ezberlemek|Learn these words by heart.
+make notes|phr|not çıkarmak|Make notes while you read.
+ask a question|phr|soru sormak|Can I ask a question?
+give an answer|phr|cevap vermek|Give a full answer.
+spell|v|hecelemek|Spell the word for me.
+mean|v|anlamına gelmek|What does "kind" mean?
+underline|v|altını çizmek|Underline the key words.
+highlight|v|vurgulamak|Highlight the main points.
+look at|phr|bakmak|Look at the picture.
+point|v|işaret etmek|Point to the answer.
+show|v|göstermek|Show your work.
+share|v|paylaşmak|Share your ideas.
+work together|phr|birlikte çalışmak|Work together in groups.
+exam room|n|sınav salonu|Silence in the exam room.
+exam paper|n|sınav kağıdı|Turn over the exam paper.
+answer key|n|cevap anahtarı|Check the answer key.
+report card|n|karne|I got my report card.
+school year|n|eğitim öğretim yılı|The school year starts in September.
+summer holiday|n|yaz tatili|Read during the summer holiday.
+student card|n|öğrenci kartı|Show your student card.
+textbook|n|ders kitabı|Open your textbook.
+workbook|n|alıştırma kitabı|Do page 5 in your workbook.
+@2
+evaluate|v|değerlendirmek|Evaluate both sides.
+contrast|v|karşılaştırarak farkı göstermek|Compare and contrast the two cities.
+outline|v|ana hatlarını vermek|Outline the main causes.
+examine|v|incelemek|Examine the evidence.
+discuss|v|tartışmak|Discuss the advantages.
+explore|v|araştırmak|Explore the topic.
+highlight|v|öne çıkarmak|The study highlights a problem.
+reveal|v|ortaya koymak|The data reveal a trend.
+suggest|v|ileri sürmek|Evidence suggests a link.
+predict|v|tahmin etmek|Predict what happens next.
+classify|v|sınıflandırmak|Classify the animals.
+measure|v|ölçmek|Measure the effect.
+observe|v|gözlemlemek|Observe the results.
+record|v|kaydetmek|Record your observations.
+quote|v|alıntı yapmak|Quote the author.
+reference|v|kaynak göstermek|Reference all sources.
+review|v|gözden geçirmek|Review your notes.
+revise|v|gözden geçirip düzeltmek|Revise your essay.
+critical thinking|n|eleştirel düşünme|Develop critical thinking.
+point of view|n|bakış açısı|From the author's point of view.
+viewpoint|n|görüş|Opposing viewpoints.
+perspective|n|perspektif|A historical perspective.
+advantage|n|avantaj|The advantages of online learning.
+disadvantage|n|dezavantaj|One disadvantage is cost.
+pros and cons|n|artı ve eksiler|Weigh the pros and cons.
+cause|n|neden|The main cause of pollution.
+effect|n|etki|The effects of stress.
+solution|n|çözüm|Suggest a solution.
+statement|n|ifade|Do you agree with the statement?
+paraphrase|n|başka sözcüklerle anlatım|Write a paraphrase.
+summary|n|özet|A 100-word summary.
+keyword|n|anahtar kelime|Underline the keywords.
+main idea|n|ana fikir|Find the main idea.
+author|n|yazar|What does the author think?
+reader|n|okuyucu|The reader can guess the ending.
+tone|n|ton, üslup|The tone is critical.
+purpose|n|amaç|What's the purpose of the text?
+audience|n|hedef okuyucu|Who is the audience?
+register|n|dil düzeyi|Use a formal register.
+coherence|n|tutarlılık|Coherence and cohesion are scored.
+linking word|n|bağlaç|Use linking words.
+@3
+salience|n|belirginlik|The salience of the issue.
+efficacy|n|etkililik|The efficacy of the method.
+veracity|n|doğruluk|The veracity of the claim.
+validity|n|geçerlilik|The validity of the test.
+reliability|n|güvenilirlik|The reliability of the data.
+generalizability|n|genellenebilirlik|Limited generalizability.
+triangulation|n|üçgenleme (yöntem)|Data triangulation.
+operationalize|v|işlevsel tanımlamak|Operationalize the variables.
+conceptualize|v|kavramsallaştırmak|Conceptualize the problem.
+contextualize|v|bağlama oturtmak|Contextualize the findings.
+problematize|v|sorunsallaştırmak|The author problematizes the idea of progress.
+delineate|v|sınırlarını çizmek|Delineate the scope.
+explicate|v|açıklamak|Explicate the theory.
+expound|v|ayrıntılı açıklamak|He expounded his views.
+posit|v|öne sürmek|The theory posits two stages.
+surmise|v|tahmin etmek|We can only surmise.
+underpin|v|temel oluşturmak|Theories that underpin the study.
+undergird|v|desteklemek|Values that undergird society.
+encapsulate|v|özetlemek|The phrase encapsulates the idea.
+exemplify|v|örneklemek|This case exemplifies the problem.
+epitomize|v|simgelemek|She epitomizes success.
+underscore|v|vurgulamak|The data underscore the risk.
+bolster|v|güçlendirmek|Evidence bolsters the claim.
+attenuate|v|zayıflatmak|Attenuate the effect.
+obviate|v|gereksiz kılmak|This obviates the need for surgery.
+preclude|v|imkansız kılmak|Lack of data precludes conclusions.
+supplant|v|yerini almak|New methods supplanted old ones.
+amalgamate|v|birleştirmek|Two universities amalgamated.
+proliferate|v|hızla çoğalmak|Online courses proliferated.
+burgeoning|adj|hızla gelişen|A burgeoning field.
+nascent|adj|yeni doğmakta olan|A nascent industry.
+seminal|adj|çığır açan|A seminal study.
+landmark|adj|dönüm noktası niteliğinde|A landmark decision.
+cursory|adj|üstünkörü|A cursory glance.
+exhaustive|adj|tüketici, kapsamlı|An exhaustive list.
+nuanced|adj|incelikli|A nuanced argument.
+reductive|adj|indirgemeci|A reductive explanation.
+normative|adj|normatif|Normative claims.
+descriptive|adj|betimleyici|A descriptive study.
+prescriptive|adj|kuralcı|Prescriptive grammar.

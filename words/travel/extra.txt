@@ -1,0 +1,252 @@
+# Seyahat — ek liste
+# biçim: kelime|tür|türkçe|örnek cümle   (@1/@2/@3 seviyeyi değiştirir)
+@1
+airline|n|havayolu|Which airline are you flying with?
+pilot|n|pilot|The pilot said hello.
+passenger|n|yolcu|All passengers, please board.
+driver|n|sürücü|The bus driver was kind.
+captain|n|kaptan|The captain welcomed us.
+ticket office|n|bilet gişesi|Buy tickets at the ticket office.
+bus station|n|otogar|The bus station is in the center.
+train ticket|n|tren bileti|A train ticket to Ankara.
+seat number|n|koltuk numarası|What's your seat number?
+first class|n|birinci sınıf|First class is expensive.
+holidaymaker|n|tatilci|The beach is full of holidaymakers.
+beach towel|n|plaj havlusu|Bring a beach towel.
+sand|n|kum|The sand is hot.
+wave|n|dalga|The waves are big today.
+shell|n|deniz kabuğu|The kids collected shells.
+sunbed|n|şezlong|Two sunbeds, please.
+ice cream|n|dondurma|Let's get an ice cream.
+picnic|n|piknik|We had a picnic in the park.
+zoo|n|hayvanat bahçesi|We went to the zoo.
+aquarium|n|akvaryum|The aquarium is great for kids.
+theme park|n|tema park|We spent a day at the theme park.
+cinema|n|sinema|Let's go to the cinema.
+theater|n|tiyatro|We saw a play at the theater.
+concert|n|konser|There's a concert tonight.
+festival|n|festival|A music festival.
+bridge|n|köprü|Walk across the bridge.
+tower|n|kule|Climb the tower for the view.
+statue|n|heykel|A big statue in the square.
+fountain|n|çeşme|Meet me by the fountain.
+garden|n|bahçe|The palace gardens.
+hill|n|tepe|A house on the hill.
+desert|n|çöl|We rode camels in the desert.
+jungle|n|orman (tropik)|A trip to the jungle.
+cave|n|mağara|We visited a cave.
+volcano|n|volkan|An active volcano.
+sky|n|gökyüzü|The sky is blue.
+star|n|yıldız|We looked at the stars.
+moon|n|ay|A full moon over the sea.
+wind|n|rüzgar|It's windy today.
+snow|n|kar|Snow on the mountains.
+ski|v|kayak yapmak|We went skiing in Uludağ.
+climb|v|tırmanmak|Let's climb the hill.
+take photos|phr|fotoğraf çekmek|I take lots of photos.
+send|v|göndermek|Send me the photos.
+enjoy|v|eğlenmek, tadını çıkarmak|Enjoy your trip!
+relax|v|dinlenmek|I just want to relax.
+shop|v|alışveriş yapmak|Let's shop at the market.
+order|v|sipariş vermek|Can I order now?
+try|v|denemek|Try the local food.
+turn|v|dönmek|Turn left at the bank.
+cross|v|karşıya geçmek|Cross the street here.
+follow|v|takip etmek|Follow me.
+show|v|göstermek|Can you show me on the map?
+call|v|çağırmak|Can you call a taxi?
+fun|adj|eğlenceli|The trip was fun.
+great|adj|harika|We had a great time.
+amazing|adj|muhteşem|The view is amazing.
+lovely|adj|çok güzel|What a lovely hotel.
+nice|adj|güzel|Nice weather today.
+clean|adj|temiz|The room is clean.
+dirty|adj|kirli|The bathroom is dirty.
+comfortable|adj|rahat|The seats are comfortable.
+safe|adj|güvenli|Is this area safe?
+dangerous|adj|tehlikeli|Is it dangerous to swim here?
+windy|adj|rüzgarlı|It's windy on the beach.
+cloudy|adj|bulutlu|It's cloudy today.
+foggy|adj|sisli|It's foggy this morning.
+warm|adj|ılık|The water is warm.
+next to|prep|yanında|The hotel is next to the beach.
+opposite|prep|karşısında|The bank is opposite the hotel.
+between|prep|arasında|It's between the café and the shop.
+behind|prep|arkasında|The car park is behind the hotel.
+in front of|prep|önünde|Wait in front of the museum.
+across|prep|karşısında, öbür tarafında|It's across the road.
+along|prep|boyunca|Walk along the beach.
+up|adv|yukarı|Go up the stairs.
+down|adv|aşağı|Go down this street.
+back|adv|geri|We came back yesterday.
+@2
+travel insurance|n|seyahat sigortası|Always buy travel insurance.
+e-ticket|n|elektronik bilet|Show your e-ticket on your phone.
+online check-in|n|çevrimiçi check-in|Online check-in opens 24 hours before.
+self-service kiosk|n|self servis kiosk|Print your boarding pass at the kiosk.
+baggage allowance|n|bagaj hakkı|The baggage allowance is 20 kilos.
+oversized luggage|n|büyük boy bagaj|Oversized luggage goes to counter 5.
+fragile|adj|kırılabilir|This bag is fragile.
+lost luggage|n|kayıp bagaj|Report lost luggage at the desk.
+departure lounge|n|kalkış salonu|Wait in the departure lounge.
+arrivals hall|n|geliş salonu|Meet me in the arrivals hall.
+boarding gate|n|biniş kapısı|Go to the boarding gate.
+final call|n|son çağrı|This is the final call for flight TK1.
+gate change|n|kapı değişikliği|There's been a gate change.
+delayed|adj|gecikmeli|The flight is delayed by an hour.
+on schedule|phr|zamanında|The train is on schedule.
+sleeper train|n|yataklı tren|We took a sleeper train.
+carriage|n|vagon|Our seats are in carriage 4.
+dining car|n|yemekli vagon|Let's eat in the dining car.
+coach|n|şehirlerarası otobüs|The coach to Izmir takes 8 hours.
+minibus|n|dolmuş|Take the minibus to the beach.
+rickshaw|n|çekçek|We took a rickshaw in Delhi.
+moped|n|motorlu bisiklet|Rent a moped on the island.
+scooter|n|scooter|Electric scooters are everywhere.
+car hire|n|araç kiralama|Car hire at the airport.
+GPS|abbr|navigasyon|Use the GPS to find the hotel.
+speed limit|n|hız sınırı|The speed limit is 90.
+one-way street|n|tek yönlü yol|It's a one-way street.
+dead end|n|çıkmaz sokak|This road is a dead end.
+crosswalk|n|yaya geçidi|Cross at the crosswalk.
+sidewalk|n|kaldırım|Walk on the sidewalk.
+underground|n|metro (İngiltere)|Take the underground to the center.
+city center|n|şehir merkezi|Our hotel is in the city center.
+downtown|n|şehir merkezi|Let's go downtown.
+suburbs|n|banliyöler|We stayed in the suburbs.
+nearby|adv|yakında|Is there a pharmacy nearby?
+walking distance|n|yürüme mesafesi|It's within walking distance.
+on the way|phr|yolda, yol üstünde|We stopped on the way.
+local cuisine|n|yerel mutfak|Try the local cuisine.
+traditional|adj|geleneksel|Traditional Turkish breakfast.
+homemade|adj|ev yapımı|Homemade bread.
+seafood|n|deniz ürünleri|Fresh seafood by the harbor.
+buffet|n|açık büfe|The hotel has a breakfast buffet.
+takeaway|n|paket servis|Let's get a takeaway.
+service charge|n|servis ücreti|Is the service charge included?
+split the bill|phr|hesabı bölmek|Let's split the bill.
+table for two|phr|iki kişilik masa|A table for two, please.
+tasting|n|tadım|A wine tasting.
+market stall|n|pazar tezgahı|Market stalls sell fresh fruit.
+flea market|n|bit pazarı|We found old books at the flea market.
+shopping mall|n|alışveriş merkezi|The shopping mall is huge.
+price tag|n|etiket fiyatı|There's no price tag.
+bargain|n|kelepir|This scarf was a real bargain.
+handmade|adj|el yapımı|Handmade carpets.
+local crafts|n|yerel el sanatları|Buy local crafts.
+tax-free|adj|vergisiz|Tax-free shopping.
+VAT refund|n|KDV iadesi|Ask for a VAT refund at the airport.
+opening hours|n|açılış saatleri|Check the opening hours.
+admission|n|giriş ücreti|Admission is free on Sundays.
+entry ticket|n|giriş bileti|Buy an entry ticket online.
+audio guide|n|sesli rehber|Rent an audio guide.
+exhibition|n|sergi|A photo exhibition.
+viewpoint|n|seyir noktası|The viewpoint has a great view.
+national park|n|milli park|We hiked in the national park.
+hiking trail|n|yürüyüş parkuru|A beautiful hiking trail.
+campfire|n|kamp ateşi|We sat around the campfire.
+sleeping bag|n|uyku tulumu|Bring a sleeping bag.
+snorkeling|n|şnorkelle yüzme|Snorkeling in the Red Sea.
+scuba diving|n|tüplü dalış|I learned scuba diving.
+surfing|n|sörf|Surfing lessons.
+paragliding|n|yamaç paraşütü|Paragliding in Ölüdeniz.
+hot-air balloon|n|sıcak hava balonu|A hot-air balloon ride over Cappadocia.
+boat trip|n|tekne turu|A boat trip around the islands.
+water sports|n|su sporları|The beach offers water sports.
+lifeguard|n|cankurtaran|Swim near the lifeguard.
+jellyfish|n|denizanası|Watch out for jellyfish.
+mosquito|n|sivrisinek|Use mosquito spray.
+insect repellent|n|böcek kovucu|Bring insect repellent.
+heatwave|n|sıcak hava dalgası|There's a heatwave in Europe.
+forecast|n|hava tahmini|Check the weather forecast.
+humid|adj|nemli|It's very humid in Singapore.
+freezing|adj|dondurucu|It's freezing outside.
+stormy|adj|fırtınalı|The sea is stormy.
+travel blog|n|gezi blogu|I write a travel blog.
+review|n|yorum, değerlendirme|Read the hotel reviews.
+rating|n|puan|The hotel has a high rating.
+recommendation|n|tavsiye|Any recommendations?
+guidebook|n|rehber kitap|Check the guidebook.
+phrasebook|n|konuşma kılavuzu|I bought a Spanish phrasebook.
+language barrier|n|dil engeli|There was a language barrier.
+sign language|n|işaret dili|We used sign language.
+@3
+jet set|n|jet sosyete|The jet set spends winter in St. Moritz.
+glamping|n|lüks kamp|We went glamping in a luxury tent.
+voluntourism|n|gönüllü turizm|Voluntourism is popular with students.
+ecotourism|n|ekoturizm|Costa Rica is famous for ecotourism.
+overtourism|n|aşırı turizm|Venice suffers from overtourism.
+mass tourism|n|kitle turizmi|Mass tourism changed the coast.
+carbon footprint|n|karbon ayak izi|Flying increases your carbon footprint.
+sustainable travel|n|sürdürülebilir seyahat|Sustainable travel is growing.
+slow travel|n|yavaş seyahat|Slow travel means fewer places, more time.
+digital nomad|n|dijital göçebe|Lisbon is full of digital nomads.
+remote worker|n|uzaktan çalışan|Bali attracts remote workers.
+coworking space|n|ortak çalışma alanı|A coworking space by the beach.
+long-haul flight|n|uzun mesafe uçuşu|A 14-hour long-haul flight.
+short-haul flight|n|kısa mesafe uçuşu|Short-haul flights are cheap in Europe.
+budget airline|n|düşük maliyetli havayolu|Budget airlines charge for bags.
+air miles|n|mil puanı|I paid with air miles.
+upgrade voucher|n|yükseltme kuponu|Use an upgrade voucher.
+lounge access|n|salon erişimi|My card includes lounge access.
+priority boarding|n|öncelikli biniş|Priority boarding for families.
+fast track|n|hızlı geçiş|Fast track through security.
+biometric passport|n|biyometrik pasaport|You need a biometric passport.
+visa on arrival|n|kapıda vize|Turkey offers visa on arrival to some.
+visa waiver|n|vize muafiyeti|A visa waiver program.
+entry requirements|n|giriş şartları|Check the entry requirements.
+overstay|v|izin süresini aşmak|Don't overstay your visa.
+deport|v|sınır dışı etmek|He was deported for overstaying.
+asylum|n|sığınma|They applied for asylum.
+refugee|n|mülteci|Refugees crossed the border.
+migrant|n|göçmen|Migrant workers.
+emigrate|v|göç etmek (ülkeden)|They emigrated to Australia.
+repatriate|v|ülkesine geri göndermek|The tourists were repatriated.
+evacuate|v|tahliye etmek|Tourists were evacuated after the storm.
+travel ban|n|seyahat yasağı|A travel ban was imposed.
+curfew|n|sokağa çıkma yasağı|There's a curfew at midnight.
+civil unrest|n|toplumsal huzursuzluk|Avoid areas of civil unrest.
+pickpocket|n|yankesici|Beware of pickpockets.
+scam|n|dolandırıcılık|A common tourist scam.
+rip-off|n|kazık|The taxi was a rip-off.
+haggling|n|pazarlık|Haggling is expected in the bazaar.
+tipping culture|n|bahşiş kültürü|The US has a strong tipping culture.
+siesta|n|öğle uykusu|Shops close for siesta.
+promenade|v|gezinti yapmak|Locals promenade in the evening.
+people-watching|n|insanları izleme|People-watching from a café.
+aimlessly|adv|amaçsızca|We wandered aimlessly.
+leisurely|adj|acele etmeden|A leisurely breakfast.
+whirlwind tour|n|hızlı tur|A whirlwind tour of Europe.
+road trip|n|araba yolculuğu|A road trip along the coast.
+convoy|n|konvoy|We drove in a convoy.
+hairpin bend|n|keskin viraj|A road full of hairpin bends.
+mountain pass|n|dağ geçidi|We crossed a high mountain pass.
+switchback|n|zikzak yol|The trail has many switchbacks.
+rugged|adj|engebeli|A rugged coastline.
+arid|adj|kurak|An arid landscape.
+lush|adj|yemyeşil|Lush green valleys.
+tropical|adj|tropikal|A tropical island.
+temperate|adj|ılıman|A temperate climate.
+balmy|adj|ılık ve hoş|A balmy summer evening.
+sweltering|adj|bunaltıcı sıcak|Sweltering heat.
+monsoon|n|muson|The monsoon season.
+typhoon|n|tayfun|A typhoon hit the coast.
+tide|n|gelgit|The tide is out.
+undercurrent|n|dip akıntısı|Strong undercurrents.
+rip current|n|çekintili akıntı|Beware of rip currents.
+sandbank|n|kum tepesi (deniz)|The boat hit a sandbank.
+archipelago|n|takımada|The Greek archipelago.
+peninsula|n|yarımada|The Gallipoli peninsula.
+strait|n|boğaz (deniz)|The Bosphorus Strait.
+estuary|n|haliç|A river estuary.
+delta|n|delta|The Nile Delta.
+oasis|n|vaha|An oasis in the desert.
+dune|n|kum tepesi|We climbed the sand dunes.
+steppe|n|bozkır|The Central Asian steppe.
+tundra|n|tundra|The Arctic tundra.
+rainforest|n|yağmur ormanı|The Amazon rainforest.
+savanna|n|savan|Lions on the savanna.
+hinterland|n|iç bölge|The rural hinterland.
+frontier|n|sınır bölgesi|A frontier town.
+landlocked|adj|denize kıyısı olmayan|Switzerland is landlocked.
+cross-border|adj|sınır ötesi|Cross-border trains.

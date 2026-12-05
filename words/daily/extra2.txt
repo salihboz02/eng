@@ -1,0 +1,12 @@
+# Günlük Konuşma — ek liste 2
+@1
+good night|phr|iyi geceler|Good night, see you tomorrow.
+good evening|phr|iyi akşamlar|Good evening, everyone.
+welcome home|phr|eve hoş geldin|Welcome home! How was your trip?
+@2
+under the table|phr|kayıt dışı|He was paid under the table.
+heads up|n|ön uyarı|Thanks for the heads up.
+rain check|n|başka zamana erteleme|Can I take a rain check?
+@3
+touch wood|phr|tahtaya vur|No problems so far, touch wood.
+the odd one out|phr|farklı olan|I'm always the odd one out.

@@ -1,0 +1,221 @@
+# İş & Ofis — İleri (C1–C2)
+# biçim: kelime|tür|türkçe|örnek cümle
+leverage|v|kaldıraç olarak kullanmak, yararlanmak|We can leverage our brand to enter new markets.
+streamline|v|sadeleştirmek, verimli hale getirmek|We streamlined the approval process.
+consolidate|v|birleştirmek, sağlamlaştırmak|We consolidated three offices into one.
+diversify|v|çeşitlendirmek|The firm diversified into renewable energy.
+capitalize on|phr|-den faydalanmak|We should capitalize on this trend.
+spearhead|v|öncülük etmek|She spearheaded the digital transformation.
+oversee|v|denetlemek, gözetmek|He oversees all European operations.
+liaise|v|irtibat kurmak|I liaise with our suppliers.
+mitigate|v|hafifletmek|We need to mitigate the risks.
+incentivize|v|teşvik etmek|We incentivize staff with bonuses.
+benchmark|v|kıyaslamak|We benchmark our prices against competitors.
+scale up|phr|büyütmek, ölçeklendirmek|We're ready to scale up production.
+restructure|v|yeniden yapılandırmak|The company was restructured last year.
+downsize|v|küçültmek (personel)|They downsized the sales team.
+divest|v|elden çıkarmak|The group divested its retail arm.
+allocate|v|tahsis etmek|We allocated more budget to R&D.
+reimburse|v|masrafı geri ödemek|We'll reimburse your travel costs.
+expedite|v|hızlandırmak|Can you expedite the order?
+facilitate|v|kolaylaştırmak|She facilitated the workshop.
+endorse|v|desteklemek, onaylamak|The board endorsed the plan.
+ratify|v|onaylamak (resmi)|The agreement was ratified.
+stipulate|v|şart koşmak|The contract stipulates a fixed price.
+terminate|v|feshetmek|They terminated the contract early.
+renege|v|sözünden dönmek|They reneged on the deal.
+undercut|v|daha ucuza satmak|A rival undercut our prices.
+outperform|v|-den daha iyi performans göstermek|Our shares outperformed the market.
+underperform|v|beklenenin altında kalmak|The branch underperformed this quarter.
+forecast|v|öngörmek|Analysts forecast a slowdown.
+procure|v|tedarik etmek|We procure raw materials from Asia.
+audit|v|denetlemek|External accountants audit our books.
+accrue|v|tahakkuk etmek, birikmek|Interest accrues monthly.
+amortize|v|itfa etmek|The cost is amortized over five years.
+liquidate|v|tasfiye etmek|The company was liquidated.
+underwrite|v|güvence altına almak, sigortalamak|The bank underwrote the share issue.
+headhunt|v|yönetici avlamak|She was headhunted by a rival firm.
+onboard|v|yeni çalışanı işe alıştırmak|We onboard new hires in two weeks.
+upskill|v|beceri kazandırmak|We need to upskill our workforce.
+pivot|v|yön değiştirmek (strateji)|The startup pivoted to B2B.
+disrupt|v|sarsmak, alt üst etmek|Streaming disrupted the TV industry.
+monetize|v|paraya dönüştürmek|How will you monetize the app?
+synergy|n|sinerji|The merger creates real synergies.
+paradigm shift|n|paradigma değişimi|AI is causing a paradigm shift.
+bottleneck|n|darboğaz|Approval is the main bottleneck.
+leeway|n|hareket alanı, esneklik|We have some leeway on price.
+contingency|n|olası durum, yedek plan|We need a contingency plan.
+due diligence|n|durum tespiti, detaylı inceleme|Do your due diligence before investing.
+fiduciary|adj|emanete dayalı|Directors have a fiduciary duty.
+liability|n|yükümlülük, sorumluluk|The company accepts no liability.
+indemnity|n|tazminat, zarar güvencesi|The contract includes an indemnity clause.
+collateral|n|teminat|The loan requires collateral.
+equity|n|öz sermaye; hakkaniyet|They sold 20% equity to investors.
+dividend|n|temettü|Shareholders received a dividend.
+valuation|n|değerleme|The startup's valuation is $1 billion.
+overhead|n|genel giderler|We must cut overhead.
+liquidity|n|likidite|The firm faces a liquidity crisis.
+solvency|n|ödeme gücü|Investors questioned the bank's solvency.
+insolvency|n|iflas, ödeme aczi|The company filed for insolvency.
+bankruptcy|n|iflas|The airline declared bankruptcy.
+receivables|n|alacaklar|Our receivables are increasing.
+payables|n|borçlar (ticari)|We pay payables within 30 days.
+write-off|n|zarar yazma|The bad debt was a write-off.
+depreciation|n|amortisman, değer kaybı|Depreciation reduces taxable profit.
+fiscal year|n|mali yıl|Our fiscal year ends in March.
+EBITDA|abbr|faiz, vergi ve amortisman öncesi kâr|EBITDA rose by 12%.
+ROI|abbr|yatırımın geri dönüşü|What's the ROI on this campaign?
+KPI|abbr|temel performans göstergesi|We track five key KPIs.
+stakeholder buy-in|n|paydaş desteği|We need stakeholder buy-in first.
+value proposition|n|değer önerisi|What's our value proposition?
+unique selling point|n|benzersiz satış noktası|Speed is our unique selling point.
+market penetration|n|pazara nüfuz|Market penetration is still low.
+economies of scale|n|ölçek ekonomisi|Economies of scale lower our costs.
+supply chain|n|tedarik zinciri|The supply chain was disrupted.
+lead time|n|teslim süresi|Lead time is six weeks.
+backlog|n|birikmiş iş|We have a backlog of orders.
+churn|n|müşteri kaybı oranı|Churn increased last quarter.
+retention|n|elde tutma|Customer retention is key.
+attrition|n|personel kaybı|Attrition is high in IT.
+succession plan|n|halef planı|The CEO has no succession plan.
+remuneration|n|ücret, maaş|Remuneration includes shares.
+severance|n|kıdem tazminatı|He received a generous severance package.
+perk|n|ek fayda|Free lunch is a nice perk.
+tenure|n|görev süresi|During her tenure, sales doubled.
+hierarchy|n|hiyerarşi|It's a company with a flat hierarchy.
+bureaucracy|n|bürokrasi|There's too much bureaucracy.
+red tape|n|kırtasiyecilik|We were delayed by red tape.
+accountability|n|hesap verebilirlik|We need more accountability.
+transparency|n|şeffaflık|Investors demand transparency.
+governance|n|yönetişim|Good corporate governance builds trust.
+oversight|n|gözetim; gözden kaçma|It was an oversight on my part.
+mandate|n|yetki, görev|The board gave him a clear mandate.
+directive|n|direktif, talimat|We received a new directive from HQ.
+memorandum|n|muhtıra, not|Read the memorandum before the meeting.
+consensus|n|uzlaşı|We reached a consensus.
+deadlock|n|çıkmaz|Negotiations reached a deadlock.
+concession|n|taviz|Both sides made concessions.
+leverage|n|pazarlık gücü; borçlanma|We have little leverage in this deal.
+counteroffer|n|karşı teklif|They made a counteroffer.
+letter of intent|n|niyet mektubu|We signed a letter of intent.
+non-disclosure agreement|n|gizlilik sözleşmesi|Sign the NDA before the meeting.
+intellectual property|n|fikri mülkiyet|Protect your intellectual property.
+patent|n|patent|The company holds 50 patents.
+trademark|n|ticari marka|The logo is a registered trademark.
+franchise|n|bayilik|He owns a coffee franchise.
+conglomerate|n|holding, konglomera|It's a huge industrial conglomerate.
+monopoly|n|tekel|The company has a monopoly.
+oligopoly|n|oligopol|The market is an oligopoly.
+niche|n|niş pazar|They found a profitable niche.
+foothold|n|tutunma noktası|We gained a foothold in Asia.
+stronghold|n|kale, güçlü olunan yer|Europe is our stronghold.
+headwind|n|olumsuz etken|Inflation is a major headwind.
+tailwind|n|olumlu etken|Low rates are a tailwind.
+downturn|n|durgunluk, düşüş|We survived the economic downturn.
+recession|n|resesyon|The country is in recession.
+upturn|n|iyileşme|We expect an upturn next year.
+volatility|n|oynaklık|Market volatility worries investors.
+inflation|n|enflasyon|Inflation hit 8% this year.
+outlook|n|görünüm|The outlook is positive.
+projection|n|öngörü, projeksiyon|Our projections were too optimistic.
+feasibility study|n|fizibilite çalışması|We did a feasibility study.
+roadmap|n|yol haritası|Here's our product roadmap.
+deliverable|n|teslim edilecek çıktı|What are the deliverables?
+scope creep|n|kapsam kayması|Scope creep delayed the project.
+trade-off|n|ödünleşim|There's a trade-off between speed and cost.
+buy-in|n|destek, benimseme|We need management buy-in.
+pushback|n|direnç, itiraz|We got pushback from the unions.
+low-hanging fruit|phr|kolay kazanımlar|Let's start with the low-hanging fruit.
+move the needle|phr|fark yaratmak|This won't move the needle.
+think outside the box|phr|kalıpların dışında düşünmek|We need to think outside the box.
+touch base|phr|kısaca görüşmek|Let's touch base on Friday.
+circle back|phr|konuya daha sonra dönmek|Let's circle back to this later.
+get the ball rolling|phr|işi başlatmak|Let's get the ball rolling.
+on the same page|phr|aynı fikirde|Are we all on the same page?
+back to the drawing board|phr|baştan başlamak|It failed, so it's back to the drawing board.
+ballpark figure|n|yaklaşık rakam|Give me a ballpark figure.
+bottom line|n|net sonuç; kâr|The bottom line is we need more sales.
+cut-throat|adj|acımasız (rekabet)|It's a cut-throat industry.
+up and running|phr|faaliyette, çalışır durumda|The new system is up and running.
+in the pipeline|phr|hazırlık aşamasında|We have three products in the pipeline.
+learning curve|n|öğrenme eğrisi|There's a steep learning curve.
+take the lead|phr|öncülük etmek|Can you take the lead on this?
+drop the ball|phr|işi yüzüne gözüne bulaştırmak|Someone dropped the ball on the order.
+call the shots|phr|kararları vermek|The CEO calls the shots here.
+cut one's losses|phr|zararı kesmek|It's time to cut our losses.
+go the extra mile|phr|fazladan çaba göstermek|She always goes the extra mile.
+keep someone in the loop|phr|birini bilgilendirmek|Please keep me in the loop.
+hit the ground running|phr|hızlı başlamak|The new manager hit the ground running.
+cutting-edge|adj|en ileri, son teknoloji|They use cutting-edge technology.
+state-of-the-art|adj|son teknoloji|It's a state-of-the-art factory.
+lucrative|adj|kazançlı|It's a lucrative contract.
+viable|adj|uygulanabilir, sürdürülebilir|Is the plan financially viable?
+sustainable|adj|sürdürülebilir|We need sustainable growth.
+scalable|adj|ölçeklenebilir|The business model is scalable.
+robust|adj|sağlam|We have a robust strategy.
+stagnant|adj|durgun|Sales have been stagnant.
+sluggish|adj|ağır, durgun|Demand is sluggish.
+buoyant|adj|canlı, hareketli|The housing market is buoyant.
+volatile|adj|oynak|Oil prices are volatile.
+proactive|adj|proaktif|Be proactive, not reactive.
+diligent|adj|çalışkan, özenli|She's a diligent employee.
+resourceful|adj|becerikli|He's very resourceful.
+assertive|adj|kendine güvenen, iddialı|Be assertive in negotiations.
+persuasive|adj|ikna edici|She made a persuasive argument.
+articulate|adj|kendini iyi ifade eden|He's very articulate.
+pragmatic|adj|pragmatik|We need a pragmatic approach.
+tentative|adj|geçici, kesin olmayan|We agreed on a tentative date.
+binding|adj|bağlayıcı|The contract is legally binding.
+mandatory|adj|zorunlu|Training is mandatory.
+discretionary|adj|isteğe bağlı|Bonuses are discretionary.
+interim|adj|geçici|He's the interim CEO.
+incumbent|adj|görevdeki|The incumbent CEO will stay.
+prospective|adj|muhtemel, olası|We met a prospective client.
+lucid|adj|açık, anlaşılır|Her report was lucid.
+concise|adj|kısa ve öz|Keep your emails concise.
+comprehensive|adj|kapsamlı|We did a comprehensive review.
+redundant|adj|fazlalık; işten çıkarılan|Fifty staff were made redundant.
+obsolete|adj|modası geçmiş|That technology is obsolete.
+cost-effective|adj|uygun maliyetli|It's a cost-effective solution.
+labor-intensive|adj|emek yoğun|Farming is labor-intensive.
+customer-centric|adj|müşteri odaklı|We have a customer-centric culture.
+top-down|adj|yukarıdan aşağıya|It's a top-down management style.
+bottom-up|adj|aşağıdan yukarıya|We prefer a bottom-up approach.
+in-house|adj|şirket içi|We have an in-house legal team.
+off-the-shelf|adj|hazır (ürün)|We bought off-the-shelf software.
+bespoke|adj|kişiye özel|We offer bespoke solutions.
+high-profile|adj|göz önünde, önemli|It's a high-profile client.
+long-standing|adj|köklü, uzun süreli|We have a long-standing partnership.
+across the board|phr|genel olarak, her alanda|Prices rose across the board.
+at the end of the day|phr|sonuçta|At the end of the day, profit matters.
+going forward|phr|bundan sonra|Going forward, we'll meet weekly.
+in light of|phr|-in ışığında|In light of the results, we'll change course.
+with regard to|phr|ile ilgili olarak|With regard to your email, here's my answer.
+subject to|phr|-e tabi|The offer is subject to approval.
+pursuant to|phr|uyarınca|Pursuant to the contract, payment is due.
+notwithstanding|prep|-e rağmen|Notwithstanding the delay, we'll finish.
+henceforth|adv|bundan böyle|Henceforth, all reports go to Ayşe.
+thereby|adv|böylece|We cut costs, thereby raising profit.
+whereby|conj|ki bununla, -dığı|A system whereby staff share profits.
+accordingly|adv|buna göre|Plan accordingly.
+respectively|adv|sırasıyla|Sales rose 5% and 8% respectively.
+predominantly|adv|ağırlıklı olarak|Our clients are predominantly in Europe.
+incrementally|adv|aşamalı olarak|We improve the product incrementally.
+reiterate|v|yinelemek|Let me reiterate our position.
+elaborate|v|ayrıntılandırmak|Could you elaborate on that?
+substantiate|v|kanıtlamak|Can you substantiate that claim?
+convene|v|toplanmak, toplantıya çağırmak|The board will convene on Monday.
+adjourn|v|ertelemek (toplantı)|The meeting was adjourned.
+deem|v|saymak, addetmek|We deem it necessary.
+entail|v|gerektirmek|What does the job entail?
+envisage|v|öngörmek, tasarlamak|We envisage growth of 10%.
+foresee|v|öngörmek|We don't foresee any problems.
+garner|v|toplamak, kazanmak|The idea garnered support.
+hinder|v|engellemek|Bureaucracy hinders growth.
+jeopardize|v|tehlikeye atmak|Don't jeopardize the deal.
+overhaul|v|baştan elden geçirmek|We overhauled our IT systems.
+reconcile|v|uzlaştırmak; mutabakat yapmak|Reconcile the accounts monthly.
+scrutinize|v|incelemek|Investors scrutinize every number.
+solicit|v|talep etmek|We solicited feedback from clients.
+supersede|v|yerini almak|This policy supersedes the old one.
+ascertain|v|tespit etmek|We need to ascertain the facts.

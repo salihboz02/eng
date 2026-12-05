@@ -1,0 +1,163 @@
+# Günlük Konuşma — ek liste
+@1
+grandmother|n|büyükanne|My grandmother makes great cookies.
+grandfather|n|büyükbaba|My grandfather is 80.
+uncle|n|amca, dayı|My uncle lives in Germany.
+aunt|n|teyze, hala|My aunt is a nurse.
+cousin|n|kuzen|My cousin is my age.
+son|n|oğul|Their son is at university.
+daughter|n|kız evlat|Their daughter is a doctor.
+boyfriend|n|erkek arkadaş|Her boyfriend is from Spain.
+girlfriend|n|kız arkadaş|His girlfriend is very nice.
+kid|n|çocuk|The kids are watching TV.
+teenager|n|ergen|Teenagers love their phones.
+adult|n|yetişkin|Tickets for two adults.
+toy|n|oyuncak|The kids have too many toys.
+ball|n|top|Throw the ball!
+bike|n|bisiklet|I ride my bike to school.
+TV|n|televizyon|There's nothing on TV.
+radio|n|radyo|I listen to the radio in the car.
+computer|n|bilgisayar|I use my computer every day.
+light|n|ışık|Turn off the light.
+mirror|n|ayna|Look in the mirror.
+shower|n|duş|I take a shower every morning.
+towel|n|havlu|Can you pass me a towel?
+soap|n|sabun|Wash your hands with soap.
+toothpaste|n|diş macunu|We need toothpaste.
+umbrella|n|şemsiye|Take an umbrella.
+coat|n|palto|Put on your coat.
+jacket|n|ceket|I like your jacket.
+dress|n|elbise|What a nice dress!
+jeans|n|kot pantolon|I wear jeans every day.
+T-shirt|n|tişört|A white T-shirt.
+hat|n|şapka|Wear a hat in the sun.
+glasses|n|gözlük|Where are my glasses?
+watch|n|kol saati|My watch is slow.
+wallet|n|cüzdan|I left my wallet at home.
+present|n|hediye|Thanks for the present!
+card|n|kart|A birthday card.
+letter|n|mektup|I wrote her a letter.
+photo|n|fotoğraf|Let's take a photo.
+holiday|n|bayram, tatil|Happy holidays!
+Christmas|n|Noel|Merry Christmas!
+New Year|n|yılbaşı|Happy New Year!
+spring|n|ilkbahar|Flowers bloom in spring.
+summer|n|yaz|We go to the beach in summer.
+autumn|n|sonbahar|Leaves fall in autumn.
+winter|n|kış|It snows in winter.
+season|n|mevsim|My favorite season is spring.
+sunny|adj|güneşli|It's sunny today.
+rainy|adj|yağmurlu|A rainy day.
+windy|adj|rüzgarlı|It's windy outside.
+cloudy|adj|bulutlu|It's cloudy this morning.
+hungry|adj|aç|Are you hungry?
+fine|adj|iyi|I'm fine, thanks.
+great|adj|harika|That's great!
+terrible|adj|korkunç|The traffic is terrible.
+lucky|adj|şanslı|You're so lucky!
+kind|adj|nazik|That's very kind of you.
+pretty|adj|güzel, hoş|What a pretty garden.
+tall|adj|uzun boylu|My brother is very tall.
+short|adj|kısa boylu|She's short but strong.
+slim|adj|zayıf, ince|She's tall and slim.
+strong|adj|güçlü|He's very strong.
+smart|adj|akıllı|She's a smart girl.
+true|adj|doğru|Is it true?
+wrong|adj|yanlış|Something is wrong.
+right|adj|doğru|You're right.
+loud|adj|yüksek sesli|The music is too loud.
+slow|adj|yavaş|The bus is slow.
+fast|adj|hızlı|He drives too fast.
+safe|adj|güvenli|Drive safe!
+dark|adj|karanlık|It's getting dark.
+bright|adj|parlak, aydınlık|A bright sunny room.
+favorite|n|en sevdiğin|Pizza is my favorite.
+kiss|n|öpücük|Give me a kiss.
+hug|n|sarılma|Give me a hug!
+dream|n|rüya, hayal|Sweet dreams!
+@2
+catch up with|phr|biriyle hasret gidermek|Let's catch up with Ali this weekend.
+run errands|phr|ayak işlerini halletmek|I need to run some errands.
+do the shopping|phr|alışveriş yapmak|I do the shopping on Saturdays.
+make the bed|phr|yatağı toplamak|Make your bed in the morning.
+set the table|phr|sofrayı kurmak|Can you set the table?
+clear the table|phr|sofrayı toplamak|Help me clear the table.
+take out the trash|phr|çöpü çıkarmak|Take out the trash, please.
+walk the dog|phr|köpeği gezdirmek|I walk the dog twice a day.
+feed the cat|phr|kediyi beslemek|Don't forget to feed the cat.
+water the plants|phr|çiçekleri sulamak|Water the plants while I'm away.
+babysit|v|çocuk bakmak|Can you babysit on Friday?
+house-sit|v|ev bakmak|I'm house-sitting for my neighbor.
+take turns|phr|sırayla yapmak|We take turns cooking.
+get ready|phr|hazırlanmak|I need 10 minutes to get ready.
+get dressed|phr|giyinmek|Get dressed, we're late.
+dress up|phr|şık giyinmek|We dressed up for the wedding.
+stay up|phr|geç saate kadar uyanık kalmak|We stayed up all night talking.
+oversleep|v|uyuya kalmak|I overslept and missed the bus.
+daydream|v|hayal kurmak|Stop daydreaming!
+gossip|v|dedikodu yapmak|They gossip about everyone.
+brag|v|böbürlenmek|He always brags about his car.
+apologize|v|özür dilemek|I apologize for being late.
+appreciate|v|takdir etmek|I really appreciate your help.
+encourage|v|cesaretlendirmek|My parents always encourage me.
+congratulate|v|tebrik etmek|I congratulated her on her new job.
+compliment|n|iltifat|Thanks for the compliment!
+excuse|n|bahane|That's a bad excuse.
+surprise|n|sürpriz|What a nice surprise!
+reunion|n|tekrar bir araya gelme|A family reunion.
+anniversary|n|yıldönümü|Happy anniversary!
+get-together|n|buluşma|A small get-together at my place.
+barbecue|n|mangal|Let's have a barbecue.
+sleepover|n|pijama partisi|The kids are having a sleepover.
+playdate|n|çocuk oyun buluşması|A playdate at the park.
+day off|n|izin günü|What do you do on your day off?
+lie-in|n|geç kalkma|I love a Sunday lie-in.
+takeaway|n|paket yemek|Let's get a takeaway tonight.
+recipe|n|tarif|Can I have the recipe?
+ingredient|n|malzeme|What are the ingredients?
+appetite|n|iştah|I've lost my appetite.
+sweet tooth|n|tatlı düşkünlüğü|I have a sweet tooth.
+snack|n|atıştırmalık|Let's have a snack.
+dessert|n|tatlı|What's for dessert?
+leftovers|n|artan yemek|Eat the leftovers for lunch.
+overcooked|adj|fazla pişmiş|The pasta is overcooked.
+tasty|adj|lezzetli|This soup is tasty.
+filling|adj|doyurucu|The meal was very filling.
+homesick|adj|memleketini özleyen|I feel homesick.
+nostalgic|adj|nostaljik|This song makes me nostalgic.
+@3
+banter|v|şakalaşmak|We bantered all evening.
+schmooze|v|yağ çekmek, sohbetle yaranmak|He schmoozed with the boss.
+gatecrash|v|davetsiz gitmek|They gatecrashed the party.
+ghost|v|aniden ortadan kaybolmak (iletişimi kesmek)|He ghosted me after two dates.
+overthink|v|fazla düşünmek|Stop overthinking it.
+people-pleaser|n|herkesi memnun etmeye çalışan|I'm a bit of a people-pleaser.
+know-it-all|n|her şeyi bilen (ukala)|Don't be such a know-it-all.
+couch potato|n|tembel, koltuk patatesi|He's a real couch potato.
+night owl|n|gece kuşu|I'm a night owl.
+early bird|n|erkenci|She's an early bird.
+party animal|n|parti canavarı|He's a real party animal.
+wet blanket|n|oyunbozan|Don't be a wet blanket.
+backseat driver|n|arkadan karışan|My dad is a backseat driver.
+copycat|n|taklitçi|Stop copying me, copycat!
+drama queen|n|her şeyi abartan|Stop being a drama queen.
+bookworm|n|kitap kurdu|She's a total bookworm.
+foodie|n|yemek meraklısı|As a foodie, I love trying new places.
+homebody|n|evcimen|I'm a homebody on weekends.
+social butterfly|n|sosyal kelebek|She's a social butterfly.
+pet peeve|n|sinir olunan şey|Loud chewing is my pet peeve.
+guilty pleasure|n|gizli zevk|Reality TV is my guilty pleasure.
+comfort food|n|teselli yemeği|Soup is my comfort food.
+me time|n|kendine ayrılan zaman|I need some me time.
+FOMO|abbr|bir şeyleri kaçırma korkusu|I have FOMO when I stay home.
+small world|phr|dünya küçük|You know him too? Small world!
+my bad|phr|benim hatam|Oops, my bad.
+no worries|phr|sorun değil|"Sorry!" "No worries."
+fingers crossed|phr|inşallah, şans dile|Fingers crossed for the exam!
+knock on wood|phr|tahtaya vur|I've never been sick, knock on wood.
+it slipped my mind|phr|aklımdan çıktı|Sorry, it slipped my mind.
+I'm all ears|phr|seni dinliyorum|Tell me, I'm all ears.
+spill the beans|phr|ağzındaki baklayı çıkarmak|Come on, spill the beans!
+let off steam|phr|stres atmak|I go running to let off steam.
+go with the flow|phr|akışına bırakmak|Just go with the flow.
+call it even|phr|ödeşmek|You paid for lunch, I'll pay for coffee. Let's call it even.

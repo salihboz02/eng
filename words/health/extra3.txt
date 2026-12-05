@@ -1,0 +1,16 @@
+# Sağlık & Tıp — ek liste 3
+@1
+healthy food|n|sağlıklı yiyecek|Eat healthy food.
+fresh fruit|n|taze meyve|Fresh fruit every day.
+hot drink|n|sıcak içecek|Have a hot drink.
+warm bath|n|ılık banyo|A warm bath helps you relax.
+@2
+shift work|n|vardiyalı çalışma|Shift work affects sleep.
+burn out|phr|tükenmek|Doctors often burn out.
+health check|n|sağlık kontrolü|A free health check.
+@3
+pathophysiology|n|patofizyoloji|The pathophysiology of diabetes.
+homeostasis|n|homeostaz|The body maintains homeostasis.
+neuroplasticity|n|nöroplastisite|Neuroplasticity helps recovery after a stroke.
+microbiome|n|mikrobiyom|The gut microbiome.
+inflammation marker|n|iltihap belirteci|High inflammation markers.

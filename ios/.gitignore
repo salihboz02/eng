@@ -1,0 +1,9 @@
+# XcodeGen üretir
+Eng.xcodeproj/
+App/Info.plist
+App/Eng.entitlements
+Widget/Info.plist
+Widget/EngWidget.entitlements
+build/
+DerivedData/
+Resources/words/

@@ -1,0 +1,236 @@
+# İş & Ofis — Orta (B1–B2)
+# biçim: kelime|tür|türkçe|örnek cümle
+agenda|n|gündem|Let's look at today's agenda.
+minutes|n|toplantı tutanağı|Who's taking the minutes?
+attendee|n|katılımcı|All attendees received the slides.
+attachment|n|ek (e-posta)|I couldn't open the attachment.
+follow-up|n|takip|I'll send a follow-up email.
+feedback|n|geri bildirim|Thanks for your feedback.
+proposal|n|teklif|We sent the proposal yesterday.
+quote|n|fiyat teklifi|Can you send us a quote?
+estimate|n|tahmin, tahmini fiyat|This is just a rough estimate.
+budget|n|bütçe|We're over budget.
+revenue|n|gelir, ciro|Revenue grew by 15%.
+expense|n|gider|Keep your travel expenses low.
+income|n|gelir|Our main income comes from sales.
+turnover|n|ciro; personel devir hızı|Staff turnover is high.
+margin|n|kâr marjı|Our margins are getting smaller.
+growth|n|büyüme|We expect strong growth.
+target|n|hedef|We hit our sales target.
+forecast|n|tahmin|The forecast for next year is good.
+strategy|n|strateji|We need a new marketing strategy.
+competitor|n|rakip|Our main competitor lowered prices.
+competition|n|rekabet|Competition is tough.
+market share|n|pazar payı|We have 20% market share.
+launch|n|lansman|The product launch is in May.
+campaign|n|kampanya|The ad campaign was a success.
+brand awareness|n|marka bilinirliği|We want to increase brand awareness.
+stakeholder|n|paydaş|Keep stakeholders informed.
+shareholder|n|hissedar|Shareholders will meet in June.
+investor|n|yatırımcı|We're looking for investors.
+investment|n|yatırım|It's a long-term investment.
+loan|n|kredi, borç|The bank approved our loan.
+debt|n|borç|The company has no debt.
+payment|n|ödeme|Payment is due in 30 days.
+transaction|n|işlem|The transaction was successful.
+refund|n|geri ödeme, iade|The customer asked for a refund.
+complaint|n|şikayet|We received a complaint.
+warranty|n|garanti|It has a two-year warranty.
+inventory|n|envanter|We check inventory every month.
+shipment|n|sevkiyat|The shipment is delayed.
+logistics|n|lojistik|Logistics costs are rising.
+procurement|n|satın alma|Procurement handles all purchases.
+vendor|n|satıcı, tedarikçi|We work with three vendors.
+negotiation|n|müzakere|Negotiations went well.
+deal|n|anlaşma|We closed the deal.
+agreement|n|anlaşma|Both sides signed the agreement.
+terms|n|şartlar|Read the terms carefully.
+clause|n|madde (sözleşme)|Check the cancellation clause.
+policy|n|politika, kural|Our refund policy is simple.
+regulation|n|yönetmelik|We follow EU regulations.
+compliance|n|uyum (mevzuat)|Compliance is a top priority.
+headquarters|n|genel merkez|Our headquarters are in Istanbul.
+branch|n|şube|We have a new branch in Izmir.
+subsidiary|n|yan kuruluş|It's a subsidiary of a German firm.
+startup|n|girişim şirketi|She founded a startup.
+entrepreneur|n|girişimci|He's a young entrepreneur.
+freelancer|n|serbest çalışan|We hired a freelancer.
+intern|n|stajyer|The intern starts on Monday.
+internship|n|staj|I did an internship in London.
+recruiter|n|işe alım uzmanı|A recruiter contacted me.
+applicant|n|başvuran|We have 50 applicants.
+candidate|n|aday|She's the best candidate.
+position|n|pozisyon|The position is still open.
+vacancy|n|açık pozisyon|There's a vacancy in sales.
+qualification|n|yeterlilik, nitelik|What are your qualifications?
+responsibility|n|sorumluluk|What are your responsibilities?
+performance|n|performans|Your performance is excellent.
+appraisal|n|performans değerlendirmesi|My appraisal is next week.
+benefits|n|yan haklar|The benefits include health insurance.
+pension|n|emeklilik maaşı|The company pays into a pension.
+resignation|n|istifa|She handed in her resignation.
+notice period|n|ihbar süresi|My notice period is one month.
+workload|n|iş yükü|My workload is too heavy.
+productivity|n|verimlilik|Remote work increased productivity.
+efficiency|n|verimlilik|We need to improve efficiency.
+priority|n|öncelik|This task is a top priority.
+milestone|n|kilometre taşı|We reached an important milestone.
+progress|n|ilerleme|We're making good progress.
+update|n|güncelleme|Can you give me an update?
+delay|n|gecikme|Sorry for the delay.
+issue|n|sorun, mesele|There's an issue with the server.
+solution|n|çözüm|We need a quick solution.
+risk|n|risk|What are the risks?
+opportunity|n|fırsat|This is a great opportunity.
+challenge|n|zorluk|The biggest challenge is time.
+resource|n|kaynak|We don't have enough resources.
+headcount|n|personel sayısı|We can't increase headcount this year.
+overview|n|genel bakış|Here's a quick overview.
+summary|n|özet|Send me a short summary.
+spreadsheet|n|hesap tablosu|The data is in the spreadsheet.
+chart|n|grafik|This chart shows our sales.
+figure|n|rakam|The figures look good.
+statistics|n|istatistik|Look at these statistics.
+survey|n|anket|We ran a customer survey.
+research|n|araştırma|Market research shows strong demand.
+conference|n|konferans|I'm speaking at a conference.
+workshop|n|atölye çalışması|We attended a workshop.
+webinar|n|web semineri|Join our free webinar.
+networking|n|ilişki ağı kurma|Networking is important in sales.
+reputation|n|itibar|The company has a good reputation.
+partnership|n|ortaklık|We started a partnership with them.
+merger|n|birleşme|The merger was announced today.
+acquisition|n|satın alma (şirket)|The acquisition cost $2 billion.
+outsource|v|dış kaynak kullanmak|We outsource our IT support.
+negotiate|v|müzakere etmek|We negotiated a better price.
+schedule|v|planlamak|Let's schedule a call.
+reschedule|v|yeniden planlamak|Can we reschedule the meeting?
+postpone|v|ertelemek|The launch was postponed.
+attend|v|katılmak|Will you attend the meeting?
+participate|v|katılmak|Everyone participated in the discussion.
+present|v|sunmak|She presented the results.
+discuss|v|görüşmek, tartışmak|Let's discuss this tomorrow.
+confirm|v|onaylamak|Please confirm your attendance.
+approve|v|onaylamak|The manager approved the budget.
+reject|v|reddetmek|They rejected our offer.
+submit|v|sunmak, teslim etmek|Submit the report by Friday.
+review|v|gözden geçirmek|Please review the contract.
+update|v|güncellemek|I'll update the spreadsheet.
+handle|v|ilgilenmek, halletmek|Can you handle this client?
+manage|v|yönetmek|She manages a team of ten.
+lead|v|liderlik etmek|He'll lead the new project.
+delegate|v|yetki devretmek|Learn to delegate tasks.
+assign|v|görevlendirmek|I assigned the task to Ali.
+coordinate|v|koordine etmek|She coordinates the events.
+organize|v|düzenlemek|We organized a team dinner.
+prepare|v|hazırlamak|Prepare the slides for tomorrow.
+achieve|v|başarmak|We achieved our goals.
+increase|v|artırmak, artmak|Sales increased last year.
+decrease|v|azaltmak, azalmak|Costs decreased by 5%.
+reduce|v|azaltmak|We must reduce costs.
+improve|v|iyileştirmek|We improved our service.
+develop|v|geliştirmek|We developed a new product.
+expand|v|genişlemek|The company expanded abroad.
+invest|v|yatırım yapmak|They invested in new machines.
+afford|v|parası yetmek|We can't afford new offices.
+charge|v|ücret almak|They charge a monthly fee.
+invoice|v|fatura kesmek|We'll invoice you next week.
+recruit|v|işe almak|We're recruiting engineers.
+train|v|eğitmek|We train all new staff.
+promote|v|terfi ettirmek; tanıtmak|She was promoted to manager.
+resign|v|istifa etmek|He resigned last month.
+retire|v|emekli olmak|My boss retires next year.
+fire|v|kovmak|They fired him for being late.
+dismiss|v|işten çıkarmak|Two workers were dismissed.
+commute|v|işe gidip gelmek|I commute by metro.
+contact|v|iletişime geçmek|Please contact me by email.
+inform|v|bilgilendirmek|Please inform the team.
+remind|v|hatırlatmak|Remind me about the deadline.
+recommend|v|önermek|I recommend this supplier.
+suggest|v|önermek|I suggest we take a break.
+estimate|v|tahmin etmek|We estimate costs at $10,000.
+calculate|v|hesaplamak|Calculate the total cost.
+analyze|v|analiz etmek|We analyzed the data.
+measure|v|ölçmek|How do we measure success?
+monitor|v|izlemek|We monitor sales every week.
+track|v|takip etmek|Track your working hours.
+prioritize|v|önceliklendirmek|Prioritize the urgent tasks.
+focus on|phr|odaklanmak|Let's focus on the main issue.
+deal with|phr|ilgilenmek|I'll deal with the complaint.
+follow up|phr|takip etmek|I'll follow up with the client.
+carry out|phr|yürütmek, gerçekleştirmek|We carried out a survey.
+come up with|phr|ortaya atmak (fikir)|She came up with a great plan.
+fall behind|phr|geride kalmak|We're falling behind schedule.
+catch up on|phr|yetişmek (iş)|I need to catch up on emails.
+go over|phr|gözden geçirmek|Let's go over the figures.
+point out|phr|dikkat çekmek|She pointed out a mistake.
+put forward|phr|öne sürmek|He put forward a new idea.
+run out of|phr|tükenmek|We've run out of paper.
+take over|phr|devralmak|He'll take over the project.
+turn down|phr|reddetmek|They turned down our proposal.
+draw up|phr|hazırlamak (belge)|Draw up a contract.
+back up|phr|desteklemek; yedeklemek|Back up your files.
+sign off|phr|onay vermek|The CEO signed off on the plan.
+step down|phr|görevi bırakmak|The CEO is stepping down.
+lay off|phr|işten çıkarmak (toplu)|They laid off 100 workers.
+take on|phr|üstlenmek; işe almak|We're taking on new staff.
+cut back|phr|kısmak|We need to cut back on travel.
+set up|phr|kurmak|He set up his own company.
+work on|phr|üzerinde çalışmak|I'm working on the report.
+hand over|phr|devretmek|Hand over your tasks before leaving.
+get back to|phr|dönüş yapmak|I'll get back to you tomorrow.
+reach out|phr|ulaşmak, iletişime geçmek|Feel free to reach out anytime.
+loop in|phr|bilgiye dahil etmek|Please loop in the sales team.
+efficient|adj|verimli|The new system is very efficient.
+reliable|adj|güvenilir|We need a reliable supplier.
+flexible|adj|esnek|We offer flexible hours.
+profitable|adj|kârlı|It's a profitable business.
+successful|adj|başarılı|The launch was successful.
+competitive|adj|rekabetçi|We offer competitive prices.
+available|adj|müsait; mevcut|Is the manager available?
+confidential|adj|gizli|This information is confidential.
+experienced|adj|deneyimli|We need an experienced manager.
+qualified|adj|nitelikli|She's highly qualified.
+responsible|adj|sorumlu|Who is responsible for this?
+due|adj|vadesi gelmiş, beklenen|The report is due tomorrow.
+overdue|adj|gecikmiş|This invoice is overdue.
+annual|adj|yıllık|Our annual meeting is in May.
+quarterly|adj|üç aylık|Here are the quarterly results.
+remote|adj|uzaktan|It's a remote position.
+hybrid|adj|hibrit|We have a hybrid work model.
+professional|adj|profesyonel|Her email was very professional.
+formal|adj|resmi|Use formal language with clients.
+informal|adj|gayri resmi|It was an informal meeting.
+current|adj|mevcut|What's your current salary?
+previous|adj|önceki|In my previous job, I was a manager.
+upcoming|adj|yaklaşan|Prepare for the upcoming audit.
+tight|adj|sıkışık, dar|We're on a tight schedule.
+I'm afraid I can't make it|phr|Maalesef gelemeyeceğim|I'm afraid I can't make it to the meeting.
+Let's get down to business|phr|Hadi asıl konuya geçelim|OK, let's get down to business.
+Could you clarify that?|phr|Bunu açar mısınız?|Sorry, could you clarify that?
+I'll keep you posted|phr|Sizi bilgilendiririm|I'll keep you posted on the progress.
+as soon as possible|phr|en kısa sürede (ASAP)|Please reply as soon as possible.
+for your information|phr|bilginize (FYI)|For your information, the office is closed Monday.
+on behalf of|phr|adına|I'm writing on behalf of my company.
+in charge of|phr|-den sorumlu|Who's in charge of marketing?
+on schedule|phr|planlandığı gibi|The project is on schedule.
+behind schedule|phr|programın gerisinde|We're two weeks behind schedule.
+up to date|phr|güncel|Keep the list up to date.
+in advance|phr|önceden|Thanks in advance.
+I look forward to hearing from you|phr|Sizden haber bekliyorum|I look forward to hearing from you soon.
+Let's touch base|phr|Kısaca görüşelim|Let's touch base next week.
+win-win|adj|iki taraf için de kazançlı|It's a win-win situation.
+brainstorm|v|beyin fırtınası yapmak|Let's brainstorm some ideas.
+pitch|n|kısa sunum, teklif|Our pitch impressed the investors.
+lead|n|potansiyel müşteri|We got ten new leads today.
+target audience|n|hedef kitle|Who is our target audience?
+retail|n|perakende|She works in retail.
+wholesale|n|toptan|We buy wholesale.
+discount|n|indirim|We offer a 10% discount.
+fee|n|ücret|There's a small fee.
+deposit|n|depozito, kapora|Pay a 20% deposit.
+installment|n|taksit|You can pay in installments.
+cash flow|n|nakit akışı|Cash flow is a problem.
+asset|n|varlık|Our people are our biggest asset.
+loss-making|adj|zarar eden|The branch is loss-making.
+break-even|n|başa baş noktası|We'll break even next year.

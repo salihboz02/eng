@@ -1,0 +1,179 @@
+# Seyahat — ek liste 2
+@1
+pack|n|paket|A pack of tissues.
+clothes|n|kıyafet|Pack light clothes.
+jacket|n|ceket|Bring a jacket for the evening.
+shorts|n|şort|Wear shorts in summer.
+sandals|n|sandalet|I need new sandals.
+boots|n|bot|Walking boots for the hike.
+toothbrush|n|diş fırçası|I forgot my toothbrush.
+shampoo|n|şampuan|The hotel gives free shampoo.
+phone|n|telefon|My phone has no signal.
+wallet|n|cüzdan|I lost my wallet.
+purse|n|bozuk para cüzdanı|Keep coins in your purse.
+coin|n|bozuk para|I need coins for the bus.
+note|n|kağıt para|A 20-euro note.
+change|n|para üstü|Here's your change.
+cost|v|tutmak (fiyat)|How much does it cost?
+open|v|açılmak|The shop opens at nine.
+close|v|kapanmak|The museum closes at five.
+breakfast time|n|kahvaltı saati|Breakfast time is 7 to 10.
+dinner time|n|akşam yemeği saati|What's dinner time here?
+holiday photo|n|tatil fotoğrafı|Look at my holiday photos.
+family holiday|n|aile tatili|A family holiday by the sea.
+summer|n|yaz|We travel every summer.
+winter|n|kış|Skiing in winter.
+spring|n|ilkbahar|Spring is a great time to visit.
+autumn|n|sonbahar|Autumn colors.
+Sunday|n|pazar|Shops are closed on Sunday.
+weekend trip|n|hafta sonu gezisi|A weekend trip to Bursa.
+long weekend|n|uzun hafta sonu|We have a long weekend.
+plan|v|planlamak|Let's plan our trip.
+dream|v|hayal etmek|I dream of visiting Japan.
+miss|v|özlemek|I miss home.
+call home|phr|evi aramak|I call home every night.
+come back|phr|geri dönmek|We come back on Sunday.
+go away|phr|bir yere gitmek|We're going away for a week.
+go back|phr|geri gitmek|I want to go back to Rome.
+get to|phr|varmak|How do I get to the airport?
+get in|phr|binmek (araba)|Get in the car.
+get out|phr|inmek (araba)|Get out of the taxi here.
+sit down|phr|oturmak|Sit down, the bus is moving.
+stand up|phr|ayağa kalkmak|Stand up for older people.
+wake up|phr|uyanmak|We woke up early for the tour.
+welcome|int|hoş geldiniz|Welcome to Turkey!
+enjoy your stay|phr|iyi konaklamalar|Enjoy your stay!
+have a good trip|phr|iyi yolculuklar|Have a good trip!
+bon voyage|phr|iyi yolculuklar|Bon voyage!
+I'm lost|phr|Kayboldum|Excuse me, I'm lost.
+Turn left|phr|Sola dön|Turn left at the lights.
+Go straight|phr|Düz git|Go straight for 100 meters.
+It's on the right|phr|Sağda|The hotel is on the right.
+How long does it take?|phr|Ne kadar sürer?|How long does it take by bus?
+What time is the next train?|phr|Sonraki tren kaçta?|What time is the next train to Izmir?
+Is this seat taken?|phr|Bu koltuk dolu mu?|Excuse me, is this seat taken?
+Can I have the menu?|phr|Menüyü alabilir miyim?|Can I have the menu, please?
+Where's the toilet?|phr|Tuvalet nerede?|Excuse me, where's the toilet?
+Help!|int|İmdat!|Help! Call the police!
+police|n|polis|Call the police.
+police station|n|karakol|Where's the police station?
+hospital|n|hastane|Take me to the hospital.
+@2
+spa|n|kaplıca, spa|Relax at the hotel spa.
+hammam|n|hamam|Try a Turkish hammam.
+thermal spring|n|kaplıca|Pamukkale's thermal springs.
+mineral water|n|maden suyu|A bottle of mineral water.
+tap water|n|musluk suyu|Is the tap water safe to drink?
+bottled water|n|şişe suyu|Drink bottled water.
+travel sickness|n|yol tutması|I get travel sickness on buses.
+seasick|adj|deniz tutmuş|I felt seasick on the ferry.
+airsick|adj|uçak tutmuş|Some passengers were airsick.
+motion sickness|n|taşıt tutması|Take a pill for motion sickness.
+check-in time|n|giriş saati|Check-in time is 2 p.m.
+check-out time|n|çıkış saati|Check-out time is noon.
+late check-out|n|geç çıkış|Can we have a late check-out?
+early check-in|n|erken giriş|Is early check-in possible?
+key card|n|kart anahtar|My key card doesn't work.
+do not disturb|phr|rahatsız etmeyin|Hang the "Do not disturb" sign.
+safe|n|kasa|Put your passport in the safe.
+air conditioning|n|klima|The air conditioning is broken.
+heating|n|ısıtma|The heating isn't on.
+hairdryer|n|saç kurutma makinesi|Is there a hairdryer in the room?
+toiletries|n|banyo malzemeleri|Free toiletries.
+extra bed|n|ilave yatak|Can we have an extra bed?
+twin room|n|iki ayrı yataklı oda|A twin room for two friends.
+en-suite|adj|banyolu (oda)|An en-suite room.
+shared bathroom|n|ortak banyo|The hostel has shared bathrooms.
+noise|n|gürültü|There's too much noise from the street.
+complain|v|şikayet etmek|We complained about the noise.
+host|n|ev sahibi|Our Airbnb host was lovely.
+guesthouse|n|pansiyon|A small guesthouse by the sea.
+villa|n|villa|We rented a villa with a pool.
+apartment|n|daire|A holiday apartment.
+cottage|n|kır evi|A cottage in the countryside.
+cabin|n|kulübe; kabin|A wooden cabin in the forest.
+deck|n|güverte|Let's go up on deck.
+port|n|liman|The ship stays in port for a day.
+marina|n|marina|Yachts in the marina.
+yacht|n|yat|They rented a yacht.
+pier|n|iskele|Fishing from the pier.
+lighthouse|n|deniz feneri|An old lighthouse.
+coastline|n|kıyı şeridi|A beautiful coastline.
+bay|n|körfez|A sheltered bay.
+shore|n|kıyı|Walk along the shore.
+snack bar|n|büfe|The snack bar sells sandwiches.
+vending machine|n|otomat|A vending machine at the station.
+left luggage|n|emanet bagaj|Leave your bags at left luggage.
+locker|n|dolap|Rent a locker for your bags.
+information desk|n|danışma|Ask at the information desk.
+tourist office|n|turizm danışma bürosu|Get a map at the tourist office.
+city pass|n|şehir kartı|A city pass includes museums.
+hop-on hop-off bus|n|istediğin yerde inip binilen tur otobüsü|Take the hop-on hop-off bus.
+walking tour|n|yürüyüş turu|A free walking tour.
+night tour|n|gece turu|A night tour of the city.
+souvenir shop|n|hediyelik eşya dükkanı|The souvenir shop is expensive.
+postcard stamp|n|kartpostal pulu|Where can I buy postcard stamps?
+post office|n|postane|Send it from the post office.
+currency converter|n|döviz çevirici|Use a currency converter app.
+offline map|n|çevrimdışı harita|Download an offline map.
+translation app|n|çeviri uygulaması|A translation app helps a lot.
+power bank|n|taşınabilir şarj cihazı|Bring a power bank.
+neck pillow|n|boyun yastığı|A neck pillow for the flight.
+earplugs|n|kulak tıkacı|Earplugs help me sleep.
+eye mask|n|göz bandı|An eye mask for the plane.
+packing list|n|bavul listesi|Make a packing list.
+toiletry bag|n|makyaj/banyo çantası|Pack your toiletry bag.
+travel size|adj|seyahat boyu|Travel size shampoo.
+liquids|n|sıvılar|Liquids must be under 100 ml.
+scanner|n|tarayıcı|Put your bag through the scanner.
+pat-down|n|üst araması|A security pat-down.
+@3
+itinerant|adj|gezici|An itinerant worker.
+peripatetic|adj|sürekli yer değiştiren|A peripatetic lifestyle.
+cosmopolitanism|n|kozmopolitlik|The city's cosmopolitanism.
+xenophobia|n|yabancı düşmanlığı|Tourists faced xenophobia.
+gentrification|n|soylulaştırma|Tourism leads to gentrification.
+touristification|n|turistleşme|The touristification of old neighborhoods.
+heritage tourism|n|miras turizmi|Heritage tourism in Anatolia.
+dark tourism|n|karanlık turizm|Visiting war sites is dark tourism.
+culinary tourism|n|gastronomi turizmi|Culinary tourism in Gaziantep.
+medical tourism|n|sağlık turizmi|Turkey is a hub for medical tourism.
+agritourism|n|tarım turizmi|Agritourism on organic farms.
+tourist season|n|turizm sezonu|The tourist season starts in May.
+tourism revenue|n|turizm geliri|Tourism revenue fell.
+hospitality industry|n|konaklama sektörü|She works in the hospitality industry.
+occupancy rate|n|doluluk oranı|Hotel occupancy rates are high.
+rack rate|n|liste fiyatı|Never pay the rack rate.
+overbooking|n|fazla rezervasyon|Overbooking is common.
+no-show|n|gelmeyen misafir|No-shows are charged.
+cancellation policy|n|iptal politikası|Check the cancellation policy.
+travel itinerary|n|güzergah planı|Email me your travel itinerary.
+layover visa|n|transit vize|Do I need a layover visa?
+open-jaw ticket|n|farklı noktadan dönüşlü bilet|An open-jaw ticket to Rome and back from Milan.
+codeshare|n|ortak uçuş|It's a codeshare flight.
+air traffic control|n|hava trafik kontrolü|Delays due to air traffic control.
+runway|n|pist|The plane is on the runway.
+tarmac|n|apron|We waited on the tarmac for an hour.
+taxi|v|piste ilerlemek (uçak)|The plane taxied to the gate.
+cruising altitude|n|seyir irtifası|We've reached cruising altitude.
+emergency exit|n|acil çıkış|Sit by the emergency exit.
+life jacket|n|can yeleği|The life jacket is under your seat.
+oxygen mask|n|oksijen maskesi|Put on your own oxygen mask first.
+cabin pressure|n|kabin basıncı|Cabin pressure makes my ears hurt.
+in-flight entertainment|n|uçak içi eğlence|The in-flight entertainment was great.
+red tape|n|bürokrasi|Visa red tape.
+paperwork|n|evrak işleri|Too much paperwork at the border.
+bureaucratic|adj|bürokratik|A bureaucratic process.
+rite of passage|n|geçiş ritüeli|A gap year is a rite of passage.
+gap year|n|ara yıl|She took a gap year to travel.
+sabbatical|n|uzun izin|He took a sabbatical to travel.
+sightseer|n|gezgin turist|Crowds of sightseers.
+day-tripper|n|günübirlikçi|Day-trippers from Istanbul.
+holidaymaker|n|tatilci|Crowds of holidaymakers.
+excursionist|n|gezi katılımcısı|Excursionists on the boat.
+on a shoestring|phr|çok az parayla|We traveled Asia on a shoestring.
+splash out|phr|bol para harcamak|We splashed out on a nice hotel.
+soak up the atmosphere|phr|havasını solumak|Soak up the atmosphere in the square.
+get off the beaten track|phr|bilinmeyen yerlere gitmek|We got off the beaten track in Laos.
+take in the sights|phr|görülecek yerleri gezmek|We took in the sights of Rome.
+see the world|phr|dünyayı görmek|I want to see the world.

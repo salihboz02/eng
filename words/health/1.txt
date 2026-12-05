@@ -1,0 +1,178 @@
+# Sağlık & Tıp — Başlangıç (A1–A2)
+# biçim: kelime|tür|türkçe|örnek cümle
+body|n|vücut|Exercise is good for your body.
+head|n|baş|My head hurts.
+face|n|yüz|Wash your face.
+eye|n|göz|She has blue eyes.
+ear|n|kulak|My ear hurts.
+nose|n|burun|My nose is running.
+mouth|n|ağız|Open your mouth, please.
+tooth|n|diş|I have a bad tooth.
+teeth|n|dişler|Brush your teeth twice a day.
+tongue|n|dil|Show me your tongue.
+lip|n|dudak|My lips are dry.
+hair|n|saç|She has long hair.
+neck|n|boyun|My neck is stiff.
+shoulder|n|omuz|I hurt my shoulder.
+arm|n|kol|He broke his arm.
+elbow|n|dirsek|I hit my elbow.
+hand|n|el|Wash your hands.
+finger|n|parmak|I cut my finger.
+nail|n|tırnak|Cut your nails.
+chest|n|göğüs|I have a pain in my chest.
+back|n|sırt|My back hurts.
+stomach|n|mide, karın|I have a stomach ache.
+leg|n|bacak|My leg is sore.
+knee|n|diz|I hurt my knee playing football.
+foot|n|ayak|My foot hurts.
+feet|n|ayaklar|My feet are cold.
+toe|n|ayak parmağı|I broke my toe.
+skin|n|cilt|Protect your skin from the sun.
+heart|n|kalp|Your heart is healthy.
+blood|n|kan|They took a blood sample.
+bone|n|kemik|He broke a bone.
+brain|n|beyin|The brain controls the body.
+health|n|sağlık|Health is wealth.
+healthy|adj|sağlıklı|Eat healthy food.
+ill|adj|hasta|She's ill today.
+sick|adj|hasta|I feel sick.
+pain|n|ağrı|I have a pain in my back.
+ache|n|ağrı (sürekli)|I have an ache in my leg.
+headache|n|baş ağrısı|I have a headache.
+toothache|n|diş ağrısı|I have a toothache.
+stomachache|n|mide ağrısı|He has a stomachache.
+backache|n|sırt ağrısı|Sitting too long gives me backache.
+earache|n|kulak ağrısı|The child has an earache.
+sore throat|n|boğaz ağrısı|I have a sore throat.
+cold|n|soğuk algınlığı|I have a cold.
+flu|n|grip|She has the flu.
+fever|n|ateş|He has a high fever.
+cough|n|öksürük|I have a bad cough.
+sneeze|v|hapşırmak|I can't stop sneezing.
+runny nose|n|burun akıntısı|I have a runny nose.
+temperature|n|ateş; sıcaklık|Do you have a temperature?
+hurt|v|acımak, incitmek|My arm hurts.
+injury|n|yaralanma|It's a minor injury.
+cut|n|kesik|It's just a small cut.
+burn|n|yanık|I have a burn on my hand.
+bruise|n|morluk|I have a bruise on my leg.
+allergy|n|alerji|I have a cat allergy.
+tired|adj|yorgun|I feel tired all the time.
+dizzy|adj|başı dönen|I feel dizzy.
+weak|adj|halsiz|I feel weak after the flu.
+doctor|n|doktor|You should see a doctor.
+nurse|n|hemşire|The nurse gave me an injection.
+dentist|n|diş hekimi|I'm going to the dentist.
+patient|n|hasta|The patient is sleeping.
+hospital|n|hastane|He's in the hospital.
+clinic|n|klinik|The clinic opens at nine.
+pharmacy|n|eczane|Get your medicine from the pharmacy.
+pharmacist|n|eczacı|Ask the pharmacist.
+ambulance|n|ambulans|Call an ambulance!
+emergency|n|acil durum|It's an emergency!
+appointment|n|randevu|I have a doctor's appointment.
+medicine|n|ilaç|Take your medicine.
+pill|n|hap|Take one pill a day.
+tablet|n|tablet (ilaç)|Take two tablets after meals.
+drug|n|ilaç; uyuşturucu|This drug helps with pain.
+painkiller|n|ağrı kesici|Take a painkiller.
+syrup|n|şurup|Cough syrup.
+cream|n|krem|Put this cream on the burn.
+plaster|n|yara bandı|Put a plaster on the cut.
+bandage|n|bandaj|The nurse put a bandage on my arm.
+prescription|n|reçete|You need a prescription.
+injection|n|iğne|The doctor gave me an injection.
+check-up|n|kontrol muayenesi|I have a check-up every year.
+test|n|test|A blood test.
+X-ray|n|röntgen|You need an X-ray.
+bed rest|n|yatak istirahati|The doctor said bed rest.
+rest|v|dinlenmek|You need to rest.
+sleep|v|uyumak|Sleep at least seven hours.
+eat|v|yemek|Eat more vegetables.
+drink|v|içmek|Drink lots of water.
+exercise|n|egzersiz|Exercise every day.
+walk|v|yürümek|Walk for 30 minutes a day.
+run|v|koşmak|I run three times a week.
+swim|v|yüzmek|Swimming is good exercise.
+stretch|v|esnemek|Stretch before running.
+breathe|v|nefes almak|Breathe deeply.
+feel|v|hissetmek|How do you feel?
+feel better|phr|daha iyi hissetmek|I feel better today.
+get well|phr|iyileşmek|Get well soon!
+take medicine|phr|ilaç almak|Take your medicine after dinner.
+see a doctor|phr|doktora görünmek|You should see a doctor.
+lie down|phr|uzanmak|Lie down and rest.
+stay in bed|phr|yatakta kalmak|Stay in bed today.
+throw up|phr|kusmak|I think I'm going to throw up.
+fall|v|düşmek|She fell and hurt her knee.
+break|v|kırmak|He broke his leg.
+bleed|v|kanamak|My nose is bleeding.
+cough|v|öksürmek|He's coughing a lot.
+help|v|yardım etmek|Help! Call a doctor!
+wash|v|yıkamak|Wash your hands often.
+brush|v|fırçalamak|Brush your teeth.
+food|n|yiyecek|Eat healthy food.
+fruit|n|meyve|Eat fruit every day.
+vegetable|n|sebze|Vegetables are good for you.
+water|n|su|Drink eight glasses of water.
+sugar|n|şeker|Eat less sugar.
+salt|n|tuz|Too much salt is bad.
+fat|n|yağ|This food has a lot of fat.
+vitamin|n|vitamin|Oranges have vitamin C.
+diet|n|diyet, beslenme|I'm on a diet.
+weight|n|kilo|I want to lose weight.
+fat|adj|şişman|He's a bit fat.
+thin|adj|zayıf|She's very thin.
+fit|adj|formda|I want to get fit.
+strong|adj|güçlü|Exercise makes you strong.
+smoking|n|sigara içme|Smoking is bad for your health.
+alcohol|n|alkol|Don't drink too much alcohol.
+stress|n|stres|Stress is bad for you.
+gym|n|spor salonu|I go to the gym.
+sport|n|spor|Do you play any sports?
+yoga|n|yoga|Yoga helps me relax.
+How do you feel?|phr|Nasıl hissediyorsun?|How do you feel today?
+What's wrong?|phr|Neyin var?|What's wrong? You look pale.
+Where does it hurt?|phr|Neresi ağrıyor?|Where does it hurt?
+I don't feel well|phr|Kendimi iyi hissetmiyorum|I don't feel well today.
+Get well soon|phr|Geçmiş olsun|Get well soon!
+Call an ambulance|phr|Ambulans çağırın|Call an ambulance, quickly!
+I need a doctor|phr|Doktora ihtiyacım var|Please, I need a doctor.
+I'm allergic to…|phr|…a alerjim var|I'm allergic to penicillin.
+twice a day|phr|günde iki kez|Take it twice a day.
+before meals|phr|yemeklerden önce|Take the pills before meals.
+after meals|phr|yemeklerden sonra|Take it after meals.
+pale|adj|solgun|You look pale.
+hot|adj|ateşli, sıcak|Your forehead is hot.
+cold|adj|üşümüş, soğuk|I feel cold.
+sore|adj|ağrıyan|My legs are sore.
+swollen|adj|şişmiş|My ankle is swollen.
+itchy|adj|kaşıntılı|My skin is itchy.
+broken|adj|kırık|Is my arm broken?
+serious|adj|ciddi|Is it serious?
+better|adj|daha iyi|I'm better now.
+worse|adj|daha kötü|I feel worse today.
+well|adj|iyi, sağlıklı|I'm not very well.
+alive|adj|canlı, hayatta|He's alive!
+dead|adj|ölü|The plant is dead.
+baby|n|bebek|The baby is healthy.
+old age|n|yaşlılık|Health problems in old age.
+glasses|n|gözlük|I need new glasses.
+wheelchair|n|tekerlekli sandalye|He uses a wheelchair.
+crutches|n|koltuk değneği|She's on crutches.
+mask|n|maske|Wear a mask.
+soap|n|sabun|Wash with soap.
+toothbrush|n|diş fırçası|I need a new toothbrush.
+toothpaste|n|diş macunu|We're out of toothpaste.
+tissue|n|kağıt mendil|Do you have a tissue?
+thermometer|n|termometre|Use a thermometer.
+first aid kit|n|ilk yardım çantası|Where's the first aid kit?
+waiting room|n|bekleme salonu|Please sit in the waiting room.
+ward|n|koğuş|He's in ward 5.
+operation|n|ameliyat|She had an operation.
+surgeon|n|cerrah|The surgeon is very good.
+heartbeat|n|kalp atışı|Listen to the heartbeat.
+pulse|n|nabız|The nurse checked my pulse.
+blood pressure|n|tansiyon|Check your blood pressure.
+lungs|n|akciğerler|Smoking damages your lungs.
+eye drops|n|göz damlası|Use these eye drops.

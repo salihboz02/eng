@@ -1,0 +1,248 @@
+# Akademik & Sınav — ek liste
+# biçim: kelime|tür|türkçe|örnek cümle   (@1/@2/@3 seviyeyi değiştirir)
+@1
+alphabet|n|alfabe|The English alphabet has 26 letters.
+capital letter|n|büyük harf|Start a sentence with a capital letter.
+full stop|n|nokta|End the sentence with a full stop.
+comma|n|virgül|Put a comma here.
+question mark|n|soru işareti|Don't forget the question mark.
+plural|n|çoğul|The plural of "child" is "children".
+singular|adj|tekil|"Mouse" is singular.
+opposite|n|zıt anlam|The opposite of "hot" is "cold".
+synonym|n|eş anlamlı|"Big" is a synonym of "large".
+rhyme|n|kafiye|Find words that rhyme.
+poem|n|şiir|Learn the poem by heart.
+novel|n|roman|Read an English novel.
+article|n|makale; tanımlık|Read the article.
+magazine|n|dergi|A science magazine.
+newspaper|n|gazete|Read the newspaper in English.
+song|n|şarkı|Learn English with songs.
+film|n|film|Watch films with subtitles.
+subtitle|n|altyazı|Turn on the English subtitles.
+audio|n|ses kaydı|Listen to the audio twice.
+video|n|video|Watch the video lesson.
+app|n|uygulama|A language app.
+online|adj|çevrimiçi|An online course.
+website|n|web sitesi|Use this website to practice.
+flashcard|n|kelime kartı|Make flashcards for new words.
+dictation|n|dikte|We had a dictation.
+conversation|n|konuşma|A short conversation.
+dialogue|n|diyalog|Read the dialogue.
+role-play|n|canlandırma|Do a role-play with your partner.
+game|n|oyun|A word game.
+puzzle|n|bulmaca|A crossword puzzle.
+crossword|n|çapraz bulmaca|Do the crossword.
+picture dictionary|n|resimli sözlük|A picture dictionary for kids.
+library card|n|kütüphane kartı|Show your library card.
+borrow|v|ödünç almak|Borrow a book from the library.
+return|v|iade etmek|Return the book by Friday.
+search|v|aramak|Search for information online.
+print|v|yazdırmak|Print your essay.
+type|v|yazmak (klavyede)|Type your answers.
+sign up|phr|kaydolmak|Sign up for the course.
+join|v|katılmak|Join the English club.
+enjoy|v|keyif almak|I enjoy learning languages.
+improve|v|geliştirmek|Improve your speaking.
+mistake|v|karıştırmak|Don't mistake "their" for "there".
+pronounce|v|telaffuz etmek|How do you pronounce this word?
+summarize|v|özetlemek|Summarize the text.
+take part|phr|katılmak|Take part in the discussion.
+raise your hand|phr|parmak kaldırmak|Raise your hand to answer.
+pay attention|phr|dikkat etmek|Pay attention in class.
+make progress|phr|ilerleme kaydetmek|You're making good progress.
+do your best|phr|elinden geleni yapmak|Just do your best.
+@2
+academic|adj|akademik|Academic writing is formal.
+argue|v|savunmak, iddia etmek|The author argues that…
+argument|n|argüman|Support your argument with evidence.
+claim|n|iddia|The claim is not supported.
+counterargument|n|karşı argüman|Address the counterargument.
+thesis statement|n|tez cümlesi|Write a clear thesis statement.
+topic sentence|n|konu cümlesi|Each paragraph needs a topic sentence.
+supporting detail|n|destekleyici ayrıntı|Add supporting details.
+introduction|n|giriş|The introduction should be short.
+body paragraph|n|gelişme paragrafı|Write three body paragraphs.
+conclusion|n|sonuç|Summarize in the conclusion.
+outline|n|taslak, ana hatlar|Make an outline first.
+draft|n|taslak|Write a first draft.
+proofread|v|son okuma yapmak|Proofread your essay.
+edit|v|düzenlemek|Edit your writing.
+word count|n|kelime sayısı|The word count is 250.
+formal|adj|resmi|Use formal language.
+informal|adj|gayri resmi|Avoid informal words.
+reading comprehension|n|okuduğunu anlama|Reading comprehension questions.
+skim|v|göz gezdirmek|Skim the text for the main idea.
+scan|v|taramak (bilgi için)|Scan the text for dates.
+multiple choice|n|çoktan seçmeli|A multiple choice test.
+true/false|adj|doğru/yanlış|True/false questions.
+gap fill|n|boşluk doldurma|A gap fill exercise.
+cloze test|n|boşluk doldurma testi|YDS includes cloze test questions.
+sentence completion|n|cümle tamamlama|Sentence completion questions.
+paragraph completion|n|paragraf tamamlama|Paragraph completion is tricky.
+irrelevant sentence|n|anlamı bozan cümle|Find the irrelevant sentence.
+translation|n|çeviri|Translation questions in YÖKDİL.
+band score|n|IELTS puan bandı|I got a band score of 7.
+mock exam|n|deneme sınavı|Take a mock exam.
+practice test|n|deneme testi|Do a practice test every week.
+time limit|n|süre sınırı|There's a 3-hour time limit.
+answer sheet|n|cevap kağıdı|Mark the answer sheet.
+invigilator|n|gözetmen|The invigilator collected the papers.
+cheat|v|kopya çekmek|Students who cheat will fail.
+retake|v|tekrar girmek (sınav)|I'll retake the exam.
+pass mark|n|geçme notu|The pass mark is 60.
+transcript|n|not dökümü|Send your transcript.
+GPA|abbr|not ortalaması|My GPA is 3.5.
+major|n|ana dal|My major is economics.
+minor|n|yan dal|I have a minor in French.
+elective|n|seçmeli ders|Choose two electives.
+prerequisite|n|ön koşul|This course has a prerequisite.
+assignment|n|ödev|The assignment is due Monday.
+coursework|n|dönem ödevleri|Coursework counts for 40%.
+seminar|n|seminer|A weekly seminar.
+tutorial|n|uygulama dersi|Go to the tutorial.
+lecturer|n|öğretim görevlisi|The lecturer explained the theory.
+supervisor|n|danışman|Meet your supervisor weekly.
+academic advisor|n|akademik danışman|Talk to your academic advisor.
+campus|n|kampüs|The campus is huge.
+dormitory|n|yurt|I live in a dormitory.
+enroll|v|kaydolmak|Enroll in the course.
+enrollment|n|kayıt|Enrollment opens in August.
+admission|n|kabul|University admission.
+application|n|başvuru|Submit your application.
+deadline|n|son tarih|The application deadline is May 1.
+reference letter|n|referans mektubu|Ask for a reference letter.
+personal statement|n|niyet mektubu|Write a personal statement.
+exchange program|n|değişim programı|An Erasmus exchange program.
+study abroad|phr|yurt dışında okumak|I want to study abroad.
+master's degree|n|yüksek lisans|She has a master's degree.
+PhD|abbr|doktora|He's doing a PhD in physics.
+bachelor's degree|n|lisans diploması|A bachelor's degree in law.
+graduation|n|mezuniyet|The graduation ceremony.
+alumni|n|mezunlar|Alumni support the university.
+research question|n|araştırma sorusu|State your research question.
+questionnaire|n|anket formu|Participants filled in a questionnaire.
+interview|n|görüşme|We conducted interviews.
+participant|n|katılımcı|There were 100 participants.
+average|n|ortalama|The average score was 70.
+graph|n|grafik|The graph shows a rise.
+trend|n|eğilim|An upward trend.
+rise|v|yükselmek|Prices rose sharply.
+fall|v|düşmek|Sales fell in 2020.
+peak|v|zirveye ulaşmak|The number peaked in 2015.
+fluctuation|n|dalgalanma|Small fluctuations.
+steadily|adv|istikrarlı şekilde|Steadily increasing.
+sharply|adv|keskin şekilde|Sharply declining.
+gradually|adv|yavaş yavaş|Gradually improving.
+dramatically|adv|çarpıcı şekilde|Prices rose dramatically.
+slightly|adv|hafifçe|Slightly lower.
+respectively|adv|sırasıyla|30% and 40% respectively.
+approximately|adv|yaklaşık olarak|Approximately 500 people.
+overall|adv|genel olarak|Overall, the results were positive.
+in contrast|phr|buna karşın|In contrast, men earned more.
+similarly|adv|benzer şekilde|Similarly, the second group improved.
+for instance|phr|örneğin|For instance, Japan has an aging population.
+such as|phr|gibi|Countries such as Spain.
+namely|adv|yani, şöyle ki|Two problems, namely cost and time.
+in other words|phr|başka bir deyişle|In other words, it failed.
+to sum up|phr|özetle|To sum up, both sides have a point.
+first of all|phr|her şeyden önce|First of all, define the problem.
+finally|adv|son olarak|Finally, discuss the results.
+@3
+epistemology|n|epistemoloji, bilgi kuramı|Epistemology asks how we know things.
+ontology|n|ontoloji|The ontology of social reality.
+hermeneutics|n|yorumbilim|Hermeneutics is the theory of interpretation.
+dichotomy|n|ikilik|A false dichotomy.
+juxtaposition|n|yan yana koyma|The juxtaposition of old and new.
+discourse|n|söylem|Political discourse.
+rhetoric|n|retorik|Empty rhetoric.
+semantics|n|anlambilim|The semantics of the word.
+pragmatics|n|edimbilim|Pragmatics studies meaning in context.
+morphology|n|biçimbilim|English morphology.
+syntax|n|sözdizimi|Complex syntax.
+lexicon|n|sözcük dağarcığı|The scientific lexicon.
+idiom|n|deyim|An English idiom.
+collocation|n|eşdizimlilik|"Make a decision" is a collocation.
+connotation|n|yan anlam|A negative connotation.
+denotation|n|düz anlam|The denotation of "home".
+inference|n|çıkarım|Make an inference from the text.
+assertion|n|iddia|An unsupported assertion.
+postulate|v|ileri sürmek|Einstein postulated that light speed is constant.
+corroborate|v|doğrulamak, desteklemek|Other studies corroborate this.
+refutation|n|çürütme|A refutation of the theory.
+fallacy|n|safsata, mantık hatası|A logical fallacy.
+tautology|n|totoloji|"Free gift" is a tautology.
+axiom|n|aksiyom|A basic axiom of geometry.
+heuristic|n|buluşsal yöntem|A simple heuristic.
+paradigmatic|adj|örnek teşkil eden|A paradigmatic case.
+salient|adj|göze çarpan, belirgin|The salient points of the argument.
+cogent|adj|ikna edici|A cogent argument.
+tenuous|adj|zayıf, çürük|A tenuous link.
+spurious|adj|sahte, aldatıcı|A spurious correlation.
+untenable|adj|savunulamaz|An untenable position.
+irrefutable|adj|çürütülemez|Irrefutable evidence.
+conjecture|n|varsayım, tahmin|Pure conjecture.
+speculation|n|spekülasyon|There's a lot of speculation.
+caveat|n|uyarı, çekince|One caveat: the sample was small.
+proviso|n|şart|With the proviso that funds are available.
+corollary|n|doğal sonuç|A corollary of the theory.
+precedent|n|emsal|There's no precedent for this.
+antecedent|n|öncül|Historical antecedents.
+ramification|n|dallanıp budaklanan sonuç|The ramifications of the decision.
+repercussion|n|yankı, sonuç|Serious repercussions.
+impetus|n|itici güç|The impetus for reform.
+catalyst|n|katalizör|The crisis was a catalyst for change.
+juncture|n|dönüm noktası|At this juncture, we must decide.
+milieu|n|çevre, ortam|The social milieu.
+zeitgeist|n|çağın ruhu|The zeitgeist of the 1960s.
+dogma|n|dogma|Religious dogma.
+orthodoxy|n|ortodoksluk, yerleşik görüş|Challenge economic orthodoxy.
+canon|n|kanon|The literary canon.
+treatise|n|bilimsel inceleme, risale|A treatise on economics.
+monograph|n|monografi|She published a monograph.
+anthology|n|antoloji|An anthology of poems.
+compendium|n|özet kitap|A compendium of facts.
+annotated|adj|açıklamalı|An annotated bibliography.
+footnote|n|dipnot|See footnote 3.
+erratum|n|düzeltme (yazım hatası)|The journal published an erratum.
+retraction|n|geri çekme (makale)|The paper faced a retraction.
+impact factor|n|etki faktörü|A journal with a high impact factor.
+peer-reviewed|adj|hakemli|A peer-reviewed journal.
+open access|n|açık erişim|Open access publishing.
+interdisciplinary|adj|disiplinlerarası|An interdisciplinary approach.
+pedagogy|n|pedagoji|Modern pedagogy.
+didactic|adj|öğretici|A didactic tone.
+erudite|adj|bilgili, alim|An erudite scholar.
+scholarly|adj|akademik, bilimsel|A scholarly article.
+pedantic|adj|ukala, kılı kırk yaran|A pedantic reviewer.
+verbose|adj|laf kalabalığı yapan|A verbose essay.
+succinct|adj|kısa ve öz|A succinct summary.
+lucid|adj|berrak, anlaşılır|A lucid explanation.
+convoluted|adj|karmaşık, dolambaçlı|A convoluted argument.
+esoteric|adj|anlaşılması güç, ezoterik|Esoteric theories.
+ubiquitous|adj|her yerde bulunan|Smartphones are ubiquitous.
+pervasive|adj|yaygın, her yere sinmiş|A pervasive influence.
+intrinsically|adv|özünde|Intrinsically linked.
+ostensibly|adv|görünüşte|Ostensibly for safety reasons.
+purportedly|adv|iddiaya göre|Purportedly written in 1500.
+categorically|adv|kesinlikle|He categorically denied it.
+empirically|adv|deneysel olarak|Empirically tested.
+a priori|adj|önsel|An a priori assumption.
+a posteriori|adj|sonsal|A posteriori knowledge.
+per se|adv|kendi başına|The idea itself is not bad per se.
+vice versa|adv|tersi de geçerli|Teachers learn from students and vice versa.
+status quo|n|mevcut durum|Challenge the status quo.
+et al.|abbr|ve diğerleri|Smith et al. (2020).
+i.e.|abbr|yani|Mammals, i.e., warm-blooded animals.
+e.g.|abbr|örneğin|Fruits, e.g., apples.
+cf.|abbr|karşılaştırınız|Cf. Table 2.
+ibid.|abbr|aynı yerde|Ibid., p. 45.
+in lieu of|phr|yerine|In lieu of payment.
+insofar as|conj|-dığı ölçüde|Insofar as the data allow.
+inasmuch as|conj|-dığı için|Inasmuch as he agreed.
+to the extent that|phr|o derecede ki|To the extent that it matters.
+be predicated on|phr|-e dayanmak|The theory is predicated on two assumptions.
+lend credence to|phr|inandırıcılık kazandırmak|The data lend credence to the hypothesis.
+call into question|phr|sorgulamak|This calls the results into question.
+bear out|phr|doğrulamak|The data bear out the theory.
+draw on|phr|-den yararlanmak|The study draws on earlier work.
+set forth|phr|ortaya koymak|The rules set forth in the report.

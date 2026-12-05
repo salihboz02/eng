@@ -1,0 +1,210 @@
+# Mühendislik & Teknoloji — İleri (C1–C2)
+# biçim: kelime|tür|türkçe|örnek cümle
+tensile strength|n|çekme dayanımı|Steel has high tensile strength.
+yield strength|n|akma dayanımı|The load exceeded the yield strength.
+compressive strength|n|basınç dayanımı|Concrete has good compressive strength.
+shear stress|n|kayma gerilmesi|The bolt failed under shear stress.
+fatigue|n|yorulma (malzeme)|Metal fatigue caused the crack.
+creep|n|sünme|Creep occurs at high temperatures.
+ductility|n|süneklik|Copper has high ductility.
+brittleness|n|gevreklik|Cast iron is known for its brittleness.
+elasticity|n|esneklik|The modulus of elasticity is 200 GPa.
+deformation|n|deformasyon, şekil değiştirme|We measured the deformation under load.
+strain|n|birim şekil değiştirme|Strain gauges measure strain.
+torque|n|tork|Tighten the bolt to 50 Nm of torque.
+moment|n|moment|Calculate the bending moment.
+deflection|n|sehim, eğilme|The beam's deflection is too large.
+buckling|n|burkulma|Slender columns are prone to buckling.
+load-bearing|adj|taşıyıcı|Don't remove a load-bearing wall.
+cantilever|n|konsol|The balcony is a cantilever.
+truss|n|kafes kiriş|The roof uses steel trusses.
+reinforcement|n|donatı, güçlendirme|Add steel reinforcement to the slab.
+prestressed concrete|n|öngerilmeli beton|The bridge uses prestressed concrete.
+seismic|adj|sismik|The building meets seismic codes.
+retrofit|v|güçlendirmek (mevcut yapı)|They retrofitted the old school.
+geotechnical|adj|geoteknik|A geotechnical survey is required.
+subsidence|n|zemin çökmesi|Subsidence damaged the foundations.
+thermodynamics|n|termodinamik|The second law of thermodynamics.
+entropy|n|entropi|Entropy always increases.
+enthalpy|n|entalpi|Calculate the change in enthalpy.
+heat transfer|n|ısı transferi|Heat transfer occurs by conduction.
+conduction|n|iletim|Heat moves by conduction in solids.
+convection|n|taşınım|Convection cools the processor.
+radiation|n|ışınım, radyasyon|The sun heats Earth by radiation.
+thermal conductivity|n|ısıl iletkenlik|Copper has high thermal conductivity.
+heat exchanger|n|ısı eşanjörü|Clean the heat exchanger.
+fluid dynamics|n|akışkanlar dinamiği|He specializes in fluid dynamics.
+viscosity|n|viskozite|Oil's viscosity drops when heated.
+turbulence|n|türbülans|Turbulence increases drag.
+laminar flow|n|laminer akış|At low speed, the flow is laminar.
+drag|n|sürüklenme kuvveti|Streamlining reduces drag.
+lift|n|kaldırma kuvveti|Wings generate lift.
+throughput|n|iş hacmi, verim|We doubled the system's throughput.
+latency|n|gecikme süresi|Low latency is critical for gaming.
+bandwidth|n|bant genişliği|We need more bandwidth.
+scalability|n|ölçeklenebilirlik|Scalability is a key requirement.
+redundancy|n|yedeklilik|Redundancy prevents downtime.
+fault tolerance|n|hata toleransı|The system has high fault tolerance.
+downtime|n|çalışmama süresi|Downtime costs us money.
+uptime|n|çalışma süresi|We guarantee 99.9% uptime.
+load balancing|n|yük dengeleme|Use load balancing across servers.
+concurrency|n|eşzamanlılık|Concurrency bugs are hard to find.
+asynchronous|adj|eşzamansız|Use asynchronous calls.
+synchronous|adj|eşzamanlı|The API is synchronous.
+deprecated|adj|kullanımdan kaldırılmış|This function is deprecated.
+backward compatible|adj|geriye dönük uyumlu|The new version is backward compatible.
+open-source|adj|açık kaynak|We use open-source tools.
+proprietary|adj|tescilli, özel|It's proprietary software.
+legacy system|n|eski sistem|We're migrating from a legacy system.
+refactor|v|kodu yeniden düzenlemek|Refactor this function.
+deploy|v|devreye almak, yayına almak|We deploy every Friday.
+deployment|n|dağıtım, yayına alma|The deployment failed.
+rollback|n|geri alma|We did a rollback after the bug.
+version control|n|sürüm kontrolü|We use Git for version control.
+repository|n|depo (kod)|Clone the repository.
+branch|n|dal (kod)|Create a new branch.
+merge|v|birleştirmek|Merge the branch into main.
+dependency|n|bağımlılık|Update all dependencies.
+framework|n|çatı, çerçeve|We use a web framework.
+library|n|kütüphane|Import the math library.
+API|abbr|uygulama programlama arayüzü|The API returns JSON.
+endpoint|n|uç nokta|Call the login endpoint.
+query|n|sorgu|The query is too slow.
+schema|n|şema|Update the database schema.
+cache|n|önbellek|Clear the cache.
+encryption|n|şifreleme|Data is protected by encryption.
+authentication|n|kimlik doğrulama|Use two-factor authentication.
+authorization|n|yetkilendirme|Authorization controls access.
+vulnerability|n|güvenlik açığı|They found a vulnerability.
+firewall|n|güvenlik duvarı|The firewall blocked the request.
+malware|n|kötü amaçlı yazılım|The PC was infected with malware.
+throughput bottleneck|n|verim darboğazı|The database is the throughput bottleneck.
+machine learning|n|makine öğrenmesi|Machine learning predicts failures.
+neural network|n|sinir ağı|Train the neural network.
+dataset|n|veri kümesi|We need a larger dataset.
+inference|n|çıkarım|Inference runs on the GPU.
+overfitting|n|aşırı öğrenme|Regularization reduces overfitting.
+embedded system|n|gömülü sistem|The car has many embedded systems.
+microcontroller|n|mikrodenetleyici|Program the microcontroller in C.
+firmware|n|aygıt yazılımı|Update the firmware.
+semiconductor|n|yarı iletken|Silicon is a semiconductor.
+transistor|n|transistör|Chips contain billions of transistors.
+capacitor|n|kondansatör|The capacitor stores charge.
+resistor|n|direnç (eleman)|Add a 10k resistor.
+inductor|n|bobin, endüktör|The inductor filters noise.
+diode|n|diyot|A diode allows current one way.
+oscilloscope|n|osiloskop|Check the signal on the oscilloscope.
+multimeter|n|multimetre|Measure voltage with a multimeter.
+amplifier|n|yükselteç|The amplifier boosts the signal.
+impedance|n|empedans|Match the impedance.
+alternating current|n|alternatif akım|Homes use alternating current.
+direct current|n|doğru akım|Batteries provide direct current.
+short circuit|n|kısa devre|A short circuit caused the fire.
+grounding|n|topraklama|Proper grounding prevents shocks.
+power grid|n|elektrik şebekesi|The power grid is overloaded.
+feedback loop|n|geri besleme döngüsü|The controller uses a feedback loop.
+control system|n|kontrol sistemi|The control system keeps speed constant.
+actuator|n|eyleyici|The actuator moves the valve.
+servo motor|n|servo motor|A servo motor controls the arm.
+hydraulic|adj|hidrolik|It uses a hydraulic press.
+pneumatic|adj|pnömatik|Pneumatic tools use compressed air.
+CNC machining|n|CNC işleme|The parts are made by CNC machining.
+lathe|n|torna|Turn the shaft on a lathe.
+milling|n|frezeleme|Milling removes material.
+casting|n|döküm|The engine block is made by casting.
+forging|n|dövme|Forging makes the steel stronger.
+extrusion|n|ekstrüzyon|Aluminum profiles are made by extrusion.
+injection molding|n|enjeksiyon kalıplama|Toys are made by injection molding.
+additive manufacturing|n|eklemeli imalat|Additive manufacturing reduces waste.
+machining tolerance|n|işleme toleransı|Keep the machining tolerance tight.
+surface finish|n|yüzey kalitesi|The surface finish must be smooth.
+heat treatment|n|ısıl işlem|Heat treatment hardens the steel.
+annealing|n|tavlama|Annealing makes metal softer.
+galvanize|v|galvanizlemek|Galvanize the steel to prevent rust.
+lean manufacturing|n|yalın üretim|We follow lean manufacturing principles.
+six sigma|n|altı sigma|The plant uses Six Sigma.
+root cause analysis|n|kök neden analizi|Do a root cause analysis.
+failure mode|n|hata türü|List all possible failure modes.
+safety factor|n|emniyet katsayısı|Use a safety factor of 2.
+risk assessment|n|risk değerlendirmesi|Complete a risk assessment first.
+compliance|n|uygunluk|Check compliance with the standards.
+certification|n|sertifikasyon|The product needs CE certification.
+feasibility|n|yapılabilirlik|We assessed the project's feasibility.
+optimization|n|optimizasyon|Optimization cut costs by 15%.
+iteration|n|yineleme|The design went through ten iterations.
+trade-off|n|ödünleşim|There's a trade-off between weight and strength.
+constraint|n|kısıt|Budget is our main constraint.
+requirement|n|gereksinim|List the system requirements.
+benchmark|n|karşılaştırma ölçütü|Run a performance benchmark.
+calibrate|v|kalibre etmek|Calibrate the sensors monthly.
+validate|v|doğrulamak|Validate the model with real data.
+verify|v|doğrulamak|Verify the results.
+simulate|v|benzetim yapmak|Simulate the airflow.
+model|v|modellemek|Model the structure in 3D.
+integrate|v|entegre etmek|Integrate the new module.
+automate|v|otomatikleştirmek|Automate repetitive tasks.
+optimize|v|optimize etmek|Optimize the code.
+mitigate|v|azaltmak, hafifletmek|Mitigate the risk of failure.
+dissipate|v|dağıtmak (ısı)|The heat sink dissipates heat.
+fabricate|v|imal etmek|We fabricate steel frames.
+machine|v|işlemek (talaşlı)|Machine the part to size.
+retrofit|n|sonradan ekleme, güçlendirme|The retrofit improved efficiency.
+commission|v|devreye almak|The plant was commissioned in 2020.
+decommission|v|hizmet dışı bırakmak|They decommissioned the reactor.
+troubleshoot|v|arıza gidermek|Troubleshoot the network.
+diagnose|v|teşhis etmek|Diagnose the fault.
+interpolate|v|ara değer bulmak|Interpolate the missing values.
+extrapolate|v|dış değer bulmak|Don't extrapolate beyond the data.
+derive|v|türetmek|Derive the equation.
+approximate|v|yaklaşık hesaplamak|Approximate the curve with a line.
+converge|v|yakınsamak|The solution converges quickly.
+diverge|v|ıraksamak|The simulation diverged.
+propagate|v|yayılmak|Errors propagate through the system.
+attenuate|v|zayıflatmak|The filter attenuates noise.
+modulate|v|modüle etmek|Modulate the signal.
+amplify|v|yükseltmek|Amplify the weak signal.
+sustainable|adj|sürdürülebilir|We need sustainable designs.
+robust|adj|sağlam, dayanıklı|The algorithm is robust to noise.
+modular|adj|modüler|It has a modular design.
+intuitive|adj|sezgisel|The interface is intuitive.
+seamless|adj|kesintisiz|Seamless integration with other tools.
+cutting-edge|adj|en son teknoloji|They use cutting-edge sensors.
+obsolete|adj|eskimiş|The equipment is obsolete.
+nominal|adj|anma, nominal|The nominal voltage is 230 V.
+empirical|adj|deneysel|We used empirical data.
+theoretical|adj|kuramsal|The theoretical maximum is 95%.
+linear|adj|doğrusal|The relationship is linear.
+nonlinear|adj|doğrusal olmayan|It's a nonlinear system.
+dynamic|adj|dinamik|Dynamic loads change over time.
+static|adj|statik|Calculate the static load.
+homogeneous|adj|homojen|The material is homogeneous.
+anisotropic|adj|anizotropik|Wood is anisotropic.
+corrosive|adj|aşındırıcı|Avoid corrosive chemicals.
+flammable|adj|yanıcı|Keep flammable materials away.
+toxic|adj|zehirli|Some fumes are toxic.
+inert|adj|tepkimeye girmeyen|Argon is an inert gas.
+volatile|adj|uçucu|Volatile compounds evaporate quickly.
+viscous|adj|ağdalı, viskoz|Honey is very viscous.
+porous|adj|gözenekli|Concrete is porous.
+conductive|adj|iletken|Copper is conductive.
+insulating|adj|yalıtkan|Rubber is insulating.
+ergonomic|adj|ergonomik|It's an ergonomic keyboard.
+real-time|adj|gerçek zamanlı|The system processes data in real time.
+end-to-end|adj|uçtan uca|It offers end-to-end encryption.
+user-friendly|adj|kullanıcı dostu|The software is user-friendly.
+high-performance|adj|yüksek performanslı|It's a high-performance computer.
+energy-efficient|adj|enerji verimli|Buy energy-efficient appliances.
+state of the art|phr|en son teknoloji|The lab is state of the art.
+proof of concept|n|kavram kanıtı|We built a proof of concept.
+scale model|n|ölçekli model|They tested a scale model in the wind tunnel.
+wind tunnel|n|rüzgar tüneli|Test the car in a wind tunnel.
+finite element analysis|n|sonlu elemanlar analizi|We used finite element analysis.
+computer-aided design|n|bilgisayar destekli tasarım (CAD)|Draw it in computer-aided design software.
+tolerance stack-up|n|tolerans birikimi|Check the tolerance stack-up.
+bill of materials|n|malzeme listesi|Update the bill of materials.
+work breakdown structure|n|iş kırılım yapısı|Create a work breakdown structure.
+critical path|n|kritik yol|This task is on the critical path.
+Internet of Things|n|nesnelerin interneti|IoT sensors monitor the factory.
+digital twin|n|dijital ikiz|We built a digital twin of the plant.
+edge computing|n|uç bilişim|Edge computing reduces latency.
+quantum computing|n|kuantum hesaplama|Quantum computing is still experimental.

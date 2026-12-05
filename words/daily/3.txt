@@ -1,0 +1,252 @@
+# Günlük Konuşma — İleri (C1–C2)
+# biçim: kelime|tür|türkçe|örnek cümle
+nonchalant|adj|kayıtsız, umursamaz|He was nonchalant about losing his job.
+candid|adj|açık sözlü|Thanks for your candid feedback.
+blunt|adj|dobra, lafını esirgemeyen|Sorry to be blunt, but it's a bad idea.
+gullible|adj|saf, kolay kandırılan|Don't be so gullible.
+meticulous|adj|titiz|She's meticulous about her work.
+easygoing|adj|uysal, rahat|My dad is very easygoing.
+outgoing|adj|dışa dönük|She's outgoing and loves parties.
+down-to-earth|adj|mütevazı, ayakları yere basan|Despite her fame, she's very down-to-earth.
+self-conscious|adj|çekingen, kendinden utanan|I feel self-conscious when I dance.
+thoughtful|adj|düşünceli|What a thoughtful gift!
+considerate|adj|saygılı, düşünceli|It's considerate to call first.
+resentful|adj|içerlemiş, kırgın|He felt resentful about the decision.
+wary|adj|temkinli|I'm wary of strangers online.
+reluctant|adj|isteksiz|She was reluctant to talk about it.
+overwhelmed|adj|bunalmış|I feel overwhelmed by all this work.
+flustered|adj|telaşlı, şaşkın|He got flustered during the speech.
+bewildered|adj|şaşkına dönmüş|I was bewildered by his reaction.
+appalled|adj|dehşete düşmüş|We were appalled by the mess.
+elated|adj|çok sevinçli|She was elated with the news.
+content|adj|halinden memnun|I'm content with a simple life.
+indifferent|adj|ilgisiz, kayıtsız|He seemed indifferent to the result.
+skeptical|adj|şüpheci|I'm skeptical about these diets.
+spontaneous|adj|anlık, plansız|We took a spontaneous trip.
+tedious|adj|bıktırıcı, sıkıcı|Filling in forms is tedious.
+hectic|adj|hareketli, yoğun|It's been a hectic week.
+chaotic|adj|kaotik|The kitchen was chaotic.
+lavish|adj|gösterişli, savurgan|They threw a lavish party.
+modest|adj|alçakgönüllü; mütevazı|They live in a modest flat.
+shabby|adj|eski püskü|He wore a shabby old coat.
+cluttered|adj|darmadağınık|My desk is so cluttered.
+spotless|adj|tertemiz|The kitchen is spotless.
+cramped|adj|sıkışık, dar|The flat is a bit cramped.
+secluded|adj|ıssız, sakin|We found a secluded beach.
+bustling|adj|hareketli, kalabalık|It's a bustling market.
+scorching|adj|kavurucu|It was a scorching summer day.
+chilly|adj|serin, soğukça|It's a bit chilly tonight.
+drizzle|n|çisenti|There was a light drizzle.
+downpour|n|sağanak|We got caught in a downpour.
+mundane|adj|sıradan, gündelik|I'm tired of mundane tasks.
+quirky|adj|tuhaf ama sevimli|She has a quirky sense of humor.
+witty|adj|esprili, nükteli|He's very witty.
+sarcastic|adj|alaycı|Was that sarcastic?
+cheeky|adj|arsız, şımarık|Don't be cheeky!
+nosy|adj|meraklı, burnunu sokan|Our neighbor is so nosy.
+clingy|adj|yapışkan (ilişkide)|Her boyfriend is a bit clingy.
+grumpy|adj|huysuz|He's grumpy before coffee.
+hilarious|adj|çok komik|The show was hilarious.
+cringe|v|utanmak, yüzü kızarmak|I cringe when I see old photos.
+procrastinate|v|işleri ertelemek|I always procrastinate before exams.
+indulge|v|kendini şımartmak|I indulged in a big dessert.
+splurge|v|para saçmak|I splurged on new shoes.
+binge-watch|v|art arda izlemek|We binge-watched the whole series.
+unwind|v|gevşemek, kafa dağıtmak|I unwind with a book at night.
+reminisce|v|eski günleri anmak|We reminisced about school days.
+eavesdrop|v|gizlice dinlemek|Were you eavesdropping on us?
+mumble|v|mırıldanmak|Don't mumble, speak clearly.
+stammer|v|kekelemek|He stammered when he was nervous.
+grumble|v|söylenmek, homurdanmak|He grumbled about the price.
+nag|v|dırdır etmek|Stop nagging me!
+tease|v|takılmak, alay etmek|They tease him about his accent.
+flatter|v|pohpohlamak|You're just flattering me.
+console|v|teselli etmek|I tried to console her.
+reassure|v|içini rahatlatmak|The doctor reassured me.
+dread|v|korkmak, çekinmek|I dread Monday mornings.
+cherish|v|değer vermek, bağrına basmak|I cherish these memories.
+resent|v|içerlemek|She resents being told what to do.
+envy|v|kıskanmak, imrenmek|I envy your patience.
+mock|v|dalga geçmek|Don't mock his accent.
+bicker|v|ufak şeyler için atışmak|The kids bicker all day.
+confide|v|sır vermek, güvenip anlatmak|She confided in me.
+linger|v|oyalanmak, gitmemek|We lingered over dinner.
+stroll|v|gezinmek, yürüyüş yapmak|We strolled along the beach.
+wander|v|dolaşmak|I love wandering around old towns.
+stumble|v|tökezlemek|I stumbled on the stairs.
+fumble|v|beceriksizce el yordamıyla aramak|He fumbled for his keys.
+squeeze|v|sıkıştırmak; sıkmak|Can you squeeze me in today?
+cram|v|tıkıştırmak; son dakika çalışmak|I crammed all night for the exam.
+improvise|v|doğaçlama yapmak|We had no plan, so we improvised.
+juggle|v|birden fazla işi idare etmek|She juggles work and kids.
+cope|v|başa çıkmak|How do you cope with stress?
+thrive|v|gelişmek, serpilmek|Plants thrive in this light.
+struggle|v|mücadele etmek, zorlanmak|I struggle to wake up early.
+dwell on|phr|kafaya takmak|Don't dwell on the past.
+brush off|phr|geçiştirmek|He brushed off my question.
+chip in|phr|katkıda bulunmak (para)|Let's all chip in for a gift.
+blow off|phr|ekmek, umursamamak|He blew off our meeting.
+bump into|phr|tesadüfen karşılaşmak|I bumped into an old friend.
+call off|phr|iptal etmek|They called off the wedding.
+come across|phr|rastlamak; izlenim vermek|He comes across as shy.
+cut down on|phr|azaltmak|I'm cutting down on sugar.
+fall out|phr|bozuşmak|They fell out over money.
+get away with|phr|paçayı kurtarmak|He got away with lying.
+go through|phr|yaşamak (zor süreç)|She's going through a hard time.
+hit it off|phr|hemen kaynaşmak|We hit it off immediately.
+let down|phr|hayal kırıklığına uğratmak|Don't let me down.
+look up to|phr|örnek almak|I've always looked up to my sister.
+mess up|phr|berbat etmek|I messed up the interview.
+open up|phr|açılmak, içini dökmek|He finally opened up to me.
+pass out|phr|bayılmak|She passed out from the heat.
+put up with|phr|katlanmak|I can't put up with this noise.
+run into|phr|karşılaşmak|I ran into my teacher at the mall.
+settle down|phr|düzen kurmak; sakinleşmek|They want to settle down and have kids.
+show off|phr|hava atmak|Stop showing off!
+sleep in|phr|geç kalkmak|I sleep in on Sundays.
+stand out|phr|göze çarpmak|Her red dress stood out.
+take after|phr|benzemek (aileden)|He takes after his father.
+talk someone into|phr|birini ikna etmek|She talked me into going.
+tell off|phr|azarlamak|The teacher told him off.
+wind down|phr|gevşemek; yavaşlamak|I wind down with a hot bath.
+zone out|phr|dalıp gitmek|Sorry, I zoned out for a second.
+freak out|phr|panik yapmak, çıldırmak|Don't freak out, it's just a scratch.
+pull through|phr|atlatmak (hastalık vb.)|The doctors say he'll pull through.
+rip off|phr|kazıklamak|That taxi driver ripped us off.
+stick around|phr|biraz daha kalmak|Stick around, the fun is just starting.
+wrap up|phr|toparlamak, bitirmek|Let's wrap up and go home.
+bite the bullet|phr|dişini sıkmak|I bit the bullet and called the dentist.
+break the ice|phr|buzları eritmek|He told a joke to break the ice.
+call it a day|phr|bugünlük bu kadar demek|We're tired. Let's call it a day.
+cost an arm and a leg|phr|çok pahalı olmak|That phone cost an arm and a leg.
+get cold feet|phr|son anda cesaretini kaybetmek|He got cold feet before the wedding.
+hit the sack|phr|yatmak, uyumak|I'm exhausted. Time to hit the sack.
+in the same boat|phr|aynı durumda|Don't worry, we're all in the same boat.
+it's a piece of cake|phr|çocuk oyuncağı|The test was a piece of cake.
+let the cat out of the bag|phr|ağzından kaçırmak|Who let the cat out of the bag?
+on the fence|phr|kararsız|I'm still on the fence about it.
+once in a blue moon|phr|kırk yılda bir|I eat fast food once in a blue moon.
+over the moon|phr|havalara uçmak|She was over the moon about the news.
+pull someone's leg|phr|birine şaka yapmak|Relax, I'm just pulling your leg.
+sleep on it|phr|bir gece düşünmek|Don't decide now. Sleep on it.
+the last straw|phr|bardağı taşıran son damla|Being late again was the last straw.
+under the weather|phr|keyifsiz, hasta|I'm feeling a bit under the weather.
+up in the air|phr|belirsiz|Our plans are still up in the air.
+when pigs fly|phr|balık kavağa çıkınca|He'll clean his room when pigs fly.
+beat around the bush|phr|lafı dolandırmak|Stop beating around the bush.
+by the skin of my teeth|phr|kıl payı|I passed the exam by the skin of my teeth.
+cut corners|phr|işi baştan savma yapmak|Don't cut corners on safety.
+face the music|phr|sonuçlarına katlanmak|It's time to face the music.
+get on someone's nerves|phr|sinirini bozmak|That noise gets on my nerves.
+hit the nail on the head|phr|tam üstüne basmak|You hit the nail on the head.
+keep an eye on|phr|göz kulak olmak|Keep an eye on my bag, please.
+make ends meet|phr|geçinmek, iki yakayı bir araya getirmek|It's hard to make ends meet.
+no hard feelings|phr|kırgınlık yok|No hard feelings, okay?
+on cloud nine|phr|mutluluktan uçmak|She's on cloud nine.
+out of the blue|phr|birdenbire|He called me out of the blue.
+play it by ear|phr|duruma göre davranmak|Let's play it by ear.
+speak of the devil|phr|iti an çomağı hazırla|Speak of the devil, here he comes.
+take it easy|phr|sakin ol, kafana takma|Take it easy, it's just a game.
+the ball is in your court|phr|top sende|I've made my offer. The ball is in your court.
+through thick and thin|phr|iyi günde kötü günde|She stood by me through thick and thin.
+a blessing in disguise|phr|hayırlı bir aksilik|Losing that job was a blessing in disguise.
+see eye to eye|phr|aynı görüşte olmak|We don't always see eye to eye.
+get the hang of|phr|alışmak, öğrenmek|You'll get the hang of it soon.
+burn the midnight oil|phr|gece yarısına kadar çalışmak|I burned the midnight oil before the exam.
+a far cry from|phr|çok farklı|This flat is a far cry from our old one.
+banter|n|şakalaşma|I love the banter in our office.
+small talk|n|havadan sudan sohbet|I'm not good at small talk.
+grudge|n|kin|He holds a grudge against me.
+hassle|n|zahmet, uğraş|Moving house is such a hassle.
+dilemma|n|ikilem|I'm in a real dilemma.
+hunch|n|önsezi|I have a hunch she'll say yes.
+whim|n|anlık istek, heves|We bought it on a whim.
+knack|n|yetenek, beceri|She has a knack for languages.
+quirk|n|tuhaflık|Everyone has their quirks.
+setback|n|aksilik|It was a minor setback.
+ordeal|n|çile|The flight was a real ordeal.
+fluke|n|şans eseri|Winning was a fluke.
+glimpse|n|bir anlık bakış|I caught a glimpse of him.
+nuisance|n|baş belası|The mosquitoes are a nuisance.
+chit-chat|n|laklak, sohbet|Enough chit-chat, let's work.
+etiquette|n|görgü kuralları|Phone etiquette is important.
+nostalgia|n|nostalji|I feel nostalgia for my childhood.
+solitude|n|yalnızlık (huzurlu)|I enjoy a bit of solitude.
+leisure|n|boş zaman|What do you do in your leisure time?
+errand|n|ayak işi|I have some errands to run.
+clutter|n|dağınıklık, ıvır zıvır|I need to get rid of this clutter.
+bargain|n|kelepir|This jacket was a real bargain.
+splurge|n|savurganlık|The new TV was a splurge.
+hangover|n|akşamdan kalmalık|He has a terrible hangover.
+mishap|n|aksilik, talihsizlik|We had a small mishap on the way.
+predicament|n|çıkmaz|I'm in a difficult predicament.
+compromise|n|uzlaşma|Let's find a compromise.
+empathy|n|empati|Empathy is important in friendships.
+tact|n|nezaket, incelik|Handle it with tact.
+gist|n|ana fikir|I got the gist of it.
+aftermath|n|sonrası (kötü olay)|In the aftermath of the storm, we cleaned up.
+ambiance|n|atmosfer|The restaurant has a lovely ambiance.
+vibe|n|hava, enerji|I like the vibe of this place.
+fiasco|n|fiyasko|The party was a total fiasco.
+gratitude|n|minnettarlık|I want to express my gratitude.
+resilience|n|dayanıklılık|She showed great resilience.
+willpower|n|irade|I don't have the willpower to diet.
+upbringing|n|yetiştirilme tarzı|He had a strict upbringing.
+in-laws|n|kayın aile|We're visiting my in-laws.
+sibling|n|kardeş|Do you have any siblings?
+acquaintance|n|tanıdık|He's just an acquaintance.
+confidant|n|sırdaş|She's my closest confidant.
+housewarming|n|ev hayırlısı (partisi)|They're having a housewarming party.
+commute|n|işe gidip gelme|My commute takes an hour.
+pastime|n|eğlence, vakit geçirme|Reading is my favorite pastime.
+eventually|adv|en sonunda|We'll get there eventually.
+admittedly|adv|kabul etmek gerekir ki|Admittedly, I was wrong.
+arguably|adv|tartışmasız denebilir ki|It's arguably the best café in town.
+frankly|adv|açıkçası|Frankly, I don't care.
+reluctantly|adv|isteksizce|He reluctantly agreed.
+deliberately|adv|kasten|She deliberately ignored me.
+inevitably|adv|kaçınılmaz olarak|Inevitably, we got lost.
+wholeheartedly|adv|yürekten|I wholeheartedly agree.
+casually|adv|rahatça, gelişigüzel|He casually mentioned he was leaving.
+vaguely|adv|belli belirsiz|I vaguely remember her.
+barely|adv|zar zor|I barely slept last night.
+notoriously|adv|kötü şöhretiyle|This road is notoriously busy.
+allegedly|adv|iddiaya göre|He allegedly stole the money.
+seemingly|adv|görünüşte|It was a seemingly easy task.
+plausible|adj|akla yatkın|That's a plausible excuse.
+far-fetched|adj|inanılması güç|His story sounds far-fetched.
+inevitable|adj|kaçınılmaz|Change is inevitable.
+blatant|adj|bariz|That's a blatant lie.
+subtle|adj|ince, belli belirsiz|There's a subtle difference.
+trivial|adj|önemsiz|Don't worry about trivial things.
+petty|adj|küçük, önemsiz; dar görüşlü|Don't be so petty.
+genuine|adj|samimi, gerçek|He showed genuine interest.
+sincere|adj|içten|Please accept my sincere apologies.
+devastated|adj|yıkılmış|She was devastated by the news.
+thrilled|adj|çok mutlu|I'm thrilled to be here.
+fed up|adj|bıkmış|I'm fed up with this weather.
+worn out|adj|bitap, yıpranmış|I'm completely worn out.
+stressed out|adj|stresten bunalmış|She's stressed out about work.
+laid-back|adj|rahat, sakin|He has a laid-back attitude.
+uptight|adj|gergin, rahat olmayan|Don't be so uptight.
+touchy|adj|alıngan|He's touchy about his weight.
+fussy|adj|titiz, kılı kırk yaran|She's fussy about food.
+frugal|adj|tutumlu|They live a frugal life.
+extravagant|adj|savurgan|That was an extravagant purchase.
+impulsive|adj|düşünmeden hareket eden|I'm an impulsive shopper.
+punctual|adj|dakik|Please be punctual.
+tactful|adj|nazik, ince düşünceli|She gave a tactful answer.
+cranky|adj|huysuz|The baby is cranky when tired.
+bubbly|adj|neşeli, enerjik|She has a bubbly personality.
+mellow|adj|yumuşak, sakin|The music was mellow.
+eerie|adj|ürkütücü|There was an eerie silence.
+cozy up|phr|sokulmak|We cozied up by the fire.
+fend for oneself|phr|başının çaresine bakmak|The kids can fend for themselves.
+make do with|phr|idare etmek|We'll make do with what we have.
+take for granted|phr|hafife almak, olağan saymak|Don't take your health for granted.
+come to terms with|phr|kabullenmek|He came to terms with the loss.
+keep up with|phr|ayak uydurmak|I can't keep up with the news.
+lose touch|phr|irtibatı kaybetmek|We lost touch after school.
+make a fuss|phr|yaygara koparmak|Don't make a fuss about it.
+run late|phr|gecikmek|Sorry, I'm running late.
+have a go|phr|denemek|Can I have a go?

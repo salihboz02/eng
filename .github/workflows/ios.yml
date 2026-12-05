@@ -1,0 +1,72 @@
+name: iOS
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      testflight:
+        description: "TestFlight'a yükle"
+        type: boolean
+        default: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode seç
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app || sudo xcode-select -s "$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)"
+
+      - name: Kelimeleri üret
+        working-directory: .
+        run: python3 tools/build_words.py
+
+      - name: XcodeGen
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      # Her push'ta: imzasız simülatör derlemesi (kod derleniyor mu?)
+      - name: Simülatör için derle
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.testflight) }}
+        run: |
+          xcodebuild -project Eng.xcodeproj -scheme Eng \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -40
+          exit ${PIPESTATUS[0]}
+
+      # Elle tetiklenince: imzala, arşivle, TestFlight'a yükle
+      - name: App Store Connect anahtarını yaz
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.testflight }}
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p ~/private_keys
+          echo "$ASC_KEY_P8" > ~/private_keys/AuthKey.p8
+
+      - name: Arşivle ve TestFlight'a yükle
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.testflight }}
+        env:
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          BUNDLE_PREFIX: ${{ secrets.BUNDLE_PREFIX }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -o pipefail
+          AUTH="-allowProvisioningUpdates -authenticationKeyPath $HOME/private_keys/AuthKey.p8 -authenticationKeyID $ASC_KEY_ID -authenticationKeyIssuerID $ASC_ISSUER_ID"
+          xcodebuild -project Eng.xcodeproj -scheme Eng \
+            -destination 'generic/platform=iOS' -archivePath build/Eng.xcarchive \
+            DEVELOPMENT_TEAM=$TEAM_ID BUNDLE_PREFIX=$BUNDLE_PREFIX \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            $AUTH archive | tail -60
+          sed "s/TEAM_ID_PLACEHOLDER/$TEAM_ID/" ExportOptions.plist > build/ExportOptions.plist
+          xcodebuild -exportArchive -archivePath build/Eng.xcarchive \
+            -exportOptionsPlist build/ExportOptions.plist -exportPath build/export \
+            $AUTH | tail -40

@@ -1,0 +1,184 @@
+# Seyahat — Orta (B1–B2)
+# biçim: kelime|tür|türkçe|örnek cümle
+accommodation|n|konaklama|Accommodation is expensive here.
+itinerary|n|seyahat planı|Here's our itinerary for the week.
+destination|n|varış noktası|Bali is a popular destination.
+reservation|n|rezervasyon|I'd like to make a reservation.
+booking|n|rezervasyon|I have a booking for two nights.
+confirmation|n|onay|Did you get the booking confirmation?
+cancellation|n|iptal|Is there a cancellation fee?
+availability|n|müsaitlik|Check room availability online.
+vacancy|n|boş oda|No vacancies tonight.
+amenities|n|olanaklar|The hotel has great amenities.
+facilities|n|tesisler|The facilities include a gym.
+check-in desk|n|check-in bankosu|Go to the check-in desk.
+boarding pass|n|biniş kartı|Show your boarding pass.
+baggage claim|n|bagaj teslim alanı|Meet me at baggage claim.
+carry-on|n|kabin bagajı|Is this bag OK as carry-on?
+hand luggage|n|el bagajı|Only one piece of hand luggage.
+excess baggage|n|fazla bagaj|I paid for excess baggage.
+customs|n|gümrük|We went through customs.
+passport control|n|pasaport kontrolü|There's a queue at passport control.
+security check|n|güvenlik kontrolü|Remove your belt at the security check.
+terminal|n|terminal|Our flight leaves from Terminal 2.
+layover|n|aktarma beklemesi|We have a three-hour layover.
+connecting flight|n|aktarmalı uçuş|I missed my connecting flight.
+direct flight|n|direkt uçuş|Is there a direct flight?
+round trip|n|gidiş dönüş|A round trip costs $300.
+jet lag|n|jet lag, saat farkı yorgunluğu|I have terrible jet lag.
+turbulence|n|türbülans|There was some turbulence.
+cabin crew|n|kabin ekibi|The cabin crew were helpful.
+flight attendant|n|uçuş görevlisi|Ask the flight attendant.
+pilot|n|pilot|The pilot made an announcement.
+announcement|n|anons|Listen to the announcement.
+seatbelt|n|emniyet kemeri|Fasten your seatbelt.
+overhead locker|n|üst bagaj dolabı|Put your bag in the overhead locker.
+duty-free|adj|gümrüksüz|I bought perfume at the duty-free shop.
+currency|n|para birimi|What's the local currency?
+exchange rate|n|döviz kuru|What's the exchange rate today?
+exchange office|n|döviz bürosu|Change money at the exchange office.
+ATM|abbr|bankamatik|Is there an ATM nearby?
+fare|n|ücret (yol)|The taxi fare was high.
+fee|n|ücret|There's an entry fee.
+deposit|n|depozito|The car rental needs a deposit.
+insurance|n|sigorta|Get travel insurance.
+rental car|n|kiralık araba|Pick up the rental car at the airport.
+driving license|n|ehliyet|You need an international driving license.
+petrol station|n|benzin istasyonu|We need to find a petrol station.
+highway|n|otoyol|Take the highway to Ankara.
+toll|n|otoyol ücreti|We paid a toll on the bridge.
+traffic jam|n|trafik sıkışıklığı|We got stuck in a traffic jam.
+parking lot|n|otopark|The hotel has a parking lot.
+route|n|güzergah|Which route is faster?
+direction|n|yön|Can you give me directions?
+crossroads|n|kavşak|Turn left at the crossroads.
+roundabout|n|döner kavşak|Take the second exit at the roundabout.
+traffic lights|n|trafik ışıkları|Turn right at the traffic lights.
+pedestrian|n|yaya|This is a pedestrian street.
+landmark|n|simge yapı|The tower is a famous landmark.
+sightseeing|n|gezip görme|We went sightseeing all day.
+attraction|n|turistik yer|The main attraction is the castle.
+monument|n|anıt|We visited the national monument.
+ruins|n|harabeler|The ancient ruins of Ephesus.
+gallery|n|galeri|The art gallery is free.
+palace|n|saray|Topkapı Palace is amazing.
+cathedral|n|katedral|The cathedral is 800 years old.
+old town|n|eski şehir|Let's walk around the old town.
+square|n|meydan|Meet me in the main square.
+harbor|n|liman|Boats in the harbor.
+coast|n|kıyı|We drove along the coast.
+cliff|n|uçurum|The view from the cliff is stunning.
+valley|n|vadi|A green valley.
+waterfall|n|şelale|Let's hike to the waterfall.
+forest|n|orman|We walked through the forest.
+countryside|n|kırsal bölge|I love the countryside.
+scenery|n|manzara|The scenery is breathtaking.
+excursion|n|gezi|We took an excursion to the island.
+day trip|n|günübirlik gezi|A day trip to Cappadocia.
+guided tour|n|rehberli tur|Join a guided tour.
+tour guide|n|tur rehberi|Our tour guide was funny.
+brochure|n|broşür|Take a brochure.
+travel agency|n|seyahat acentesi|We booked through a travel agency.
+package holiday|n|paket tur|A package holiday includes flights and hotel.
+all-inclusive|adj|her şey dahil|We stayed at an all-inclusive resort.
+resort|n|tatil köyü|A beach resort.
+hostel dorm|n|hostel yatakhanesi|I slept in a hostel dorm.
+backpacker|n|sırt çantalı gezgin|The city is popular with backpackers.
+traveler|n|gezgin|She's an experienced traveler.
+local|n|yerli halk|Ask the locals.
+culture|n|kültür|I love learning about new cultures.
+custom|n|gelenek|It's a local custom.
+cuisine|n|mutfak (yemek)|Turkish cuisine is famous.
+dish|n|yemek (tabak)|Try the local dish.
+specialty|n|özel yemek|Fish is the specialty here.
+vegetarian|adj|vejetaryen|Do you have vegetarian options?
+allergy|n|alerji|I have a nut allergy.
+street food|n|sokak yemeği|The street food is amazing.
+reservation|n|rezervasyon (masa)|We have a reservation for 8 p.m.
+complaint|n|şikayet|I'd like to make a complaint.
+refund|n|para iadesi|Can I get a refund?
+receipt|n|fiş|Can I have a receipt?
+lost property|n|kayıp eşya|Ask at the lost property office.
+embassy|n|büyükelçilik|Contact the embassy.
+consulate|n|konsolosluk|The consulate is closed today.
+emergency|n|acil durum|In an emergency, call 112.
+pharmacy|n|eczane|Where's the nearest pharmacy?
+first aid|n|ilk yardım|Do you have a first aid kit?
+travel adapter|n|priz adaptörü|Bring a travel adapter.
+charger|n|şarj aleti|I left my charger in the hotel.
+Wi-Fi|n|kablosuz internet|Is there free Wi-Fi?
+SIM card|n|SIM kart|Buy a local SIM card.
+roaming|n|dolaşım (telefon)|Turn off roaming to save money.
+wake-up call|n|uyandırma servisi|Can I have a wake-up call at 7?
+room service|n|oda servisi|Let's order room service.
+housekeeping|n|kat hizmetleri|Housekeeping cleaned the room.
+minibar|n|minibar|The minibar is expensive.
+balcony|n|balkon|Our room has a balcony.
+suite|n|süit|They upgraded us to a suite.
+lobby|n|lobi|Meet me in the lobby.
+concierge|n|konsiyerj|Ask the concierge for a restaurant.
+porter|n|hamal|The porter carried our bags.
+explore|v|keşfetmek|Let's explore the city.
+wander|v|dolaşmak|We wandered around the market.
+hike|v|doğa yürüyüşü yapmak|We hiked in the mountains.
+sunbathe|v|güneşlenmek|We sunbathed all day.
+snorkel|v|şnorkelle yüzmek|We snorkeled near the reef.
+sail|v|yelken açmak|We sailed to the island.
+camp|v|kamp yapmak|We camped by the lake.
+cruise|n|gemi turu|We went on a Mediterranean cruise.
+depart|v|kalkmak|The train departs at 9.
+board|v|binmek (uçak/gemi)|Passengers can now board.
+delay|v|ertelemek, geciktirmek|Our flight was delayed.
+cancel|v|iptal etmek|They canceled the flight.
+miss|v|kaçırmak|I missed the bus.
+catch|v|yetişmek|We caught the last train.
+reserve|v|ayırtmak|Reserve a table for four.
+confirm|v|onaylamak|Please confirm your booking.
+upgrade|v|üst sınıfa yükseltmek|They upgraded us to business class.
+declare|v|beyan etmek|Do you have anything to declare?
+exchange|v|bozdurmak|I need to exchange dollars.
+bargain|v|pazarlık yapmak|You can bargain at the bazaar.
+recommend|v|tavsiye etmek|Can you recommend a good hotel?
+get lost|phr|kaybolmak|We got lost in the old town.
+set off|phr|yola çıkmak|We set off early.
+get away|phr|kaçamak yapmak|I need to get away for a few days.
+look around|phr|etrafa bakmak|Let's look around the town.
+drop off|phr|bırakmak|Drop me off at the hotel.
+pick up|phr|almak (birini)|Can you pick us up at the airport?
+see off|phr|yolcu etmek|They saw us off at the station.
+stop over|phr|ara durak yapmak|We stopped over in Dubai.
+hop on|phr|binmek (hızlıca)|Hop on the bus!
+fill up|phr|depoyu doldurmak|Fill up the tank.
+breathtaking|adj|nefes kesici|The view was breathtaking.
+picturesque|adj|pitoresk|A picturesque village.
+stunning|adj|çarpıcı|Stunning beaches.
+remote|adj|ıssız, uzak|A remote island.
+touristy|adj|turistik (fazla)|This area is too touristy.
+off the beaten track|phr|turistlerin pek gitmediği|We found a beach off the beaten track.
+historic|adj|tarihi|A historic city.
+ancient|adj|antik|An ancient temple.
+peaceful|adj|huzurlu|A peaceful village.
+lively|adj|canlı, hareketli|A lively nightlife.
+cozy|adj|şirin, sıcak|A cozy little hotel.
+spacious|adj|ferah|The room is spacious.
+affordable|adj|uygun fiyatlı|Affordable hotels.
+overpriced|adj|fahiş fiyatlı|The restaurant was overpriced.
+fully booked|adj|tamamen dolu|The hotel is fully booked.
+on board|phr|gemide, uçakta|Welcome on board.
+on foot|phr|yürüyerek|We explored the city on foot.
+by car|phr|arabayla|We traveled by car.
+in advance|phr|önceden|Book tickets in advance.
+high season|n|yüksek sezon|Prices are higher in high season.
+low season|n|düşük sezon|It's cheaper in low season.
+peak time|n|yoğun saat|Avoid the metro at peak time.
+time zone|n|saat dilimi|We crossed three time zones.
+local time|n|yerel saat|It's 3 p.m. local time.
+public transport|n|toplu taşıma|Public transport is cheap here.
+travel card|n|ulaşım kartı|Buy a travel card for the metro.
+single ticket|n|tek yön bilet|A single ticket to the center.
+Could you take a photo of us?|phr|Bizim fotoğrafımızı çeker misiniz?|Excuse me, could you take a photo of us?
+Is breakfast included?|phr|Kahvaltı dahil mi?|Is breakfast included in the price?
+What do you recommend?|phr|Ne önerirsiniz?|What do you recommend from the menu?
+Could I have the Wi-Fi password?|phr|Wi-Fi şifresini alabilir miyim?|Could I have the Wi-Fi password, please?
+Is there a discount for students?|phr|Öğrenci indirimi var mı?|Is there a discount for students?
+I'd like to check out|phr|Çıkış yapmak istiyorum|I'd like to check out, please.

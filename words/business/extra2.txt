@@ -1,0 +1,98 @@
+# İş & Ofis — ek liste 2
+@1
+work hours|n|çalışma saatleri|My work hours are flexible.
+workplace|n|iş yeri|A safe workplace.
+coworker|n|iş arkadaşı|My coworkers are friendly.
+newcomer|n|yeni gelen|Welcome the newcomers.
+first day|n|ilk gün|It's my first day at work.
+desk phone|n|masa telefonu|Call me on my desk phone.
+extension|n|dahili numara|My extension is 204.
+voicemail|n|sesli mesaj|Leave a voicemail.
+text message|n|kısa mesaj|Send me a text message.
+reminder|n|hatırlatma|Set a reminder for the meeting.
+to-do list|n|yapılacaklar listesi|Check your to-do list.
+sticky note|n|yapışkan not|Put a sticky note on the screen.
+highlighter|n|fosforlu kalem|Use a highlighter.
+marker|n|keçeli kalem|A whiteboard marker.
+hole punch|n|delgeç|Where's the hole punch?
+binder|n|klasör|Put it in the binder.
+calculator|n|hesap makinesi|Use a calculator.
+lunch box|n|beslenme kutusu|I bring a lunch box.
+staff room|n|personel odası|Coffee in the staff room.
+noticeboard|n|ilan panosu|Check the noticeboard.
+@2
+headhunter|n|yönetici avcısı|A headhunter called me.
+job fair|n|kariyer fuarı|Meet employers at the job fair.
+job title|n|unvan|What's your job title?
+career path|n|kariyer yolu|Plan your career path.
+career change|n|kariyer değişikliği|I'm thinking about a career change.
+skill set|n|beceri seti|She has a great skill set.
+soft skills|n|sosyal beceriler|Soft skills like communication.
+hard skills|n|teknik beceriler|Hard skills like coding.
+teamwork|n|takım çalışması|Teamwork is important.
+leadership|n|liderlik|Strong leadership.
+communication skills|n|iletişim becerileri|Good communication skills.
+problem-solving|n|problem çözme|Problem-solving skills.
+decision-making|n|karar verme|Fast decision-making.
+initiative|n|inisiyatif|Take the initiative.
+accountable|adj|hesap verebilir|You're accountable for the results.
+punctual|adj|dakik|Be punctual for meetings.
+organized|adj|düzenli|She's very organized.
+hard-working|adj|çalışkan|A hard-working team.
+self-motivated|adj|kendi kendini motive eden|We need self-motivated people.
+detail-oriented|adj|detaycı|A detail-oriented accountant.
+reference|n|referans|Can I use you as a reference?
+pay rise|n|maaş artışı|I got a pay rise.
+salary negotiation|n|maaş pazarlığı|Prepare for the salary negotiation.
+counteroffer|n|karşı teklif|My company made a counteroffer.
+notice|n|istifa bildirimi|I handed in my notice.
+exit interview|n|ayrılış görüşmesi|HR held an exit interview.
+unemployed|adj|işsiz|He's been unemployed for months.
+unemployment|n|işsizlik|Unemployment is rising.
+job security|n|iş güvencesi|There's no job security.
+temporary|adj|geçici|A temporary contract.
+permanent|adj|kalıcı|A permanent position.
+self-employed|adj|kendi işinin sahibi|She's self-employed.
+small business|n|küçük işletme|Small businesses need support.
+family business|n|aile şirketi|It's a family business.
+corporation|n|şirket, kurum|A big corporation.
+non-profit|adj|kâr amacı gütmeyen|A non-profit organization.
+industry|n|sektör, endüstri|The tourism industry.
+market research|n|pazar araştırması|Do some market research.
+consumer|n|tüketici|Consumer spending.
+demand|n|talep|High demand.
+supply|n|arz|Supply and demand.
+shortage|n|kıtlık|A shortage of workers.
+surplus|n|fazla|A budget surplus.
+deficit|n|açık|A budget deficit.
+financial year|n|mali yıl|The financial year ends in December.
+quarter|n|çeyrek|Sales rose in the first quarter.
+year-on-year|adj|yıllık bazda|Year-on-year growth of 10%.
+spreadsheet|n|tablo|I'll put it in a spreadsheet.
+pie chart|n|pasta grafik|The pie chart shows market share.
+bar chart|n|çubuk grafik|Look at this bar chart.
+slide|n|slayt|Go to the next slide.
+handout|n|dağıtılan doküman|Here's a handout.
+Q&A|abbr|soru-cevap|We'll have a Q&A at the end.
+keynote|n|açılış konuşması|The CEO gave the keynote.
+@3
+fiscal|adj|mali|Fiscal responsibility.
+monetary|adj|parasal|Monetary value.
+macroeconomic|adj|makroekonomik|Macroeconomic trends.
+microeconomics|n|mikroekonomi|She teaches microeconomics.
+supply-side|adj|arz yönlü|Supply-side policies.
+disposable income|n|harcanabilir gelir|Disposable income fell.
+purchasing power|n|satın alma gücü|Inflation reduces purchasing power.
+cost of living|n|hayat pahalılığı|The cost of living is rising.
+living wage|n|insanca yaşam ücreti|Pay a living wage.
+gig economy|n|serbest iş ekonomisi|Drivers in the gig economy.
+zero-hours contract|n|sıfır saat sözleşmesi|Zero-hours contracts are controversial.
+collective bargaining|n|toplu sözleşme|Unions use collective bargaining.
+trade union|n|sendika|She joined a trade union.
+strike action|n|grev eylemi|Workers took strike action.
+industrial relations|n|endüstri ilişkileri|Good industrial relations.
+diversity and inclusion|n|çeşitlilik ve kapsayıcılık|A diversity and inclusion program.
+upward mobility|n|yukarı yönlü hareketlilik|Chances of upward mobility.
+meritocracy|n|liyakat sistemi|The company claims to be a meritocracy.
+nepotism|n|kayırmacılık|Accusations of nepotism.
+red flag|n|tehlike işareti|High turnover is a red flag.

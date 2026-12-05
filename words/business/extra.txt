@@ -1,0 +1,235 @@
+# İş & Ofis — ek liste
+# biçim: kelime|tür|türkçe|örnek cümle   (@1/@2/@3 seviyeyi değiştirir)
+@1
+CEO|abbr|genel müdür, CEO|The CEO gave a speech.
+chairman|n|yönetim kurulu başkanı|The chairman opened the meeting.
+board|n|yönetim kurulu|The board approved the budget.
+head office|n|merkez ofis|The head office is in Istanbul.
+boss's office|n|patronun odası|Go to the boss's office.
+meeting room|n|toplantı odası|The meeting room is free.
+open-plan office|n|açık ofis|We work in an open-plan office.
+cubicle|n|bölmeli çalışma alanı|His cubicle is by the door.
+stapler|n|zımba|Pass me the stapler.
+paper clip|n|ataş|Use a paper clip.
+envelope|n|zarf|Put the letter in an envelope.
+stamp|n|pul; kaşe|We need a company stamp.
+whiteboard|n|beyaz tahta|Write it on the whiteboard.
+projector|n|projeksiyon cihazı|Turn on the projector.
+headset|n|kulaklık mikrofon|Use a headset for calls.
+fax|n|faks|Nobody uses fax anymore.
+photocopier|n|fotokopi makinesi|The photocopier is jammed.
+shredder|n|kağıt öğütücü|Put it in the shredder.
+filing cabinet|n|dosya dolabı|It's in the filing cabinet.
+inbox|n|gelen kutusu|My inbox is full.
+subject line|n|konu satırı|Write a clear subject line.
+reply all|phr|herkese yanıtla|Don't reply all.
+forward|v|iletmek|Forward me the email.
+attach|v|eklemek (dosya)|Attach the file.
+download|v|indirmek|Download the report.
+video call|n|görüntülü görüşme|Let's have a video call.
+mute|v|sesi kapatmak|Please mute your microphone.
+screen share|n|ekran paylaşımı|Can you start a screen share?
+time off|n|izin|I need some time off.
+annual leave|n|yıllık izin|I have 20 days of annual leave.
+public holiday|n|resmi tatil|Monday is a public holiday.
+lunch hour|n|öğle tatili|I'll call you after my lunch hour.
+clock in|phr|işe giriş kaydı yapmak|Clock in when you arrive.
+clock out|phr|çıkış kaydı yapmak|Don't forget to clock out.
+commuter|n|işe gidip gelen kişi|The train is full of commuters.
+rush hour|n|trafiğin yoğun olduğu saat|I avoid rush hour.
+dress code|n|kıyafet kuralı|There's no dress code.
+suit|n|takım elbise|He always wears a suit.
+tie|n|kravat|You don't need a tie.
+ID card|n|kimlik kartı|Show your ID card at the door.
+security guard|n|güvenlik görevlisi|Ask the security guard.
+cleaner|n|temizlik görevlisi|The cleaner comes at six.
+driver|n|şoför|The company driver will pick you up.
+courier|n|kurye|A courier delivered the package.
+customer service|n|müşteri hizmetleri|Call customer service.
+cashier|n|kasiyer|Pay the cashier.
+shop assistant|n|tezgahtar|The shop assistant helped me.
+salesperson|n|satış elemanı|A friendly salesperson.
+waiter|n|garson|He works as a waiter.
+chef|n|şef|The chef owns the restaurant.
+farmer|n|çiftçi|Farmers sell at the market.
+builder|n|inşaat işçisi|The builders start at 7.
+pay slip|n|maaş bordrosu|Check your pay slip.
+wage|n|ücret (saatlik/haftalık)|The minimum wage went up.
+payday|n|maaş günü|Friday is payday.
+retire|v|emekli olmak|He retired at 60.
+@2
+job description|n|iş tanımı|Read the job description.
+job offer|n|iş teklifi|I got a job offer.
+cover letter|n|ön yazı|Send a cover letter with your CV.
+probation period|n|deneme süresi|The probation period is three months.
+orientation|n|oryantasyon|New staff attend orientation.
+mentor|n|mentor|My mentor helps me a lot.
+team leader|n|takım lideri|Talk to your team leader.
+line manager|n|bağlı olunan yönetici|Ask your line manager.
+human resources|n|insan kaynakları|Contact human resources.
+payroll|n|bordro|Payroll is processed on the 25th.
+expense report|n|masraf raporu|Submit your expense report.
+business trip|n|iş seyahati|I'm on a business trip.
+trade fair|n|ticaret fuarı|We'll have a stand at the trade fair.
+exhibition stand|n|fuar standı|Visit our exhibition stand.
+client meeting|n|müşteri toplantısı|I have a client meeting at 3.
+conference call|n|konferans görüşmesi|Join the conference call.
+action item|n|yapılacak iş|Who owns this action item?
+next steps|n|sonraki adımlar|Let's agree on next steps.
+time management|n|zaman yönetimi|Improve your time management.
+multitask|v|aynı anda birden fazla iş yapmak|I have to multitask.
+burnout|n|tükenmişlik|Avoid burnout.
+work-life balance|n|iş-yaşam dengesi|A good work-life balance.
+team building|n|takım ruhu etkinliği|A team building weekend.
+company culture|n|şirket kültürü|Our company culture is relaxed.
+morale|n|moral|Staff morale is low.
+motivation|n|motivasyon|Motivation is key.
+recognition|n|takdir|Employees want recognition.
+incentive|n|teşvik|A sales incentive.
+commission|n|komisyon|She earns commission on sales.
+target market|n|hedef pazar|Our target market is young people.
+customer base|n|müşteri kitlesi|We have a loyal customer base.
+loyalty|n|sadakat|Customer loyalty.
+satisfaction|n|memnuniyet|Customer satisfaction is high.
+after-sales service|n|satış sonrası hizmet|Good after-sales service.
+return policy|n|iade politikası|Check the return policy.
+quality|n|kalite|High-quality products.
+standard|n|standart|Industry standards.
+packaging|n|ambalaj|Eco-friendly packaging.
+distribution|n|dağıtım|Distribution costs.
+retailer|n|perakendeci|Large retailers.
+wholesaler|n|toptancı|We buy from a wholesaler.
+distributor|n|distribütör|Our distributor in Germany.
+import|v|ithal etmek|We import parts from China.
+export|v|ihraç etmek|We export to 30 countries.
+customs duty|n|gümrük vergisi|Pay customs duty.
+exchange rate|n|döviz kuru|The exchange rate affects prices.
+interest rate|n|faiz oranı|Interest rates went up.
+credit|n|kredi|Buy on credit.
+balance|n|bakiye|Check the account balance.
+statement|n|hesap özeti|A monthly bank statement.
+transfer|n|havale|Make a bank transfer.
+overdraft|n|ek hesap|I'm using my overdraft.
+mortgage|n|konut kredisi|They took out a mortgage.
+insurance policy|n|sigorta poliçesi|Read the insurance policy.
+claim|n|talep (sigorta)|File an insurance claim.
+lawsuit|n|dava|They filed a lawsuit.
+legal advice|n|hukuki danışmanlık|Get legal advice.
+signature|n|imza|We need your signature.
+stamp duty|n|damga vergisi|Pay stamp duty.
+annual report|n|faaliyet raporu|The annual report is online.
+balance sheet|n|bilanço|Look at the balance sheet.
+financial statement|n|mali tablo|Prepare the financial statements.
+gross|adj|brüt|Gross salary.
+net|adj|net|Net profit.
+pre-tax|adj|vergi öncesi|Pre-tax profit.
+fixed cost|n|sabit maliyet|Rent is a fixed cost.
+variable cost|n|değişken maliyet|Materials are a variable cost.
+price increase|n|zam|A 10% price increase.
+price war|n|fiyat savaşı|A price war between airlines.
+best-seller|n|çok satan ürün|This is our best-seller.
+sample|n|numune|Send us a free sample.
+catalog|n|katalog|Our new catalog.
+brochure|n|broşür|Hand out brochures.
+slogan|n|slogan|A catchy slogan.
+logo|n|logo|The new logo.
+advertising|n|reklamcılık|Advertising is expensive.
+social media|n|sosyal medya|We advertise on social media.
+influencer|n|fenomen|We work with influencers.
+content|n|içerik|Create content for the blog.
+SEO|abbr|arama motoru optimizasyonu|Improve our SEO.
+e-commerce|n|e-ticaret|E-commerce is growing.
+online store|n|çevrimiçi mağaza|Open an online store.
+subscription|n|abonelik|A monthly subscription.
+app store|n|uygulama mağazası|Our app is in the app store.
+user base|n|kullanıcı tabanı|Our user base doubled.
+@3
+fiduciary duty|n|güven sorumluluğu|Directors have a fiduciary duty to shareholders.
+golden parachute|n|altın paraşüt|The CEO left with a golden parachute.
+glass ceiling|n|cam tavan|She broke the glass ceiling.
+hostile takeover|n|düşmanca devralma|A hostile takeover bid.
+leveraged buyout|n|kaldıraçlı satın alma|The firm was bought in a leveraged buyout.
+initial public offering|n|halka arz|The IPO raised $1 billion.
+venture capital|n|girişim sermayesi|They raised venture capital.
+angel investor|n|melek yatırımcı|An angel investor funded the startup.
+seed funding|n|tohum yatırımı|We closed our seed funding round.
+burn rate|n|nakit tüketim hızı|Our burn rate is too high.
+runway|n|nakit ömrü|We have 18 months of runway.
+unicorn|n|unicorn (1 milyar $ değerli girişim)|The startup became a unicorn.
+exit strategy|n|çıkış stratejisi|What's your exit strategy?
+term sheet|n|yatırım ön anlaşması|Sign the term sheet.
+cap table|n|ortaklık tablosu|Update the cap table.
+dilution|n|hisse sulanması|Founders worry about dilution.
+vesting|n|hak ediş|Shares with four-year vesting.
+stock option|n|hisse opsiyonu|Employees get stock options.
+market capitalization|n|piyasa değeri|Market capitalization of $50 billion.
+bear market|n|ayı piyasası|Investors fear a bear market.
+bull market|n|boğa piyasası|A long bull market.
+blue-chip|adj|güvenilir büyük şirket|Blue-chip stocks.
+portfolio|n|portföy|Diversify your portfolio.
+hedge|v|riskten korunmak|Hedge against inflation.
+arbitrage|n|arbitraj|Currency arbitrage.
+yield|n|getiri|Bond yields rose.
+bond|n|tahvil|Government bonds.
+commodity|n|emtia|Oil is a commodity.
+futures|n|vadeli işlemler|Oil futures.
+derivative|n|türev ürün|Complex derivatives.
+fiscal policy|n|maliye politikası|Fiscal policy affects growth.
+monetary policy|n|para politikası|The central bank's monetary policy.
+quantitative easing|n|parasal genişleme|A round of quantitative easing.
+stagflation|n|stagflasyon|Fears of stagflation.
+austerity|n|kemer sıkma|Austerity measures.
+tariff|n|gümrük tarifesi|New tariffs on steel.
+trade deficit|n|dış ticaret açığı|The trade deficit widened.
+protectionism|n|korumacılık|A rise in protectionism.
+globalization|n|küreselleşme|The effects of globalization.
+outsourcing|n|dış kaynak kullanımı|Outsourcing to India.
+offshoring|n|üretimi yurt dışına taşıma|Offshoring cut costs.
+reshoring|n|üretimi geri getirme|Reshoring is a new trend.
+nearshoring|n|yakın ülkeye taşıma|Nearshoring to Turkey.
+corporate social responsibility|n|kurumsal sosyal sorumluluk|A CSR program.
+ESG|abbr|çevresel, sosyal ve yönetişim|Investors look at ESG scores.
+greenwashing|n|yeşil aklama|Accusations of greenwashing.
+whistleblower|n|muhbir (şirket içi)|A whistleblower exposed the fraud.
+embezzlement|n|zimmete para geçirme|He was charged with embezzlement.
+fraud|n|dolandırıcılık|Accounting fraud.
+insider trading|n|içeriden öğrenenlerin ticareti|Insider trading is illegal.
+money laundering|n|kara para aklama|Money laundering laws.
+bribery|n|rüşvet|Bribery and corruption.
+kickback|n|komisyon (rüşvet)|He took kickbacks from suppliers.
+conflict of interest|n|çıkar çatışması|Declare any conflict of interest.
+antitrust|adj|tekel karşıtı|Antitrust regulators.
+cartel|n|kartel|A price-fixing cartel.
+due process|n|hukuki süreç|Follow due process.
+arbitration|n|tahkim|The dispute went to arbitration.
+litigation|n|dava süreci|Avoid costly litigation.
+injunction|n|ihtiyati tedbir|The court issued an injunction.
+breach of contract|n|sözleşme ihlali|They sued for breach of contract.
+force majeure|n|mücbir sebep|A force majeure clause.
+escrow|n|emanet hesap|The money is held in escrow.
+letter of credit|n|akreditif|Pay by letter of credit.
+incoterms|n|uluslararası teslim şekilleri|Agree on incoterms.
+bill of lading|n|konşimento|Send the bill of lading.
+freight forwarder|n|nakliye komisyoncusu|Our freight forwarder handles customs.
+key account|n|kilit müşteri|She manages key accounts.
+upsell|v|üst satış yapmak|Upsell premium features.
+cross-sell|v|çapraz satış yapmak|Cross-sell related products.
+customer lifetime value|n|müşteri yaşam boyu değeri|Increase customer lifetime value.
+conversion rate|n|dönüşüm oranı|The conversion rate is 3%.
+sales funnel|n|satış hunisi|Optimize the sales funnel.
+go-to-market|adj|pazara giriş (stratejisi)|Our go-to-market strategy.
+product-market fit|n|ürün-pazar uyumu|We haven't found product-market fit yet.
+minimum viable product|n|minimum uygulanabilir ürün|Launch a minimum viable product.
+agile|adj|çevik|An agile team.
+sprint|n|sprint (çevik)|A two-week sprint.
+stand-up meeting|n|ayakta toplantı|A daily stand-up meeting.
+retrospective|n|geriye dönük değerlendirme|Hold a sprint retrospective.
+stakeholder management|n|paydaş yönetimi|Good stakeholder management.
+change management|n|değişim yönetimi|Change management is hard.
+thought leadership|n|fikir önderliği|Thought leadership content.
+core competency|n|temel yetkinlik|Logistics is our core competency.
+competitive advantage|n|rekabet avantajı|A clear competitive advantage.
+barrier to entry|n|pazara giriş engeli|High barriers to entry.
+first-mover advantage|n|ilk giren avantajı|They have a first-mover advantage.
+benchmarking|n|kıyaslama|Industry benchmarking.
+best practice|n|en iyi uygulama|Follow best practices.

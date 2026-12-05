@@ -1,0 +1,227 @@
+# Akademik & Sınav — İleri (C1–C2) — YDS/YÖKDİL/IELTS ileri kelimeleri
+# biçim: kelime|tür|türkçe|örnek cümle
+abolish|v|kaldırmak (yasa vb.)|Slavery was abolished in 1865.
+abundant|adj|bol|The region has abundant natural resources.
+accelerate|v|hızlandırmak|Technology accelerated globalization.
+accumulate|v|biriktirmek|Toxins accumulate in the body.
+adhere to|phr|-e bağlı kalmak|Researchers must adhere to ethical rules.
+advocate|v|savunmak|She advocates for women's rights.
+aggravate|v|ağırlaştırmak|Stress can aggravate the illness.
+alleviate|v|hafifletmek|Medicine alleviates the pain.
+allocate|v|tahsis etmek|Funds were allocated to schools.
+ambiguous|adj|belirsiz, muğlak|The question is ambiguous.
+anomaly|n|anomali, sapma|The data showed an anomaly.
+anticipate|v|öngörmek|We anticipate further growth.
+arbitrary|adj|keyfi, rastgele|The decision seemed arbitrary.
+articulate|v|açıkça ifade etmek|He articulated his views clearly.
+ascertain|v|kesin olarak belirlemek|We tried to ascertain the cause.
+attain|v|ulaşmak, elde etmek|Few students attain full marks.
+augment|v|artırmak|Technology can augment human skills.
+autonomous|adj|özerk|An autonomous region.
+bias|n|önyargı, yanlılık|The study had a selection bias.
+burden|n|yük|The tax burden on families.
+coherent|adj|tutarlı|Write a coherent essay.
+cohesion|n|bütünlük|Social cohesion is weakening.
+coincide|v|aynı zamana denk gelmek|The rise coincided with the war.
+collapse|v|çökmek|The economy collapsed.
+compatible|adj|uyumlu|The results are compatible with the theory.
+compel|v|zorlamak|The law compels companies to report.
+compile|v|derlemek|They compiled data from ten countries.
+complement|v|tamamlamak|The two methods complement each other.
+comprehensive|adj|kapsamlı|A comprehensive review of the literature.
+comprise|v|oluşmak, kapsamak|The committee comprises five members.
+conceive|v|tasarlamak; gebe kalmak|The idea was conceived in 1990.
+concurrent|adj|eşzamanlı|Concurrent events.
+confine|v|sınırlamak|The study was confined to adults.
+conform|v|uymak|Students must conform to the rules.
+consensus|n|uzlaşı|There is a scientific consensus.
+contemporary|adj|çağdaş|Contemporary art.
+contradict|v|çelişmek|The findings contradict earlier studies.
+controversial|adj|tartışmalı|A controversial topic.
+conventional|adj|geleneksel|Conventional methods.
+correlation|n|korelasyon, ilişki|A strong correlation between income and health.
+credible|adj|inandırıcı|A credible source.
+crucial|adj|çok önemli|Sleep is crucial for learning.
+deficiency|n|eksiklik|Vitamin D deficiency.
+deliberate|adj|kasıtlı|A deliberate attempt.
+denote|v|göstermek, ifade etmek|The symbol denotes temperature.
+deplete|v|tüketmek|Fish stocks are being depleted.
+deteriorate|v|kötüleşmek|His health deteriorated.
+deviate|v|sapmak|The results deviate from the norm.
+diminish|v|azalmak|The effect diminished over time.
+discrepancy|n|tutarsızlık|There's a discrepancy in the figures.
+discrete|adj|ayrık|Discrete categories.
+disparity|n|eşitsizlik|Income disparity is growing.
+disseminate|v|yaymak|Disseminate research findings.
+distort|v|çarpıtmak|The media distorted the facts.
+diverse|adj|çeşitli|A diverse population.
+dominant|adj|baskın|The dominant species.
+dwindle|v|azalmak|The population dwindled.
+elicit|v|ortaya çıkarmak|The question elicited strong reactions.
+eliminate|v|ortadan kaldırmak|Eliminate the wrong answers.
+empirical|adj|deneysel, gözleme dayalı|Empirical evidence.
+encompass|v|kapsamak|The study encompasses many areas.
+endeavor|n|çaba|A scientific endeavor.
+enhance|v|geliştirmek|Music enhances memory.
+entity|n|varlık, kuruluş|A legal entity.
+erode|v|aşındırmak|Trust has eroded.
+exacerbate|v|kötüleştirmek|Drought exacerbated the famine.
+exceed|v|aşmak|Costs exceeded the budget.
+explicit|adj|açık, net|Explicit instructions.
+exploit|v|sömürmek; yararlanmak|They exploited cheap labor.
+facilitate|v|kolaylaştırmak|Technology facilitates learning.
+feasible|adj|uygulanabilir|Is the plan feasible?
+fluctuate|v|dalgalanmak|Prices fluctuate daily.
+foster|v|teşvik etmek, beslemek|Foster creativity in children.
+fragile|adj|kırılgan|A fragile ecosystem.
+fundamental|adj|temel|A fundamental change.
+generate|v|üretmek|Generate new ideas.
+hierarchy|n|hiyerarşi|A social hierarchy.
+hinder|v|engellemek|Poverty hinders development.
+hypothetical|adj|varsayımsal|A hypothetical situation.
+ideology|n|ideoloji|Political ideology.
+impair|v|zayıflatmak, bozmak|Alcohol impairs judgment.
+implicit|adj|örtük|An implicit assumption.
+inception|n|başlangıç|Since its inception in 1990.
+incentive|n|teşvik|Tax incentives.
+incidence|n|görülme sıklığı|The incidence of cancer.
+inclined|adj|eğilimli|I'm inclined to agree.
+incorporate|v|dahil etmek|Incorporate feedback into your essay.
+indigenous|adj|yerli|Indigenous peoples.
+induce|v|neden olmak|Drugs that induce sleep.
+inevitable|adj|kaçınılmaz|Conflict seemed inevitable.
+infer|v|çıkarım yapmak|What can you infer from the text?
+inherent|adj|doğasında olan|Inherent risks.
+inhibit|v|engellemek|Cold inhibits growth.
+innovation|n|yenilik|Technological innovation.
+insight|n|içgörü|The study offers new insights.
+integral|adj|ayrılmaz, temel|An integral part of the system.
+integrity|n|dürüstlük, bütünlük|Academic integrity.
+intervene|v|müdahale etmek|The government intervened.
+intrinsic|adj|içsel|Intrinsic motivation.
+invoke|v|başvurmak, anmak|He invoked the law.
+legitimate|adj|meşru|A legitimate concern.
+manifest|v|göstermek, belirmek|Symptoms manifest later.
+marginal|adj|marjinal, çok küçük|A marginal increase.
+mediate|v|arabuluculuk yapmak|The UN mediated the talks.
+mitigate|v|hafifletmek|Mitigate the effects of climate change.
+mutual|adj|karşılıklı|Mutual respect.
+negligible|adj|önemsiz, ihmal edilebilir|The difference is negligible.
+notion|n|kavram, fikir|The notion of freedom.
+novel|adj|yeni, özgün|A novel approach.
+nuance|n|nüans|Subtle nuances of meaning.
+objective|adj|nesnel|An objective view.
+obsolete|adj|modası geçmiş|Obsolete technology.
+offset|v|dengelemek|Gains offset the losses.
+paradigm|n|paradigma|A new paradigm.
+paradox|n|paradoks|It's a paradox.
+perpetuate|v|sürdürmek (kötü bir şeyi)|Media perpetuate stereotypes.
+pertinent|adj|ilgili|Pertinent information.
+plausible|adj|makul, akla yatkın|A plausible explanation.
+precede|v|önce gelmek|The war preceded the crisis.
+predominant|adj|baskın|The predominant view.
+premise|n|öncül|The argument's premise is false.
+prevalent|adj|yaygın|Obesity is prevalent in rich countries.
+profound|adj|derin|A profound effect.
+prohibit|v|yasaklamak|Smoking is prohibited.
+proliferation|n|yayılma, çoğalma|Nuclear proliferation.
+prominent|adj|önde gelen|A prominent scientist.
+propensity|n|eğilim|A propensity for violence.
+prospect|n|olasılık, beklenti|Job prospects.
+provoke|v|kışkırtmak|The speech provoked anger.
+pursue|v|sürdürmek, peşinden gitmek|Pursue a PhD.
+quantitative|adj|nicel|Quantitative research.
+qualitative|adj|nitel|Qualitative data.
+radical|adj|köklü|Radical changes.
+rationale|n|gerekçe|The rationale behind the decision.
+reciprocal|adj|karşılıklı|A reciprocal agreement.
+refute|v|çürütmek|The theory was refuted.
+reinforce|v|güçlendirmek|Practice reinforces learning.
+reluctant|adj|isteksiz|Reluctant to change.
+render|v|hale getirmek|The law rendered it illegal.
+replicate|v|tekrarlamak (deney)|Other scientists replicated the study.
+resilient|adj|dirençli|A resilient economy.
+retain|v|elde tutmak|Retain information.
+retrieve|v|geri getirmek|Retrieve data.
+rigorous|adj|titiz|Rigorous testing.
+scarce|adj|kıt|Water is scarce in the desert.
+scrutiny|n|inceleme|Under public scrutiny.
+segregate|v|ayırmak|Students were segregated by gender.
+skeptical|adj|şüpheci|Scientists are skeptical.
+stagnant|adj|durgun|Stagnant wages.
+stimulate|v|uyarmak, teşvik etmek|Stimulate economic growth.
+subordinate|adj|ikincil, ast|A subordinate role.
+subsequent|adj|sonraki|Subsequent studies confirmed it.
+subsidy|n|sübvansiyon|Farm subsidies.
+substantial|adj|önemli, kayda değer|A substantial amount.
+substitute|n|ikame|A sugar substitute.
+supplement|v|desteklemek, takviye etmek|Supplement your diet with vitamins.
+suppress|v|bastırmak|Suppress emotions.
+sustain|v|sürdürmek|Sustain economic growth.
+tangible|adj|somut|Tangible benefits.
+tentative|adj|geçici, kesin olmayan|Tentative conclusions.
+threshold|n|eşik|The pain threshold.
+transient|adj|geçici|Transient symptoms.
+transition|n|geçiş|The transition to democracy.
+trigger|v|tetiklemek|Stress can trigger headaches.
+undermine|v|zayıflatmak, baltalamak|Corruption undermines democracy.
+undertake|v|üstlenmek|Undertake research.
+unprecedented|adj|benzeri görülmemiş|An unprecedented crisis.
+utilize|v|kullanmak|Utilize resources efficiently.
+validate|v|doğrulamak|Validate the results.
+viable|adj|uygulanabilir|A viable alternative.
+vulnerable|adj|savunmasız|Vulnerable groups.
+widespread|adj|yaygın|Widespread poverty.
+yield|v|sağlamak, ürün vermek|The study yielded interesting results.
+abstract|n|özet (makale)|Read the abstract first.
+appendix|n|ek (makale)|See the appendix for details.
+bibliography|n|kaynakça|Include a bibliography.
+citation|n|alıntı, atıf|Check your citations.
+cite|v|kaynak göstermek|Cite at least five sources.
+dissertation|n|tez (doktora)|She's writing her dissertation.
+thesis|n|tez|My thesis is about migration.
+literature review|n|alanyazın taraması|Start with a literature review.
+methodology|n|yöntem bilimi|Describe your methodology.
+peer review|n|hakem değerlendirmesi|The paper passed peer review.
+plagiarism|n|intihal|Plagiarism is a serious offense.
+paraphrase|v|başka sözcüklerle ifade etmek|Paraphrase the paragraph.
+sample size|n|örneklem büyüklüğü|The sample size was too small.
+control group|n|kontrol grubu|Compare with the control group.
+statistically significant|phr|istatistiksel olarak anlamlı|The difference was statistically significant.
+longitudinal study|n|boylamsal çalışma|A ten-year longitudinal study.
+findings|n|bulgular|The findings support the theory.
+limitation|n|sınırlılık|Discuss the study's limitations.
+undergraduate|n|lisans öğrencisi|Undergraduates must take this course.
+postgraduate|n|lisansüstü öğrencisi|Postgraduate research.
+tuition|n|öğrenim ücreti|Tuition fees are high.
+curriculum|n|müfredat|The national curriculum.
+syllabus|n|ders izlencesi|Check the syllabus.
+faculty|n|fakülte; öğretim kadrosu|The Faculty of Engineering.
+academia|n|akademi dünyası|She left academia for industry.
+tenure|n|kadro (akademik)|He got tenure last year.
+notwithstanding|prep|-e rağmen|Notwithstanding these problems, it succeeded.
+albeit|conj|-e rağmen, gerçi|A slow, albeit steady, improvement.
+thereby|adv|böylece|Prices fell, thereby boosting demand.
+whereby|conj|ki onunla|A system whereby students vote.
+henceforth|adv|bundan sonra|Henceforth, the rules will change.
+hitherto|adv|şimdiye dek|A hitherto unknown species.
+nonetheless|adv|yine de|It was risky; nonetheless, they tried.
+conversely|adv|tersine|Conversely, prices dropped in the south.
+likewise|adv|benzer şekilde|Likewise, other studies agree.
+thus|adv|böylece, bu nedenle|Thus, the hypothesis is supported.
+ultimately|adv|nihayetinde|Ultimately, it's your choice.
+predominantly|adv|ağırlıklı olarak|A predominantly rural area.
+presumably|adv|muhtemelen, tahminen|Presumably, he forgot.
+inherently|adv|doğası gereği|Inherently unstable.
+virtually|adv|neredeyse|Virtually impossible.
+in accordance with|phr|-e uygun olarak|In accordance with the law.
+by virtue of|phr|sayesinde, nedeniyle|By virtue of his experience.
+in the light of|phr|-in ışığında|In the light of new evidence.
+on the grounds that|phr|gerekçesiyle|Rejected on the grounds that it was too costly.
+to a great extent|phr|büyük ölçüde|To a great extent, she was right.
+give rise to|phr|-e yol açmak|The policy gave rise to protests.
+account for|phr|açıklamak; oluşturmak|Women account for 40% of students.
+bring about|phr|neden olmak|Technology brought about change.
+come into effect|phr|yürürlüğe girmek|The law comes into effect in May.
+shed light on|phr|aydınlatmak|The study sheds light on the cause.
+take into account|phr|hesaba katmak|Take all factors into account.

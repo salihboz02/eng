@@ -1,0 +1,178 @@
+# Sağlık & Tıp — ek liste 2
+@1
+health care|n|sağlık hizmeti|Good health care is important.
+medical|adj|tıbbi|I need medical help.
+care|n|bakım|Take care of yourself.
+get sick|phr|hastalanmak|I get sick every winter.
+feel sick|phr|midesi bulanmak, hasta hissetmek|I feel sick after the boat.
+catch a cold|phr|soğuk almak|Wear a coat or you'll catch a cold.
+have a temperature|phr|ateşi olmak|The child has a temperature.
+take a pill|phr|hap almak|Take a pill with water.
+go to hospital|phr|hastaneye gitmek|She had to go to hospital.
+call a doctor|phr|doktor çağırmak|Call a doctor, quickly!
+fall asleep|phr|uykuya dalmak|I can't fall asleep.
+stay healthy|phr|sağlıklı kalmak|Exercise to stay healthy.
+eat well|phr|iyi beslenmek|Eat well and sleep well.
+drink water|phr|su içmek|Drink water every hour.
+wash your hands|phr|ellerini yıkamak|Wash your hands before eating.
+cover your mouth|phr|ağzını kapatmak|Cover your mouth when you cough.
+blow your nose|phr|burnunu silmek|Blow your nose.
+brush your teeth|phr|dişlerini fırçalamak|Brush your teeth before bed.
+check|v|kontrol etmek|The doctor checked my eyes.
+listen|v|dinlemek|The doctor listened to my heart.
+look|v|bakmak|Let me look at your throat.
+open|v|açmak|Open your mouth.
+close|v|kapatmak|Close your eyes.
+say "ah"|phr|"aa" demek|Open your mouth and say "ah".
+lie|v|uzanmak|Lie on the bed.
+turn over|phr|dönmek|Turn over, please.
+sit up|phr|doğrulmak|Sit up slowly.
+move|v|hareket ettirmek|Can you move your fingers?
+bend|v|bükmek|Bend your knee.
+touch|v|dokunmak|Touch your toes.
+feel|v|hissetmek|Can you feel this?
+worse|adv|daha kötü|It hurts worse at night.
+every day|phr|her gün|Take this every day.
+once a day|phr|günde bir kez|Once a day, in the morning.
+three times a day|phr|günde üç kez|Three times a day after meals.
+morning|n|sabah|Take it in the morning.
+night|n|gece|The pain is worse at night.
+week|n|hafta|Come back in a week.
+nurse's station|n|hemşire odası|Ask at the nurse's station.
+reception desk|n|kayıt masası|Check in at the reception desk.
+health card|n|sağlık kartı|Bring your health card.
+medicine cabinet|n|ilaç dolabı|Keep it in the medicine cabinet.
+vitamin C|n|C vitamini|Oranges are rich in vitamin C.
+orange|n|portakal|Eat an orange.
+apple|n|elma|An apple a day keeps the doctor away.
+banana|n|muz|Bananas have potassium.
+carrot|n|havuç|Carrots are good for your eyes.
+salad|n|salata|Eat more salad.
+rice|n|pirinç|Plain rice for an upset stomach.
+yogurt|n|yoğurt|Yogurt is good for digestion.
+chocolate|n|çikolata|Don't eat too much chocolate.
+cake|n|kek|Cake has a lot of sugar.
+cola|n|kola|Cola is bad for your teeth.
+@2
+upset stomach|n|mide rahatsızlığı|I have an upset stomach.
+blocked nose|n|burun tıkanıklığı|I have a blocked nose.
+watery eyes|n|sulanan gözler|Hay fever causes watery eyes.
+chills|n|titreme|Fever and chills.
+sweating|n|terleme|Night sweating.
+weight loss|n|kilo kaybı|Unexplained weight loss.
+weight gain|n|kilo alımı|Weight gain is a side effect.
+loss of appetite|n|iştahsızlık|Loss of appetite is common with flu.
+loss of taste|n|tat kaybı|Loss of taste and smell.
+memory loss|n|hafıza kaybı|Memory loss in old age.
+mood swings|n|ruh hali değişimleri|Mood swings during pregnancy.
+hot flash|n|ateş basması|Hot flashes during menopause.
+menopause|n|menopoz|Symptoms of menopause.
+period|n|regl|Period pain.
+contraception|n|doğum kontrolü|Methods of contraception.
+fertility|n|doğurganlık|Fertility treatment.
+miscarriage|n|düşük|She had a miscarriage.
+labor|n|doğum sancısı|She went into labor at night.
+newborn|n|yenidoğan|Newborns sleep a lot.
+breastfeed|v|emzirmek|She breastfeeds her baby.
+growth chart|n|büyüme çizelgesi|Check the baby's growth chart.
+childhood illness|n|çocukluk hastalığı|Measles is a childhood illness.
+immunization|n|bağışıklama|Childhood immunization.
+health visitor|n|ev ziyareti yapan sağlık görevlisi|The health visitor came today.
+elderly|adj|yaşlı|Care for the elderly.
+mobility|n|hareket kabiliyeti|Exercise improves mobility.
+walking stick|n|baston|He walks with a walking stick.
+hearing loss|n|işitme kaybı|Hearing loss in older adults.
+blurred vision|n|bulanık görme|Blurred vision is a warning sign.
+short-sighted|adj|miyop|I'm short-sighted.
+long-sighted|adj|hipermetrop|Long-sighted people need reading glasses.
+reading glasses|n|okuma gözlüğü|I need reading glasses.
+eye test|n|göz muayenesi|Have an eye test every year.
+hearing test|n|işitme testi|A hearing test.
+skin care|n|cilt bakımı|A skin care routine.
+sun protection|n|güneşten korunma|Sun protection is important.
+SPF|abbr|güneş koruma faktörü|Use SPF 50.
+dehydrate|v|susuz kalmak|You'll dehydrate in this heat.
+overeat|v|aşırı yemek|Don't overeat at dinner.
+oversleep|v|fazla uyumak|I overslept this morning.
+burn calories|phr|kalori yakmak|Running burns calories.
+build muscle|phr|kas yapmak|Lift weights to build muscle.
+improve fitness|phr|kondisyonu artırmak|Swimming improves fitness.
+boost immunity|phr|bağışıklığı güçlendirmek|Vitamins boost immunity.
+reduce stress|phr|stresi azaltmak|Yoga reduces stress.
+lower blood pressure|phr|tansiyonu düşürmek|Less salt lowers blood pressure.
+quit smoking|phr|sigarayı bırakmak|Quit smoking for your lungs.
+nicotine|n|nikotin|Nicotine is addictive.
+passive smoking|n|pasif içicilik|Passive smoking harms children.
+binge drinking|n|aşırı alkol tüketimi|Binge drinking is dangerous.
+hangover|n|akşamdan kalma|A bad hangover.
+sleep deprivation|n|uykusuzluk|Sleep deprivation affects memory.
+power nap|n|kısa şekerleme|A 20-minute power nap.
+posture|n|duruş|Sit with good posture.
+ergonomics|n|ergonomi|Office ergonomics.
+repetitive strain injury|n|tekrarlayan zorlanma yaralanması|Typing can cause repetitive strain injury.
+back pain|n|bel ağrısı|Back pain from sitting.
+neck pain|n|boyun ağrısı|Neck pain from phones.
+eye strain|n|göz yorgunluğu|Screens cause eye strain.
+physiotherapy|n|fizik tedavi|He needs physiotherapy.
+@3
+comorbid|adj|eşlik eden|Comorbid conditions.
+idiopathic|adj|nedeni bilinmeyen|An idiopathic disease.
+iatrogenic|adj|tedaviye bağlı gelişen|An iatrogenic infection.
+nosocomial|adj|hastane kaynaklı|Nosocomial infections.
+zoonotic|adj|hayvandan bulaşan|A zoonotic virus.
+endemic|adj|endemik|Malaria is endemic in the region.
+pandemic preparedness|n|pandemiye hazırlık|Invest in pandemic preparedness.
+herd immunity|n|toplum bağışıklığı|Vaccines create herd immunity.
+contact tracing|n|temaslı takibi|Contact tracing slowed the outbreak.
+incubation period|n|kuluçka süresi|The incubation period is 5 days.
+viral load|n|viral yük|A high viral load.
+mutation rate|n|mutasyon hızı|The virus has a high mutation rate.
+variant|n|varyant|A new variant.
+superbug|n|süper bakteri|Superbugs resist antibiotics.
+antimicrobial|adj|antimikrobiyal|Antimicrobial resistance.
+pharmacokinetics|n|farmakokinetik|The drug's pharmacokinetics.
+half-life|n|yarı ömür|The drug has a short half-life.
+bioavailability|n|biyoyararlanım|Low oral bioavailability.
+contraindicated|adj|kullanımı sakıncalı|The drug is contraindicated in pregnancy.
+titrate|v|dozu ayarlamak|Titrate the dose slowly.
+taper|v|dozu azaltarak bırakmak|Taper off the steroids.
+compliance|n|tedaviye uyum|Patient compliance is poor.
+adherence|n|tedaviye bağlılık|Medication adherence.
+differential diagnosis|n|ayırıcı tanı|Make a differential diagnosis.
+misdiagnosis|n|yanlış teşhis|A misdiagnosis delayed treatment.
+false positive|n|yanlış pozitif|The test gave a false positive.
+false negative|n|yanlış negatif|A false negative result.
+sensitivity|n|duyarlılık (test)|The test has high sensitivity.
+specificity|n|özgüllük (test)|The test's specificity is 95%.
+biomarker|n|biyobelirteç|A biomarker for cancer.
+MRI|abbr|manyetik rezonans|An MRI scan of the brain.
+CT scan|n|bilgisayarlı tomografi|A CT scan of the chest.
+ECG|abbr|EKG|The ECG was normal.
+endoscopy|n|endoskopi|An endoscopy of the stomach.
+colonoscopy|n|kolonoskopi|A routine colonoscopy.
+laparoscopy|n|laparoskopi|Laparoscopy is minimally invasive.
+angioplasty|n|anjiyoplasti|Angioplasty opened the artery.
+stent|n|stent|They put in a stent.
+defibrillator|n|defibrilatör|Use the defibrillator.
+cardiopulmonary|adj|kalp-akciğer|Cardiopulmonary resuscitation.
+hemoglobin|n|hemoglobin|Low hemoglobin levels.
+platelet|n|trombosit|Platelet count.
+white blood cell|n|beyaz kan hücresi|A high white blood cell count.
+plasma|n|plazma|Donate plasma.
+lymph node|n|lenf düğümü|Swollen lymph nodes.
+spleen|n|dalak|An enlarged spleen.
+pancreas|n|pankreas|The pancreas produces insulin.
+gallbladder|n|safra kesesi|Gallbladder removal.
+bladder|n|mesane|A bladder infection.
+prostate|n|prostat|Prostate cancer screening.
+cervix|n|rahim ağzı|Cervical cancer screening.
+uterus|n|rahim|The uterus grows during pregnancy.
+ovary|n|yumurtalık|Ovarian cysts.
+cornea|n|kornea|A corneal transplant.
+retina|n|retina|Damage to the retina.
+cochlea|n|salyangoz (kulak)|A cochlear implant.
+vertebra|n|omur|A fractured vertebra.
+femur|n|uyluk kemiği|The femur is the longest bone.
+cranium|n|kafatası|The cranium protects the brain.
+sternum|n|göğüs kemiği|Pain in the sternum.
+diaphragm|n|diyafram|Breathe with your diaphragm.

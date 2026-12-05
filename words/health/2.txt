@@ -1,0 +1,190 @@
+# Sağlık & Tıp — Orta (B1–B2)
+# biçim: kelime|tür|türkçe|örnek cümle
+symptom|n|belirti|What are your symptoms?
+illness|n|hastalık|A serious illness.
+disease|n|hastalık|Heart disease is common.
+condition|n|rahatsızlık, durum|He has a heart condition.
+infection|n|enfeksiyon|An ear infection.
+virus|n|virüs|The flu is caused by a virus.
+bacteria|n|bakteri|Antibiotics kill bacteria.
+germ|n|mikrop|Wash your hands to kill germs.
+inflammation|n|iltihap|The inflammation is getting better.
+rash|n|kızarıklık, döküntü|I have a rash on my arm.
+blister|n|su toplaması|New shoes gave me blisters.
+sprain|n|burkulma|It's just a sprain.
+fracture|n|kırık|A wrist fracture.
+wound|n|yara|Clean the wound.
+scar|n|yara izi|He has a scar on his face.
+swelling|n|şişlik|Ice reduces swelling.
+nausea|n|mide bulantısı|Nausea is a side effect.
+vomit|v|kusmak|The child vomited twice.
+diarrhea|n|ishal|I have diarrhea.
+constipation|n|kabızlık|Eat fiber to avoid constipation.
+indigestion|n|hazımsızlık|I have indigestion.
+food poisoning|n|gıda zehirlenmesi|I got food poisoning.
+dehydration|n|susuzluk, dehidrasyon|Drink water to avoid dehydration.
+insomnia|n|uykusuzluk|I suffer from insomnia.
+fatigue|n|yorgunluk|Fatigue is a common symptom.
+migraine|n|migren|I get migraines.
+asthma|n|astım|She has asthma.
+diabetes|n|diyabet|Diabetes affects blood sugar.
+cancer|n|kanser|Early detection of cancer saves lives.
+heart attack|n|kalp krizi|He had a heart attack.
+stroke|n|felç, inme|A stroke affects the brain.
+high blood pressure|n|yüksek tansiyon|He has high blood pressure.
+cholesterol|n|kolesterol|Check your cholesterol levels.
+obesity|n|obezite|Obesity is a growing problem.
+depression|n|depresyon|Depression is a serious illness.
+anxiety|n|kaygı bozukluğu|She suffers from anxiety.
+pandemic|n|pandemi|The pandemic changed our lives.
+epidemic|n|salgın|A flu epidemic.
+vaccine|n|aşı|The vaccine is safe.
+vaccinate|v|aşılamak|Children are vaccinated at birth.
+immune system|n|bağışıklık sistemi|Vitamins boost the immune system.
+antibiotic|n|antibiyotik|The doctor prescribed antibiotics.
+side effect|n|yan etki|Are there any side effects?
+dose|n|doz|Don't exceed the recommended dose.
+dosage|n|dozaj|Check the dosage.
+capsule|n|kapsül|Take one capsule daily.
+drops|n|damla|Ear drops.
+ointment|n|merhem|Apply the ointment twice a day.
+supplement|n|takviye|Vitamin supplements.
+treatment|n|tedavi|The treatment worked.
+therapy|n|terapi|Physical therapy.
+surgery|n|ameliyat; cerrahi|He needs surgery.
+anesthetic|n|anestezik|A local anesthetic.
+stitches|n|dikiş|The cut needed six stitches.
+cast|n|alçı|My arm is in a cast.
+scan|n|tarama|An MRI scan.
+ultrasound|n|ultrason|The ultrasound showed a healthy baby.
+blood test|n|kan tahlili|The blood test results are normal.
+diagnosis|n|teşhis|The diagnosis was clear.
+diagnose|v|teşhis etmek|She was diagnosed with diabetes.
+examine|v|muayene etmek|The doctor examined me.
+examination|n|muayene|A physical examination.
+specialist|n|uzman doktor|You need to see a specialist.
+GP|abbr|aile hekimi|Make an appointment with your GP.
+pediatrician|n|çocuk doktoru|Take the baby to a pediatrician.
+cardiologist|n|kardiyolog|The cardiologist checked my heart.
+dermatologist|n|dermatolog|See a dermatologist about the rash.
+psychiatrist|n|psikiyatr|She sees a psychiatrist.
+psychologist|n|psikolog|Talk to a psychologist.
+physiotherapist|n|fizyoterapist|My physiotherapist gave me exercises.
+paramedic|n|sağlık görevlisi|The paramedics arrived quickly.
+emergency room|n|acil servis|We went to the emergency room.
+intensive care|n|yoğun bakım|He's in intensive care.
+admit|v|hastaneye yatırmak|She was admitted to hospital.
+discharge|v|taburcu etmek|He was discharged yesterday.
+recover|v|iyileşmek|She recovered quickly.
+recovery|n|iyileşme|Wish you a fast recovery.
+heal|v|iyileşmek (yara)|The wound is healing.
+cure|n|tedavi, çare|There's no cure yet.
+cure|v|tedavi etmek|This medicine can cure it.
+treat|v|tedavi etmek|Doctors treated the patient.
+prescribe|v|reçete yazmak|The doctor prescribed painkillers.
+inject|v|enjekte etmek|The nurse injected the vaccine.
+operate|v|ameliyat etmek|They operated on his knee.
+suffer from|phr|-den muzdarip olmak|He suffers from back pain.
+catch|v|kapmak (hastalık)|I caught a cold.
+spread|v|yayılmak|The virus spreads quickly.
+infect|v|bulaştırmak|The virus infected thousands.
+prevent|v|önlemek|Prevent disease with exercise.
+prevention|n|önleme|Prevention is better than cure.
+faint|v|bayılmak|She fainted in the heat.
+choke|v|boğulmak (yemek)|He choked on a bone.
+sprain|v|burkmak|I sprained my ankle.
+twist|v|burkmak|I twisted my knee.
+itch|v|kaşınmak|My skin itches.
+scratch|v|kaşımak|Don't scratch the bite.
+swallow|v|yutmak|It hurts when I swallow.
+digest|v|sindirmek|Fatty food is hard to digest.
+breathe in|phr|nefes almak|Breathe in deeply.
+breathe out|phr|nefes vermek|Now breathe out slowly.
+pass out|phr|bayılmak|He passed out at the gym.
+come down with|phr|hastalığa yakalanmak|I'm coming down with a cold.
+get over|phr|atlatmak|It takes a week to get over the flu.
+fight off|phr|savuşturmak|The body fights off infection.
+cut down on|phr|azaltmak|Cut down on sugar.
+give up|phr|bırakmak|He gave up smoking.
+work out|phr|spor yapmak|I work out at the gym.
+warm up|phr|ısınmak|Warm up before exercise.
+cool down|phr|soğuma hareketleri yapmak|Cool down after running.
+nutrition|n|beslenme|Good nutrition is essential.
+balanced diet|n|dengeli beslenme|Eat a balanced diet.
+protein|n|protein|Eggs are rich in protein.
+carbohydrate|n|karbonhidrat|Bread is high in carbohydrates.
+fiber|n|lif|Vegetables contain fiber.
+calorie|n|kalori|This snack has 300 calories.
+mineral|n|mineral|Iron is an important mineral.
+calcium|n|kalsiyum|Milk contains calcium.
+iron|n|demir (mineral)|Spinach is high in iron.
+lifestyle|n|yaşam tarzı|A healthy lifestyle.
+habit|n|alışkanlık|Bad habits.
+hygiene|n|hijyen|Good hygiene prevents disease.
+posture|n|duruş|Bad posture causes back pain.
+fitness|n|zindelik|Improve your fitness.
+workout|n|antrenman|A 30-minute workout.
+stamina|n|dayanıklılık|Running builds stamina.
+muscle|n|kas|Exercise builds muscle.
+joint|n|eklem|Joint pain.
+spine|n|omurga|The spine supports the body.
+liver|n|karaciğer|Alcohol damages the liver.
+kidney|n|böbrek|Kidney stones are painful.
+lung|n|akciğer|Lung cancer.
+stomach|n|mide|An empty stomach.
+intestine|n|bağırsak|The small intestine.
+vein|n|damar (toplardamar)|The nurse found a vein.
+artery|n|atardamar|Blocked arteries.
+nerve|n|sinir|Nerve damage.
+throat|n|boğaz|A sore throat.
+ankle|n|ayak bileği|I twisted my ankle.
+wrist|n|el bileği|She broke her wrist.
+forehead|n|alın|Feel his forehead.
+hip|n|kalça|Hip replacement surgery.
+pregnant|adj|hamile|She's six months pregnant.
+pregnancy|n|hamilelik|Pregnancy lasts nine months.
+birth|n|doğum|The birth went well.
+disabled|adj|engelli|Access for disabled people.
+disability|n|engellilik|A physical disability.
+chronic|adj|kronik|Chronic back pain.
+acute|adj|akut|Acute pain.
+contagious|adj|bulaşıcı|Is it contagious?
+infectious|adj|bulaşıcı|An infectious disease.
+mild|adj|hafif|Mild symptoms.
+severe|adj|şiddetli|Severe pain.
+painful|adj|acılı|The injection was painful.
+painless|adj|acısız|The procedure is painless.
+harmful|adj|zararlı|Smoking is harmful.
+medical|adj|tıbbi|Medical advice.
+mental|adj|zihinsel|Mental health.
+physical|adj|fiziksel|Physical health.
+emotional|adj|duygusal|Emotional support.
+nutritious|adj|besleyici|Nutritious food.
+overweight|adj|fazla kilolu|He's a bit overweight.
+underweight|adj|zayıf, kilo altı|She's underweight.
+exhausted|adj|bitkin|I'm exhausted.
+unconscious|adj|bilinçsiz, baygın|He was unconscious.
+conscious|adj|bilinçli|Is the patient conscious?
+stable|adj|stabil|His condition is stable.
+critical|adj|kritik|She's in critical condition.
+health insurance|n|sağlık sigortası|Do you have health insurance?
+medical record|n|tıbbi kayıt|Your medical record.
+consent form|n|onam formu|Sign the consent form.
+referral|n|sevk|I need a referral to a specialist.
+follow-up appointment|n|kontrol randevusu|Book a follow-up appointment.
+over-the-counter|adj|reçetesiz|Over-the-counter painkillers.
+first aid|n|ilk yardım|Learn first aid.
+CPR|abbr|kalp masajı (KPR)|He performed CPR.
+allergic reaction|n|alerjik reaksiyon|She had an allergic reaction.
+hay fever|n|saman nezlesi|I have hay fever in spring.
+sunburn|n|güneş yanığı|I got a bad sunburn.
+heatstroke|n|güneş çarpması|Drink water to avoid heatstroke.
+mental health|n|ruh sağlığı|Take care of your mental health.
+well-being|n|iyi oluş|Exercise improves well-being.
+check your pulse|phr|nabzını kontrol etmek|The nurse checked my pulse.
+take a deep breath|phr|derin nefes almak|Take a deep breath and relax.
+be on medication|phr|ilaç kullanmak|Are you on any medication?
+make an appointment|phr|randevu almak|I'd like to make an appointment.
+under the weather|phr|keyifsiz|I'm a bit under the weather.
+in good shape|phr|formda|He's in good shape.
+out of breath|phr|nefes nefese|I was out of breath after the stairs.

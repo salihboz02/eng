@@ -1,0 +1,224 @@
+# Akademik & Sınav — Orta (B1–B2) — YDS/YÖKDİL/IELTS çekirdek kelimeleri
+# biçim: kelime|tür|türkçe|örnek cümle
+analyze|v|analiz etmek|Researchers analyzed the data.
+approach|n|yaklaşım|We need a new approach.
+area|n|alan|This is a key area of research.
+assess|v|değerlendirmek|Teachers assess students regularly.
+assume|v|varsaymak|We assume the data is accurate.
+authority|n|otorite, yetki|Local authorities approved the plan.
+available|adj|mevcut, erişilebilir|The results are available online.
+benefit|n|fayda|Exercise has many benefits.
+concept|n|kavram|Freedom is a complex concept.
+consist of|phr|-den oluşmak|The test consists of four parts.
+constitute|v|oluşturmak|Women constitute 50% of the staff.
+context|n|bağlam|Guess the meaning from context.
+contract|n|sözleşme|They signed a contract.
+create|v|yaratmak|The policy created new jobs.
+data|n|veri|We collected data from 500 people.
+define|v|tanımlamak|Define the key terms.
+derive|v|türetmek, elde etmek|The word derives from Latin.
+distribute|v|dağıtmak|Food was distributed to the poor.
+economy|n|ekonomi|The economy is growing.
+environment|n|çevre|We must protect the environment.
+establish|v|kurmak, tesis etmek|The university was established in 1950.
+estimate|v|tahmin etmek|Experts estimate the cost at $1 million.
+evidence|n|kanıt|There's no evidence for this claim.
+export|v|ihraç etmek|Turkey exports textiles.
+factor|n|etken|Cost is an important factor.
+finance|n|finans|He studied finance.
+formula|n|formül|Use this formula.
+function|n|işlev|What is the function of the heart?
+identify|v|belirlemek|Identify the main idea.
+income|n|gelir|Their income is low.
+indicate|v|göstermek, işaret etmek|Results indicate a strong link.
+individual|n|birey|Every individual is different.
+interpret|v|yorumlamak|How do you interpret the data?
+involve|v|içermek|The job involves travel.
+issue|n|mesele, konu|Climate change is a global issue.
+labor|n|emek, işgücü|Labor costs are rising.
+legal|adj|yasal|It's a legal requirement.
+legislation|n|mevzuat|New legislation was passed.
+major|adj|büyük, önemli|It's a major problem.
+method|n|yöntem|Which method did you use?
+occur|v|meydana gelmek|The accident occurred at night.
+percent|n|yüzde|Fifty percent of students passed.
+period|n|dönem|Over a period of ten years.
+policy|n|politika|The government changed its policy.
+principle|n|ilke|The basic principles of physics.
+procedure|n|prosedür|Follow the safety procedure.
+process|n|süreç|Learning is a slow process.
+require|v|gerektirmek|The course requires hard work.
+research|n|araştırma|Research shows that sleep helps memory.
+respond|v|yanıt vermek|How did they respond?
+role|n|rol|Parents play a key role.
+section|n|bölüm|Read section 2.
+sector|n|sektör|The service sector is growing.
+significant|adj|önemli, kayda değer|There was a significant increase.
+similar|adj|benzer|The two results are similar.
+source|n|kaynak|Cite your sources.
+specific|adj|belirli, özel|Give a specific example.
+structure|n|yapı|The structure of the essay.
+theory|n|teori|Darwin's theory of evolution.
+variable|n|değişken|Control all the variables.
+achieve|v|başarmak|She achieved high scores.
+acquire|v|edinmek|Children acquire language quickly.
+affect|v|etkilemek|Stress affects health.
+appropriate|adj|uygun|Use appropriate language.
+aspect|n|yön, boyut|Consider every aspect of the problem.
+assist|v|yardım etmek|Tutors assist new students.
+category|n|kategori|Put the words into categories.
+chapter|n|bölüm|Chapter 4 discusses the results.
+commission|n|komisyon|A commission studied the problem.
+community|n|topluluk|The local community supported the project.
+complex|adj|karmaşık|It's a complex issue.
+compute|v|hesaplamak|Compute the average.
+conclude|v|sonuca varmak|The study concludes that diet matters.
+conduct|v|yürütmek|They conducted an experiment.
+consequence|n|sonuç|Think about the consequences.
+construct|v|inşa etmek, kurmak|Construct a clear argument.
+consume|v|tüketmek|We consume too much energy.
+credit|n|kredi|The course is worth 5 credits.
+culture|n|kültür|Language reflects culture.
+design|n|tasarım|The study's design was strong.
+distinct|adj|belirgin, farklı|There are two distinct groups.
+element|n|öğe|A key element of success.
+evaluate|v|değerlendirmek|Evaluate the arguments.
+feature|n|özellik|A key feature of the city.
+final|adj|nihai|The final decision is yours.
+focus|n|odak|The focus of the study is children.
+impact|n|etki|The impact of technology on education.
+injury|n|yaralanma|Sports injuries are common.
+institute|n|enstitü|She works at a research institute.
+invest|v|yatırım yapmak|Invest in education.
+item|n|madde, öğe|There are 40 items in the test.
+journal|n|dergi (bilimsel)|The paper was published in a journal.
+maintain|v|sürdürmek|Maintain a healthy diet.
+normal|adj|normal|Normal body temperature is 37°C.
+obtain|v|elde etmek|Obtain permission first.
+participate|v|katılmak|200 students participated in the study.
+perceive|v|algılamak|How do people perceive risk?
+positive|adj|olumlu|The results were positive.
+potential|adj|potansiyel|Potential risks must be considered.
+previous|adj|önceki|Previous studies showed similar results.
+primary|adj|birincil|The primary cause is poverty.
+purchase|v|satın almak|Purchase tickets online.
+range|n|aralık, yelpaze|A wide range of topics.
+region|n|bölge|The region has a dry climate.
+regulate|v|düzenlemek|Laws regulate the market.
+relevant|adj|ilgili|Include only relevant information.
+reside|v|ikamet etmek|He resides in London.
+resource|n|kaynak|Natural resources are limited.
+restrict|v|kısıtlamak|Access is restricted.
+secure|adj|güvenli|Keep your data secure.
+seek|v|aramak, peşinde olmak|Many people seek better jobs.
+select|v|seçmek|Select the best answer.
+site|n|alan, yer|The site of the ancient city.
+strategy|n|strateji|Reading strategies help comprehension.
+survey|n|anket|A survey of 1000 adults.
+text|n|metin|Read the text carefully.
+tradition|n|gelenek|It's an old tradition.
+transfer|v|aktarmak|Transfer the data to a file.
+alternative|n|alternatif|Is there an alternative?
+circumstance|n|durum, koşul|Under these circumstances, we must wait.
+comment|n|yorum|Add your comments.
+compensate|v|telafi etmek|Nothing can compensate for the loss.
+component|n|bileşen|The main components of the system.
+consent|n|rıza, onay|Participants gave written consent.
+considerable|adj|hatırı sayılır|A considerable amount of time.
+constant|adj|sabit, sürekli|A constant temperature.
+constraint|n|kısıtlama|Time constraints limited the study.
+contribute|v|katkıda bulunmak|Many factors contribute to obesity.
+convention|n|gelenek; sözleşme|Social conventions differ.
+coordinate|v|koordine etmek|She coordinates the project.
+core|adj|temel|Core subjects include math and science.
+corporate|adj|kurumsal|Corporate culture matters.
+correspond|v|karşılık gelmek|The numbers correspond to the chart.
+criteria|n|kriterler|What are the selection criteria?
+deduce|v|çıkarım yapmak|We can deduce that he was there.
+demonstrate|v|göstermek, kanıtlamak|The study demonstrates a clear link.
+document|n|belge|Read the document carefully.
+dominate|v|hakim olmak|A few firms dominate the market.
+emphasis|n|vurgu|There's an emphasis on practice.
+ensure|v|sağlamak, garantiye almak|Ensure that all data is correct.
+exclude|v|hariç tutmak|Children were excluded from the study.
+framework|n|çerçeve|A theoretical framework.
+fund|n|fon|Research funds are limited.
+illustrate|v|örneklerle açıklamak|This graph illustrates the trend.
+immigrate|v|göç etmek (bir ülkeye)|They immigrated to Canada.
+imply|v|ima etmek|The results imply a link.
+initial|adj|ilk, başlangıç|Initial results look promising.
+instance|n|örnek|For instance, look at Japan.
+interact|v|etkileşmek|Children interact with each other.
+justify|v|gerekçelendirmek|Justify your answer.
+layer|n|katman|The ozone layer protects us.
+link|n|bağlantı|There's a link between diet and health.
+locate|v|yerini bulmak|Locate the information in the text.
+maximize|v|en üst düzeye çıkarmak|Maximize your score.
+minor|adj|küçük, önemsiz|A minor problem.
+negative|adj|olumsuz|Negative effects of social media.
+outcome|n|sonuç|The outcome was unexpected.
+partner|n|ortak|Trade partners.
+philosophy|n|felsefe|She studied philosophy.
+physical|adj|fiziksel|Physical activity is important.
+proportion|n|oran|A large proportion of students work.
+publish|v|yayımlamak|The results were published in 2020.
+react|v|tepki vermek|How did people react?
+register|v|kaydolmak|Register for the course online.
+rely on|phr|-e dayanmak|The study relies on survey data.
+remove|v|kaldırmak|Remove unnecessary words.
+scheme|n|plan, program|A government scheme to help farmers.
+sequence|n|sıra, dizi|Put the events in sequence.
+shift|n|değişim, kayma|A shift in public opinion.
+specify|v|belirtmek|Specify the date.
+sufficient|adj|yeterli|There's sufficient evidence.
+task|n|görev|Complete the task in 20 minutes.
+technical|adj|teknik|Avoid technical terms.
+technique|n|teknik|Memory techniques help learning.
+technology|n|teknoloji|Technology in the classroom.
+valid|adj|geçerli|Is the argument valid?
+volume|n|hacim; cilt|The volume of trade increased.
+access|n|erişim|Access to education is a right.
+adequate|adj|yeterli|Adequate sleep is essential.
+annual|adj|yıllık|The annual report.
+apparent|adj|açık, belli|The reason is not apparent.
+approximate|adj|yaklaşık|The approximate cost is $500.
+attitude|n|tutum|Attitudes toward work have changed.
+attribute|v|atfetmek|Success is attributed to hard work.
+civil|adj|sivil, medeni|Civil rights.
+code|n|kod; kural|The dress code.
+commit|v|işlemek (suç); adamak|He committed a crime.
+communicate|v|iletişim kurmak|Communicate your ideas clearly.
+concentrate|v|yoğunlaşmak|Concentrate on your studies.
+conference|n|konferans|An international conference.
+contrast|n|zıtlık|In contrast, the second group improved.
+cycle|n|döngü|The water cycle.
+debate|n|tartışma|There's an ongoing debate.
+despite|prep|-e rağmen|Despite the rain, they went out.
+dimension|n|boyut|The social dimension of the problem.
+domestic|adj|yerli; ev içi|Domestic flights.
+emerge|v|ortaya çıkmak|New problems emerged.
+error|n|hata|A spelling error.
+ethnic|adj|etnik|Ethnic minorities.
+goal|n|hedef|Set clear goals.
+grant|n|hibe|They received a research grant.
+hence|adv|bu nedenle|Prices rose; hence demand fell.
+hypothesis|n|hipotez|Test your hypothesis.
+implement|v|uygulamak|Implement the new policy.
+implication|n|sonuç, ima|The implications of the study.
+impose|v|dayatmak, uygulamak|The government imposed new taxes.
+integrate|v|bütünleştirmek|Integrate theory and practice.
+internal|adj|iç|Internal factors.
+investigate|v|araştırmak|Police are investigating the case.
+furthermore|adv|ayrıca, üstelik|Furthermore, the cost is low.
+moreover|adv|üstelik|Moreover, it saves time.
+nevertheless|adv|yine de|It was hard; nevertheless, we finished.
+consequently|adv|sonuç olarak|He didn't study; consequently, he failed.
+whereas|conj|oysa|Some agree, whereas others don't.
+in addition|phr|ek olarak|In addition, there are other benefits.
+on the other hand|phr|öte yandan|On the other hand, it's expensive.
+as a result|phr|sonuç olarak|As a result, sales fell.
+in conclusion|phr|sonuç olarak (yazı)|In conclusion, education is vital.
+according to|phr|-e göre|According to the report, prices rose.
+due to|phr|-den dolayı|The delay was due to bad weather.
+in terms of|phr|açısından|In terms of cost, it's the best.
+with respect to|phr|ile ilgili olarak|With respect to your question…

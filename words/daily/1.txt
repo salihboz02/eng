@@ -1,0 +1,326 @@
+# Günlük Konuşma — Başlangıç (A1–A2)
+# biçim: kelime|tür|türkçe|örnek cümle
+hello|int|merhaba|Hello, how are you today?
+goodbye|int|hoşça kal|She said goodbye and left.
+please|adv|lütfen|Can you help me, please?
+thank you|phr|teşekkür ederim|Thank you for the coffee.
+sorry|adj|üzgün; özür dilerim|I'm sorry I'm late.
+excuse me|phr|affedersiniz|Excuse me, where is the station?
+yes|adv|evet|Yes, I would like some tea.
+no|adv|hayır|No, thanks. I'm full.
+maybe|adv|belki|Maybe we can meet tomorrow.
+friend|n|arkadaş|He is my best friend.
+family|n|aile|My family lives in Izmir.
+mother|n|anne|My mother is a teacher.
+father|n|baba|His father works in a bank.
+brother|n|erkek kardeş|My brother is two years older than me.
+sister|n|kız kardeş|Her sister loves music.
+child|n|çocuk|The child is playing in the garden.
+parents|n|anne baba, ebeveyn|My parents are on holiday.
+husband|n|koca, eş|Her husband cooks dinner every night.
+wife|n|karı, eş|His wife is a doctor.
+baby|n|bebek|The baby is sleeping.
+house|n|ev|They live in a big house.
+home|n|ev, yuva|I'm going home now.
+room|n|oda|My room is very small.
+kitchen|n|mutfak|Mom is in the kitchen.
+bedroom|n|yatak odası|The bedroom has a big window.
+bathroom|n|banyo|The bathroom is upstairs.
+door|n|kapı|Please close the door.
+window|n|pencere|Can you open the window?
+table|n|masa|The keys are on the table.
+chair|n|sandalye|Sit on this chair.
+bed|n|yatak|I go to bed at eleven.
+water|n|su|Can I have a glass of water?
+bread|n|ekmek|We buy fresh bread every morning.
+breakfast|n|kahvaltı|I have eggs for breakfast.
+lunch|n|öğle yemeği|Let's have lunch together.
+dinner|n|akşam yemeği|Dinner is ready!
+food|n|yemek, yiyecek|The food here is delicious.
+drink|v|içmek|I drink coffee every morning.
+eat|v|yemek|What do you want to eat?
+cook|v|yemek pişirmek|My dad likes to cook.
+hungry|adj|aç|I'm really hungry.
+thirsty|adj|susamış|I'm thirsty. Is there any juice?
+tired|adj|yorgun|I'm too tired to go out.
+happy|adj|mutlu|She looks very happy today.
+sad|adj|üzgün|Why are you sad?
+angry|adj|kızgın|He was angry about the noise.
+busy|adj|meşgul|I'm busy right now. Call me later.
+free|adj|boş; ücretsiz|Are you free this evening?
+ready|adj|hazır|Are you ready to go?
+late|adj|geç|Sorry, I'm late.
+early|adv|erken|I get up early on weekdays.
+today|adv|bugün|What are you doing today?
+tomorrow|adv|yarın|See you tomorrow!
+yesterday|adv|dün|I saw him yesterday.
+tonight|adv|bu gece|Let's watch a movie tonight.
+morning|n|sabah|I run every morning.
+afternoon|n|öğleden sonra|We have a meeting in the afternoon.
+evening|n|akşam|What do you do in the evening?
+night|n|gece|Good night, sleep well.
+weekend|n|hafta sonu|What are your plans for the weekend?
+week|n|hafta|I go to the gym three times a week.
+month|n|ay|My birthday is next month.
+year|n|yıl|I started this job last year.
+time|n|zaman; saat|What time is it?
+hour|n|saat (süre)|The film is two hours long.
+minute|n|dakika|Wait a minute, please.
+always|adv|her zaman|She always smiles.
+usually|adv|genellikle|I usually walk to work.
+often|adv|sık sık|We often eat out on Fridays.
+sometimes|adv|bazen|Sometimes I forget my keys.
+never|adv|asla, hiç|I never drink coffee at night.
+again|adv|tekrar|Can you say that again?
+now|adv|şimdi|I need to leave now.
+later|adv|sonra|I'll call you later.
+soon|adv|yakında|See you soon!
+here|adv|burada|Come here, please.
+there|adv|orada|Put the bag over there.
+big|adj|büyük|That's a big dog.
+small|adj|küçük|I live in a small town.
+new|adj|yeni|I bought a new phone.
+old|adj|eski; yaşlı|This is an old building.
+young|adj|genç|She is young but very smart.
+good|adj|iyi|That's a good idea.
+bad|adj|kötü|The weather is bad today.
+easy|adj|kolay|This question is easy.
+difficult|adj|zor|English grammar is difficult.
+cheap|adj|ucuz|This shirt was very cheap.
+expensive|adj|pahalı|The restaurant is too expensive.
+hot|adj|sıcak|It's very hot in summer.
+cold|adj|soğuk|Take a jacket, it's cold.
+warm|adj|ılık, sıcak|The water is warm.
+beautiful|adj|güzel|What a beautiful view!
+nice|adj|hoş, güzel|Nice to meet you.
+favorite|adj|en sevilen|What's your favorite color?
+same|adj|aynı|We have the same phone.
+different|adj|farklı|My brother and I are very different.
+important|adj|önemli|This is an important meeting.
+interesting|adj|ilginç|That's an interesting book.
+boring|adj|sıkıcı|The movie was boring.
+funny|adj|komik|He told a funny story.
+quiet|adj|sessiz|The library is very quiet.
+noisy|adj|gürültülü|Our neighbors are noisy.
+clean|adj|temiz|Keep your room clean.
+dirty|adj|kirli|My shoes are dirty.
+full|adj|dolu; tok|The bus is full.
+empty|adj|boş|The fridge is empty.
+open|v|açmak|Open your books, please.
+close|v|kapatmak|Close the window, it's cold.
+go|v|gitmek|Let's go to the park.
+come|v|gelmek|Can you come to my party?
+leave|v|ayrılmak, bırakmak|What time do you leave work?
+arrive|v|varmak|We arrived at the hotel late.
+stay|v|kalmak|We stayed at home all day.
+wait|v|beklemek|Wait for me here.
+walk|v|yürümek|I walk to school.
+run|v|koşmak|He runs every morning.
+sit|v|oturmak|Please sit down.
+stand|v|ayakta durmak|Stand in the line, please.
+sleep|v|uyumak|I sleep eight hours a night.
+wake up|phr|uyanmak|I wake up at seven.
+get up|phr|kalkmak (yataktan)|What time do you get up?
+work|v|çalışmak|She works in a hospital.
+study|v|ders çalışmak|I study English every day.
+learn|v|öğrenmek|I want to learn to swim.
+teach|v|öğretmek|He teaches math.
+read|v|okumak|I read before bed.
+write|v|yazmak|Write your name here.
+speak|v|konuşmak|Do you speak English?
+talk|v|konuşmak, sohbet etmek|We talked for hours.
+say|v|söylemek|What did you say?
+tell|v|anlatmak, söylemek|Tell me about your day.
+ask|v|sormak|Can I ask a question?
+answer|v|cevaplamak|Please answer the phone.
+listen|v|dinlemek|Listen to me carefully.
+hear|v|duymak|Can you hear me?
+see|v|görmek|I can see the sea from here.
+look|v|bakmak|Look at this photo.
+watch|v|izlemek|We watched a movie last night.
+know|v|bilmek|I don't know the answer.
+think|v|düşünmek|I think it's a good idea.
+understand|v|anlamak|I don't understand this word.
+remember|v|hatırlamak|Do you remember his name?
+forget|v|unutmak|Don't forget your umbrella.
+want|v|istemek|I want a cup of tea.
+need|v|ihtiyaç duymak|I need some help.
+like|v|sevmek, hoşlanmak|I like chocolate.
+love|v|sevmek, aşık olmak|I love this song.
+hate|v|nefret etmek|I hate waiting.
+buy|v|satın almak|I need to buy some milk.
+sell|v|satmak|They sell fruit at the market.
+pay|v|ödemek|Can I pay by card?
+give|v|vermek|Give me the book, please.
+take|v|almak, götürmek|Take an umbrella with you.
+bring|v|getirmek|Can you bring some water?
+send|v|göndermek|I'll send you a message.
+call|v|aramak (telefonla)|I'll call you tonight.
+help|v|yardım etmek|Can you help me with this?
+try|v|denemek|Try this cake, it's great.
+start|v|başlamak|The class starts at nine.
+finish|v|bitirmek|I finished my homework.
+play|v|oynamak; çalmak|The kids are playing outside.
+meet|v|tanışmak, buluşmak|Let's meet at the café.
+visit|v|ziyaret etmek|We visit my grandparents on Sundays.
+live|v|yaşamak|Where do you live?
+feel|v|hissetmek|I feel much better today.
+put|v|koymak|Put your coat here.
+find|v|bulmak|I can't find my keys.
+lose|v|kaybetmek|I lost my wallet.
+use|v|kullanmak|Can I use your phone?
+make|v|yapmak|I'll make some coffee.
+do|v|yapmak|What do you do on weekends?
+have|v|sahip olmak|I have two cats.
+change|v|değiştirmek|I need to change my clothes.
+carry|v|taşımak|Can you carry this bag?
+wear|v|giymek|She's wearing a red dress.
+wash|v|yıkamak|Wash your hands before dinner.
+clean|v|temizlemek|I clean the house on Saturdays.
+drive|v|araba sürmek|Can you drive?
+ride|v|binmek (bisiklet vb.)|I ride my bike to work.
+swim|v|yüzmek|Let's swim in the sea.
+dance|v|dans etmek|Do you want to dance?
+sing|v|şarkı söylemek|She sings beautifully.
+laugh|v|gülmek|We laughed all night.
+cry|v|ağlamak|The baby is crying.
+smile|v|gülümsemek|Smile for the photo!
+money|n|para|I don't have any money.
+phone|n|telefon|My phone is dead.
+car|n|araba|Whose car is this?
+bus|n|otobüs|I take the bus to work.
+street|n|sokak|I live on this street.
+city|n|şehir|Istanbul is a huge city.
+shop|n|dükkan|The shop closes at eight.
+market|n|pazar, market|Let's go to the market.
+school|n|okul|The school is near my house.
+job|n|iş|I love my new job.
+office|n|ofis|She's still at the office.
+park|n|park|Let's walk in the park.
+music|n|müzik|What kind of music do you like?
+movie|n|film|Let's watch a movie.
+book|n|kitap|This book is really good.
+game|n|oyun|Do you want to play a game?
+picture|n|resim, fotoğraf|Take a picture of us.
+color|n|renk|Blue is my favorite color.
+weather|n|hava durumu|How's the weather today?
+rain|n|yağmur|Take an umbrella, there's rain.
+sun|n|güneş|The sun is shining.
+snow|n|kar|The kids love snow.
+dog|n|köpek|My dog loves walks.
+cat|n|kedi|The cat is sleeping on the sofa.
+clothes|n|kıyafetler|I need some new clothes.
+shoes|n|ayakkabı|These shoes are comfortable.
+shirt|n|gömlek|He's wearing a white shirt.
+bag|n|çanta|Don't forget your bag.
+key|n|anahtar|Where are my keys?
+gift|n|hediye|This gift is for you.
+party|n|parti|Are you coming to the party?
+birthday|n|doğum günü|Happy birthday!
+holiday|n|tatil|We're going on holiday in July.
+name|n|isim|What's your name?
+age|n|yaş|What's your age?
+question|n|soru|I have a question.
+problem|n|sorun|No problem!
+idea|n|fikir|That's a great idea.
+thing|n|şey|I have a lot of things to do.
+place|n|yer|This is a nice place.
+way|n|yol; yöntem|Is this the way to the beach?
+people|n|insanlar|Many people live here.
+man|n|adam|That man is my uncle.
+woman|n|kadın|The woman at the desk is friendly.
+neighbor|n|komşu|Our neighbor has a big dog.
+guest|n|misafir|We have guests tonight.
+fun|n|eğlence|Have fun at the party!
+help|n|yardım|Thanks for your help.
+news|n|haber|I have good news!
+story|n|hikaye|Tell me a story.
+word|n|kelime|What does this word mean?
+everyone|pron|herkes|Everyone is here.
+someone|pron|birisi|Someone is at the door.
+nothing|pron|hiçbir şey|There's nothing in the box.
+something|pron|bir şey|I want to tell you something.
+everything|pron|her şey|Everything is fine.
+very|adv|çok|It's very cold today.
+really|adv|gerçekten|I really like this place.
+too|adv|de/da; fazla|I like it too.
+also|adv|ayrıca, de|She also speaks German.
+only|adv|sadece|I only have five lira.
+together|adv|birlikte|Let's go together.
+alone|adv|yalnız|She lives alone.
+almost|adv|neredeyse|I'm almost ready.
+already|adv|zaten, çoktan|I've already eaten.
+still|adv|hâlâ|Are you still at work?
+just|adv|az önce; sadece|I just arrived.
+because|conj|çünkü|I'm tired because I worked late.
+but|conj|ama|I like it, but it's expensive.
+so|conj|bu yüzden|It was raining, so we stayed home.
+if|conj|eğer|If you're hungry, eat something.
+when|conj|-dığında|Call me when you arrive.
+before|prep|önce|Wash your hands before eating.
+after|prep|sonra|Let's talk after lunch.
+with|prep|ile|I live with my parents.
+without|prep|olmadan|I can't live without coffee.
+near|prep|yakın|The bank is near the station.
+next to|prep|yanında|Sit next to me.
+How are you?|phr|Nasılsın?|Hi Ali! How are you?
+I'm fine|phr|İyiyim|I'm fine, thanks. And you?
+Nice to meet you|phr|Tanıştığıma memnun oldum|Hi, I'm Ayşe. Nice to meet you.
+See you later|phr|Sonra görüşürüz|I have to go. See you later!
+Take care|phr|Kendine iyi bak|Bye, take care!
+No problem|phr|Sorun değil|"Thanks!" "No problem."
+You're welcome|phr|Rica ederim|"Thank you!" "You're welcome."
+Of course|phr|Tabii ki|Of course you can come.
+Never mind|phr|Boş ver, önemli değil|Never mind, I'll do it myself.
+Good luck|phr|Bol şans|Good luck with your exam!
+Have a nice day|phr|İyi günler|Thanks, have a nice day!
+What's up?|phr|Naber?|Hey, what's up?
+Not bad|phr|Fena değil|"How was the movie?" "Not bad."
+I don't mind|phr|Benim için fark etmez|Tea or coffee? I don't mind.
+Let's go|phr|Hadi gidelim|Let's go, we're late!
+Hurry up|phr|Acele et|Hurry up, the bus is coming!
+Be careful|phr|Dikkatli ol|Be careful, the floor is wet.
+Wait a moment|phr|Bir dakika bekle|Wait a moment, I'll check.
+How much?|phr|Ne kadar?|How much is this jacket?
+Me too|phr|Ben de|"I'm hungry." "Me too."
+I agree|phr|Katılıyorum|I agree with you.
+Good idea|phr|İyi fikir|Pizza tonight? Good idea!
+Congratulations|int|Tebrikler|Congratulations on your new job!
+Cheers|int|Şerefe; sağ ol|Cheers! To our friendship.
+Bless you|phr|Çok yaşa|"Achoo!" "Bless you!"
+What do you mean?|phr|Ne demek istiyorsun?|What do you mean by that?
+I'm not sure|phr|Emin değilim|I'm not sure where he is.
+It depends|phr|Duruma bağlı|"Are you coming?" "It depends."
+pick up|phr|almak (birini/bir şeyi)|Can you pick me up at six?
+turn on|phr|açmak (cihaz)|Turn on the lights, please.
+turn off|phr|kapatmak (cihaz)|Turn off the TV before bed.
+put on|phr|giymek|Put on your coat, it's cold.
+take off|phr|çıkarmak (kıyafet)|Take off your shoes, please.
+look for|phr|aramak|I'm looking for my glasses.
+come back|phr|geri gelmek|When are you coming back?
+go out|phr|dışarı çıkmak|Let's go out tonight.
+sit down|phr|oturmak|Please sit down.
+hold on|phr|bekle, hatta kal|Hold on, I'll get him.
+weekday|n|hafta içi|I work on weekdays.
+tea|n|çay|Would you like some tea?
+coffee|n|kahve|I need a coffee.
+milk|n|süt|We're out of milk.
+fruit|n|meyve|I eat fruit every day.
+vegetable|n|sebze|Eat your vegetables!
+meat|n|et|I don't eat meat.
+chicken|n|tavuk|We're having chicken for dinner.
+fish|n|balık|This fish is fresh.
+egg|n|yumurta|I'd like two boiled eggs.
+cheese|n|peynir|Turkish breakfast has lots of cheese.
+sugar|n|şeker|No sugar, please.
+salt|n|tuz|Pass me the salt, please.
+cake|n|pasta, kek|She made a chocolate cake.
+glass|n|bardak; cam|A glass of water, please.
+cup|n|fincan|A cup of coffee, please.
+plate|n|tabak|Put the plates on the table.
+fridge|n|buzdolabı|The milk is in the fridge.
+sofa|n|kanepe|He fell asleep on the sofa.
+floor|n|zemin; kat|My office is on the third floor.
+wall|n|duvar|There's a clock on the wall.
+garden|n|bahçe|We have a small garden.
+tired out|phr|bitap|After the trip, I was tired out.

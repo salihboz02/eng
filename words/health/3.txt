@@ -1,0 +1,181 @@
+# Sağlık & Tıp — İleri (C1–C2)
+# biçim: kelime|tür|türkçe|örnek cümle
+prognosis|n|prognoz, hastalığın seyri|The prognosis is good.
+etiology|n|etiyoloji, hastalık nedeni|The etiology of the disease is unknown.
+pathology|n|patoloji|Send the sample to pathology.
+pathogen|n|patojen|Bacteria and viruses are pathogens.
+comorbidity|n|eşlik eden hastalık|Diabetes is a common comorbidity.
+remission|n|remisyon, hafifleme|The cancer is in remission.
+relapse|n|nüks|The patient had a relapse.
+exacerbation|n|alevlenme|An exacerbation of asthma.
+complication|n|komplikasyon|There were no complications.
+contraindication|n|kontrendikasyon|Pregnancy is a contraindication.
+adverse effect|n|advers etki|Report any adverse effects.
+efficacy|n|etkinlik|The efficacy of the vaccine.
+placebo|n|plasebo|The control group received a placebo.
+clinical trial|n|klinik deneme|The drug is in clinical trials.
+double-blind|adj|çift kör|A double-blind study.
+incidence|n|insidans, görülme sıklığı|The incidence of malaria.
+prevalence|n|prevalans, yaygınlık|The prevalence of obesity.
+mortality|n|ölüm oranı|Infant mortality has fallen.
+morbidity|n|hastalık oranı|Morbidity and mortality rates.
+life expectancy|n|ortalama yaşam süresi|Life expectancy is rising.
+epidemiology|n|epidemiyoloji|She studies epidemiology.
+outbreak|n|salgın başlangıcı|An outbreak of measles.
+transmission|n|bulaşma|Airborne transmission.
+asymptomatic|adj|belirtisiz|Many carriers are asymptomatic.
+immunity|n|bağışıklık|Herd immunity.
+antibody|n|antikor|The test detects antibodies.
+antigen|n|antijen|Antigen tests are fast.
+inoculation|n|aşılama|Mass inoculation.
+booster|n|hatırlatma dozu|Get a booster shot.
+resistance|n|direnç|Antibiotic resistance is a global threat.
+hereditary|adj|kalıtsal|A hereditary disease.
+genetic|adj|genetik|A genetic disorder.
+congenital|adj|doğuştan|A congenital heart defect.
+degenerative|adj|dejeneratif|Alzheimer's is a degenerative disease.
+malignant|adj|kötü huylu|A malignant tumor.
+benign|adj|iyi huylu|Luckily, the tumor was benign.
+tumor|n|tümör|They removed the tumor.
+metastasis|n|metastaz|There's no sign of metastasis.
+biopsy|n|biyopsi|The biopsy was negative.
+chemotherapy|n|kemoterapi|She's undergoing chemotherapy.
+radiotherapy|n|radyoterapi|Radiotherapy targets the tumor.
+oncology|n|onkoloji|The oncology department.
+cardiovascular|adj|kalp-damar|Cardiovascular disease.
+respiratory|adj|solunum|Respiratory infections.
+gastrointestinal|adj|mide-bağırsak|Gastrointestinal problems.
+neurological|adj|nörolojik|A neurological disorder.
+musculoskeletal|adj|kas-iskelet|Musculoskeletal pain.
+endocrine|adj|endokrin|The endocrine system.
+metabolic|adj|metabolik|A metabolic disorder.
+autoimmune|adj|otoimmün|An autoimmune disease.
+cognitive|adj|bilişsel|Cognitive decline.
+dementia|n|demans|Dementia affects memory.
+Alzheimer's disease|n|Alzheimer hastalığı|Early signs of Alzheimer's disease.
+Parkinson's disease|n|Parkinson hastalığı|He has Parkinson's disease.
+epilepsy|n|epilepsi|She has epilepsy.
+seizure|n|nöbet|He had a seizure.
+concussion|n|beyin sarsıntısı|A concussion from a fall.
+paralysis|n|felç|Partial paralysis.
+hypertension|n|hipertansiyon|Hypertension increases stroke risk.
+hypotension|n|hipotansiyon|Low blood pressure is hypotension.
+arrhythmia|n|aritmi|A cardiac arrhythmia.
+cardiac arrest|n|kalp durması|She went into cardiac arrest.
+thrombosis|n|tromboz|Deep vein thrombosis.
+embolism|n|embolizm|A pulmonary embolism.
+anemia|n|anemi, kansızlık|Iron deficiency causes anemia.
+hemorrhage|n|kanama (ciddi)|A brain hemorrhage.
+pneumonia|n|zatürre|He was hospitalized with pneumonia.
+bronchitis|n|bronşit|Chronic bronchitis.
+tuberculosis|n|tüberküloz|Tuberculosis is treatable.
+hepatitis|n|hepatit|Hepatitis affects the liver.
+cirrhosis|n|siroz|Cirrhosis of the liver.
+appendicitis|n|apandisit|Appendicitis requires surgery.
+arthritis|n|artrit, eklem iltihabı|Arthritis makes walking painful.
+osteoporosis|n|kemik erimesi|Osteoporosis weakens bones.
+sepsis|n|sepsis|Sepsis is life-threatening.
+anaphylaxis|n|anafilaksi|Anaphylaxis needs immediate treatment.
+malnutrition|n|yetersiz beslenme|Malnutrition in children.
+eating disorder|n|yeme bozukluğu|Anorexia is an eating disorder.
+addiction|n|bağımlılık|Drug addiction.
+withdrawal symptoms|n|yoksunluk belirtileri|Withdrawal symptoms after quitting.
+rehabilitation|n|rehabilitasyon|Physical rehabilitation.
+palliative care|n|palyatif bakım|Palliative care relieves pain.
+hospice|n|darülaceze, bakımevi|He spent his last days in a hospice.
+outpatient|n|ayakta tedavi hastası|Outpatient clinic.
+inpatient|n|yatan hasta|Inpatient care.
+triage|n|triyaj|Patients are seen after triage.
+resuscitate|v|canlandırmak|Doctors resuscitated the patient.
+intubate|v|entübe etmek|The patient was intubated.
+ventilator|n|solunum cihazı|He's on a ventilator.
+transfusion|n|kan nakli|A blood transfusion.
+transplant|n|nakil|A kidney transplant.
+donor|n|bağışçı|An organ donor.
+dialysis|n|diyaliz|She needs dialysis three times a week.
+catheter|n|kateter|Insert a catheter.
+IV drip|n|serum|He's on an IV drip.
+sedative|n|yatıştırıcı|The doctor gave him a sedative.
+analgesic|n|analjezik, ağrı kesici|An over-the-counter analgesic.
+anti-inflammatory|adj|iltihap giderici|Anti-inflammatory drugs.
+antidepressant|n|antidepresan|She takes antidepressants.
+antihistamine|n|antihistaminik|Take an antihistamine for allergies.
+insulin|n|insülin|Diabetics need insulin.
+steroid|n|steroid|A steroid cream.
+generic drug|n|jenerik ilaç|Generic drugs are cheaper.
+pharmaceutical|adj|ilaç (sektörü)|The pharmaceutical industry.
+pharmacology|n|farmakoloji|She studied pharmacology.
+anatomy|n|anatomi|Human anatomy.
+physiology|n|fizyoloji|Physiology of the heart.
+tissue|n|doku|Damaged tissue.
+cell|n|hücre|Red blood cells.
+organ|n|organ|Vital organs.
+cartilage|n|kıkırdak|Knee cartilage.
+ligament|n|bağ (eklem)|A torn ligament.
+tendon|n|tendon, kiriş|The Achilles tendon.
+abdomen|n|karın|Pain in the lower abdomen.
+pelvis|n|leğen kemiği|A fractured pelvis.
+thyroid|n|tiroit|Thyroid problems.
+gland|n|bez|Swollen glands.
+hormone|n|hormon|Hormone levels.
+metabolism|n|metabolizma|A fast metabolism.
+cholesterol level|n|kolesterol seviyesi|Lower your cholesterol level.
+blood sugar|n|kan şekeri|Monitor your blood sugar.
+body mass index|n|vücut kitle indeksi|Your body mass index is 24.
+sedentary|adj|hareketsiz|A sedentary lifestyle.
+holistic|adj|bütüncül|A holistic approach to health.
+preventive|adj|koruyucu|Preventive medicine.
+invasive|adj|invaziv|A minimally invasive procedure.
+non-invasive|adj|girişimsel olmayan|A non-invasive test.
+terminal|adj|ölümcül, son evre|Terminal cancer.
+debilitating|adj|güçten düşüren|A debilitating disease.
+excruciating|adj|dayanılmaz (acı)|Excruciating pain.
+lethargic|adj|uyuşuk, halsiz|The patient is lethargic.
+dormant|adj|uykuda, etkisiz|The virus remains dormant.
+latent|adj|gizli, saklı|A latent infection.
+susceptible|adj|yatkın, hassas|The elderly are more susceptible.
+vulnerable|adj|savunmasız|Vulnerable patients.
+sterile|adj|steril|Use sterile equipment.
+contaminated|adj|kirlenmiş, bulaşmış|Contaminated water.
+toxic|adj|zehirli|Toxic chemicals.
+fatal|adj|ölümcül|A fatal disease.
+lethal|adj|öldürücü|A lethal dose.
+alleviate|v|hafifletmek|The drug alleviates symptoms.
+administer|v|uygulamak (ilaç)|The nurse administered the drug.
+monitor|v|izlemek|Monitor the patient's vital signs.
+screen|v|taramak|Screen for breast cancer.
+detect|v|tespit etmek|Detect the disease early.
+induce|v|başlatmak, neden olmak|Induce labor.
+sedate|v|uyutmak, sakinleştirmek|The patient was sedated.
+suture|v|dikmek|The surgeon sutured the wound.
+amputate|v|kesmek (uzuv)|They had to amputate his leg.
+relapse|v|nüksetmek|He relapsed after a year.
+deteriorate|v|kötüleşmek|Her condition deteriorated.
+stabilize|v|stabilize etmek|The patient has stabilized.
+succumb|v|yenik düşmek|He succumbed to his injuries.
+contract|v|kapmak (hastalık)|He contracted malaria in Africa.
+eradicate|v|kökünü kazımak|Smallpox has been eradicated.
+vital signs|n|yaşamsal bulgular|Check the vital signs.
+medical history|n|tıbbi geçmiş|Tell me about your medical history.
+informed consent|n|aydınlatılmış onam|Get informed consent before surgery.
+second opinion|n|ikinci görüş|Get a second opinion.
+side effects|n|yan etkiler|Possible side effects include nausea.
+recovery period|n|iyileşme süresi|The recovery period is six weeks.
+life-threatening|adj|hayati tehlike taşıyan|A life-threatening condition.
+evidence-based|adj|kanıta dayalı|Evidence-based medicine.
+public health|n|halk sağlığı|A public health crisis.
+healthcare|n|sağlık hizmetleri|Access to healthcare.
+primary care|n|birinci basamak sağlık|Primary care doctors.
+mental illness|n|ruhsal hastalık|Stigma around mental illness.
+burnout|n|tükenmişlik|Doctors suffer from burnout.
+post-traumatic stress disorder|n|travma sonrası stres bozukluğu|Soldiers with post-traumatic stress disorder.
+obsessive-compulsive disorder|n|obsesif kompulsif bozukluk|OCD is an anxiety disorder.
+bipolar disorder|n|bipolar bozukluk|She was diagnosed with bipolar disorder.
+psychotherapy|n|psikoterapi|Psychotherapy helped him.
+mindfulness|n|bilinçli farkındalık|Mindfulness reduces stress.
+resilience|n|psikolojik dayanıklılık|Building resilience.
+on the mend|phr|iyileşmekte|He's on the mend.
+a clean bill of health|phr|sağlam raporu|The doctor gave me a clean bill of health.
+fit as a fiddle|phr|turp gibi|My grandpa is fit as a fiddle.
+under the knife|phr|ameliyat masasında|She went under the knife yesterday.
+touch and go|phr|belirsiz, riskli|It was touch and go for a while.

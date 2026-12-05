@@ -1,0 +1,285 @@
+# Mühendislik & Teknoloji — ek liste
+# biçim: kelime|tür|türkçe|örnek cümle   (@1/@2/@3 seviyeyi değiştirir)
+@1
+level|n|su terazisi; seviye|Use a level to check the shelf.
+pliers|n|pense|Hold the wire with pliers.
+tape|n|bant|Use some tape.
+blade|n|bıçak ağzı|The saw blade is sharp.
+sandpaper|n|zımpara kağıdı|Smooth it with sandpaper.
+brush|n|fırça|Paint with a brush.
+bucket|n|kova|Fill the bucket with water.
+shovel|n|kürek|Dig with a shovel.
+toolbox|n|alet çantası|Put it back in the toolbox.
+workbench|n|tezgah|Put the parts on the workbench.
+crane|n|vinç|The crane lifts heavy loads.
+forklift|n|forklift|The forklift moves the boxes.
+tractor|n|traktör|A tractor in the field.
+train|n|tren|The train runs on electricity.
+plane|n|uçak|Engineers design planes.
+ship|n|gemi|The ship has a big engine.
+rocket|n|roket|The rocket went into space.
+satellite|n|uydu|A satellite in orbit.
+tunnel|n|tünel|They dug a tunnel under the sea.
+dam|n|baraj|The dam produces electricity.
+tower|n|kule|A radio tower.
+well|n|kuyu|They drilled a water well.
+mine|n|maden|A coal mine.
+power plant|n|enerji santrali|A nuclear power plant.
+wind|n|rüzgar|Wind turns the turbine.
+sun|n|güneş|The panels use energy from the sun.
+coal|n|kömür|Coal pollutes the air.
+copper|n|bakır|Copper wire.
+aluminum|n|alüminyum|Aluminum is light.
+gold|n|altın|Gold is used in electronics.
+silver|n|gümüş|Silver conducts electricity well.
+paint|n|boya|Wet paint!
+cement|n|çimento|Mix cement and water.
+sand|n|kum|Sand is used in concrete.
+paper|n|kağıt|Draw it on paper.
+cardboard|n|karton|A cardboard box.
+foam|n|köpük|The box is filled with foam.
+label|n|etiket|Put a label on each box.
+color|n|renk|The red wire is live.
+red|adj|kırmızı|Press the red button to stop.
+green|adj|yeşil|The green light means OK.
+number|n|numara|Check the part number.
+model number|n|model numarası|What's the model number?
+spare part|n|yedek parça|Order a spare part.
+remote control|n|uzaktan kumanda|Use the remote control.
+headphones|n|kulaklık|My headphones don't work.
+speaker|n|hoparlör|The speaker is too loud.
+microphone|n|mikrofon|Turn on the microphone.
+USB stick|n|USB bellek|Save it on a USB stick.
+charger|n|şarj cihazı|Plug in the charger.
+tablet|n|tablet|I read on my tablet.
+smartwatch|n|akıllı saat|My smartwatch counts steps.
+TV|n|televizyon|The TV is broken.
+fridge|n|buzdolabı|The fridge is too cold.
+washing machine|n|çamaşır makinesi|The washing machine leaks.
+oven|n|fırın|The oven is hot.
+microwave|n|mikrodalga|Heat it in the microwave.
+air conditioner|n|klima|Turn on the air conditioner.
+lift|n|asansör|The lift is out of order.
+alarm|n|alarm|The fire alarm went off.
+clock|n|saat|The clock is slow.
+timer|n|zamanlayıcı|Set a timer.
+key|n|tuş; anahtar|Press any key.
+screen|n|ekran|Touch the screen.
+touchscreen|n|dokunmatik ekran|The touchscreen is broken.
+video|n|video|Watch the video.
+photo|n|fotoğraf|Take a photo of the problem.
+message|n|mesaj|Send a message.
+game|n|oyun|A computer game.
+robot arm|n|robot kol|The robot arm picks up boxes.
+idea|n|fikir|I have an idea for a new machine.
+invent|v|icat etmek|Edison invented the light bulb.
+invention|n|icat|The wheel is an old invention.
+inventor|n|mucit|A famous inventor.
+science|n|bilim|Science helps engineering.
+scientist|n|bilim insanı|Scientists test new materials.
+math|n|matematik|Engineers use a lot of math.
+plus|prep|artı|Two plus two is four.
+minus|prep|eksi|Ten minus three is seven.
+half|n|yarım|Cut it in half.
+double|v|iki katına çıkarmak|Double the size.
+percent|n|yüzde|Fifty percent done.
+total|n|toplam|The total is 100.
+@2
+blueprint|n|plan|Engineers studied the blueprint.
+schematic|n|şema|Read the circuit schematic.
+flowchart|n|akış şeması|Draw a flowchart of the process.
+spreadsheet|n|hesap tablosu|Enter the data in a spreadsheet.
+template|n|şablon|Use the report template.
+workflow|n|iş akışı|Improve the workflow.
+checklist|n|kontrol listesi|Follow the safety checklist.
+procedure|n|prosedür|Follow the start-up procedure.
+protocol|n|protokol|The network protocol.
+module|n|modül|Each module can be replaced.
+unit|n|ünite|The cooling unit failed.
+panel|n|panel|The control panel.
+dashboard|n|gösterge paneli|Check the dashboard.
+display|n|ekran|An LCD display.
+indicator|n|gösterge|The green indicator means ready.
+gauge|n|ölçü aleti|The pressure gauge.
+meter|n|sayaç|The electricity meter.
+thermostat|n|termostat|Set the thermostat to 22°C.
+filter|n|filtre|Replace the air filter.
+nozzle|n|meme, uç|Clean the nozzle.
+hose|n|hortum|A water hose.
+bracket|n|braket, dirsek|Fix the bracket to the wall.
+hinge|n|menteşe|The door hinge squeaks.
+bearing|n|rulman|The bearing is worn out.
+shaft|n|mil|The motor shaft.
+piston|n|piston|The piston moves up and down.
+cylinder|n|silindir|A four-cylinder engine.
+crankshaft|n|krank mili|The crankshaft turns the wheels.
+gearbox|n|şanzıman|The gearbox needs oil.
+clutch|n|debriyaj|Press the clutch.
+brake|n|fren|The brakes are worn.
+exhaust|n|egzoz|Black smoke from the exhaust.
+radiator|n|radyatör|The radiator is leaking.
+spark plug|n|buji|Replace the spark plugs.
+fuse|n|sigorta|The fuse blew.
+circuit breaker|n|devre kesici|The circuit breaker tripped.
+outlet|n|priz|Plug it into the outlet.
+extension cord|n|uzatma kablosu|Use an extension cord.
+adapter|n|adaptör|I need a power adapter.
+port|n|port, giriş|Use the USB port.
+router|n|yönlendirici, modem|Restart the router.
+modem|n|modem|The modem lights are off.
+bandwidth|n|bant genişliği|Video uses a lot of bandwidth.
+username|n|kullanıcı adı|Enter your username.
+login|n|giriş|The login failed.
+settings|n|ayarlar|Open the settings.
+notification|n|bildirim|I got a notification.
+storage space|n|depolama alanı|Not enough storage space.
+operating system|n|işletim sistemi|Update the operating system.
+spreadsheet formula|n|tablo formülü|Check the spreadsheet formula.
+programming language|n|programlama dili|Python is a popular programming language.
+source code|n|kaynak kod|Read the source code.
+script|n|betik|Run the script.
+loop|n|döngü|The loop runs ten times.
+array|n|dizi|Store the values in an array.
+string|n|metin dizisi|Convert the number to a string.
+syntax|n|sözdizimi|There's a syntax error.
+output file|n|çıktı dosyası|Open the output file.
+test case|n|test senaryosu|Write a test case.
+user interface|n|kullanıcı arayüzü|Improve the user interface.
+user experience|n|kullanıcı deneyimi|Good user experience matters.
+pixel|n|piksel|The image is 1920 pixels wide.
+resolution|n|çözünürlük|High screen resolution.
+sensor data|n|sensör verisi|Analyze the sensor data.
+automation|n|otomasyon|Automation saves time.
+robotics|n|robotik|She studies robotics.
+3D printer|n|3B yazıcı|Print the part with a 3D printer.
+drone|n|drone, insansız hava aracı|Inspect the roof with a drone.
+electric vehicle|n|elektrikli araç|Electric vehicles need charging stations.
+charging station|n|şarj istasyonu|Find a charging station.
+grid|n|şebeke|The power grid.
+substation|n|trafo merkezi|A fire at the substation.
+pipeline|n|boru hattı|An oil pipeline.
+plumbing|n|tesisat|The plumbing is old.
+wiring|n|elektrik tesisatı|Check the wiring.
+drainage|n|drenaj|Poor drainage causes floods.
+sewage|n|kanalizasyon|Sewage treatment plant.
+irrigation|n|sulama|An irrigation system.
+excavator|n|ekskavatör|The excavator dug the foundation.
+bulldozer|n|buldozer|A bulldozer cleared the land.
+scaffolding|n|iskele|Workers on the scaffolding.
+asphalt|n|asfalt|They laid new asphalt.
+steel frame|n|çelik çerçeve|A steel frame building.
+plaster|n|sıva|Wet plaster on the wall.
+tile|n|fayans|Floor tiles.
+pipe fitting|n|boru bağlantı parçası|Replace the pipe fitting.
+seal|n|conta, yalıtım|The seal is broken.
+gasket|n|conta|Replace the gasket.
+lubricant|n|yağlayıcı|Apply lubricant to the gears.
+coolant|n|soğutucu sıvı|Check the coolant level.
+residue|n|kalıntı|Clean the residue.
+dust|n|toz|Dust damages electronics.
+vibration|n|titreşim|Too much vibration.
+noise level|n|gürültü seviyesi|Reduce the noise level.
+overload|n|aşırı yük|An overload stopped the motor.
+breakdown|n|arıza|An engine breakdown.
+repair shop|n|tamirhane|Take it to a repair shop.
+warranty|n|garanti|It's still under warranty.
+user manual|n|kullanım kılavuzu|Read the user manual.
+troubleshooting|n|sorun giderme|See the troubleshooting section.
+error code|n|hata kodu|Look up the error code.
+recall|n|geri çağırma|The car maker issued a recall.
+patent|n|patent|They filed a patent.
+research and development|n|araştırma geliştirme (Ar-Ge)|We invest in research and development.
+lab test|n|laboratuvar testi|The lab test passed.
+field test|n|saha testi|A field test in real conditions.
+pilot project|n|pilot proje|A pilot project in one city.
+@3
+tribology|n|triboloji (sürtünme bilimi)|Tribology studies friction and wear.
+kinematics|n|kinematik|The kinematics of the robot arm.
+statics|n|statik|Statics is the first course in mechanics.
+dynamics|n|dinamik|Vehicle dynamics.
+mechatronics|n|mekatronik|She's a mechatronics engineer.
+nanotechnology|n|nanoteknoloji|Nanotechnology in medicine.
+biomechanics|n|biyomekanik|Biomechanics of the knee.
+aerodynamics|n|aerodinamik|Improve the car's aerodynamics.
+hydrodynamics|n|hidrodinamik|Ship hydrodynamics.
+geomatics|n|geomatik|Geomatics uses GPS data.
+photovoltaic|adj|fotovoltaik|Photovoltaic cells.
+electrolysis|n|elektroliz|Hydrogen from electrolysis.
+fuel cell|n|yakıt hücresi|A hydrogen fuel cell.
+lithium-ion|adj|lityum iyon|Lithium-ion batteries.
+energy storage|n|enerji depolama|Grid energy storage.
+smart grid|n|akıllı şebeke|A smart grid balances demand.
+load profile|n|yük profili|Analyze the daily load profile.
+power factor|n|güç faktörü|Improve the power factor.
+harmonic distortion|n|harmonik bozulma|Harmonic distortion damages equipment.
+signal-to-noise ratio|n|sinyal gürültü oranı|A high signal-to-noise ratio.
+sampling rate|n|örnekleme hızı|The sampling rate is 44 kHz.
+analog-to-digital converter|n|analog-dijital dönüştürücü|The sensor uses an analog-to-digital converter.
+printed circuit board|n|baskılı devre kartı|Design the printed circuit board.
+soldering|n|lehimleme|Soldering requires a steady hand.
+oscillator|n|osilatör|A crystal oscillator.
+logic gate|n|mantık kapısı|An AND logic gate.
+bit rate|n|bit hızı|Increase the bit rate.
+packet loss|n|paket kaybı|Packet loss causes lag.
+throughput|n|veri hızı|Measure network throughput.
+microservices|n|mikroservisler|We moved to microservices.
+containerization|n|konteynerleştirme|Containerization with Docker.
+orchestration|n|orkestrasyon|Kubernetes handles orchestration.
+continuous integration|n|sürekli entegrasyon|Continuous integration runs tests on every push.
+technical debt|n|teknik borç|Technical debt slows development.
+code review|n|kod incelemesi|Every change needs a code review.
+unit test|n|birim testi|Write unit tests for each function.
+regression|n|gerileme hatası|The update caused a regression.
+edge case|n|uç durum|Handle the edge cases.
+race condition|n|yarış durumu|A race condition caused the crash.
+memory leak|n|bellek sızıntısı|Find the memory leak.
+stack trace|n|yığın izi|Read the stack trace.
+runtime|n|çalışma zamanı|A runtime error.
+compiler|n|derleyici|The compiler found an error.
+interpreter|n|yorumlayıcı|Python uses an interpreter.
+abstraction|n|soyutlama|A useful abstraction.
+encapsulation|n|kapsülleme|Encapsulation hides details.
+inheritance|n|kalıtım|Inheritance in object-oriented programming.
+polymorphism|n|çok biçimlilik|Polymorphism lets functions handle many types.
+recursion|n|özyineleme|Solve it with recursion.
+time complexity|n|zaman karmaşıklığı|The algorithm has O(n log n) time complexity.
+data structure|n|veri yapısı|Choose the right data structure.
+hash table|n|karma tablosu|Look it up in a hash table.
+large language model|n|büyük dil modeli|A large language model writes code.
+training data|n|eğitim verisi|Clean the training data.
+computer vision|n|bilgisayarlı görü|Computer vision detects defects.
+reinforcement learning|n|pekiştirmeli öğrenme|Reinforcement learning controls the robot.
+cybersecurity|n|siber güvenlik|Cybersecurity is a growing field.
+penetration testing|n|sızma testi|Hire a team for penetration testing.
+zero-day|adj|sıfırıncı gün (açık)|A zero-day vulnerability.
+phishing|n|oltalama|A phishing email.
+two-factor authentication|n|iki aşamalı doğrulama|Enable two-factor authentication.
+blockchain|n|blokzincir|Blockchain records transactions.
+lean six sigma|n|yalın altı sigma|Lean Six Sigma reduces waste.
+kaizen|n|sürekli iyileştirme (kaizen)|A kaizen workshop.
+just-in-time|adj|tam zamanında (üretim)|Just-in-time production.
+throughput time|n|üretim süresi|Reduce throughput time.
+yield rate|n|verim oranı|The yield rate is 98%.
+scrap rate|n|hurda oranı|Lower the scrap rate.
+preventive maintenance|n|önleyici bakım|Schedule preventive maintenance.
+predictive maintenance|n|kestirimci bakım|Sensors enable predictive maintenance.
+mean time between failures|n|arızalar arası ortalama süre|Increase the mean time between failures.
+failure mode and effects analysis|n|hata türü ve etkileri analizi|Do an FMEA before launch.
+statistical process control|n|istatistiksel süreç kontrolü|Statistical process control monitors quality.
+ISO standard|n|ISO standardı|The plant is ISO certified.
+building code|n|yapı yönetmeliği|Follow the building code.
+load-bearing capacity|n|taşıma kapasitesi|Check the load-bearing capacity.
+earthquake-resistant|adj|depreme dayanıklı|Earthquake-resistant buildings.
+base isolation|n|sismik izolasyon|The hospital uses base isolation.
+soil mechanics|n|zemin mekaniği|Soil mechanics affects foundation design.
+pile foundation|n|kazıklı temel|A pile foundation on soft soil.
+retaining wall|n|istinat duvarı|Build a retaining wall.
+surveying|n|haritacılık, ölçme|Land surveying.
+topography|n|topografya|The site's topography.
+hydrology|n|hidroloji|Hydrology of the river basin.
+wastewater treatment|n|atık su arıtma|A wastewater treatment plant.
+environmental impact assessment|n|çevresel etki değerlendirmesi|The project needs an environmental impact assessment.
+life cycle assessment|n|yaşam döngüsü analizi|A life cycle assessment of the product.
+circular economy|n|döngüsel ekonomi|Design for a circular economy.
+carbon capture|n|karbon yakalama|Carbon capture technology.
+decarbonization|n|karbonsuzlaştırma|Decarbonization of industry.

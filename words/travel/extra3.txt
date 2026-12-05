@@ -1,0 +1,41 @@
+# Seyahat — ek liste 3
+@1
+holiday plan|n|tatil planı|What's your holiday plan?
+sea trip|n|deniz gezisi|A short sea trip.
+travel bag|n|seyahat çantası|My travel bag is small.
+road map|n|yol haritası|Buy a road map.
+bus ticket|n|otobüs bileti|Two bus tickets, please.
+plane ticket|n|uçak bileti|Plane tickets are cheap now.
+hotel room|n|otel odası|Our hotel room is big.
+city map|n|şehir haritası|A free city map.
+@2
+must-visit|adj|mutlaka gidilmesi gereken|A must-visit restaurant.
+local guide|n|yerel rehber|Hire a local guide.
+tour operator|n|tur operatörü|Book with a tour operator.
+travel agent|n|seyahat acentesi çalışanı|Ask a travel agent.
+holiday rental|n|tatil kiralaması|A holiday rental by the sea.
+early booking|n|erken rezervasyon|Early booking discount.
+price comparison|n|fiyat karşılaştırma|Use a price comparison site.
+flight number|n|uçuş numarası|What's your flight number?
+booking reference|n|rezervasyon kodu|Your booking reference is AB12.
+travel documents|n|seyahat belgeleri|Keep your travel documents safe.
+ID|n|kimlik|Bring your ID.
+photocopy|n|fotokopi|Carry a photocopy of your passport.
+emergency number|n|acil durum numarası|What's the emergency number?
+lost and found|n|kayıp eşya bürosu|Check the lost and found.
+pickpocketing|n|yankesicilik|Pickpocketing is common here.
+tourist police|n|turizm polisi|Report it to the tourist police.
+@3
+rite|n|ayin, tören|An ancient rite.
+pilgrim|n|hacı|Pilgrims walk to Santiago.
+nomadic|adj|göçebe|A nomadic tribe.
+outpost|n|ileri karakol, uç yerleşim|A remote outpost.
+trading post|n|ticaret noktası|An old trading post.
+Silk Road|n|İpek Yolu|Cities on the Silk Road.
+spice route|n|baharat yolu|The ancient spice route.
+caravan|n|kervan|A camel caravan.
+expatriate community|n|gurbetçi topluluğu|A large expatriate community.
+second home|n|yazlık, ikinci ev|They have a second home in Bodrum.
+timeshare|n|devre mülk|They bought a timeshare.
+travel fatigue|n|seyahat yorgunluğu|Travel fatigue after a long trip.
+reverse culture shock|n|tersine kültür şoku|Reverse culture shock after returning home.
