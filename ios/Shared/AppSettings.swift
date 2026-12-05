@@ -22,23 +22,64 @@ struct AppSettings: Equatable {
     static var isShared: Bool { appGroup != nil }
 
     static let defaults: UserDefaults = {
-        if let group = AppSettings.appGroup, let shared = UserDefaults(suiteName: group) {
-            return shared
+        guard let group = AppSettings.appGroup, let shared = UserDefaults(suiteName: group) else {
+            return .standard
         }
-        return .standard
+        migrateFromStandard(to: shared)
+        return shared
     }()
 
     /// Uygulamanın gerçekten yetkili olduğu App Group.
-    /// AltStore/SideStore gibi araçlar ücretsiz hesapla yeniden imzalarken grup adını
-    /// değiştirip yenisini Info.plist'e `ALTAppGroups` olarak yazar; önce onlara bakılır.
-    /// Yetki yoksa (containerURL nil) nil döner ve ayarlar sadece bu hedefte saklanır.
-    private static var appGroup: String? {
+    /// Ücretsiz hesapla yeniden imzalayan araçlar (iloader, AltStore, SideStore) grubu
+    /// hesaba özel bir adla yeniden oluşturur, örn. `group.com.example.eng.ABCDE12345`.
+    /// Bu yüzden adayları şu sırayla dener: Info.plist'teki `ALTAppGroups`, imza dosyasındaki
+    /// (embedded.mobileprovision) gruplar, paket kimliğinden türetilen ad, son olarak `AppGroup`.
+    /// Hiçbirine yetki yoksa (containerURL nil) nil döner ve ayarlar sadece bu hedefte kalır.
+    private static let appGroup: String? = {
         let info = Bundle.main.infoDictionary ?? [:]
         var candidates = (info["ALTAppGroups"] as? [String]) ?? []
+        candidates += provisionedAppGroups()
+        if let mainID = mainAppBundleID() { candidates.append("group.\(mainID)") }
         if let group = info["AppGroup"] as? String { candidates.append(group) }
         return candidates.first { group in
             !group.isEmpty &&
                 FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) != nil
+        }
+    }()
+
+    /// İmza dosyasının (embedded.mobileprovision) izin verdiği App Group'lar.
+    private static func provisionedAppGroups() -> [String] {
+        guard let url = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision"),
+              let data = try? Data(contentsOf: url),
+              let start = data.range(of: Data("<?xml".utf8)),
+              let end = data.range(of: Data("</plist>".utf8), in: start.lowerBound..<data.endIndex)
+        else { return [] }
+        let xml = data.subdata(in: start.lowerBound..<end.upperBound)
+        guard let plist = try? PropertyListSerialization.propertyList(from: xml, format: nil),
+              let dict = plist as? [String: Any],
+              let entitlements = dict["Entitlements"] as? [String: Any],
+              let groups = entitlements["com.apple.security.application-groups"] as? [String]
+        else { return [] }
+        return groups.filter { !$0.contains("*") }
+    }
+
+    /// Ana uygulamanın paket kimliği (widget içinden çağrılınca son parçayı atar).
+    private static func mainAppBundleID() -> String? {
+        guard var id = Bundle.main.bundleIdentifier else { return nil }
+        if Bundle.main.bundleURL.pathExtension == "appex",
+           let dot = id.lastIndex(of: ".") {
+            id = String(id[..<dot])
+        }
+        return id
+    }
+
+    /// Önceki sürümler ayarları gruba yazamamış olabilir; varsa onları gruba taşı.
+    private static func migrateFromStandard(to shared: UserDefaults) {
+        let standard = UserDefaults.standard
+        guard shared.object(forKey: Key.onboarded) == nil,
+              standard.bool(forKey: Key.onboarded) else { return }
+        for key in Key.all {
+            if let value = standard.object(forKey: key) { shared.set(value, forKey: key) }
         }
     }
 
@@ -50,6 +91,7 @@ struct AppSettings: Equatable {
         static let seed = "seed"
         static let known = "known"
         static let shift = "shift"
+        static let all = [onboarded, level, topics, interval, seed, known, shift]
     }
 
     static func load() -> AppSettings {
