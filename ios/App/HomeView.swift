@@ -2,12 +2,13 @@ import SwiftUI
 
 struct HomeView: View {
     @EnvironmentObject private var model: AppModel
-    @State private var offset = 0
     @State private var showSettings = false
     @State private var knownTick = 0
 
     private var slot: Int { model.settings.slot() }
-    private var word: Word? { model.store.word(at: slot + offset, settings: model.settings) }
+    private var word: Word? {
+        model.store.word(at: model.settings.wordIndex(forSlot: slot), settings: model.settings)
+    }
     private var poolCount: Int { model.store.pool(for: model.settings).count }
 
     var body: some View {
@@ -33,7 +34,7 @@ struct HomeView: View {
                         }
                     }
                     ActionButton(title: "Sonraki", symbol: "arrow.right", filled: true) {
-                        withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) { offset += 1 }
+                        withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) { model.next() }
                     }
                 }
                 .disabled(word == nil)
@@ -47,16 +48,9 @@ struct HomeView: View {
             }
             .padding(20)
             .background(Color(.systemGroupedBackground).ignoresSafeArea())
-            .navigationTitle(offset == 0 ? "Şu anki kelime" : "Keşfet")
+            .navigationTitle("Şu anki kelime")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    if offset != 0 {
-                        Button("Başa dön") {
-                            withAnimation { offset = 0 }
-                        }
-                    }
-                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showSettings = true } label: {
                         Image(systemName: "slider.horizontal.3")

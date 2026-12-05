@@ -51,7 +51,11 @@ struct SettingsView: View {
                 } header: {
                     Text("Widget")
                 } footer: {
-                    Text("iOS widget'ları kendi zamanlamasıyla yeniler; değişim birkaç dakika gecikebilir.")
+                    if AppSettings.isShared {
+                        Text("Uygulamada **Sonraki**'ye basınca widget da değişir. iOS widget'ları kendi zamanlamasıyla yeniler; değişim birkaç dakika gecikebilir.")
+                    } else {
+                        Text("⚠️ Widget bu ayarları göremiyor (ücretsiz imzada App Group çalışmadı). Widget varsayılanlarla, 30 dakikada bir değişir.")
+                    }
                 }
 
                 Section("Widget nasıl eklenir?") {

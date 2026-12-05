@@ -5,12 +5,17 @@ import AVFoundation
 @main
 struct EngApp: App {
     @StateObject private var model = AppModel()
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environmentObject(model)
                 .tint(Theme.accent)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            // Uygulamaya her dönüşte widget'ı tazele.
+            if phase == .active { WidgetCenter.shared.reloadAllTimelines() }
         }
     }
 }
@@ -56,6 +61,11 @@ final class AppModel: ObservableObject {
         utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.9
         speech.speak(utterance)
+    }
+
+    /// Uygulamada ve widget'ta sıradaki kelimeye geç.
+    func next() {
+        settings.shift += 1
     }
 
     func markKnown(_ word: Word) {

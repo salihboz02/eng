@@ -41,17 +41,21 @@ struct WordProvider: TimelineProvider {
 
     func getSnapshot(in context: Context, completion: @escaping (WordEntry) -> Void) {
         let settings = AppSettings.load()
-        let word = WordStore.shared.word(at: settings.slot(), settings: settings) ?? .sample
+        let word = WordStore.shared.word(at: settings.wordIndex(forSlot: settings.slot()),
+                                         settings: settings) ?? .sample
         completion(WordEntry(date: Date(), word: word))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<WordEntry>) -> Void) {
         let settings = AppSettings.load()
         let first = settings.slot()
-        let entries = (0..<24).map { i -> WordEntry in
+        // En az ~12 saati kapsa ki iOS'un yenileme hakkı erken bitmesin.
+        let count = min(max(24, 720 / max(settings.intervalMinutes, 1)), 150)
+        let entries = (0..<count).map { i -> WordEntry in
             let slot = first + i
             return WordEntry(date: settings.slotStart(slot),
-                             word: WordStore.shared.word(at: slot, settings: settings))
+                             word: WordStore.shared.word(at: settings.wordIndex(forSlot: slot),
+                                                         settings: settings))
         }
         completion(Timeline(entries: entries, policy: .atEnd))
     }

@@ -8,13 +8,18 @@ struct AppSettings: Equatable {
     var intervalMinutes: Int = 30
     var seed: UInt64 = 0
     var known: Set<String> = []
+    /// "Sonraki"ye her basışta bir artar; uygulama ve widget aynı kelimeyi gösterir.
+    var shift: Int = 0
 
-    static let intervalOptions = [15, 30, 60, 120, 240]
+    static let intervalOptions = [5, 15, 30, 60, 120, 240]
 
     /// Seçili kategoriler, sabit sırada.
     var orderedTopics: [Topic] { Topic.allCases.filter { topics.contains($0) } }
 
     // MARK: - Kalıcılık
+
+    /// Ayarlar App Group'ta mı? Değilse widget uygulamadaki seçimleri göremez.
+    static var isShared: Bool { appGroup != nil }
 
     static let defaults: UserDefaults = {
         if let group = AppSettings.appGroup, let shared = UserDefaults(suiteName: group) {
@@ -44,6 +49,7 @@ struct AppSettings: Equatable {
         static let interval = "intervalMinutes"
         static let seed = "seed"
         static let known = "known"
+        static let shift = "shift"
     }
 
     static func load() -> AppSettings {
@@ -66,6 +72,7 @@ struct AppSettings: Equatable {
             d.set(String(s.seed), forKey: Key.seed)
         }
         s.known = Set(d.stringArray(forKey: Key.known) ?? [])
+        s.shift = d.integer(forKey: Key.shift)
         return s
     }
 
@@ -77,6 +84,7 @@ struct AppSettings: Equatable {
         d.set(intervalMinutes, forKey: Key.interval)
         d.set(String(seed), forKey: Key.seed)
         d.set(Array(known).sorted(), forKey: Key.known)
+        d.set(shift, forKey: Key.shift)
     }
 
     // MARK: - Zaman dilimi
@@ -86,6 +94,9 @@ struct AppSettings: Equatable {
         let length = Double(max(intervalMinutes, 1) * 60)
         return Int(date.timeIntervalSince1970 / length)
     }
+
+    /// Verilen dilimde gösterilecek kelimenin sırası.
+    func wordIndex(forSlot slot: Int) -> Int { slot + shift }
 
     func slotStart(_ slot: Int) -> Date {
         Date(timeIntervalSince1970: Double(slot) * Double(max(intervalMinutes, 1) * 60))
