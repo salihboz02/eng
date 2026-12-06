@@ -19,7 +19,7 @@ jobs:
       run:
         working-directory: ios
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Xcode seç
         run: sudo xcode-select -s /Applications/Xcode_16.4.app || sudo xcode-select -s "$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)"
@@ -80,7 +80,7 @@ jobs:
 
       - name: IPA'yı indirilebilir yap
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.testflight) }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Eng-ipa
           path: ios/build/Eng.ipa
