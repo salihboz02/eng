@@ -24,6 +24,7 @@ struct OnboardingView: View {
     @State private var firstWord: Word?
     @State private var showPaywall = false
     @State private var paywallShown = false
+    @State private var showPlacement = false
 
     private enum Step: Int, CaseIterable {
         case welcome, native, target, level, topics, pace, scenery, reminder, ready
@@ -210,7 +211,8 @@ struct OnboardingView: View {
     private var levelStep: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                title("\(target.title) seviyen ne?", "Sonradan Ayarlar'dan değiştirebilirsin.")
+                title("\(target.title) seviyen ne?", "Emin değilsen kısa testle bulalım. Sonradan Ayarlar'dan da değiştirebilirsin.")
+                placementCard
                 ForEach(Level.allCases) { item in
                     SelectCard(selected: level == item) {
                         level = item
@@ -230,6 +232,45 @@ struct OnboardingView: View {
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 20)
+        }
+    }
+
+    /// "Seviyemi bul": 12 soruluk test; sonucu seviye seçimine yazılır.
+    private var placementCard: some View {
+        Button {
+            showPlacement = true
+        } label: {
+            HStack(spacing: 14) {
+                Image(systemName: "sparkle.magnifyingglass")
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(onboardingGlow)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Seviyemi bul")
+                        .font(.headline)
+                    Text("12 soruluk kısa test, yaklaşık bir dakika")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+            .padding(18)
+            .background {
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(onboardingGradient)
+                    .opacity(0.28)
+            }
+            .overlay(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .stroke(onboardingGlow.opacity(0.7), lineWidth: 1)
+            )
+        }
+        .buttonStyle(.plain)
+        .sheet(isPresented: $showPlacement) {
+            PlacementView(pair: pair, current: level, onApply: { found in level = found })
+                .environmentObject(model)
         }
     }
 

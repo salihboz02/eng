@@ -22,6 +22,8 @@ Görünen ad Polyglow; klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği
     İlerleme (`JourneyView`, `StarSkyView`), Ayarlar.
   - İlerleme verisi `Shared/Journey.swift`: XP, seviye, seri, görevler, rozetler, yıldızlar, tekrar
     kutuları; App Group'ta "journey" anahtarında JSON. Olaylar `AppModel.record(_:)` ile işlenir.
+  - Seviye testi "Seviyemi bul": `App/PlacementView.swift` (12 soruluk uyarlanır test; Ayarlar → Seviye
+    ve açılıştaki seviye sorusu). Şıklar `PracticeBuilder.choice` ile üretilir.
   - Widget'lar: `Widget/EngWidget.swift` (Günün Kelimesi, widget başına tema), `StreakWidget.swift`.
   - Paylaşım: `ShareStudio.swift` (stüdyo, paylaşım penceresi), `ShareCards.swift` (kartlar, QR).
   - Marka: `Shared/Brand.swift` (ad, vektör logo, QR bağlantısı `shareURL`, `appStoreID`).

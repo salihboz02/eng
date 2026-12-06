@@ -235,8 +235,8 @@ enum PracticeBuilder {
         Array(pool.shuffled().prefix(count))
     }
 
-    /// Doğru cevap ve aynı türden (yoksa herhangi) üç yanlış şık.
-    private static func choice(_ word: Word, prompt: ChoiceQuestion.Prompt, correct: String, pool: [Word],
+    /// Doğru cevap ve aynı türden (yoksa herhangi) üç yanlış şık. Seviye testi de kullanır.
+    static func choice(_ word: Word, prompt: ChoiceQuestion.Prompt, correct: String, pool: [Word],
                                value: (Word) -> String) -> ChoiceQuestion? {
         var options = [correct]
         let others = pool.filter { $0.id != word.id }

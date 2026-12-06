@@ -427,8 +427,8 @@ private struct ChoiceGame: View {
     }
 }
 
-/// Şık düğmesi: cevaptan sonra doğrusu yeşil, seçilen yanlış kırmızı.
-private struct OptionButton: View {
+/// Şık düğmesi: cevaptan sonra doğrusu yeşil, seçilen yanlış kırmızı. Seviye testi de kullanır.
+struct OptionButton: View {
     enum Mark {
         case idle, right, wrong, dimmed
     }
@@ -498,7 +498,7 @@ private struct RoundHeader: View {
     }
 }
 
-private struct SpeakButton: View {
+struct SpeakButton: View {
     let word: Word
     @EnvironmentObject private var model: AppModel
 

@@ -133,6 +133,7 @@ python3 tools/build_words.py --scriptable daily travel
 - [x] Pratik: aralıklı tekrar ve beş oyun
 - [x] Paylaşım stüdyosu, Polyglow adı ve logosu
 - [x] Ayarlar: Apple/Google ile giriş ve bulut yedeği, geri bildirim, abonelik yönetimi
+- [x] "Seviyemi bul": 12 soruluk uyarlanır seviye testi (açılışta ve Ayarlar'da)
 - [ ] Çok dilli sözlüğe Seyahat, Aşk ve Duygular, İş, Sağlık kavramları
 - [ ] Arayüz çevirileri (8 dil)
 - [ ] Kelime arama ve favoriler

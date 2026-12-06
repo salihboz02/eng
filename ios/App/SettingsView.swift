@@ -11,6 +11,7 @@ struct SettingsView: View {
     @State private var paywallNote: String?
     @State private var showManage = false
     @State private var showMail = false
+    @State private var showPlacement = false
     #if SIDELOAD
     @State private var devPremium = DevSwitch.premium
     #endif
@@ -24,7 +25,7 @@ struct SettingsView: View {
 
                 languageSection
 
-                Section("Seviye") {
+                Section {
                     Picker("Seviye", selection: $model.settings.level) {
                         ForEach(Level.allCases) { level in
                             Text(level.title).tag(level)
@@ -33,6 +34,15 @@ struct SettingsView: View {
                     .pickerStyle(.segmented)
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
+                    Button {
+                        showPlacement = true
+                    } label: {
+                        Label("Seviyemi bul", systemImage: "sparkle.magnifyingglass")
+                    }
+                } header: {
+                    Text("Seviye")
+                } footer: {
+                    Text("Emin değilsen 12 soruluk kısa testle seviyeni bul.")
                 }
 
                 Section {
@@ -124,6 +134,11 @@ struct SettingsView: View {
                     .environmentObject(premium)
             }
             .manageSubscriptionsSheet(isPresented: $showManage)
+            .sheet(isPresented: $showPlacement) {
+                PlacementView(pair: pair, current: model.settings.level,
+                              onApply: { found in model.settings.level = found })
+                    .environmentObject(model)
+            }
             .sheet(isPresented: $showMail) {
                 MailComposer(recipient: Brand.feedbackEmail,
                              subject: Feedback.subject,
