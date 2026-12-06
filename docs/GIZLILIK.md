@@ -3,8 +3,9 @@
 *Son güncelleme: 6 Aralık 2026*
 
 Polyglow, kilit ekranında, ana ekranda ve uygulamada her gün yeni bir kelime gösteren bir iPhone
-uygulamasıdır (eski adı: eng). **Polyglow hiçbir kişisel veri toplamaz.** Hesap açtırmaz, reklam
-göstermez, analiz veya takip aracı kullanmaz. Polyglow'un kendi sunucusu yoktur; verilerin bize gelmez.
+uygulamasıdır (eski adı: eng). Polyglow'u hesap açmadan kullanabilirsin; **giriş yapmazsan Polyglow
+hiçbir kişisel veri toplamaz.** Reklam göstermez, analiz veya takip aracı kullanmaz. İstersen Apple
+ya da Google ile giriş yapıp ilerlemeni yedekleyebilirsin; o zaman "Hesap ve yedekleme" bölümü geçerlidir.
 
 Bu metnin tanıtım sayfasındaki kopyası: `site/gizlilik.html`. İkisi birlikte güncellenir.
 
@@ -49,6 +50,20 @@ işlem telefonda yapılır; desteklemiyorsa ses, Apple'ın konuşma tanıma hizm
 Kelime avında sözlükte olmayan bir kelime, iOS 18 ve sonrasında Apple'ın Çeviri (Translation)
 özelliğiyle ana diline çevrilir. Polyglow bu metni kendi sunucusuna göndermez.
 
+## Hesap ve yedekleme (isteğe bağlı)
+
+Ayarlar'dan Apple ya da Google ile giriş yaparsan:
+- giriş, Google'ın Firebase Authentication hizmetiyle yapılır. Firebase'e bir kullanıcı kimliği ve
+  e-posta adresin kaydedilir (Apple ile girişte "E-postamı Gizle"yi seçersen Apple'ın verdiği gizli
+  adres kullanılır);
+- ilerlemen (ayarların, bildiğin kelimeler, XP, seri, görevler, rozetler, yıldızlar, tekrar kutuları)
+  başka bir telefonda geri gelebilmesi için Google Cloud Firestore'da hesabına bağlı olarak saklanır.
+  Bu kayda yalnızca senin hesabın erişebilir;
+- bu bilgiler reklam, analiz ya da takip için kullanılmaz, satılmaz, kimseyle paylaşılmaz. Firebase
+  Google'ın hizmetidir; Google'ın gizlilik koşulları da geçerlidir;
+- Ayarlar → Hesap → "Hesabı sil" ile hesabını ve buluttaki bütün kayıtlarını istediğin zaman
+  silebilirsin. Çıkış yaparsan telefonundaki ilerleme yerinde kalır.
+
 ## Satın alımlar
 
 Polyglow Premium satın alımları tamamen Apple tarafından işlenir. Ödeme bilgilerine erişimimiz
@@ -56,18 +71,19 @@ yoktur; uygulama yalnızca Premium'un açık olup olmadığını Apple'dan öğr
 
 ## Çocuklar
 
-Polyglow çocuklardan bilerek veri toplamaz; zaten kimseden veri toplamaz.
+Polyglow çocuklardan bilerek veri toplamaz. Hesap açmak isteğe bağlıdır; giriş yapılmadıkça hiçbir
+kişisel veri toplanmaz.
 
 ## İletişim
 
-Soru ve istekler için: <https://github.com/salihboz02/eng/issues>
+Soru, istek ve geri bildirim için: <eng.feedback@gmail.com>
 
 ---
 
 ## Privacy Policy (English summary)
 
-Polyglow (formerly eng) does not collect any personal data. There are no accounts, ads, analytics
-or tracking, and Polyglow has no servers of its own. Your settings and progress (XP, streak,
+Polyglow (formerly eng) can be used without an account; if you don't sign in, it does not collect any
+personal data. There are no ads, analytics or tracking. Your settings and progress (XP, streak,
 quests, badges, stars, review boxes) stay on your device and are shared only with the app's own
 widgets. Reminders are local notifications scheduled on your iPhone. Camera frames are processed
 on-device with Apple's Vision framework and are never stored or sent; if you share a hunt, that
@@ -76,4 +92,9 @@ contain only what you see; saving one asks for add-only access to Photos. Speech
 pronunciation coach is transcribed with Apple's Speech framework (on-device when supported;
 otherwise it may be sent to Apple's speech service); Polyglow does not record or store audio.
 Translations use Apple's Translation framework. Purchases are processed entirely by Apple.
-Contact: <https://github.com/salihboz02/eng/issues>
+Optional account: if you sign in with Apple or Google, sign-in is handled by Google Firebase
+Authentication (a user ID and your email address, or Apple's private relay address), and your progress
+is backed up to Google Cloud Firestore under your account so it can be restored on another device. It
+is never used for ads, analytics or tracking, never sold or shared, and you can delete the account and
+all cloud data in Settings → Account → Delete Account.
+Contact: <eng.feedback@gmail.com>

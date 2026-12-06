@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Polyglow · Gizlilik Politikası / Privacy Policy</title>
-<meta name="description" content="Polyglow kişisel veri toplamaz. Hesap, reklam ve takip yok; ilerlemen telefonunda kalır.">
+<meta name="description" content="Polyglow hesap gerektirmez, reklam ve takip yok. Giriş yapmazsan kişisel veri toplamaz; ilerlemen telefonunda kalır.">
 <meta name="theme-color" content="#0f0d33">
 <link rel="icon" type="image/png" href="icon-512.png">
 <style>
@@ -38,8 +38,9 @@
     <p class="date">Son güncelleme: 6 Aralık 2026 · <a href="#en" hreflang="en">English</a></p>
 
     <p>Polyglow, kilit ekranında, ana ekranda ve uygulamada her gün yeni bir kelime gösteren bir iPhone
-      uygulamasıdır. <strong>Polyglow hiçbir kişisel veri toplamaz.</strong> Hesap açtırmaz, reklam
-      göstermez, analiz veya takip aracı kullanmaz. Polyglow'un kendi sunucusu yoktur; verilerin bize gelmez.</p>
+      uygulamasıdır. Polyglow'u hesap açmadan kullanabilirsin; <strong>giriş yapmazsan Polyglow hiçbir
+      kişisel veri toplamaz.</strong> Reklam göstermez, analiz veya takip aracı kullanmaz. İstersen Apple ya da
+      Google ile giriş yapıp ilerlemeni yedekleyebilirsin; o zaman aşağıdaki "Hesap ve yedekleme" bölümü geçerlidir.</p>
 
     <h2>Telefonunda saklananlar</h2>
     <ul>
@@ -76,23 +77,39 @@
     <p>Kelime avında sözlükte olmayan bir kelime, iOS 18 ve sonrasında Apple'ın Çeviri özelliğiyle ana
       diline çevrilir. Polyglow bu metni kendi sunucusuna göndermez.</p>
 
+    <h2>Hesap ve yedekleme (isteğe bağlı)</h2>
+    <p>Ayarlar'dan Apple ya da Google ile giriş yaparsan:</p>
+    <ul>
+      <li>giriş, Google'ın Firebase Authentication hizmetiyle yapılır. Firebase'e bir kullanıcı kimliği ve
+        e-posta adresin kaydedilir (Apple ile girişte "E-postamı Gizle"yi seçersen Apple'ın verdiği gizli
+        adres kullanılır);</li>
+      <li>ilerlemen (ayarların, bildiğin kelimeler, XP, seri, görevler, rozetler, yıldızlar, tekrar
+        kutuları) başka bir telefonda geri gelebilmesi için Google Cloud Firestore'da hesabına bağlı olarak
+        saklanır. Bu kayda yalnızca senin hesabın erişebilir;</li>
+      <li>bu bilgiler reklam, analiz ya da takip için kullanılmaz, satılmaz, kimseyle paylaşılmaz. Firebase
+        Google'ın hizmetidir; Google'ın gizlilik koşulları da geçerlidir;</li>
+      <li>Ayarlar → Hesap → "Hesabı sil" ile hesabını ve buluttaki bütün kayıtlarını istediğin zaman
+        silebilirsin. Çıkış yaparsan telefonundaki ilerleme yerinde kalır.</li>
+    </ul>
+
     <h2>Satın alımlar</h2>
     <p>Polyglow Premium satın alımları tamamen Apple tarafından işlenir. Ödeme bilgilerine erişimimiz
       yoktur; uygulama yalnızca Premium'un açık olup olmadığını Apple'dan öğrenir.</p>
 
     <h2>Çocuklar</h2>
-    <p>Polyglow çocuklardan bilerek veri toplamaz; zaten kimseden veri toplamaz.</p>
+    <p>Polyglow çocuklardan bilerek veri toplamaz. Hesap açmak isteğe bağlıdır; giriş yapılmadıkça
+      hiçbir kişisel veri toplanmaz.</p>
 
     <h2>İletişim</h2>
-    <p>Soru ve istekler için: <a href="https://github.com/salihboz02/polyglow/issues">github.com/salihboz02/polyglow/issues</a></p>
+    <p>Soru, istek ve geri bildirim için: <a href="mailto:eng.feedback@gmail.com">eng.feedback@gmail.com</a></p>
 
     <hr>
 
     <section id="en" lang="en">
       <h1>Privacy Policy</h1>
       <p class="date">Last updated: December 6, 2026</p>
-      <p><strong>Polyglow does not collect any personal data.</strong> There are no accounts, ads,
-        analytics or tracking, and Polyglow has no servers of its own.</p>
+      <p>You can use Polyglow without an account. <strong>If you don't sign in, Polyglow does not collect
+        any personal data.</strong> There are no ads, analytics or tracking.</p>
       <p>Your settings and progress (XP, streak, quests, badges, stars, review boxes) stay on your
         device and are shared only with the app's own widgets. Deleting the app deletes them.
         Reminders are local notifications scheduled on your iPhone.</p>
@@ -103,7 +120,13 @@
       <p>Speech for the pronunciation coach is transcribed with Apple's Speech framework (on-device when
         supported; otherwise it may be sent to Apple's speech service). Polyglow does not record or store
         audio. Translations use Apple's Translation framework. Purchases are processed entirely by Apple.</p>
-      <p>Contact: <a href="https://github.com/salihboz02/polyglow/issues">github.com/salihboz02/polyglow/issues</a></p>
+      <p><strong>Optional account.</strong> If you sign in with Apple or Google, sign-in is handled by
+        Google Firebase Authentication, which stores a user ID and your email address (or Apple's private
+        relay address if you choose "Hide My Email"). Your progress is backed up to Google Cloud Firestore
+        under your account so it can be restored on another device; only your account can access it. This
+        data is never used for ads, analytics or tracking and is never sold or shared. You can delete your
+        account and all cloud data at any time in Settings → Account → Delete Account.</p>
+      <p>Contact: <a href="mailto:eng.feedback@gmail.com">eng.feedback@gmail.com</a></p>
     </section>
   </main>
 </div>

@@ -136,14 +136,11 @@ struct OnboardingView: View {
     private var welcome: some View {
         VStack(alignment: .leading, spacing: 18) {
             Spacer()
-            ZStack {
-                RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .fill(onboardingGradient)
-                    .frame(width: 84, height: 84)
+            HStack(spacing: 14) {
+                PolyglowMark(size: 84)
                     .shadow(color: onboardingGlow.opacity(0.6), radius: 24)
-                Text("Aa")
-                    .font(.system(size: 38, weight: .bold, design: .serif))
-                    .foregroundStyle(.white)
+                Text(Brand.name)
+                    .font(.system(size: 34, weight: .heavy, design: .rounded))
             }
             Text("Merhaba!\nHadi tanışalım.")
                 .font(.system(size: 40, weight: .bold))
@@ -379,7 +376,7 @@ struct OnboardingView: View {
                 }
                 VStack(alignment: .leading, spacing: 8) {
                     Label("Kilit ekranı: basılı tut → Özelleştir → widget ekle", systemImage: "lock.fill")
-                    Label("Ana ekran: boş bir yere basılı tut → + → eng", systemImage: "apps.iphone")
+                    Label("Ana ekran: boş bir yere basılı tut → + → Polyglow", systemImage: "apps.iphone")
                 }
                 .font(.footnote)
                 .foregroundStyle(.secondary)

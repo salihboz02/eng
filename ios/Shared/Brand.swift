@@ -8,6 +8,16 @@ enum Brand {
     /// çıkınca App Store bağlantısıyla değiştirilecek. nil olursa kartlarda QR kod çıkmaz.
     static let shareURL: URL? = URL(string: "https://salihboz02.github.io/polyglow/")
 
+    /// Kartların altında yazan kısa bağlantı ("salihboz02.github.io/polyglow").
+    static var shareLinkText: String? {
+        guard let url = shareURL, let host = url.host() else { return nil }
+        let path = url.path().trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        return path.isEmpty ? host : "\(host)/\(path)"
+    }
+
+    /// Geri bildirim adresi (Ayarlar → Geri bildirim gönder).
+    static let feedbackEmail = "eng.feedback@gmail.com"
+
     /// App Store'daki uygulama numarası (mağazaya çıkınca doldurulur). Doluysa Ayarlar'da
     /// "Uygulamayı puanla" çıkar.
     static let appStoreID: String? = nil

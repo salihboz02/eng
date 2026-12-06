@@ -61,6 +61,7 @@ struct ShareStudioView: View {
     @State private var showPaywall = false
     @State private var sharedTick = 0
     @State private var failed = false
+    @State private var linkCopied = false
 
     init(request: ShareRequest) {
         self.request = request
@@ -119,6 +120,7 @@ struct ShareStudioView: View {
             Text("Bir daha dene.")
         }
         .sensoryFeedback(.success, trigger: sharedTick)
+        .sensoryFeedback(.success, trigger: linkCopied) { _, copied in copied }
         .onAppear(perform: prepare)
     }
 
@@ -241,7 +243,34 @@ struct ShareStudioView: View {
     }
 
     private var shareButton: some View {
-        StudioShareButton(action: share)
+        HStack(spacing: 10) {
+            StudioShareButton(action: share)
+            if Brand.shareURL != nil {
+                Button(action: copyLink) {
+                    Image(systemName: linkCopied ? "checkmark" : "link")
+                        .font(.headline)
+                        .frame(width: 54, height: 54)
+                        .background(Color.white.opacity(0.14),
+                                    in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .contentTransition(.symbolEffect(.replace))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Bağlantıyı kopyala")
+                .accessibilityHint("Instagram hikayesindeki bağlantı çıkartmasına yapıştırabilirsin")
+            }
+        }
+        .task(id: linkCopied) {
+            guard linkCopied else { return }
+            try? await Task.sleep(for: .seconds(2))
+            linkCopied = false
+        }
+    }
+
+    /// İndirme sayfasının bağlantısı panoya: hikayenin "Bağlantı" çıkartmasına yapıştırılır.
+    private func copyLink() {
+        guard let url = Brand.shareURL else { return }
+        UIPasteboard.general.url = url
+        withAnimation { linkCopied = true }
     }
 
     // MARK: - İşler

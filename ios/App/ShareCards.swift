@@ -34,7 +34,7 @@ enum ShareFormat: String, CaseIterable, Identifiable {
 
 // MARK: - Ortak parçalar
 
-/// Kartın altı: Polyglow logosu, kısa bir çağrı ve indirme sayfasının QR kodu.
+/// Kartın altı: Polyglow logosu, kısa bir çağrı, indirme bağlantısı ve sayfanın QR kodu.
 struct ShareCardFooter: View {
     let line: String
     let ink: Color
@@ -51,6 +51,17 @@ struct ShareCardFooter: View {
                     .foregroundStyle(ink.opacity(0.8))
                     .lineLimit(2)
                     .minimumScaleFactor(0.8)
+                if let link = Brand.shareLinkText {
+                    HStack(spacing: 4) {
+                        Image(systemName: "link")
+                        Text(verbatim: link)
+                    }
+                    .font(.system(size: compact ? 9.5 : 11, weight: .bold, design: .rounded))
+                    .foregroundStyle(ink.opacity(0.95))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .padding(.top, 1)
+                }
             }
             Spacer(minLength: 6)
             if let url = Brand.shareURL {
