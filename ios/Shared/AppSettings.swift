@@ -13,11 +13,22 @@ struct AppSettings: Equatable {
     var theme: WordTheme = .auto
     /// Kamerayla avlanan kelimeler, "english|türkçe" biçiminde, en yenisi başta.
     var hunted: [String] = []
+    /// Premium açık mı? Uygulama App Store'dan öğrenip buraya yazar; widget buradan okur.
+    var premium: Bool = false
 
     static let intervalOptions = [5, 15, 30, 60, 120, 240]
 
     /// Seçili kategoriler, sabit sırada.
     var orderedTopics: [Topic] { Topic.allCases.filter { topics.contains($0) } }
+
+    /// Kelimelerin gerçekten geldiği kategoriler: Premium yoksa sadece ücretsiz olanlar.
+    var activeTopics: [Topic] {
+        let topics = premium ? orderedTopics : orderedTopics.filter(\.isFree)
+        return topics.isEmpty ? [.daily] : topics
+    }
+
+    /// Gerçekte kullanılan tema: Premium yoksa Premium temalar yerine "Kategoriye göre".
+    var activeTheme: WordTheme { premium || theme.isFree ? theme : .auto }
 
     // MARK: - Kalıcılık
 
@@ -96,7 +107,8 @@ struct AppSettings: Equatable {
         static let shift = "shift"
         static let theme = "theme"
         static let hunted = "hunted"
-        static let all = [onboarded, level, topics, interval, seed, known, shift, theme, hunted]
+        static let premium = "premium"
+        static let all = [onboarded, level, topics, interval, seed, known, shift, theme, hunted, premium]
     }
 
     static func load() -> AppSettings {
@@ -124,6 +136,7 @@ struct AppSettings: Equatable {
             s.theme = theme
         }
         s.hunted = d.stringArray(forKey: Key.hunted) ?? []
+        s.premium = d.bool(forKey: Key.premium)
         return s
     }
 
@@ -138,6 +151,7 @@ struct AppSettings: Equatable {
         d.set(shift, forKey: Key.shift)
         d.set(theme.rawValue, forKey: Key.theme)
         d.set(hunted, forKey: Key.hunted)
+        d.set(premium, forKey: Key.premium)
     }
 
     // MARK: - Zaman dilimi

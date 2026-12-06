@@ -3,9 +3,11 @@ import SwiftUI
 /// İlk açılış: hoş geldin → seviye → kategoriler.
 struct OnboardingView: View {
     @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var premium: PremiumStore
     @State private var step = 0
     @State private var level: Level = .intermediate
     @State private var topics: Set<Topic> = []
+    @State private var showPaywall = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -24,6 +26,10 @@ struct OnboardingView: View {
         }
         .background(Color(.systemGroupedBackground).ignoresSafeArea())
         .animation(.spring(response: 0.4, dampingFraction: 0.9), value: step)
+        .sheet(isPresented: $showPaywall, onDismiss: { finish() }) {
+            PaywallView(highlight: "Seçtiğin kategorilerin bazıları Premium'a özel")
+                .environmentObject(premium)
+        }
     }
 
     // MARK: - Parçalar
@@ -108,7 +114,9 @@ struct OnboardingView: View {
                 title("Ne için öğreniyorsun?", "Birden fazla seçebilirsin.")
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                     ForEach(Topic.allCases) { item in
-                        TopicTile(topic: item, selected: topics.contains(item)) {
+                        TopicTile(topic: item,
+                                  selected: topics.contains(item),
+                                  locked: !premium.isActive && !item.isFree) {
                             if topics.contains(item) { topics.remove(item) } else { topics.insert(item) }
                         }
                     }
@@ -150,9 +158,24 @@ struct OnboardingView: View {
             step += 1
             return
         }
+        // Premium bir kategori seçtiyse önce ödeme ekranını göster; kapanınca bitir.
+        if !premium.isActive && topics.contains(where: { !$0.isFree }) {
+            showPaywall = true
+        } else {
+            finish()
+        }
+    }
+
+    private func finish() {
+        var chosen = topics
+        // Premium almadıysa en az bir ücretsiz kategori olsun; Premium seçimleri de saklanır,
+        // Premium alınınca kendiliğinden açılır.
+        if !premium.isActive && !chosen.contains(where: { $0.isFree }) {
+            chosen.insert(.daily)
+        }
         var s = model.settings
         s.level = level
-        s.topics = topics
+        s.topics = chosen
         s.onboarded = true
         model.settings = s
     }
@@ -190,6 +213,7 @@ struct SelectCard<Content: View>: View {
 struct TopicTile: View {
     let topic: Topic
     let selected: Bool
+    let locked: Bool
     let action: () -> Void
 
     var body: some View {
@@ -218,6 +242,9 @@ struct TopicTile: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
                     .multilineTextAlignment(.leading)
+                if locked {
+                    PremiumBadge()
+                }
             }
             .frame(maxWidth: .infinity, minHeight: 130, alignment: .topLeading)
             .padding(14)

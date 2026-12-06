@@ -1,13 +1,23 @@
 import SwiftUI
+import StoreKit
 
 struct SettingsView: View {
     @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var premium: PremiumStore
     @Environment(\.dismiss) private var dismiss
     @State private var confirmReset = false
+    @State private var showPaywall = false
+    @State private var paywallNote: String?
+    @State private var showManage = false
+    #if SIDELOAD
+    @State private var devPremium = DevSwitch.premium
+    #endif
 
     var body: some View {
         NavigationStack {
             Form {
+                premiumSection
+
                 Section("Seviye") {
                     Picker("Seviye", selection: $model.settings.level) {
                         ForEach(Level.allCases) { level in
@@ -21,33 +31,45 @@ struct SettingsView: View {
 
                 Section {
                     ForEach(Topic.allCases) { topic in
-                        Toggle(isOn: binding(for: topic)) {
-                            Label {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(topic.title)
-                                    Text("\(model.store.count(in: topic, level: model.settings.level)) kelime")
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                            } icon: {
-                                Image(systemName: topic.symbol)
-                                    .foregroundStyle(Theme.accent)
+                        if premium.isActive || topic.isFree {
+                            Toggle(isOn: binding(for: topic)) {
+                                topicLabel(topic)
                             }
+                            .disabled(model.settings.activeTopics == [topic])
+                        } else {
+                            Button {
+                                openPaywall("\(topic.title) Premium'a özel")
+                            } label: {
+                                HStack {
+                                    topicLabel(topic)
+                                    Spacer()
+                                    PremiumBadge()
+                                }
+                            }
+                            .foregroundStyle(.primary)
                         }
-                        .disabled(model.settings.topics == [topic])
                     }
                 } header: {
                     Text("Kategoriler")
                 } footer: {
-                    Text("En az bir kategori seçili kalmalı.")
+                    Text(premium.isActive
+                         ? "En az bir kategori seçili kalmalı."
+                         : "Ücretsiz sürümde Günlük Konuşma açık; diğer kategoriler Premium.")
                 }
 
                 Section {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 4),
                               spacing: 14) {
                         ForEach(WordTheme.allCases) { theme in
-                            ThemeSwatch(theme: theme, selected: model.settings.theme == theme) {
-                                model.settings.theme = theme
+                            let locked = !premium.isActive && !theme.isFree
+                            ThemeSwatch(theme: theme,
+                                        selected: model.settings.activeTheme == theme,
+                                        locked: locked) {
+                                if locked {
+                                    openPaywall("\(theme.title) teması Premium'a özel")
+                                } else {
+                                    model.settings.theme = theme
+                                }
                             }
                         }
                     }
@@ -86,6 +108,16 @@ struct SettingsView: View {
                     Button("Bildiklerimi sıfırla", role: .destructive) { confirmReset = true }
                         .disabled(model.settings.known.isEmpty)
                 }
+
+                #if SIDELOAD
+                Section {
+                    Toggle("Premium açık", isOn: $devPremium)
+                } header: {
+                    Text("Geliştirici (deneme sürümü)")
+                } footer: {
+                    Text("Bu bölüm sadece iloader ile kurulan deneme sürümünde var; App Store sürümünde görünmez. Kapatıp ücretsiz sürümü ve ödeme ekranını deneyebilirsin.")
+                }
+                #endif
             }
             .navigationTitle("Ayarlar")
             .navigationBarTitleDisplayMode(.inline)
@@ -98,7 +130,74 @@ struct SettingsView: View {
                                 isPresented: $confirmReset, titleVisibility: .visible) {
                 Button("Sıfırla", role: .destructive) { model.resetKnown() }
             }
+            .sheet(isPresented: $showPaywall) {
+                PaywallView(highlight: paywallNote)
+                    .environmentObject(premium)
+            }
+            .manageSubscriptionsSheet(isPresented: $showManage)
+            .alert("eng Premium", isPresented: $premium.showsMessage) {
+                Button("Tamam", role: .cancel) {}
+            } message: {
+                Text(premium.message ?? "")
+            }
+            #if SIDELOAD
+            .onChange(of: devPremium) { _, value in
+                DevSwitch.premium = value
+                Task { await premium.refreshEntitlements() }
+            }
+            #endif
         }
+    }
+
+    @ViewBuilder
+    private var premiumSection: some View {
+        Section {
+            if premium.isActive {
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("eng Premium açık")
+                            .font(.headline)
+                        Text(premium.isLifetime ? "Ömür boyu" : "Tüm kategoriler ve temalar senin")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                } icon: {
+                    Image(systemName: "crown.fill")
+                        .foregroundStyle(WordTheme.rose.gradient(for: .love))
+                }
+                if premium.activeProductID != nil && !premium.isLifetime {
+                    Button("Aboneliği yönet") { showManage = true }
+                }
+            } else {
+                PremiumNudge { openPaywall(nil) }
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+            }
+            if premium.activeProductID == nil {
+                Button("Satın alımları geri yükle") {
+                    Task { await premium.restore() }
+                }
+            }
+        }
+    }
+
+    private func topicLabel(_ topic: Topic) -> some View {
+        Label {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(topic.title)
+                Text("\(model.store.count(in: topic, level: model.settings.level)) kelime")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        } icon: {
+            Image(systemName: topic.symbol)
+                .foregroundStyle(Theme.accent)
+        }
+    }
+
+    private func openPaywall(_ note: String?) {
+        paywallNote = note
+        showPaywall = true
     }
 
     private func binding(for topic: Topic) -> Binding<Bool> {
@@ -122,6 +221,7 @@ struct SettingsView: View {
 private struct ThemeSwatch: View {
     let theme: WordTheme
     let selected: Bool
+    let locked: Bool
     let action: () -> Void
 
     var body: some View {
@@ -131,7 +231,11 @@ private struct ThemeSwatch: View {
                     .fill(theme.swatch)
                     .frame(width: 46, height: 46)
                     .overlay {
-                        if theme == .auto {
+                        if locked {
+                            Image(systemName: "lock.fill")
+                                .font(.footnote.weight(.bold))
+                                .foregroundStyle(.white.opacity(0.9))
+                        } else if theme == .auto {
                             Image(systemName: "sparkles")
                                 .font(.callout.weight(.semibold))
                                 .foregroundStyle(.white)

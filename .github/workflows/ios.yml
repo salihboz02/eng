@@ -35,14 +35,26 @@ jobs:
 
       # Her push'ta: iPhone için imzasız derleme → Eng.ipa
       # (ücretsiz Apple ID ile iloader/SideStore gibi araçlar telefonda imzalar)
+      # SIDELOAD: satın alma çalışmadığı için Premium, Ayarlar → Geliştirici'den açılıp
+      # kapanır. TestFlight/App Store derlemesinde bu bayrak yoktur.
       - name: iPhone için imzasız derle
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.testflight) }}
         run: |
           set -o pipefail
+          mkdir -p build
           xcodebuild -project Eng.xcodeproj -scheme Eng -configuration Release \
             -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/dd \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            build | tail -40
+            SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) SIDELOAD' \
+            build 2>&1 | tee build/xcodebuild.log | tail -40
+
+      # Derleme kırılırsa hataları özet (annotation) olarak göster; log açmadan okunur.
+      - name: Derleme hatalarını göster
+        if: failure()
+        run: |
+          grep -E "error:" build/xcodebuild.log | sort -u | head -30 | while IFS= read -r line; do
+            echo "::error::$line"
+          done
 
       - name: IPA paketle
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.testflight) }}

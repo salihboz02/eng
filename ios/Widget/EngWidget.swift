@@ -34,6 +34,8 @@ struct WordEntry: TimelineEntry {
     let date: Date
     let word: Word?
     var theme: WordTheme = .auto
+    /// Büyük widget Premium'a özel; ücretsiz sürümde tanıtım gösterir.
+    var premium: Bool = true
 }
 
 struct WordProvider: TimelineProvider {
@@ -45,7 +47,8 @@ struct WordProvider: TimelineProvider {
         let settings = AppSettings.load()
         let word = WordStore.shared.word(at: settings.wordIndex(forSlot: settings.slot()),
                                          settings: settings) ?? .sample
-        completion(WordEntry(date: Date(), word: word, theme: settings.theme))
+        completion(WordEntry(date: Date(), word: word,
+                             theme: settings.activeTheme, premium: settings.premium))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<WordEntry>) -> Void) {
@@ -58,7 +61,8 @@ struct WordProvider: TimelineProvider {
             return WordEntry(date: settings.slotStart(slot),
                              word: WordStore.shared.word(at: settings.wordIndex(forSlot: slot),
                                                          settings: settings),
-                             theme: settings.theme)
+                             theme: settings.activeTheme,
+                             premium: settings.premium)
         }
         completion(Timeline(entries: entries, policy: .atEnd))
     }
@@ -143,6 +147,9 @@ struct WordWidgetView: View {
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
 
+        case .systemLarge where !entry.premium:
+            lockedLarge
+
         case .systemLarge:
             VStack(alignment: .leading, spacing: 10) {
                 header
@@ -197,6 +204,41 @@ struct WordWidgetView: View {
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         }
+    }
+
+    /// Ücretsiz sürümde büyük widget: kelime bulanık, dokununca ödeme ekranı açılır.
+    private var lockedLarge: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            header
+            Spacer(minLength: 0)
+            Text(word.text)
+                .font(.system(size: 50, weight: .heavy, design: .serif))
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .blur(radius: 7)
+            Text(word.meaning)
+                .font(.system(size: 22, weight: .semibold))
+                .lineLimit(1)
+                .blur(radius: 6)
+            Spacer(minLength: 0)
+            HStack(spacing: 10) {
+                Image(systemName: "crown.fill")
+                    .font(.title3)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Büyük widget Premium'a özel")
+                        .font(.headline)
+                    Text("Açmak için dokun")
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.75))
+                }
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .foregroundStyle(.white)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .widgetURL(URL(string: "eng://premium"))
     }
 
     private var header: some View {

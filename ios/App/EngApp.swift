@@ -5,12 +5,14 @@ import AVFoundation
 @main
 struct EngApp: App {
     @StateObject private var model = AppModel()
+    @StateObject private var premium = PremiumStore()
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environmentObject(model)
+                .environmentObject(premium)
                 .tint(Theme.accent)
         }
         .onChange(of: scenePhase) { _, phase in
@@ -22,6 +24,7 @@ struct EngApp: App {
 
 struct RootView: View {
     @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var premium: PremiumStore
 
     var body: some View {
         ZStack {
@@ -34,6 +37,16 @@ struct RootView: View {
             }
         }
         .animation(.easeInOut(duration: 0.35), value: model.settings.onboarded)
+        // Premium durumu ayarlara yazılır ki widget da görsün.
+        .onChange(of: premium.isActive, initial: true) { _, active in
+            model.setPremium(active)
+        }
+        // Kilitli büyük widget'a dokununca: eng://premium
+        .onOpenURL { url in
+            if url.scheme == "eng", url.host() == "premium", !premium.isActive {
+                model.paywallRequested = true
+            }
+        }
     }
 }
 
@@ -47,11 +60,36 @@ final class AppModel: ObservableObject {
         }
     }
 
+    /// Ana ekranın ödeme ekranını açması isteniyor (widget bağlantısı, davet kartı).
+    @Published var paywallRequested = false
+    @Published private(set) var usage = DailyUsage.load()
+
     let store = WordStore.shared
     private let speech = AVSpeechSynthesizer()
 
     init() {
         settings = AppSettings.load()
+    }
+
+    var isPremium: Bool { settings.premium }
+
+    func setPremium(_ value: Bool) {
+        if settings.premium != value { settings.premium = value }
+    }
+
+    /// Bugün kalan ücretsiz hak (Premium'da sınırsız).
+    func remainingUses(_ feature: DailyUsage.Feature) -> Int {
+        isPremium ? Int.max : max(0, DailyUsage.freeLimit - usage.used(feature))
+    }
+
+    /// Ücretsiz haktan bir tane düşer. Hak kalmadıysa false.
+    @discardableResult
+    func useFeature(_ feature: DailyUsage.Feature) -> Bool {
+        if isPremium { return true }
+        guard remainingUses(feature) > 0 else { return false }
+        usage.add(feature)
+        usage.save()
+        return true
     }
 
     func speak(_ text: String) {

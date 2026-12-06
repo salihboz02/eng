@@ -2,6 +2,7 @@ import SwiftUI
 
 struct HomeView: View {
     @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var premium: PremiumStore
     @State private var showSettings = false
     @State private var showCoach = false
     @State private var showHunt = false
@@ -13,14 +14,14 @@ struct HomeView: View {
         model.store.word(at: model.settings.wordIndex(forSlot: slot), settings: model.settings)
     }
     private var poolCount: Int { model.store.pool(for: model.settings).count }
-    private var shareKey: String { "\(word?.id ?? "")|\(model.settings.theme.rawValue)" }
+    private var shareKey: String { "\(word?.id ?? "")|\(model.settings.activeTheme.rawValue)" }
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 20) {
                 if let word {
                     WordCard(word: word,
-                             theme: model.settings.theme,
+                             theme: model.settings.activeTheme,
                              onSpeak: { model.speak(word.text) },
                              onPractice: { showCoach = true })
                         .id(word.id)
@@ -48,6 +49,10 @@ struct HomeView: View {
                 .sensoryFeedback(.success, trigger: knownTick)
 
                 Spacer(minLength: 0)
+
+                if !premium.isActive {
+                    PremiumNudge { model.paywallRequested = true }
+                }
 
                 Text("\(model.settings.known.count) kelime biliyorsun · \(poolCount) kelime sırada")
                     .font(.footnote)
@@ -84,16 +89,23 @@ struct HomeView: View {
             .sheet(isPresented: $showSettings) {
                 SettingsView()
                     .environmentObject(model)
+                    .environmentObject(premium)
             }
             .sheet(isPresented: $showCoach) {
                 if let word {
                     PronunciationView(word: word)
                         .environmentObject(model)
+                        .environmentObject(premium)
                 }
             }
             .fullScreenCover(isPresented: $showHunt) {
                 CameraHuntView()
                     .environmentObject(model)
+                    .environmentObject(premium)
+            }
+            .sheet(isPresented: $model.paywallRequested) {
+                PaywallView()
+                    .environmentObject(premium)
             }
         }
     }
@@ -104,7 +116,7 @@ struct HomeView: View {
             shareImage = nil
             return
         }
-        shareImage = StoryCard.render(word: word, theme: model.settings.theme)
+        shareImage = StoryCard.render(word: word, theme: model.settings.activeTheme)
     }
 }
 

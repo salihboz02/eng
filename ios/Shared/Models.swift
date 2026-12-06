@@ -45,6 +45,9 @@ enum Topic: String, CaseIterable, Identifiable, Codable {
 
     var id: String { rawValue }
 
+    /// Ücretsiz sürümde açık mı? Diğer kategoriler Premium.
+    var isFree: Bool { self == .daily }
+
     var title: String {
         switch self {
         case .daily: return "Günlük Konuşma"

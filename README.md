@@ -47,6 +47,10 @@ Bu komut kelimeleri doğrular, `ios/Resources/words/*.json` (uygulama) ve
 - **Temalar:** 7 renk + "kategoriye göre" (Aşk → gül kurusu); widget, kart ve paylaşımda
 - **Ayarlar:** seviye, kategoriler, tema, widget'ın kelime değiştirme sıklığı, ilerleme
 - **Widget'lar:** kilit ekranı (dikdörtgen, tek satır, yuvarlak), ana ekran (küçük, orta, büyük)
+- **eng Premium:** ücretsiz sürümde Günlük Konuşma, 3 tema, günde 3 telaffuz denemesi ve
+  3 kelime avı; Premium'da hepsi sınırsız (yıllık abonelik + 7 gün deneme, aylık, ömür boyu).
+  App Store Connect kurulumu → **[docs/PREMIUM.md](docs/PREMIUM.md)**,
+  gizlilik politikası → [docs/GIZLILIK.md](docs/GIZLILIK.md)
 
 Linux'ta derlenemez; **GitHub Actions'taki macOS** derler ve TestFlight'a yükler.
 - **Ücretsiz deneme (99 $ gerekmez):** her push'ta imzasız `Eng.ipa` üretilir; ücretsiz Apple ID
@@ -97,3 +101,5 @@ python3 tools/build_words.py --scriptable daily travel
 - [ ] Kelime arama ve favoriler
 - [x] Renk temaları, büyük widget
 - [x] Aşk & Duygular kategorisi, telaffuz koçu, kamerayla kelime avı, hikaye kartı
+- [x] eng Premium (StoreKit 2): ücretsiz/Premium ayrımı, ödeme ekranı
+- [ ] Sınav paketleri (YDS, YÖKDİL, YDT, LGS)

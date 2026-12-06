@@ -14,6 +14,11 @@ proje adım adım büyütülüyor (README'deki yol haritası). Android sürümü
   (`.github/workflows/ios.yml`) derlenir — dikkatli yaz, CI loguna göre düzelt.
   Her push'ta imzasız Eng.ipa artifact'i üretilir (ücretsiz deneme: `docs/TELEFONDA_DENE.md`);
   TestFlight sadece elle tetiklenir (`docs/BULUT_MAC.md`). Kullanıcı şimdilik ücretsiz yolu seçti.
+- Premium: StoreKit 2 (`ios/App/PremiumStore.swift`, ödeme ekranı `PaywallView.swift`); ürün
+  kimlikleri `eng.premium.yearly/monthly/lifetime` (App Store Connect adımları: `docs/PREMIUM.md`).
+  Ücretsiz/Premium kuralı `AppSettings.activeTopics/activeTheme` + `premium` bayrağında (widget da
+  okur). İmzasız CI derlemesi `SIDELOAD` derleme bayrağıyla gelir: satın alma çalışmadığı için
+  Premium Ayarlar → Geliştirici'den açılır/kapanır; TestFlight/App Store derlemesinde bu kod yok.
 - Scriptable sürümü (`scriptable/eng.template.js`) Mac'siz alternatif; JS'i Browser pane'de yerel
   http.server üzerinden sahte Scriptable API ile test et.
 - İkon: `python3 tools/make_icon.py`.

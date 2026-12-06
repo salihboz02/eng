@@ -191,15 +191,19 @@ final class SpeechCoach: ObservableObject {
 /// Telaffuz koçu ekranı.
 struct PronunciationView: View {
     @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var premium: PremiumStore
     @Environment(\.dismiss) private var dismiss
     @StateObject private var coach = SpeechCoach()
+    @State private var showPaywall = false
     let word: Word
 
     init(word: Word) {
         self.word = word
     }
 
-    private var theme: WordTheme { model.settings.theme }
+    private var theme: WordTheme { model.settings.activeTheme }
+    private var remaining: Int { model.remainingUses(.coach) }
+    private var locked: Bool { remaining == 0 && !coach.isListening }
 
     var body: some View {
         NavigationStack {
@@ -232,9 +236,10 @@ struct PronunciationView: View {
                 Spacer(minLength: 0)
 
                 micButton
-                Text(coach.isListening ? "Bitince dokun ya da bekle" : "Mikrofona dokun ve kelimeyi söyle")
+                Text(hint)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
             }
             .padding(24)
             .navigationTitle("Telaffuz koçu")
@@ -245,7 +250,22 @@ struct PronunciationView: View {
                 }
             }
             .onDisappear { coach.cancel() }
+            .onChange(of: coach.phase) { _, phase in
+                // Ücretsiz hak, sonuç alınınca düşer (duyulamayan denemeler sayılmaz).
+                if case .result = phase { model.useFeature(.coach) }
+            }
+            .sheet(isPresented: $showPaywall) {
+                PaywallView(highlight: "Bugünkü \(DailyUsage.freeLimit) ücretsiz deneme hakkın doldu")
+                    .environmentObject(premium)
+            }
         }
+    }
+
+    private var hint: String {
+        if coach.isListening { return "Bitince dokun ya da bekle" }
+        if premium.isActive { return "Mikrofona dokun ve kelimeyi söyle" }
+        if remaining == 0 { return "Bugünkü ücretsiz denemeler bitti. Premium'la sınırsız." }
+        return "Mikrofona dokun ve kelimeyi söyle · bugün \(remaining) ücretsiz deneme"
     }
 
     @ViewBuilder
@@ -285,9 +305,15 @@ struct PronunciationView: View {
 
     private var micButton: some View {
         Button {
-            if coach.isListening { coach.finish() } else { coach.start(word: word.text) }
+            if coach.isListening {
+                coach.finish()
+            } else if locked {
+                showPaywall = true
+            } else {
+                coach.start(word: word.text)
+            }
         } label: {
-            Image(systemName: coach.isListening ? "stop.fill" : "mic.fill")
+            Image(systemName: coach.isListening ? "stop.fill" : locked ? "lock.fill" : "mic.fill")
                 .font(.system(size: 34, weight: .semibold))
                 .foregroundStyle(.white)
                 .frame(width: 92, height: 92)

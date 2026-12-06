@@ -116,9 +116,11 @@ private struct CameraPreview: UIViewRepresentable {
 /// Kamerayla kelime avı ekranı.
 struct CameraHuntView: View {
     @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var premium: PremiumStore
     @Environment(\.dismiss) private var dismiss
     @StateObject private var camera = CameraModel()
     @State private var selected: String?
+    @State private var showPaywall = false
 
     var body: some View {
         NavigationStack {
@@ -155,7 +157,20 @@ struct CameraHuntView: View {
             }
             .onAppear { camera.start() }
             .onDisappear { camera.stop() }
+            .sheet(isPresented: $showPaywall) {
+                PaywallView(highlight: "Bugünkü \(DailyUsage.freeLimit) ücretsiz kelime avı hakkın doldu")
+                    .environmentObject(premium)
+            }
         }
+    }
+
+    private var panelTitle: String {
+        let base = camera.guesses.isEmpty ? "Kamerayı bir nesneye tut" : "Ne görüyorum? Birine dokun"
+        if premium.isActive { return base }
+        let left = model.remainingUses(.hunt)
+        return left > 0
+            ? "\(base) · bugün \(left) ücretsiz av"
+            : "Bugünkü ücretsiz avlar bitti · Premium'la sınırsız"
     }
 
     @ViewBuilder
@@ -167,14 +182,19 @@ struct CameraHuntView: View {
             }
         } else {
             VStack(spacing: 10) {
-                Text(camera.guesses.isEmpty ? "Kamerayı bir nesneye tut" : "Ne görüyorum? Birine dokun")
+                Text(panelTitle)
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.white)
                     .shadow(radius: 4)
                 ForEach(camera.guesses) { guess in
                     Button {
-                        selected = guess.label
-                        camera.setPaused(true)
+                        // Ücretsiz sürümde günde 3 av; sonra ödeme ekranı.
+                        if model.useFeature(.hunt) {
+                            selected = guess.label
+                            camera.setPaused(true)
+                        } else {
+                            showPaywall = true
+                        }
                     } label: {
                         HStack {
                             Text(guess.label)

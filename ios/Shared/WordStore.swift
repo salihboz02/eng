@@ -43,7 +43,7 @@ final class WordStore {
 
     /// Seçili kategori ve seviyedeki, henüz "biliyorum" denmemiş kelimeler.
     func pool(for settings: AppSettings) -> [Word] {
-        let topics = settings.orderedTopics.isEmpty ? [.daily] : settings.orderedTopics
+        let topics = settings.activeTopics
         let all = topics.flatMap { words(in: $0) }.filter { $0.level == settings.level }
         let fresh = all.filter { !settings.known.contains($0.id) }
         return fresh.isEmpty ? all : fresh

@@ -13,6 +13,9 @@ enum WordTheme: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
+    /// Ücretsiz sürümde açık mı? Diğer temalar Premium.
+    var isFree: Bool { self == .auto || self == .violet || self == .midnight }
+
     var title: String {
         switch self {
         case .auto: return "Kategoriye göre"
