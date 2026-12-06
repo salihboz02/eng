@@ -35,6 +35,7 @@ struct EngApp: App {
 /// Uygulamanın sekmeleri.
 enum AppTab: Hashable {
     case today
+    case practice
     case journey
     case settings
 }
@@ -75,7 +76,7 @@ struct RootView: View {
     }
 }
 
-/// Sekmeler: Bugün · İlerleme · Ayarlar.
+/// Sekmeler: Bugün · Pratik · İlerleme · Ayarlar.
 struct MainTabView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
@@ -86,6 +87,9 @@ struct MainTabView: View {
                 .toolbarBackground(.visible, for: .tabBar)
                 .tabItem { Label("Bugün", systemImage: "sun.max.fill") }
                 .tag(AppTab.today)
+            PracticeView()
+                .tabItem { Label("Pratik", systemImage: "gamecontroller.fill") }
+                .tag(AppTab.practice)
             JourneyView()
                 .toolbarBackground(.visible, for: .tabBar)
                 .toolbarColorScheme(.dark, for: .tabBar)
@@ -209,6 +213,18 @@ final class AppModel: ObservableObject {
             WidgetCenter.shared.reloadTimelines(ofKind: Journey.widgetKind)
         }
         celebrate(update)
+    }
+
+    /// Tekrar cevabı: doğruysa kelime bir üst kutuya, yanlışsa 1. kutuya; XP ve görev işlenir.
+    func review(_ word: Word, correct: Bool) {
+        journey.grade(word.id, correct: correct)
+        record(.review(correct: correct))
+    }
+
+    /// Oyunda bilinemeyen kelime tekrar kutusuna (1. kutu, yarın) girer.
+    func missed(_ word: Word) {
+        journey.grade(word.id, correct: false)
+        journey.save()
     }
 
     func dismissToast(_ toast: Toast) {

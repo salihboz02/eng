@@ -70,7 +70,8 @@ struct Journey: Equatable {
     // MARK: - Görevler
 
     /// Görev grupları: her gün her gruptan bir görev gelir (kolay, öğrenme, eğlence).
-    static let questGroups: [[QuestKind]] = [[.browse, .listen], [.learn, .coach], [.hunt, .share]]
+    static let questGroups: [[QuestKind]] = [[.browse, .listen], [.learn, .coach, .review],
+                                             [.hunt, .practice, .share]]
 
     /// Bugünün üç görevi. Tarihten ve kullanıcının tohumundan seçilir; herkeste farklı.
     static func quests(on date: Date = Date(), seed: UInt64) -> [QuestKind] {

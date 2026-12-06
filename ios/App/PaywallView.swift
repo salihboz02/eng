@@ -117,6 +117,9 @@ struct PaywallView: View {
             FeatureRow(symbol: "camera.viewfinder", color: .teal,
                        title: "Sınırsız kelime avı",
                        detail: "Etrafındaki her şeyin öğrendiğin dildeki adı")
+            FeatureRow(symbol: "gamecontroller.fill", color: .blue,
+                       title: "Sınırsız pratik oyunları",
+                       detail: "Hızlı test, dinle ve bul, boşluk doldur, harfleri diz, eşleştir")
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(18)

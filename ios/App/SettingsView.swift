@@ -98,6 +98,7 @@ struct SettingsView: View {
                 #if SIDELOAD
                 Section {
                     Toggle("Premium açık", isOn: $devPremium)
+                    Button("Açılışı yeniden göster") { model.settings.onboarded = false }
                 } header: {
                     Text("Geliştirici (deneme sürümü)")
                 } footer: {

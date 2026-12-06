@@ -173,6 +173,7 @@ struct DailyUsage {
     enum Feature: String {
         case coach
         case hunt
+        case practice
     }
 
     static let freeLimit = 3

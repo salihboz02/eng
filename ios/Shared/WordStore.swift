@@ -130,6 +130,25 @@ final class WordStore {
         return fresh.isEmpty ? all : fresh
     }
 
+    /// Kimliği verilen kelime: "daily:resilient" (İngilizce–Türkçe listesi) ya da "es:d0001"
+    /// (çok dilli sözlük; anlamı verilen ana dilde). Tekrar kartları ve gökyüzü için.
+    func word(id: String, native: Language) -> Word? {
+        guard let colon = id.firstIndex(of: ":") else { return nil }
+        let head = String(id[..<colon])
+        let tail = String(id[id.index(after: colon)...])
+        if let topic = Topic(rawValue: head) {
+            return words(in: topic).first { $0.text == tail }
+        }
+        guard let language = Language(rawValue: head), language != native else { return nil }
+        return words(for: LanguagePair(native: native, target: language)).first { $0.conceptID == tail }
+    }
+
+    /// Kelimeyle aynı listedeki kelimeler (oyunlarda yanlış şıklar için).
+    func siblings(of word: Word, native: Language) -> [Word] {
+        guard word.conceptID != nil, word.language != native else { return words(in: word.topic) }
+        return words(for: LanguagePair(native: native, target: word.language))
+    }
+
     /// n. sıradaki kelime. Havuz her turda farklı karıştırılır; bir tur bitmeden tekrar yok.
     func word(at index: Int, settings: AppSettings) -> Word? {
         let pool = pool(for: settings)
