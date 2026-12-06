@@ -57,6 +57,30 @@ jobs:
 
       # Sabit sürüm + SHA-256 doğrulaması (brew her seferinde en yenisini kurardı).
       # Güncellerken: sürümü ve releases sayfasındaki xcodegen.zip'in sha256'sını değiştir.
+      # İsteğe bağlı hesap (Apple/Google ile giriş) için Firebase ayarı. Secret yoksa giriş
+      # kapalı derlenir, uygulamanın geri kalanı aynen çalışır. Dosya commit edilmez (docs/GIRIS.md).
+      - name: Firebase ayarını yaz (varsa)
+        env:
+          FIREBASE_PLIST_B64: ${{ secrets.FIREBASE_PLIST_B64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "${FIREBASE_PLIST_B64:-}" ]; then
+            echo "FIREBASE_PLIST_B64 yok: giriş kapalı derleniyor."
+            exit 0
+          fi
+          printf '%s' "$FIREBASE_PLIST_B64" | base64 --decode > App/GoogleService-Info.plist
+          if ! plutil -lint App/GoogleService-Info.plist >/dev/null; then
+            echo "::error::FIREBASE_PLIST_B64 geçerli bir plist değil (değer yazdırılmadı)."
+            exit 1
+          fi
+          for key in API_KEY PROJECT_ID; do
+            if ! /usr/libexec/PlistBuddy -c "Print :$key" App/GoogleService-Info.plist >/dev/null 2>&1; then
+              echo "::error::GoogleService-Info.plist içinde $key yok."
+              exit 1
+            fi
+          done
+          echo "Firebase ayarı yazıldı (giriş açık)."
+
       - name: XcodeGen
         env:
           XCODEGEN_VERSION: "2.49.0"
@@ -158,6 +182,30 @@ jobs:
       - name: Kelimeleri üret
         working-directory: .
         run: python3 tools/build_words.py
+
+      # İsteğe bağlı hesap (Apple/Google ile giriş) için Firebase ayarı. Secret yoksa giriş
+      # kapalı derlenir, uygulamanın geri kalanı aynen çalışır. Dosya commit edilmez (docs/GIRIS.md).
+      - name: Firebase ayarını yaz (varsa)
+        env:
+          FIREBASE_PLIST_B64: ${{ secrets.FIREBASE_PLIST_B64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "${FIREBASE_PLIST_B64:-}" ]; then
+            echo "FIREBASE_PLIST_B64 yok: giriş kapalı derleniyor."
+            exit 0
+          fi
+          printf '%s' "$FIREBASE_PLIST_B64" | base64 --decode > App/GoogleService-Info.plist
+          if ! plutil -lint App/GoogleService-Info.plist >/dev/null; then
+            echo "::error::FIREBASE_PLIST_B64 geçerli bir plist değil (değer yazdırılmadı)."
+            exit 1
+          fi
+          for key in API_KEY PROJECT_ID; do
+            if ! /usr/libexec/PlistBuddy -c "Print :$key" App/GoogleService-Info.plist >/dev/null 2>&1; then
+              echo "::error::GoogleService-Info.plist içinde $key yok."
+              exit 1
+            fi
+          done
+          echo "Firebase ayarı yazıldı (giriş açık)."
 
       - name: XcodeGen
         env:

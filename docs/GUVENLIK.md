@@ -195,7 +195,8 @@ bilgisini diske değil, 24 saatlik bellek önbelleğine yazıyor; bu iyi.)
 
 - Geçmişte ve dosyalarda hiçbir gizli bilgi yok. `ExportOptions.plist` yalnızca `TEAM_ID_PLACEHOLDER`
   içeriyor; gerçek değerler GitHub secret'larında.
-- Ağ kodu ve kendi sunucusu yok; ATS istisnası yok. Yetki yalnızca App Group.
+- Kendi sunucusu yok; ATS istisnası yok. Ağ isteği yalnızca isteğe bağlı hesapta yapılır (aşağıda,
+  "Hesap ve yedekleme"). Yetkiler: App Group ve Apple ile giriş.
   `ITSAppUsesNonExemptEncryption = false` doğru.
 - Loglama yok (`print`, `os_log`, `Logger` kullanılmıyor).
 - Kamera kareleri yalnızca bellekte, Vision ile cihazda işleniyor; kaydedilmiyor ve ekran kapanınca
@@ -211,6 +212,23 @@ bilgisini diske değil, 24 saatlik bellek önbelleğine yazıyor; bu iyi.)
   dayanıklı. `Text(String)` kelime verisini düz metin olarak basıyor, Markdown enjeksiyonu yok.
 - Geliştirici anahtarıyla ilgili bütün kod (`DevSwitch`, Ayarlar'daki bölüm) dört yerin hepsinde
   `#if SIDELOAD` içinde.
+
+### Hesap ve yedekleme (sonradan eklendi)
+
+Ayarlar → Hesap: Apple ya da Google ile giriş, ilerlemenin Firestore'a yedeklenmesi
+(`ios/App/Account.swift`, kurulum [GIRIS.md](GIRIS.md)). SDK yok; Firebase'in REST arayüzü HTTPS ile.
+- Apple girişinde tek kullanımlık nonce (SHA-256), Google girişinde PKCE ve `state` denetimi.
+- Yenileme anahtarı yalnızca Keychain'de, "bu cihaz, ilk kilit açıldıktan sonra"; uygulama silinip
+  kurulunca eski oturum açılmaz. Kimlik belirteci yalnızca bellekte.
+- Firestore kuralı: herkes yalnızca kendi `users/{uid}` belgesini okur ve yazar; alanlar ve boyut
+  sınırlı. Premium durumu yedeğe girmez, App Store'dan öğrenilir.
+- Hesabı silmek için aynı hesapla yeniden giriş istenir; yedek silinir, Apple yetkisi geri alınır,
+  hesap silinir.
+- Firebase API anahtarı uygulamaya gömülüdür, bu Firebase'de olağandır (gizli değil). Asıl koruma
+  kurallardır. Mağaza öncesi anahtar iOS paket kimliğine ve gereken üç API'ye kısıtlanmalı
+  ([GIRIS.md](GIRIS.md), 7. adım).
+- `GoogleService-Info.plist` repoya girmez (`.gitignore`, tarama betiği de yakalar); CI secret'tan
+  yazar.
 
 ## 3. CI'da yapılan değişiklikler (`.github/workflows/ios.yml`)
 

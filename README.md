@@ -40,6 +40,7 @@ Linux'ta derlenemez; **GitHub Actions'taki macOS** derler.
 - **Ücretsiz deneme (99 $ gerekmez):** her push'ta imzasız `Eng.ipa` üretilir; ücretsiz Apple ID
   ve iloader ile telefona kurulur (7 günde bir yenilenir) → **[docs/TELEFONDA_DENE.md](docs/TELEFONDA_DENE.md)**
 - **TestFlight (ücretli hesap):** → **[docs/BULUT_MAC.md](docs/BULUT_MAC.md)**
+- **Giriş ve bulut yedeği (isteğe bağlı, Firebase):** → [docs/GIRIS.md](docs/GIRIS.md)
 - **Mağaza sayfası metinleri:** → [docs/MAGAZA.md](docs/MAGAZA.md) ·
   gizlilik → [docs/GIZLILIK.md](docs/GIZLILIK.md) · güvenlik → [docs/GUVENLIK.md](docs/GUVENLIK.md)
 
@@ -131,6 +132,7 @@ python3 tools/build_words.py --scriptable daily travel
 - [x] Görevler, seri, seviye, rozetler, gökyüzü, "Seri ve görevler" widget'ı, hatırlatma
 - [x] Pratik: aralıklı tekrar ve beş oyun
 - [x] Paylaşım stüdyosu, Polyglow adı ve logosu
+- [x] Ayarlar: Apple/Google ile giriş ve bulut yedeği, geri bildirim, abonelik yönetimi
 - [ ] Çok dilli sözlüğe Seyahat, Aşk ve Duygular, İş, Sağlık kavramları
 - [ ] Arayüz çevirileri (8 dil)
 - [ ] Kelime arama ve favoriler

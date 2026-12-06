@@ -36,6 +36,11 @@ Görünen ad Polyglow; klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği
   okur); günlük haklar `DailyUsage` (koç, av, pratik). Diller ve paylaşım herkese ücretsiz.
   İmzasız CI derlemesi `SIDELOAD` derleme bayrağıyla gelir: satın alma çalışmadığı için Premium
   Ayarlar → Geliştirici'den açılır/kapanır; TestFlight/App Store derlemesinde bu kod yok.
+- Hesap (isteğe bağlı): `App/Account.swift` (Firebase Auth + Firestore REST, SDK yok; Apple ve Google
+  ile giriş, yedek `users/{uid}` belgesinde), arayüz `App/AccountSection.swift` (Ayarlar → Hesap; geri
+  bildirim penceresi de orada). Firebase ayarı `ios/App/GoogleService-Info.plist` commit edilmez; CI
+  `FIREBASE_PLIST_B64` secret'ından yazar, yoksa giriş kapalı derlenir. SIDELOAD'da Apple ile giriş
+  gizli. Kurulum: `docs/GIRIS.md`. Geri bildirim adresi `Brand.feedbackEmail`.
 - Mağaza: metinler `docs/MAGAZA.md`, gizlilik `docs/GIZLILIK.md` (kopyası `site/gizlilik.html`,
   birlikte güncellenir), güvenlik denetimi `docs/GUVENLIK.md`. `site/` QR kodun açtığı tanıtım
   sayfası; henüz yayınlanmadı.

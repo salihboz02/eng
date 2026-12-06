@@ -12,9 +12,9 @@ Karakter sınırları App Store Connect'inkiler; parantez içindeki sayılar met
 | Ürünler | `polyglow.premium.yearly`, `polyglow.premium.monthly`, `polyglow.premium.lifetime` | Adımlar: [PREMIUM.md](PREMIUM.md) |
 | Bağlantı adresi | `polyglow://` (eski `eng://` da çalışır) | Widget'lar kullanır |
 | Kategori | Eğitim (birincil), Başvuru (ikincil) | |
-| Yaş derecesi | 4+ | Reklam, sohbet, kullanıcı içeriği yok |
+| Yaş derecesi | 4+ | Reklam, sohbet, kullanıcılar arası içerik yok |
 | Fiyat | Ücretsiz, uygulama içi satın alma var | |
-| Uygulama gizliliği | Veri toplanmıyor (Data Not Collected) | [GIZLILIK.md](GIZLILIK.md) |
+| Uygulama gizliliği | Giriş açıksa e-posta, kullanıcı kimliği, ilerleme yedeği; takip yok | [Aşağıda](#uygulama-gizliliği-app-privacy) · [GIZLILIK.md](GIZLILIK.md) |
 
 **Ad müsait mi?** App Store'da aynı ad başka uygulamadaysa kayıt açılmaz. Kayıt açarken
 "Polyglow: Günün Kelimesi" dene; olmazsa "Polyglow – Kelime Widget'ı" ya da "Polyglow Words".
@@ -81,7 +81,8 @@ Her gün yeni bir kelime: gündüz/gece manzaralı widget'lar, günlük görevle
 > WhatsApp durumu için hazır kartlarla paylaş.
 >
 > GİZLİLİĞİN SENİN
-> Hesap yok, reklam yok, takip yok. İlerlemen yalnızca telefonunda durur.
+> Hesap gerekmez, reklam yok, takip yok. İlerlemen telefonunda durur; istersen Apple ya da
+> Google ile girip buluta yedeklersin.
 >
 > POLYGLOW PREMIUM
 > Bütün kategoriler (Aşk ve Duygular, İş, Seyahat, Sağlık, Mühendislik, Akademik/YDS), bütün
@@ -137,7 +138,8 @@ sky where every word you learn becomes a star.
 > Instagram Stories and WhatsApp Status.
 >
 > YOUR PRIVACY
-> No account, no ads, no tracking. Your progress stays on your iPhone.
+> No account needed, no ads, no tracking. Your progress stays on your iPhone, or sign in with
+> Apple or Google to back it up.
 >
 > POLYGLOW PREMIUM
 > All categories, all themes, the large widget and unlimited coach, word hunt and games. Yearly
@@ -163,8 +165,26 @@ küçültür. Önerilen sıra (her birinin üstünde kısa bir başlık):
 Ekran görüntüleri için gerçek bir iPhone'da ekran görüntüsü al (yan tuş + ses açma). Başlıklar ve
 çerçeve sonra eklenebilir.
 
+## Uygulama gizliliği (App Privacy)
+
+App Store Connect → Uygulama Gizliliği. Bu yanıtlar giriş açık derlemeye göre
+(`FIREBASE_PLIST_B64` secret'ı var, [GIRIS.md](GIRIS.md)). Giriş kapalı derlenirse yanıt
+"Veri toplanmıyor" olur.
+
+| Veri türü | Ne için | Kimliğe bağlı | Takip |
+|---|---|---|---|
+| İletişim bilgisi → E-posta adresi | Uygulama işlevi (hesap) | Evet | Hayır |
+| Tanımlayıcılar → Kullanıcı kimliği | Uygulama işlevi (hesap) | Evet | Hayır |
+| Kullanıcı içeriği → Diğer kullanıcı içeriği | Uygulama işlevi (ilerleme yedeği) | Evet | Hayır |
+
+Başka veri yok: konum, kişiler, fotoğraf, ses, kullanım verisi, tanılama toplanmaz. Geri bildirim
+kullanıcının kendi Mail uygulamasından giden bir e-posta; Apple'ın isteğe bağlı bildirim koşullarına
+uyduğu için ayrıca beyan gerekmez. Aynı bilgiler `ios/Shared/PrivacyInfo.xcprivacy` içinde de yazılı.
+
 ## İnceleme notu (App Review)
 
-> Polyglow hesap gerektirmez. Premium özellikleri denemek için ödeme ekranındaki sandbox satın alma
+> Polyglow hesap gerektirmez. Ayarlar → Hesap'taki Apple ya da Google ile giriş isteğe bağlıdır
+> ve yalnızca ilerlemeyi yedekler; hesap aynı yerden "Hesabı sil" ile uygulamanın içinde silinir.
+> Premium özellikleri denemek için ödeme ekranındaki sandbox satın alma
 > kullanılabilir. Kamera kelime avı ve telaffuz koçu için izin istenir; görüntü ve ses telefon
 > dışına gönderilmez (konuşma tanıma Apple'ın hizmetini kullanabilir).

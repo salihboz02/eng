@@ -56,6 +56,9 @@ targets:
       path: App/Eng.entitlements
       properties:
         com.apple.security.application-groups: [$(APP_GROUP)]
+        # Ayarlar → Hesap: Apple ile giriş (docs/GIRIS.md). İmzasız SIDELOAD derlemesinde
+        # IPA ayrı yetkiyle imzalanır ve düğme gizlidir; ücretsiz hesap bu izni veremez.
+        com.apple.developer.applesignin: [Default]
 
   EngWidget:
     type: app-extension

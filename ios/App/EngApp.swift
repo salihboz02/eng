@@ -7,6 +7,7 @@ import StoreKit
 struct EngApp: App {
     @StateObject private var model = AppModel()
     @StateObject private var premium = PremiumStore()
+    @StateObject private var account = AccountStore()
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
@@ -14,6 +15,7 @@ struct EngApp: App {
             RootView()
                 .environmentObject(model)
                 .environmentObject(premium)
+                .environmentObject(account)
                 // Düğmeler ve seçili sekme temanın renginde (Ayarlar → Tema).
                 .themeAccent(model.settings.activeTheme)
                 // Ayarlar → Görünüm: Otomatik (telefonu izle), Gündüz ya da Gece.
@@ -27,6 +29,8 @@ struct EngApp: App {
             case .background:
                 // Hatırlatmalar günün durumuna göre yeniden kurulur (bugün çalıştıysan bugünkü gelmez).
                 model.refreshReminders()
+                // Giriş yapılmışsa ilerleme değiştiyse buluta yedeklenir.
+                Task { await account.backupIfChanged(model: model) }
             default:
                 break
             }
@@ -166,6 +170,22 @@ final class AppModel: ObservableObject {
     }
 
     var isPremium: Bool { settings.premium }
+
+    // MARK: - Yedek (Ayarlar → Hesap)
+
+    /// Buluta yüklenecek ilerleme.
+    var backupSnapshot: Backup { Backup(settings: settings, journey: journey) }
+
+    /// Buluttaki yedeği bu telefona uygular (Premium durumu değişmez).
+    func restore(_ backup: Backup) {
+        var restored = settings
+        backup.apply(to: &restored)
+        settings = restored
+        journey = backup.journey
+        journey.save()
+        WidgetCenter.shared.reloadAllTimelines()
+        refreshReminders()
+    }
 
     func setPremium(_ value: Bool) {
         if settings.premium != value { settings.premium = value }

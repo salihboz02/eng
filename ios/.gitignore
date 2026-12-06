@@ -7,3 +7,5 @@ Widget/EngWidget.entitlements
 build/
 DerivedData/
 Resources/words/
+# Firebase ayarı: CI, FIREBASE_PLIST_B64 secret'ından yazar (docs/GIRIS.md)
+App/GoogleService-Info.plist

@@ -10,6 +10,7 @@ struct SettingsView: View {
     @State private var showPaywall = false
     @State private var paywallNote: String?
     @State private var showManage = false
+    @State private var showMail = false
     #if SIDELOAD
     @State private var devPremium = DevSwitch.premium
     #endif
@@ -18,6 +19,8 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 premiumSection
+
+                AccountSection()
 
                 languageSection
 
@@ -95,6 +98,8 @@ struct SettingsView: View {
                         .disabled(model.settings.known.isEmpty)
                 }
 
+                supportSection
+
                 aboutSection
 
                 #if SIDELOAD
@@ -119,6 +124,14 @@ struct SettingsView: View {
                     .environmentObject(premium)
             }
             .manageSubscriptionsSheet(isPresented: $showManage)
+            .sheet(isPresented: $showMail) {
+                MailComposer(recipient: Brand.feedbackEmail,
+                             subject: Feedback.subject,
+                             body: Feedback.body(settings: model.settings)) {
+                    showMail = false
+                }
+                .ignoresSafeArea()
+            }
             .alert("Polyglow Premium", isPresented: $premium.showsMessage) {
                 Button("Tamam", role: .cancel) {}
             } message: {
@@ -160,6 +173,19 @@ struct SettingsView: View {
                     Label("Uygulamayı puanla", systemImage: "star.fill")
                 }
             }
+        } header: {
+            Text("Hakkında")
+        } footer: {
+            Text("Reklam yok, takip yok. Giriş yapmazsan ilerlemen yalnızca bu telefonda saklanır.")
+        }
+    }
+
+    /// Geri bildirim, gizlilik politikası ve kullanım koşulları.
+    private var supportSection: some View {
+        Section {
+            Button(action: sendFeedback) {
+                Label("Geri bildirim gönder", systemImage: "envelope.fill")
+            }
             Link(destination: Links.privacy) {
                 Label("Gizlilik politikası", systemImage: "hand.raised.fill")
             }
@@ -167,9 +193,18 @@ struct SettingsView: View {
                 Label("Kullanım koşulları", systemImage: "doc.text")
             }
         } header: {
-            Text("Hakkında")
+            Text("Destek")
         } footer: {
-            Text("Hesap yok, reklam yok, takip yok. İlerlemen yalnızca bu telefonda saklanır.")
+            Text("Öneri, hata ya da soru için: \(Brand.feedbackEmail)")
+        }
+    }
+
+    /// Mail ayarlıysa uygulamanın içinde e-posta, değilse varsayılan e-posta uygulaması.
+    private func sendFeedback() {
+        if Feedback.canCompose {
+            showMail = true
+        } else if let url = Feedback.mailtoURL(settings: model.settings) {
+            openURL(url)
         }
     }
 
@@ -188,17 +223,17 @@ struct SettingsView: View {
                     Image(systemName: "crown.fill")
                         .foregroundStyle(WordTheme.rose.gradient(for: .love))
                 }
-                if premium.activeProductID != nil && !premium.isLifetime {
-                    Button("Aboneliği yönet") { showManage = true }
-                }
             } else {
                 PremiumNudge { openPaywall(nil) }
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
             }
+            Button { showManage = true } label: {
+                Label("Abonelikleri yönet", systemImage: "creditcard.fill")
+            }
             if premium.activeProductID == nil {
-                Button("Satın alımları geri yükle") {
-                    Task { await premium.restore() }
+                Button { Task { await premium.restore() } } label: {
+                    Label("Satın alımları geri yükle", systemImage: "arrow.clockwise")
                 }
             }
         }
