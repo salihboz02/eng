@@ -26,6 +26,8 @@ struct Journey: Equatable {
     var counters: [String: Int] = [:]
     /// Aralıklı tekrar: kelime kimliği → kutu ve sıradaki tekrar günü.
     var review: [String: ReviewCard] = [:]
+    /// Gün → o gün bitirilen ders sayısı (Dersler sekmesi; son 120 gün).
+    var lessons: [String: Int] = [:]
 
     /// Seri widget'ının türü; uygulama ilerleme değişince bu widget'ı yeniler.
     static let widgetKind = "StreakWidget"
@@ -93,6 +95,9 @@ struct Journey: Equatable {
 
     func bonusEarned(on date: Date = Date()) -> Bool { questDay == Self.day(date) && bonusDone }
 
+    /// O gün bitirilen ders sayısı.
+    func lessonsDone(on date: Date = Date()) -> Int { lessons[Self.day(date)] ?? 0 }
+
     // MARK: - Olaylar
 
     /// Bir öğrenme olayını işler; kazanılan XP'yi, biten görevleri ve yeni rozetleri döner.
@@ -147,6 +152,13 @@ struct Journey: Equatable {
         case .share:
             steps[.share] = 1
             counters["share", default: 0] += 1
+        case .lesson:
+            lessons[today, default: 0] += 1
+            counters["lesson", default: 0] += 1
+            if lessons.count > 120 {
+                let cutoff = Self.day(now, offset: -120)
+                lessons = lessons.filter { $0.key >= cutoff }
+            }
         }
 
         let todays = Self.quests(on: now, seed: seed)
@@ -272,7 +284,7 @@ struct Journey: Equatable {
 extension Journey: Codable {
     private enum CodingKeys: String, CodingKey {
         case xp, streak, bestStreak, lastActiveDay, history, stars, badges
-        case questDay, questProgress, questsDone, bonusDone, todayCounts, counters, review
+        case questDay, questProgress, questsDone, bonusDone, todayCounts, counters, review, lessons
     }
 
     /// Yeni alanlar eklendikçe eski kayıtlar da okunabilsin diye her alan isteğe bağlı.
@@ -292,6 +304,7 @@ extension Journey: Codable {
         todayCounts = try c.decodeIfPresent([String: Int].self, forKey: .todayCounts) ?? [:]
         counters = try c.decodeIfPresent([String: Int].self, forKey: .counters) ?? [:]
         review = try c.decodeIfPresent([String: ReviewCard].self, forKey: .review) ?? [:]
+        lessons = try c.decodeIfPresent([String: Int].self, forKey: .lessons) ?? [:]
     }
 }
 
@@ -305,6 +318,8 @@ enum JourneyEvent {
     case hunt
     case practice(correct: Int, total: Int)
     case share
+    /// Dersler sekmesinde bir ders bitti.
+    case lesson
 
     var kind: String {
         switch self {
@@ -316,6 +331,7 @@ enum JourneyEvent {
         case .hunt: return "hunt"
         case .practice: return "practice"
         case .share: return "share"
+        case .lesson: return "lesson"
         }
     }
 
@@ -327,6 +343,7 @@ enum JourneyEvent {
         case .coach(let score): return score >= 70 ? 5 : 1
         case .hunt, .share: return 10
         case .practice(let correct, _): return correct * 2
+        case .lesson: return 15
         }
     }
 
@@ -339,6 +356,7 @@ enum JourneyEvent {
         case .coach, .practice: return 20
         case .hunt: return 10
         case .share: return 3
+        case .lesson: return 10
         }
     }
 }

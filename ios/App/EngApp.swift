@@ -41,6 +41,7 @@ struct EngApp: App {
 /// Uygulamanın sekmeleri.
 enum AppTab: Hashable {
     case today
+    case lessons
     case practice
     case journey
     case settings
@@ -94,6 +95,9 @@ struct MainTabView: View {
                 .toolbarBackground(.visible, for: .tabBar)
                 .tabItem { Label("Bugün", systemImage: "sun.max.fill") }
                 .tag(AppTab.today)
+            LessonsView()
+                .tabItem { Label("Dersler", systemImage: "book.fill") }
+                .tag(AppTab.lessons)
             PracticeView()
                 .tabItem { Label("Pratik", systemImage: "gamecontroller.fill") }
                 .tag(AppTab.practice)

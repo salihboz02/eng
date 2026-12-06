@@ -18,10 +18,11 @@ Görünen ad Polyglow; klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği
   UserDefaults ile paylaşılır (`AppSettings`); grup adı Info.plist'teki `AppGroup` anahtarından okunur.
   `ios/Shared/` iki hedefe de girer (Swift, `Art.xcassets`, `PrivacyInfo.xcprivacy`).
 - Uygulamanın parçaları:
-  - Sekmeler (`EngApp.swift`): Bugün (`HomeView`), Pratik (`PracticeView` + motor `Practice.swift`),
-    İlerleme (`JourneyView`, `StarSkyView`), Ayarlar.
+  - Sekmeler (`EngApp.swift`): Bugün (`HomeView`), Dersler (`LessonsView`: günlük ders, 5 kelime →
+    kartlar → mini test; kelimeleri `LessonPlan` seçer, ücretsizde günde bir ders), Pratik (`PracticeView`
+    + motor `Practice.swift`), İlerleme (`JourneyView`, `StarSkyView`), Ayarlar.
   - İlerleme verisi `Shared/Journey.swift`: XP, seviye, seri, görevler, rozetler, yıldızlar, tekrar
-    kutuları; App Group'ta "journey" anahtarında JSON. Olaylar `AppModel.record(_:)` ile işlenir.
+    kutuları, ders günleri (`lessons`); App Group'ta "journey" anahtarında JSON. Olaylar `AppModel.record(_:)` ile işlenir.
   - Seviye testi "Seviyemi bul": `App/PlacementView.swift` (12 soruluk uyarlanır test; Ayarlar → Seviye
     ve açılıştaki seviye sorusu). Şıklar `PracticeBuilder.choice` ile üretilir.
   - Widget'lar: `Widget/EngWidget.swift` (Günün Kelimesi, widget başına tema), `StreakWidget.swift`.

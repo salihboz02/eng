@@ -16,7 +16,7 @@ seçersin; kelimeler buna göre gelir. (Projenin eski adı **eng**; klasör ve h
   her ana dil / öğrenilecek dil çifti seçilebilir. Japonca ve Korecede okunuş da gösterilir.
 - **Açılış:** gece manzaralı karşılama; ana dil → öğrenilecek dil → seviye → hedef → tema →
   hatırlatma → ilk kelime.
-- **Sekmeler:** Bugün · Pratik · İlerleme · Ayarlar.
+- **Sekmeler:** Bugün · Dersler · Pratik · İlerleme · Ayarlar.
   - **Bugün:** tam ekran manzara üstünde cam kelime kartı, sesli okunuş, "Biliyorum", "Sonraki".
   - **Pratik:** aralıklı tekrar (Leitner, 5 kutu) ve beş oyun: hızlı test, dinle ve bul,
     boşluk doldur, harfleri diz, süreli eşleştir.
@@ -134,6 +134,7 @@ python3 tools/build_words.py --scriptable daily travel
 - [x] Paylaşım stüdyosu, Polyglow adı ve logosu
 - [x] Ayarlar: Apple/Google ile giriş ve bulut yedeği, geri bildirim, abonelik yönetimi
 - [x] "Seviyemi bul": 12 soruluk uyarlanır seviye testi (açılışta ve Ayarlar'da)
+- [x] Dersler sekmesi: her gün 5 kelimelik ders (kartlar ve mini test), haftalık ders takvimi
 - [ ] Çok dilli sözlüğe Seyahat, Aşk ve Duygular, İş, Sağlık kavramları
 - [ ] Arayüz çevirileri (8 dil)
 - [ ] Kelime arama ve favoriler
