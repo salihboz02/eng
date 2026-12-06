@@ -7,19 +7,46 @@ on:
   workflow_dispatch:
     inputs:
       testflight:
-        description: "TestFlight'a yükle (ücretli Apple Developer hesabı gerekir)"
+        description: "TestFlight'a yükle (ücretli Apple Developer hesabı gerekir; yalnızca main dalından)"
         type: boolean
         default: false
 
+# GITHUB_TOKEN en az yetkiyle: kodu okuyabilir, hiçbir şey yazamaz (docs/GUVENLIK.md).
+permissions:
+  contents: read
+
+# Üçüncü taraf eylemler etiketle değil commit SHA'sıyla sabitlendi: etiket sonradan
+# başka koda taşınsa bile burada çalışan kod değişmez. Güncellerken SHA'yı da değiştir.
 jobs:
+  # Anahtar / token / kişisel veri taraması; değerleri loga yazmaz. Linux'ta koşar
+  # (macOS dakikası harcamaz). Yerelde: python3 tools/security_scan.py --history
+  secret-scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Gizli bilgi taraması
+        run: python3 tools/security_scan.py --github
+
+  # Her push'ta: iPhone için imzasız derleme → Eng.ipa
+  # (ücretsiz Apple ID ile iloader/SideStore gibi araçlar telefonda imzalar)
   build:
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.testflight) }}
     runs-on: macos-15
     timeout-minutes: 40
+    concurrency:
+      group: ios-build-${{ github.ref }}
+      cancel-in-progress: true
     defaults:
       run:
         working-directory: ios
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Xcode seç
         run: sudo xcode-select -s /Applications/Xcode_16.4.app || sudo xcode-select -s "$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)"
@@ -28,17 +55,27 @@ jobs:
         working-directory: .
         run: python3 tools/build_words.py
 
+      # Sabit sürüm + SHA-256 doğrulaması (brew her seferinde en yenisini kurardı).
+      # Güncellerken: sürümü ve releases sayfasındaki xcodegen.zip'in sha256'sını değiştir.
       - name: XcodeGen
+        env:
+          XCODEGEN_VERSION: "2.49.0"
+          XCODEGEN_SHA256: ae5598b33a19ad1e23e775d6648f97375c3529c970905f489358a21055b65e53
         run: |
-          brew install xcodegen
-          xcodegen generate
+          set -euo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" \
+            "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN_VERSION/xcodegen.zip"
+          actual=$(shasum -a 256 "$RUNNER_TEMP/xcodegen.zip" | awk '{print $1}')
+          if [ "$actual" != "$XCODEGEN_SHA256" ]; then
+            echo "::error::XcodeGen $XCODEGEN_VERSION zip'inin SHA-256'sı beklenenden farklı ($actual)"
+            exit 1
+          fi
+          unzip -q -o "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate
 
-      # Her push'ta: iPhone için imzasız derleme → Eng.ipa
-      # (ücretsiz Apple ID ile iloader/SideStore gibi araçlar telefonda imzalar)
       # SIDELOAD: satın alma çalışmadığı için Premium, Ayarlar → Geliştirici'den açılıp
       # kapanır. TestFlight/App Store derlemesinde bu bayrak yoktur.
       - name: iPhone için imzasız derle
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.testflight) }}
         run: |
           set -o pipefail
           mkdir -p build
@@ -57,7 +94,6 @@ jobs:
           done
 
       - name: IPA paketle
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.testflight) }}
         run: |
           set -e
           APP=build/dd/Build/Products/Release-iphoneos/Eng.app
@@ -78,39 +114,157 @@ jobs:
           (cd build/ipa && zip -qry ../Eng.ipa Payload)
           ls -lh build/Eng.ipa
 
+      # Başkasının fork'undan gelen PR'ın derlediği IPA "Eng-ipa" adıyla yayımlanmaz;
+      # yoksa yabancı kod, telefona kurulan dosyayla karışabilir. Kendi push/PR'ların aynen.
       - name: IPA'yı indirilebilir yap
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.testflight) }}
-        uses: actions/upload-artifact@v7
+        if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Eng-ipa
           path: ios/build/Eng.ipa
           retention-days: 30
 
-      # Elle tetiklenince: imzala, arşivle, TestFlight'a yükle
+      # Sağlama: TestFlight işindeki sızıntı kontrolü ancak bu dizeler SIDELOAD derlemesinde
+      # görünürse işe yarar. Görünmüyorsa uyarır (derlemeyi bozmaz).
+      - name: Sızıntı kontrolü görüyor mu (yalnızca uyarı)
+        run: |
+          if grep -R -q -a -F -e devPremium -e DevSwitch build/dd/Build/Products/Release-iphoneos/Eng.app; then
+            echo "SIDELOAD derlemesinde geliştirici anahtarı görünüyor; TestFlight kontrolü bunu yakalayabilir."
+          else
+            echo "::warning::SIDELOAD derlemesinde 'devPremium'/'DevSwitch' bulunamadı; TestFlight'taki sızıntı kontrolü bu anahtarı göremeyebilir (docs/GUVENLIK.md)."
+          fi
+
+  # Elle tetiklenince ve yalnızca main dalında: imzala, arşivle, kontrol et, TestFlight'a yükle.
+  # Gizli bilgi taraması temiz değilse çalışmaz.
+  testflight:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.testflight && github.ref == 'refs/heads/main' }}
+    needs: secret-scan
+    runs-on: macos-15
+    timeout-minutes: 40
+    concurrency:
+      group: ios-testflight
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Xcode seç
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app || sudo xcode-select -s "$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)"
+
+      - name: Kelimeleri üret
+        working-directory: .
+        run: python3 tools/build_words.py
+
+      - name: XcodeGen
+        env:
+          XCODEGEN_VERSION: "2.49.0"
+          XCODEGEN_SHA256: ae5598b33a19ad1e23e775d6648f97375c3529c970905f489358a21055b65e53
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/xcodegen.zip" \
+            "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN_VERSION/xcodegen.zip"
+          actual=$(shasum -a 256 "$RUNNER_TEMP/xcodegen.zip" | awk '{print $1}')
+          if [ "$actual" != "$XCODEGEN_SHA256" ]; then
+            echo "::error::XcodeGen $XCODEGEN_VERSION zip'inin SHA-256'sı beklenenden farklı ($actual)"
+            exit 1
+          fi
+          unzip -q -o "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          "$RUNNER_TEMP/xcodegen/bin/xcodegen" generate
+
+      # Anahtar yalnızca sahibinin okuyabileceği bir dosyaya yazılır (umask 077),
+      # hiçbir zaman loga basılmaz ve iş nasıl biterse bitsin son adımda silinir.
       - name: App Store Connect anahtarını yaz
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.testflight }}
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
-          mkdir -p ~/private_keys
-          echo "$ASC_KEY_P8" > ~/private_keys/AuthKey.p8
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc/AuthKey.p8"
+          if ! grep -q -e '-----BEGIN PRIVATE KEY-----' "$RUNNER_TEMP/asc/AuthKey.p8"; then
+            echo "::error::ASC_KEY_P8 secret'ı .p8 özel anahtarı gibi görünmüyor (değer yazdırılmadı)."
+            exit 1
+          fi
 
-      - name: Arşivle ve TestFlight'a yükle
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.testflight }}
+      - name: Arşivle
         env:
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           BUNDLE_PREFIX: ${{ secrets.BUNDLE_PREFIX }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          BUILD_NUMBER: ${{ github.run_number }}
         run: |
           set -o pipefail
-          AUTH="-allowProvisioningUpdates -authenticationKeyPath $HOME/private_keys/AuthKey.p8 -authenticationKeyID $ASC_KEY_ID -authenticationKeyIssuerID $ASC_ISSUER_ID"
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey.p8"
+                -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
           xcodebuild -project Eng.xcodeproj -scheme Eng \
             -destination 'generic/platform=iOS' -archivePath build/Eng.xcarchive \
-            DEVELOPMENT_TEAM=$TEAM_ID BUNDLE_PREFIX=$BUNDLE_PREFIX \
-            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
-            $AUTH archive | tail -60
+            DEVELOPMENT_TEAM="$TEAM_ID" BUNDLE_PREFIX="$BUNDLE_PREFIX" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            "${AUTH[@]}" archive | tail -60
+
+      # Ayarlar → Geliştirici'deki Premium anahtarı yalnızca SIDELOAD derlemesinin kodu;
+      # mağaza derlemesine girerse herkes Premium'u bedavaya açar. Bulunursa yükleme durur.
+      - name: Geliştirici Premium anahtarı sürüme girmemiş olmalı
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          apps=(build/Eng.xcarchive/Products/Applications/*.app)
+          if [ "${#apps[@]}" -ne 1 ]; then
+            echo "::error::Arşivde tek bir .app bekleniyordu, ${#apps[@]} bulundu."
+            exit 1
+          fi
+          exe=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "${apps[0]}/Info.plist")
+          if [ ! -s "${apps[0]}/$exe" ]; then
+            echo "::error::Arşivde uygulama dosyası yok: ${apps[0]}/$exe"
+            exit 1
+          fi
+          targets=("${apps[0]}")
+          [ -d build/Eng.xcarchive/dSYMs ] && targets+=(build/Eng.xcarchive/dSYMs)
+          # Swift 15 bayta kadar olan dizeleri komutların içine gömebilir; bu yüzden
+          # tür adını (DevSwitch) da ararız: tür/alan adları ve semboller düz metin kalır.
+          if grep -R -l -a -F -e devPremium -e DevSwitch "${targets[@]}"; then
+            echo "::error::Sürüm derlemesinde 'devPremium'/'DevSwitch' bulundu (yukarıdaki dosyalar). Yalnızca SIDELOAD'da olması gereken geliştirici anahtarı mağazaya gidemez; yükleme durduruldu."
+            exit 1
+          fi
+          echo "Temiz: arşivde 'devPremium' ve 'DevSwitch' yok."
+
+      # Mağaza, gerekçeli API (UserDefaults) kullanan her pakette gizlilik bildirimi ister:
+      # hem uygulamada hem widget'ta. Eksikse yükleme App Store Connect'te geri çevrilir.
+      - name: Gizlilik bildirimi (PrivacyInfo.xcprivacy) her pakette olmalı
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          fail=0
+          for bundle in build/Eng.xcarchive/Products/Applications/*.app \
+                        build/Eng.xcarchive/Products/Applications/*.app/PlugIns/*.appex; do
+            if [ -f "$bundle/PrivacyInfo.xcprivacy" ]; then
+              plutil -lint "$bundle/PrivacyInfo.xcprivacy"
+            else
+              echo "::error::$bundle içinde PrivacyInfo.xcprivacy yok."
+              fail=1
+            fi
+          done
+          exit "$fail"
+
+      - name: TestFlight'a yükle
+        env:
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -o pipefail
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey.p8"
+                -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
           sed "s/TEAM_ID_PLACEHOLDER/$TEAM_ID/" ExportOptions.plist > build/ExportOptions.plist
           xcodebuild -exportArchive -archivePath build/Eng.xcarchive \
             -exportOptionsPlist build/ExportOptions.plist -exportPath build/export \
-            $AUTH | tail -40
+            "${AUTH[@]}" | tail -40
+
+      - name: App Store Connect anahtarını sil
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/asc" ~/private_keys
