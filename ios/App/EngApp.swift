@@ -18,10 +18,25 @@ struct EngApp: App {
                 .preferredColorScheme(model.settings.appearance.colorScheme)
         }
         .onChange(of: scenePhase) { _, phase in
-            // Uygulamaya her dönüşte widget'ı tazele.
-            if phase == .active { WidgetCenter.shared.reloadAllTimelines() }
+            switch phase {
+            case .active:
+                // Uygulamaya her dönüşte widget'ları tazele.
+                WidgetCenter.shared.reloadAllTimelines()
+            case .background:
+                // Hatırlatmalar günün durumuna göre yeniden kurulur (bugün çalıştıysan bugünkü gelmez).
+                model.refreshReminders()
+            default:
+                break
+            }
         }
     }
+}
+
+/// Uygulamanın sekmeleri.
+enum AppTab: Hashable {
+    case today
+    case journey
+    case settings
 }
 
 struct RootView: View {
@@ -31,23 +46,58 @@ struct RootView: View {
     var body: some View {
         ZStack {
             if model.settings.onboarded {
-                HomeView()
+                MainTabView()
                     .transition(.opacity)
             } else {
                 OnboardingView()
                     .transition(.opacity)
             }
         }
+        .overlay(alignment: .top) { ToastOverlay() }
         .animation(.easeInOut(duration: 0.35), value: model.settings.onboarded)
         // Premium durumu ayarlara yazılır ki widget da görsün.
         .onChange(of: premium.isActive, initial: true) { _, active in
             model.setPremium(active)
         }
-        // Kilitli büyük widget'a dokununca: eng://premium
+        // Widget bağlantıları: eng://premium (kilitli büyük widget), eng://journey (seri widget'ı).
+        // Bilinmeyen adresler yok sayılır.
         .onOpenURL { url in
-            if url.scheme == "eng", url.host() == "premium", !premium.isActive {
-                model.paywallRequested = true
+            guard url.scheme == "eng" else { return }
+            switch url.host() {
+            case "premium":
+                if !premium.isActive { model.paywallRequested = true }
+            case "journey":
+                model.tab = .journey
+            default:
+                break
             }
+        }
+    }
+}
+
+/// Sekmeler: Bugün · İlerleme · Ayarlar.
+struct MainTabView: View {
+    @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var premium: PremiumStore
+
+    var body: some View {
+        TabView(selection: $model.tab) {
+            HomeView()
+                .toolbarBackground(.visible, for: .tabBar)
+                .tabItem { Label("Bugün", systemImage: "sun.max.fill") }
+                .tag(AppTab.today)
+            JourneyView()
+                .toolbarBackground(.visible, for: .tabBar)
+                .toolbarColorScheme(.dark, for: .tabBar)
+                .tabItem { Label("İlerleme", systemImage: "star.fill") }
+                .tag(AppTab.journey)
+            SettingsView()
+                .tabItem { Label("Ayarlar", systemImage: "gearshape.fill") }
+                .tag(AppTab.settings)
+        }
+        .sheet(isPresented: $model.paywallRequested) {
+            PaywallView()
+                .environmentObject(premium)
         }
     }
 }
@@ -59,9 +109,20 @@ final class AppModel: ObservableObject {
             guard settings != oldValue else { return }
             settings.save()
             WidgetCenter.shared.reloadAllTimelines()
+            if settings.reminderOn != oldValue.reminderOn
+                || settings.reminderMinutes != oldValue.reminderMinutes
+                || settings.pair != oldValue.pair {
+                refreshReminders()
+            }
         }
     }
 
+    /// XP, seri, görevler, rozetler ve gökyüzü.
+    @Published private(set) var journey: Journey
+    /// Seçili sekme (seri widget'ı İlerleme'yi açar).
+    @Published var tab: AppTab = .today
+    /// Sırada bekleyen kutlamalar.
+    @Published private(set) var toasts: [Toast] = []
     /// Ana ekranın ödeme ekranını açması isteniyor (widget bağlantısı, davet kartı).
     @Published var paywallRequested = false
     @Published private(set) var usage = DailyUsage.load()
@@ -70,7 +131,17 @@ final class AppModel: ObservableObject {
     private let speech = AVSpeechSynthesizer()
 
     init() {
-        settings = AppSettings.load()
+        let loaded = AppSettings.load()
+        settings = loaded
+        if let stored = Journey.stored() {
+            journey = stored
+        } else {
+            // İlk açılış ya da önceki sürümden geçiş: bilinen kelimeler gökyüzüne yıldız olur.
+            var fresh = Journey()
+            fresh.adopt(known: loaded.known)
+            fresh.save()
+            journey = fresh
+        }
     }
 
     var isPremium: Bool { settings.premium }
@@ -102,11 +173,13 @@ final class AppModel: ObservableObject {
         utterance.voice = AVSpeechSynthesisVoice(language: (language ?? settings.targetLanguage).voiceCode)
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.9
         speech.speak(utterance)
+        record(.listen)
     }
 
     /// Uygulamada ve widget'ta sıradaki kelimeye geç.
     func next() {
         settings.shift += 1
+        record(.browse)
     }
 
     /// Kamerayla bulunan kelimeyi koleksiyonun başına ekler ("kelime|anlam").
@@ -118,10 +191,59 @@ final class AppModel: ObservableObject {
 
     func markKnown(_ word: Word) {
         settings.known.insert(word.id)
+        record(.learn(word.id))
     }
 
     func resetKnown() {
         settings.known.removeAll()
+    }
+
+    // MARK: - İlerleme
+
+    /// Bir öğrenme olayını kaydeder (XP, seri, görevler, rozetler); önemli anlarda kutlar.
+    func record(_ event: JourneyEvent) {
+        let before = streakSnapshot
+        let update = journey.record(event, seed: settings.seed)
+        journey.save()
+        if streakSnapshot != before {
+            WidgetCenter.shared.reloadTimelines(ofKind: Journey.widgetKind)
+        }
+        celebrate(update)
+    }
+
+    func dismissToast(_ toast: Toast) {
+        toasts.removeAll { $0.id == toast.id }
+    }
+
+    /// Seri widget'ında görünen değerler; değişince widget yenilenir.
+    private var streakSnapshot: [Int] {
+        [journey.currentStreak(), journey.doneCount(seed: settings.seed), journey.level, journey.isActive() ? 1 : 0]
+    }
+
+    private func celebrate(_ update: JourneyUpdate) {
+        var queue: [Toast] = []
+        for quest in update.quests {
+            queue.append(Toast(symbol: quest.symbol, title: "Görev tamam · +\(QuestKind.reward) XP", detail: quest.title))
+        }
+        if update.allQuests {
+            queue.append(Toast(symbol: "sparkles", title: "Bugünün görevleri bitti!",
+                               detail: "Bonus +\(QuestKind.bonus) XP. Yarın yeni görevler gelecek."))
+        }
+        if let level = update.levelUp {
+            queue.append(Toast(symbol: "star.circle.fill", title: "Seviye \(level): \(Journey.rankName(level))",
+                               detail: "Yeni bir seviyeye yükseldin"))
+        }
+        for badge in update.badges {
+            queue.append(Toast(symbol: badge.symbol, title: "Yeni rozet: \(badge.title)", detail: badge.detail))
+        }
+        // Çok sayıda kutlama birikmesin.
+        toasts = Array((toasts + queue).prefix(5))
+    }
+
+    // MARK: - Hatırlatma
+
+    func refreshReminders() {
+        Reminders.reschedule(settings: settings, journey: journey, store: store)
     }
 }
 

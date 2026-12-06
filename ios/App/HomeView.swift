@@ -4,7 +4,6 @@ struct HomeView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
     @Environment(\.colorScheme) private var scheme
-    @State private var showSettings = false
     @State private var showCoach = false
     @State private var showHunt = false
     @State private var knownTick = 0
@@ -85,11 +84,6 @@ struct HomeView: View {
         .onChange(of: shareKey, initial: true) {
             refreshShareImage()
         }
-        .sheet(isPresented: $showSettings) {
-            SettingsView()
-                .environmentObject(model)
-                .environmentObject(premium)
-        }
         .sheet(isPresented: $showCoach) {
             if let word {
                 PronunciationView(word: word)
@@ -102,13 +96,9 @@ struct HomeView: View {
                 .environmentObject(model)
                 .environmentObject(premium)
         }
-        .sheet(isPresented: $model.paywallRequested) {
-            PaywallView()
-                .environmentObject(premium)
-        }
     }
 
-    /// Üst çubuk: kamera, başlık, paylaş ve ayarlar; hepsi manzaranın üstünde cam görünümlü.
+    /// Üst çubuk: kamera, seri ve görevler, paylaş; hepsi manzaranın üstünde cam görünümlü.
     private var topBar: some View {
         HStack(spacing: 10) {
             Button { showHunt = true } label: {
@@ -119,12 +109,10 @@ struct HomeView: View {
 
             Spacer(minLength: 0)
 
-            Text("Şu anki kelime")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.primary)
-                .padding(.horizontal, 14)
-                .frame(height: 40)
-                .background(Material.ultraThinMaterial, in: Capsule())
+            StreakPill(streak: model.journey.currentStreak(),
+                       done: model.journey.doneCount(seed: model.settings.seed)) {
+                model.tab = .journey
+            }
 
             Spacer(minLength: 0)
 
@@ -134,13 +122,11 @@ struct HomeView: View {
                     GlassIcon(symbol: "square.and.arrow.up")
                 }
                 .buttonStyle(.plain)
+                .simultaneousGesture(TapGesture().onEnded { model.record(.share) })
                 .accessibilityLabel("Kelime kartını paylaş")
+            } else {
+                Color.clear.frame(width: 40, height: 40)
             }
-            Button { showSettings = true } label: {
-                GlassIcon(symbol: "slider.horizontal.3")
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Ayarlar")
         }
         .environment(\.colorScheme, glass)
     }
@@ -234,6 +220,47 @@ struct WordCard: View {
                 .strokeBorder(Color.white.opacity(0.25), lineWidth: 1)
         }
         .shadow(color: .black.opacity(0.18), radius: 18, y: 8)
+    }
+}
+
+/// Seri ve bugünün görevleri; dokununca İlerleme sekmesi açılır.
+private struct StreakPill: View {
+    let streak: Int
+    let done: Int
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 8) {
+                HStack(spacing: 4) {
+                    Image(systemName: "flame.fill")
+                        .foregroundStyle(streak > 0 ? AnyShapeStyle(Glow.flame) : AnyShapeStyle(Color.secondary))
+                    Text("\(streak)")
+                        .monospacedDigit()
+                }
+                Capsule()
+                    .fill(Color.primary.opacity(0.2))
+                    .frame(width: 1, height: 16)
+                HStack(spacing: 4) {
+                    ForEach(0..<3, id: \.self) { i in
+                        Circle()
+                            .fill(i < done ? AnyShapeStyle(Glow.gradient) : AnyShapeStyle(Color.primary.opacity(0.2)))
+                            .frame(width: 8, height: 8)
+                    }
+                    Text("görev")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .font(.subheadline.weight(.bold))
+            .foregroundStyle(.primary)
+            .padding(.horizontal, 14)
+            .frame(height: 40)
+            .background(Material.ultraThinMaterial, in: Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(streak) günlük seri, bugün \(done)/3 görev")
+        .accessibilityHint("İlerleme sekmesini açar")
     }
 }
 

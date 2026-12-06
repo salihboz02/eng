@@ -4,8 +4,9 @@ import StoreKit
 struct SettingsView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @State private var confirmReset = false
+    @State private var notificationsDenied = false
     @State private var showPaywall = false
     @State private var paywallNote: String?
     @State private var showManage = false
@@ -79,6 +80,8 @@ struct SettingsView: View {
                     }
                 }
 
+                reminderSection
+
                 Section("Widget nasıl eklenir?") {
                     HelpRow(number: 1, text: "Kilit ekranına basılı tut, **Özelleştir**'e dokun.")
                     HelpRow(number: 2, text: "**Kilit Ekranı**'nı seç, saatin altındaki alana dokun.")
@@ -86,7 +89,7 @@ struct SettingsView: View {
                     HelpRow(number: 4, text: "Ana ekran için: boş bir yere basılı tut → **+** → **eng**.")
                 }
 
-                Section("İlerleme") {
+                Section("Bildiklerim") {
                     LabeledContent("Bildiğin kelimeler", value: "\(model.settings.known.count)")
                     Button("Bildiklerimi sıfırla", role: .destructive) { confirmReset = true }
                         .disabled(model.settings.known.isEmpty)
@@ -103,12 +106,7 @@ struct SettingsView: View {
                 #endif
             }
             .navigationTitle("Ayarlar")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Bitti") { dismiss() }
-                }
-            }
+            .task { notificationsDenied = await Reminders.isDenied() }
             .confirmationDialog("Bildiğin olarak işaretlediğin tüm kelimeler tekrar gösterilecek.",
                                 isPresented: $confirmReset, titleVisibility: .visible) {
                 Button("Sıfırla", role: .destructive) { model.resetKnown() }
@@ -216,6 +214,60 @@ struct SettingsView: View {
         } footer: {
             Text("Otomatik: telefonun açık/koyu ayarını izler. Gece görünümünde manzaralar gece haline geçer.")
         }
+    }
+
+    /// Günlük hatırlatma: açık/kapalı ve saat.
+    private var reminderSection: some View {
+        Section {
+            Toggle(isOn: reminderBinding) {
+                Label("Günlük hatırlatma", systemImage: "bell.badge.fill")
+            }
+            if model.settings.reminderOn {
+                DatePicker("Saat", selection: reminderTime, displayedComponents: .hourAndMinute)
+            }
+            if notificationsDenied {
+                Button {
+                    if let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
+                } label: {
+                    Label("Bildirim izni kapalı · aç", systemImage: "exclamationmark.triangle.fill")
+                }
+            }
+        } header: {
+            Text("Hatırlatma")
+        } footer: {
+            Text("Seçtiğin saatte günün kelimesi bildirim olarak gelir. O gün zaten çalıştıysan gelmez.")
+        }
+    }
+
+    private var reminderBinding: Binding<Bool> {
+        Binding(
+            get: { model.settings.reminderOn },
+            set: { on in
+                guard on else {
+                    model.settings.reminderOn = false
+                    return
+                }
+                Task { @MainActor in
+                    let granted = await Reminders.requestPermission()
+                    notificationsDenied = !granted
+                    model.settings.reminderOn = granted
+                }
+            }
+        )
+    }
+
+    private var reminderTime: Binding<Date> {
+        Binding(
+            get: {
+                let minutes = model.settings.reminderMinutes
+                return Calendar.current.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0,
+                                             of: Date()) ?? Date()
+            },
+            set: { date in
+                let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+                model.settings.reminderMinutes = (parts.hour ?? 20) * 60 + (parts.minute ?? 0)
+            }
+        )
     }
 
     /// Kelimelerin geldiği dil çifti.

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// İlk açılış: hoş geldin → ana dil → öğrenilecek dil → seviye → kategoriler.
+/// İlk açılış: hoş geldin → ana dil → öğrenilecek dil → seviye → kategoriler → hatırlatma.
 struct OnboardingView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
@@ -9,9 +9,12 @@ struct OnboardingView: View {
     @State private var target: Language = .en
     @State private var level: Level = .intermediate
     @State private var topics: Set<Topic> = []
+    @State private var reminderTime = Calendar.current.date(bySettingHour: 20, minute: 0, second: 0, of: Date()) ?? Date()
     @State private var showPaywall = false
+    @State private var paywallShown = false
 
-    private static let lastStep = 4
+    private static let topicsIndex = 4
+    private static let lastStep = 5
     private var store: WordStore { model.store }
     private var pair: LanguagePair { LanguagePair(native: native, target: target) }
 
@@ -24,7 +27,8 @@ struct OnboardingView: View {
                 case 1: nativeStep
                 case 2: targetStep
                 case 3: levelStep
-                default: topicStep
+                case 4: topicStep
+                default: reminderStep
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -35,7 +39,7 @@ struct OnboardingView: View {
         .background(Color(.systemGroupedBackground).ignoresSafeArea())
         .animation(.spring(response: 0.4, dampingFraction: 0.9), value: step)
         .onAppear(perform: chooseDefaultLanguages)
-        .sheet(isPresented: $showPaywall, onDismiss: { finish() }) {
+        .sheet(isPresented: $showPaywall, onDismiss: { step = Self.lastStep }) {
             PaywallView(highlight: "Seçtiğin kategorilerin bazıları Premium'a özel")
                 .environmentObject(premium)
         }
@@ -172,19 +176,66 @@ struct OnboardingView: View {
         }
     }
 
-    private var footer: some View {
-        Button(action: advance) {
-            Text(step == 0 ? "Başlayalım" : step < Self.lastStep ? "Devam" : "Bitir")
-                .font(.headline)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 16)
-                .background(canAdvance ? Theme.accent : Color.secondary.opacity(0.3),
-                            in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .foregroundStyle(.white)
+    private var reminderStep: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                title("Her gün hatırlatayım mı?", "Seçtiğin saatte günün kelimesini gönderirim; serin de bozulmaz.")
+                HStack(spacing: 14) {
+                    Image(systemName: "bell.badge.fill")
+                        .font(.title2)
+                        .foregroundStyle(.white)
+                        .frame(width: 52, height: 52)
+                        .background(Theme.accent.gradient, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Günde bir bildirim")
+                            .font(.headline)
+                        Text("O gün zaten çalıştıysan hatırlatma gelmez. Ayarlar'dan kapatabilirsin.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                DatePicker("Saat", selection: $reminderTime, displayedComponents: .hourAndMinute)
+                    .datePickerStyle(.wheel)
+                    .labelsHidden()
+                    .frame(maxWidth: .infinity)
+                    .background(Color(.secondarySystemGroupedBackground),
+                                in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 20)
         }
-        .disabled(!canAdvance)
+    }
+
+    private var footer: some View {
+        VStack(spacing: 2) {
+            Button(action: advance) {
+                Text(buttonTitle)
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 16)
+                    .background(canAdvance ? Theme.accent : Color.secondary.opacity(0.3),
+                                in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .foregroundStyle(.white)
+            }
+            .disabled(!canAdvance)
+            if step == Self.lastStep {
+                Button("Şimdilik değil") { finish(reminder: false) }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .padding(.vertical, 10)
+            }
+        }
         .padding(.horizontal, 20)
         .padding(.bottom, 12)
+    }
+
+    private var buttonTitle: String {
+        switch step {
+        case 0: return "Başlayalım"
+        case Self.lastStep: return "Hatırlat"
+        default: return "Devam"
+        }
     }
 
     private func title(_ text: String, _ subtitle: String) -> some View {
@@ -199,7 +250,7 @@ struct OnboardingView: View {
     private var canAdvance: Bool {
         switch step {
         case 1, 2: return store.isAvailable(pair)
-        case Self.lastStep: return !topics.isEmpty
+        case Self.topicsIndex: return !topics.isEmpty
         default: return true
         }
     }
@@ -216,19 +267,23 @@ struct OnboardingView: View {
     }
 
     private func advance() {
+        // Premium bir kategori seçtiyse ödeme ekranını bir kez göster; kapanınca hatırlatma adımı gelir.
+        if step == Self.topicsIndex && !paywallShown && !premium.isActive && topics.contains(where: { !$0.isFree }) {
+            paywallShown = true
+            showPaywall = true
+            return
+        }
         if step < Self.lastStep {
             step += 1
             return
         }
-        // Premium bir kategori seçtiyse önce ödeme ekranını göster; kapanınca bitir.
-        if !premium.isActive && topics.contains(where: { !$0.isFree }) {
-            showPaywall = true
-        } else {
-            finish()
+        Task { @MainActor in
+            let granted = await Reminders.requestPermission()
+            finish(reminder: granted)
         }
     }
 
-    private func finish() {
+    private func finish(reminder: Bool) {
         var chosen = topics
         // Premium almadıysa en az bir ücretsiz kategori olsun; Premium seçimleri de saklanır,
         // Premium alınınca kendiliğinden açılır.
@@ -240,6 +295,9 @@ struct OnboardingView: View {
         s.targetLanguage = target
         s.level = level
         s.topics = chosen
+        s.reminderOn = reminder
+        let parts = Calendar.current.dateComponents([.hour, .minute], from: reminderTime)
+        s.reminderMinutes = (parts.hour ?? 20) * 60 + (parts.minute ?? 0)
         s.onboarded = true
         model.settings = s
     }

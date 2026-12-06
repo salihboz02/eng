@@ -281,8 +281,12 @@ struct PronunciationView: View {
             .onDisappear { coach.cancel() }
             .onChange(of: coach.phase) { _, phase in
                 // Ücretsiz hak, sonuç alınınca düşer (duyulamayan denemeler sayılmaz).
-                if case .result = phase { model.useFeature(.coach) }
+                if case .result(_, let score) = phase {
+                    model.useFeature(.coach)
+                    model.record(.coach(score))
+                }
             }
+            .overlay(alignment: .top) { ToastOverlay() }
             .sheet(isPresented: $showPaywall) {
                 PaywallView(highlight: "Bugünkü \(DailyUsage.freeLimit) ücretsiz deneme hakkın doldu")
                     .environmentObject(premium)

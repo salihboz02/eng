@@ -6,6 +6,7 @@ import AppIntents
 struct EngWidgetBundle: WidgetBundle {
     var body: some Widget {
         WordWidget()
+        StreakWidget()
     }
 }
 

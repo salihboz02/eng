@@ -21,6 +21,10 @@ struct AppSettings: Equatable {
     var hunted: [String] = []
     /// Premium açık mı? Uygulama App Store'dan öğrenip buraya yazar; widget buradan okur.
     var premium: Bool = false
+    /// Günlük hatırlatma bildirimi açık mı?
+    var reminderOn: Bool = false
+    /// Hatırlatma saati, gece yarısından itibaren dakika (varsayılan 20.00).
+    var reminderMinutes: Int = 20 * 60
 
     static let intervalOptions = [5, 15, 30, 60, 120, 240]
 
@@ -123,8 +127,11 @@ struct AppSettings: Equatable {
         static let themeMigrated = "themeMigrated"
         static let nativeLanguage = "nativeLanguage"
         static let targetLanguage = "targetLanguage"
+        static let reminderOn = "reminderOn"
+        static let reminderMinutes = "reminderMinutes"
         static let all = [onboarded, level, topics, interval, seed, known, shift, theme, hunted, premium,
-                          appearance, themeMigrated, nativeLanguage, targetLanguage]
+                          appearance, themeMigrated, nativeLanguage, targetLanguage,
+                          reminderOn, reminderMinutes]
     }
 
     static func load() -> AppSettings {
@@ -172,6 +179,10 @@ struct AppSettings: Equatable {
         // Önceki sürümleri kullananlar Türkçe → İngilizce'de kalır (varsayılan değerler).
         s.hunted = d.stringArray(forKey: Key.hunted) ?? []
         s.premium = d.bool(forKey: Key.premium)
+        s.reminderOn = d.bool(forKey: Key.reminderOn)
+        if d.object(forKey: Key.reminderMinutes) != nil {
+            s.reminderMinutes = min(max(d.integer(forKey: Key.reminderMinutes), 0), 24 * 60 - 1)
+        }
         return s
     }
 
@@ -190,6 +201,8 @@ struct AppSettings: Equatable {
         d.set(appearance.rawValue, forKey: Key.appearance)
         d.set(nativeLanguage.rawValue, forKey: Key.nativeLanguage)
         d.set(targetLanguage.rawValue, forKey: Key.targetLanguage)
+        d.set(reminderOn, forKey: Key.reminderOn)
+        d.set(reminderMinutes, forKey: Key.reminderMinutes)
     }
 
     // MARK: - Zaman dilimi

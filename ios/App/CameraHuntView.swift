@@ -155,6 +155,7 @@ struct CameraHuntView: View {
                     }
                 }
             }
+            .overlay(alignment: .top) { ToastOverlay() }
             .onAppear { camera.start() }
             .onDisappear { camera.stop() }
             .sheet(isPresented: $showPaywall) {
@@ -194,6 +195,7 @@ struct CameraHuntView: View {
                         if model.useFeature(.hunt) {
                             selected = guess.label
                             camera.setPaused(true)
+                            model.record(.hunt)
                         } else {
                             showPaywall = true
                         }
