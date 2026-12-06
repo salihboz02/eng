@@ -5,9 +5,12 @@ Kaynak:  words/<kategori>/*.txt
          Dosya adı rakamla başlıyorsa (1.txt, 2b.txt) seviye odur; dosya içinde
          "@1" / "@2" / "@3" satırı seviyeyi değiştirir (1 başlangıç, 2 orta, 3 ileri).
 Satır:   kelime|tür|türkçe|örnek cümle      (# ile başlayan satırlar yorum)
+         feel*.txt: duygusal, paylaşılası kelimeler ("f": 1; widget'ta kalp çıkartması). Kelime
+         kategoride zaten varsa tekrar sayılmaz, yalnızca duygusal diye işaretlenir.
 
 Çok dilli sözlük (EN–TR dışındaki tüm dil çiftleri):
-  words/lang/concepts.txt   kimlik|konu|seviye|tür|en      (d0001|daily|1|n|dog)
+  words/lang/concepts.txt   kimlik|konu|seviye|tür|en[|feel]   (d0001|daily|1|n|dog)
+                            isteğe bağlı 6. alan "feel": duygusal kelime ("f": 1)
   words/lang/<dil>.txt      kimlik|kelime|anlam|okunuş|örnek
                             aynı kimlikler, concepts.txt ile aynı sırada; okunuş yalnızca
                             ja ("ねこ · neko") ve ko ("goyangi") için, diğerlerinde boş.
@@ -50,6 +53,7 @@ def load_topic(topic):
     if not files:
         problems.append(f"words/{topic}/ içinde .txt yok")
     for path in files:
+        feel = path.name.startswith("feel")
         level = int(path.name[0]) if path.name[0] in "123" else None
         for no, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             line = raw.strip()
@@ -74,9 +78,14 @@ def load_topic(topic):
                 problems.append(f"{where}: bilinmeyen tür '{pos}'")
             key = word.lower()
             if key in seen:
-                seen[key][1].append(where)
+                if feel:  # zaten var: tekrar ekleme, duygusal diye işaretle
+                    seen[key][0]["f"] = 1
+                else:
+                    seen[key][1].append(where)
                 continue
             entry = {"w": word, "l": level, "p": pos, "t": tr, "e": example}
+            if feel:
+                entry["f"] = 1
             seen[key] = (entry, [])
             entries.append(entry)
     dups = [(e["w"], w) for e, w in seen.values() if w]
@@ -112,10 +121,13 @@ def load_concepts():
     if not path.exists():
         return concepts, [f"{path.relative_to(ROOT)} yok"], warnings
     for where, parts in read_rows(path):
-        if len(parts) != 5:
+        if len(parts) not in (5, 6):
             problems.append(f"{where}: 5 alan bekleniyordu, {len(parts)} var")
             continue
-        cid, topic, level, pos, en = parts
+        cid, topic, level, pos, en = parts[:5]
+        feel = len(parts) == 6 and parts[5] == "feel"
+        if len(parts) == 6 and not feel:
+            problems.append(f"{where}: 6. alan yalnızca 'feel' olabilir ('{parts[5]}')")
         m = ID_RE.match(cid)
         if topic not in LANG_TOPICS.values():
             problems.append(f"{where}: bilinmeyen konu '{topic}'")
@@ -135,8 +147,11 @@ def load_concepts():
         if key in seen:
             warnings.append(f"{where}: '{en}' ({pos}) {topic} içinde zaten var ({seen[key]})")
         seen.setdefault(key, cid)
-        concepts.append({"i": cid, "c": topic, "l": int(level) if level in ("1", "2", "3") else 0,
-                         "p": pos, "en": en})
+        concept = {"i": cid, "c": topic, "l": int(level) if level in ("1", "2", "3") else 0,
+                   "p": pos, "en": en}
+        if feel:
+            concept["f"] = 1
+        concepts.append(concept)
     return concepts, problems, warnings
 
 
@@ -196,7 +211,8 @@ def check_lang():
     for t in topics:
         levels = [sum(1 for c in concepts if c["c"] == t and c["l"] == l) for l in (1, 2, 3)]
         print(f"{t:<12} {levels[0]:>6} {levels[1]:>6} {levels[2]:>6} {sum(levels):>7}")
-    print(f"{'TOPLAM':<12} {'':>6} {'':>6} {'':>6} {len(concepts):>7}\n")
+    feel = sum(1 for c in concepts if c.get("f"))
+    print(f"{'TOPLAM':<12} {'':>6} {'':>6} {'':>6} {len(concepts):>7}  (duygusal: {feel})\n")
     print(f"{'dil':<5}" + "".join(f"{t:>10}" for t in topics) + f"{'toplam':>9}")
     data, missing = {}, []
     for code in LANGS:
@@ -226,7 +242,7 @@ def check_lang():
 def write_lang(out_dir, concepts, data):
     def dump(obj):
         return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
-    plain = [{k: c[k] for k in ("i", "c", "l", "p")} for c in concepts]
+    plain = [{k: c[k] for k in ("i", "c", "l", "p", "f") if k in c} for c in concepts]
     (out_dir / "lang-concepts.json").write_text(dump(plain), encoding="utf-8")
     for code, rows in data.items():
         ordered = {c["i"]: rows[c["i"]] for c in concepts}
@@ -241,12 +257,13 @@ def main():
     args = ap.parse_args()
 
     by_topic, failed = {}, False
-    print(f"{'kategori':<12} {'başl.':>6} {'orta':>6} {'ileri':>6} {'toplam':>7}  tekrar")
+    print(f"{'kategori':<12} {'başl.':>6} {'orta':>6} {'ileri':>6} {'toplam':>7}  tekrar  duygusal")
     for t in TOPICS:
         entries, problems, dups = load_topic(t)
         by_topic[t] = entries
         counts = [sum(1 for e in entries if e["l"] == l) for l in (1, 2, 3)]
-        print(f"{t:<12} {counts[0]:>6} {counts[1]:>6} {counts[2]:>6} {len(entries):>7}  {len(dups)}")
+        feel = sum(1 for e in entries if e.get("f"))
+        print(f"{t:<12} {counts[0]:>6} {counts[1]:>6} {counts[2]:>6} {len(entries):>7}  {len(dups):>6}  {feel:>8}")
         for p in problems:
             print("  HATA:", p)
             failed = True

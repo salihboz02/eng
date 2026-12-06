@@ -1,0 +1,31 @@
+# Günlük — duygusal ve paylaşılası kelimeler (widget'ta kalp çıkartmasıyla görünür)
+# biçim: kelime|tür|türkçe|örnek cümle
+@1
+hope|n|umut|Hope is the small light you carry on dark days.
+smile|n|gülümseme|Your smile can change someone's whole day.
+hug|n|sarılma, kucaklama|Sometimes a hug says everything words cannot.
+thank you|phr|teşekkür ederim|A simple thank you can warm a tired heart.
+home|n|ev, yuva|Home is wherever someone waits for you.
+friend|n|arkadaş, dost|A true friend knows the song in your heart.
+laugh|v|gülmek|We laughed until our worries disappeared.
+kind|adj|nazik, iyi kalpli|Be kind; everyone is fighting a battle you cannot see.
+@2
+gratitude|n|minnettarlık, şükran|Gratitude turns what we have into enough.
+comfort|n|teselli, rahatlık|Her voice was a comfort on the hardest night.
+belong|v|ait olmak|Everyone wants a place where they truly belong.
+cozy|adj|sıcacık, rahat|We spent a cozy evening with tea and old stories.
+heartwarming|adj|içi ısıtan|The old man's thank-you note was truly heartwarming.
+cheerful|adj|neşeli, şen|Her cheerful hello made the rainy morning brighter.
+reassure|v|içini rahatlatmak, güven vermek|He reassured me that everything would be okay.
+nostalgia|n|nostalji, geçmişe özlem|The smell of fresh bread filled me with nostalgia.
+miss|v|özlemek|I miss you more than words can say.
+forgive|v|affetmek|To forgive is to set yourself free.
+@3
+bittersweet|adj|hem tatlı hem buruk|Saying goodbye after a perfect summer felt bittersweet.
+solace|n|teselli, avuntu|She found solace in long walks by the sea.
+contentment|n|huzur, halinden memnunluk|True contentment lives in quiet, ordinary moments.
+wholehearted|adj|candan, yürekten|Thank you for your wholehearted support.
+awe|n|hayranlık, derin saygı|We stood in awe beneath the starry sky.
+kindred spirit|phr|ruh ikizi, can yoldaşı|The moment we talked, I knew she was a kindred spirit.
+poignant|adj|dokunaklı, yürek burkan|Her letter was short but deeply poignant.
+euphoria|n|coşku, büyük mutluluk|Crossing the finish line filled him with pure euphoria.

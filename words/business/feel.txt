@@ -1,0 +1,27 @@
+# İş & Ofis — ilham veren, paylaşılası kelimeler (widget'ta kalp çıkartmasıyla görünür)
+# biçim: kelime|tür|türkçe|örnek cümle
+@1
+team|n|takım, ekip|Alone we go fast; as a team we go far.
+dream|n|hayal, düş|Every big company started as a small dream.
+trust|n|güven|Trust takes years to build and seconds to break.
+proud|adj|gururlu|I am proud of what we built together.
+goal|n|hedef, amaç|Write your goal down and look at it every morning.
+help|n|yardım|Asking for help is a sign of strength.
+@2
+integrity|n|dürüstlük, doğruluk|Integrity means doing the right thing when no one is watching.
+empathy|n|empati, duygudaşlık|Great leaders lead with empathy, not fear.
+milestone|n|dönüm noktası, kilometre taşı|Our first thousand customers was a milestone we celebrated together.
+purpose|n|amaç, anlam|People work harder when they feel a sense of purpose.
+mentor|n|akıl hocası, yol gösterici|A good mentor sees the leader inside you.
+breakthrough|n|atılım, çığır açan gelişme|After months of failure, we finally had a breakthrough.
+grit|n|azim, yılmazlık|Talent opens the door, but grit keeps you in the room.
+recognition|n|takdir, tanınma|A little recognition can motivate a whole team.
+vision|n|vizyon, öngörü|A clear vision turns chaos into direction.
+momentum|n|ivme|Small daily wins build unstoppable momentum.
+@3
+legacy|n|miras, geride bırakılan iz|What legacy do you want to leave behind?
+camaraderie|n|dostluk, yoldaşlık|The camaraderie on our team made long nights feel short.
+audacity|n|cesaret, gözü karalık|It takes audacity to chase an idea nobody believes in.
+humility|n|alçakgönüllülük|Real success is wearing your achievements with humility.
+trailblazer|n|öncü, çığır açan kişi|She was a trailblazer for women in business.
+resilience|n|dayanıklılık, toparlanma gücü|Resilience is how a startup survives its first winter.

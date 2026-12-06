@@ -449,3 +449,27 @@ d0447|meanwhile|meanwhile, in the meantime||Meanwhile, I'll make some coffee.
 d0448|nevertheless|nevertheless, still||It was raining; nevertheless, we went out.
 d0449|approximately|approximately, about||The trip takes approximately three hours.
 d0450|apparently|apparently, it seems||Apparently, the shop is closed today.
+d0451|love|||Love makes an ordinary day feel special.
+d0452|happy|happy, glad||Your message made me really happy.
+d0453|smile|||Her smile brightened the whole room.
+d0454|hug|hug, embrace||Sometimes a hug says more than words.
+d0455|dream|||Never give up on your dream.
+d0456|miss|miss, long for||I miss you more every day.
+d0457|heart|||Listen to your heart.
+d0458|joy|||Small things can bring great joy.
+d0459|gratitude|gratitude, thankfulness||Gratitude turns what we have into enough.
+d0460|kindness|||A small act of kindness can change someone's day.
+d0461|courage|courage, bravery||It takes courage to start again.
+d0462|trust|||Trust is built slowly, day by day.
+d0463|memory|memory, recollection||That trip is my favorite memory.
+d0464|loneliness|||A phone call can ease someone's loneliness.
+d0465|forgive|||To forgive is to set yourself free.
+d0466|cherish|cherish, treasure||Cherish the people who make you smile.
+d0467|reunion|||Our reunion at the airport was full of happy tears.
+d0468|heartwarming|heartwarming, touching||The children's thank-you letters were truly heartwarming.
+d0469|longing|longing, yearning||Her letters were full of quiet longing.
+d0470|nostalgia|||Old songs fill me with nostalgia.
+d0471|serenity|serenity, calm||I find serenity by the sea at dawn.
+d0472|awe|awe, wonder||We stood in awe under the starry sky.
+d0473|bittersweet|||Graduation day felt bittersweet.
+d0474|belonging|||Friends give us a sense of belonging.

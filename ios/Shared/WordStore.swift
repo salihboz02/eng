@@ -181,7 +181,7 @@ final class WordStore {
             guard !meaning.isEmpty else { continue }
             out.append(Word(text: t[0], level: level, pos: concept.p, meaning: meaning,
                             example: t[3], topic: topic, reading: t[2], exampleMeaning: n[3],
-                            language: pair.target, conceptID: concept.i))
+                            language: pair.target, conceptID: concept.i, feel: concept.f == 1))
         }
         pairCache[pair] = out
         return out
@@ -223,17 +223,19 @@ final class WordStore {
         else { return [] }
         return records.compactMap { r in
             guard let level = Level(rawValue: r.l) else { return nil }
-            return Word(text: r.w, level: level, pos: r.p, meaning: r.t, example: r.e, topic: topic)
+            return Word(text: r.w, level: level, pos: r.p, meaning: r.t, example: r.e, topic: topic,
+                        feel: r.f == 1)
         }
     }
 }
 
-/// `lang-concepts.json` kaydı: {"i": "d0001", "c": "daily", "l": 1, "p": "n"}
+/// `lang-concepts.json` kaydı: {"i": "d0001", "c": "daily", "l": 1, "p": "n"}; duygusal ise "f": 1.
 struct ConceptRecord: Decodable {
     let i: String
     let c: String
     let l: Int
     let p: String
+    let f: Int?
 }
 
 /// Tohumlu, tekrarlanabilir rastgele sayı üreteci.

@@ -449,3 +449,27 @@ d0447|mientras tanto|||Mientras tanto, voy a hacer café.
 d0448|sin embargo|sin embargo, no obstante||Llovía; sin embargo, salimos.
 d0449|aproximadamente|aproximadamente, más o menos||El viaje dura aproximadamente tres horas.
 d0450|al parecer|al parecer, por lo visto||Al parecer, la tienda está cerrada hoy.
+d0451|el amor|||El amor hace especial un día cualquiera.
+d0452|feliz|||Tu mensaje me hizo muy feliz.
+d0453|la sonrisa|||Su sonrisa iluminó toda la habitación.
+d0454|el abrazo|||A veces un abrazo dice más que las palabras.
+d0455|el sueño|||Nunca renuncies a tu sueño.
+d0456|extrañar|extrañar, echar de menos||Te extraño más cada día.
+d0457|el corazón|||Escucha a tu corazón.
+d0458|la alegría|||Las cosas pequeñas pueden traer una gran alegría.
+d0459|la gratitud|||La gratitud convierte lo que tenemos en suficiente.
+d0460|la amabilidad|||Un pequeño gesto de amabilidad puede cambiar el día de alguien.
+d0461|el valor|valor, coraje||Hace falta valor para empezar de nuevo.
+d0462|la confianza|||La confianza se construye poco a poco, día a día.
+d0463|el recuerdo|||Ese viaje es mi recuerdo favorito.
+d0464|la soledad|||Una llamada puede aliviar la soledad de alguien.
+d0465|perdonar|||Perdonar es liberarte a ti mismo.
+d0466|apreciar|apreciar, atesorar||Aprecia a las personas que te hacen sonreír.
+d0467|el reencuentro|||Nuestro reencuentro en el aeropuerto estuvo lleno de lágrimas de alegría.
+d0468|conmovedor|conmovedor, entrañable||Las cartas de agradecimiento de los niños fueron muy conmovedoras.
+d0469|la añoranza|añoranza, anhelo||Sus cartas estaban llenas de una callada añoranza.
+d0470|la nostalgia|||Las canciones antiguas me llenan de nostalgia.
+d0471|la serenidad|||Encuentro serenidad junto al mar al amanecer.
+d0472|el asombro|asombro, admiración||Contemplamos el cielo estrellado llenos de asombro.
+d0473|agridulce|||El día de la graduación fue agridulce.
+d0474|la pertenencia|||Los amigos nos dan un sentido de pertenencia.

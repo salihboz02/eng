@@ -115,6 +115,9 @@ struct Word: Hashable, Identifiable {
     var language: Language = .en
     /// Çok dilli sözlükteki kavram kimliği (d0001…); İngilizce–Türkçe listede nil.
     var conceptID: String? = nil
+    /// Duygusal, paylaşılası kelime (words/<kategori>/feel.txt, concepts.txt'te "feel"):
+    /// widget'ta kalp çıkartmasıyla görünür.
+    var feel: Bool = false
 
     /// "Biliyorum" listesinde tutulan kimlik. İngilizce–Türkçe listede eski biçim korunur
     /// ("daily:resilient"); diğer çiftlerde "es:d0001" gibi dil + kavram.
@@ -163,6 +166,8 @@ struct WordRecord: Decodable {
     let p: String
     let t: String
     let e: String
+    /// 1: duygusal kelime.
+    let f: Int?
 }
 
 // MARK: - Çıkartmalar
@@ -183,9 +188,11 @@ extension Topic {
 }
 
 extension Word {
-    /// Kelimenin çıkartması; aynı kelime hep aynı emojiyle görünür.
+    /// Kelimenin çıkartması; aynı kelime hep aynı emojiyle görünür. Duygusal kelimelerde kalpler.
     var sticker: String {
-        let set = topic.stickers
+        let set = feel ? Self.feelStickers : topic.stickers
         return set[Int(Journey.stableHash(id) % UInt64(set.count))]
     }
+
+    static let feelStickers = ["💖", "💗", "💞", "🫶", "✨"]
 }

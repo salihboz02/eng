@@ -7,7 +7,9 @@ Görünen ad Polyglow; klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği
 - Kelimeler iki kaynaktan gelir:
   - İngilizce→Türkçe: `words/<kategori>/*.txt`, satır `kelime|tür|türkçe|örnek`. Seviye dosya adından
     (1/2/3) ya da `@1/@2/@3` satırından. Kategori anahtarları Swift'teki `Topic` enum'u ile aynı olmalı.
-  - Diğer bütün dil çiftleri: `words/lang/concepts.txt` (`kimlik|kategori|seviye|tür|İngilizce`) ve
+    `feel.txt`: duygusal, paylaşılası kelimeler (`Word.feel`, widget'ta kalp çıkartması); kategoride
+    zaten olan kelime tekrar eklenmez, yalnızca işaretlenir.
+  - Diğer bütün dil çiftleri: `words/lang/concepts.txt` (`kimlik|kategori|seviye|tür|İngilizce[|feel]`) ve
     `words/lang/<dil>.txt` (`kimlik|kelime|anlam|okunuş|örnek`); diller en, tr, es, de, fr, it, ja, ko.
     Kelime kimliği klasik listede `kategori:kelime`, çok dilli sözlükte `dil:kavram` (ör. `es:d0001`).
   - `python3 tools/build_words.py` doğrular ve `ios/Resources/words/*.json` + `scriptable/eng.js`

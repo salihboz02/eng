@@ -171,6 +171,11 @@ struct WordCard: View {
                 Text(word.level.cefr)
                     .font(.caption.weight(.medium))
                     .foregroundStyle(ink.opacity(0.7))
+                if word.feel {
+                    Text(verbatim: "💖")
+                        .font(.caption)
+                        .accessibilityLabel("Duygusal kelime")
+                }
                 Spacer()
                 CircleButton(symbol: "mic.fill", label: "Telaffuzunu dene", action: onPractice)
                 CircleButton(symbol: "speaker.wave.2.fill", label: "Okunuşu dinle", action: onSpeak)

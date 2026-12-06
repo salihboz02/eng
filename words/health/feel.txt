@@ -1,0 +1,27 @@
+# Sağlık & Tıp — iyileşmeyi ve gücü anlatan kelimeler (widget'ta kalp çıkartmasıyla görünür)
+# biçim: kelime|tür|türkçe|örnek cümle
+@1
+heal|v|iyileşmek, iyileştirmek|Give yourself time to heal; flowers do not bloom overnight.
+strong|adj|güçlü|You are stronger than you think.
+breathe|v|nefes almak|Just breathe; this moment will pass.
+rest|n|dinlenme|Rest is not a reward; it is a need.
+care|n|bakım, özen|Take care of your body; it is the only place you live.
+calm|adj|sakin|A calm mind can carry a heavy day.
+@2
+courage|n|cesaret|Courage is going to the doctor even when you are scared.
+recovery|n|iyileşme|Every small step counts on the road to recovery.
+self-care|n|kendine özen|Self-care is not selfish; it is necessary.
+mindful|adj|bilinçli, farkında|Be mindful of every breath and every bite.
+gentle|adj|nazik, yumuşak|Be gentle with yourself on difficult days.
+relief|n|rahatlama|The good news brought tears of relief.
+nourish|v|beslemek|Nourish your body with good food and your soul with good people.
+compassion|n|şefkat, merhamet|The nurse treated every patient with compassion.
+@3
+vitality|n|canlılık, yaşam enerjisi|A morning walk fills me with vitality.
+resilient|adj|dayanıklı, çabuk toparlanan|The human body is remarkably resilient.
+survivor|n|hayatta kalan, savaşı kazanan|She is a survivor, and her smile proves it.
+serenity|n|dinginlik, huzur|Yoga brought a serenity I had never known.
+wholeness|n|bütünlük|Healing is a slow return to wholeness.
+solace|n|teselli, avuntu|Music was my solace during long hospital nights.
+equanimity|n|soğukkanlılık, iç denge|Meditation helps you meet bad news with equanimity.
+rejuvenate|v|gençleştirmek, canlandırmak|A week by the sea rejuvenated her completely.

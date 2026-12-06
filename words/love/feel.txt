@@ -1,0 +1,31 @@
+# Aşk & Duygular — kalbe dokunan, paylaşılası kelimeler (widget'ta kalp çıkartmasıyla görünür)
+# Kategoride zaten olan kelimeler tekrar eklenmez, yalnızca duygusal diye işaretlenir.
+# biçim: kelime|tür|türkçe|örnek cümle
+@1
+love|n|aşk, sevgi|Love is the quiet light that stays on for you.
+heart|n|kalp, gönül|My heart knew your name before I did.
+darling|n|sevgilim, canım|Good morning, darling; the coffee is ready.
+forever|adv|sonsuza dek|I want to grow old with you, forever.
+sweetheart|n|tatlım, sevgilim|Happy birthday, sweetheart; you make every day brighter.
+together|adv|birlikte|Together is my favorite place to be.
+beautiful|adj|güzel|You look beautiful when you laugh.
+@2
+adore|v|tapmak, çok sevmek|I adore the way you say my name.
+devotion|n|bağlılık, adanmışlık|Their devotion to each other lasted sixty years.
+butterflies|n|kalp çarpıntısı, karnında kelebekler|I still get butterflies when you walk into the room.
+smitten|adj|vurgun, tutulmuş|He was smitten from their very first dance.
+affection|n|sevgi, şefkat|A small note can carry a lot of affection.
+heartbreak|n|kalp kırıklığı|Time and friends slowly heal every heartbreak.
+soulmate|n|ruh eşi|I did not believe in soulmates until I met you.
+crush|n|hoşlanılan kişi, platonik aşk|My high school crush still makes me smile.
+@3
+infatuation|n|geçici tutku, sevda|Their infatuation burned bright but faded by autumn.
+besotted|adj|sırılsıklam aşık|She was completely besotted with her newborn son.
+ardent|adj|ateşli, tutkulu|He wrote her ardent letters every single week.
+unrequited|adj|karşılıksız|Unrequited love taught him how to write poetry.
+enamored|adj|aşık, hayran|We were enamored with the little town and with each other.
+rapture|n|kendinden geçme, büyük coşku|They danced in rapture under the summer stars.
+tenderness|n|şefkat, incelik|She held his hand with quiet tenderness.
+inseparable|adj|ayrılmaz|Since that summer, they have been inseparable.
+serendipity|n|güzel bir tesadüf|Meeting you in that bookstore was pure serendipity.
+longing|n|özlem, hasret|There was a quiet longing in every letter she wrote.

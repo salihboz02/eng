@@ -1,0 +1,26 @@
+# Mühendislik & Teknoloji — üretmenin heyecanını anlatan kelimeler (widget'ta kalp çıkartması)
+# biçim: kelime|tür|türkçe|örnek cümle
+@1
+build|v|inşa etmek, kurmak|We build tomorrow with the tools we have today.
+idea|n|fikir|Every great machine began as a crazy idea.
+fix|v|tamir etmek, düzeltmek|There is joy in fixing what was broken.
+try|v|denemek|Try again; the next attempt might be the one.
+create|v|yaratmak, oluşturmak|Engineers create things the world has never seen.
+@2
+curiosity|n|merak|Curiosity is the engine of every invention.
+ingenuity|n|yaratıcılık, beceriklilik|Human ingenuity put footprints on the Moon.
+elegant|adj|zarif, şık|The simplest solution is often the most elegant.
+persevere|v|yılmamak, azimle sürdürmek|Great engineers persevere when the tests keep failing.
+tinker|v|kurcalamak, üzerinde oynamak|She loved to tinker with old radios as a child.
+inspire|v|ilham vermek|Her bridge design inspired a new generation of builders.
+precision|n|hassasiyet, kesinlik|There is beauty in the precision of a well-made watch.
+teamwork|n|takım çalışması|No rocket ever launched without teamwork.
+@3
+eureka|int|buldum!|That quiet eureka moment made all the late nights worth it.
+craftsmanship|n|ustalık, işçilik|You can feel the craftsmanship in every handmade joint.
+marvel|n|harika, mucize|The old stone bridge is still a marvel of engineering.
+serendipitous|adj|şans eseri, güzel bir tesadüfle|Penicillin was a serendipitous discovery.
+meticulous|adj|titiz, çok dikkatli|Her meticulous checks saved the launch.
+visionary|n|ileri görüşlü kişi, vizyoner|Visionaries see machines that do not exist yet.
+relentless|adj|yılmaz, durmaksızın|Relentless testing turned a prototype into a product.
+awe-inspiring|adj|hayranlık uyandıran|Watching a rocket launch up close is awe-inspiring.

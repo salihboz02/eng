@@ -449,3 +449,27 @@ d0447|pendant ce temps|pendant ce temps, en attendant||Pendant ce temps, je vais
 d0448|pourtant|pourtant, néanmoins||Il pleuvait, et pourtant nous sommes sortis.
 d0449|environ|environ, à peu près||Le trajet dure environ trois heures.
 d0450|apparemment|||Apparemment, le magasin est fermé aujourd'hui.
+d0451|l'amour|amour||L'amour rend une journée ordinaire spéciale.
+d0452|heureux|heureux, content||Ton message m'a rendu très heureux.
+d0453|le sourire|sourire||Son sourire a illuminé toute la pièce.
+d0454|le câlin|câlin, étreinte||Parfois, un câlin en dit plus que les mots.
+d0455|le rêve|rêve||N'abandonne jamais ton rêve.
+d0456|manquer|manquer à quelqu'un||Tu me manques un peu plus chaque jour.
+d0457|le cœur|cœur||Écoute ton cœur.
+d0458|la joie|joie||Les petites choses peuvent apporter une grande joie.
+d0459|la gratitude|gratitude, reconnaissance||La gratitude transforme ce que nous avons en assez.
+d0460|la gentillesse|gentillesse, bonté||Un peu de gentillesse peut changer la journée de quelqu'un.
+d0461|le courage|courage||Il faut du courage pour recommencer.
+d0462|la confiance|confiance||La confiance se construit lentement, jour après jour.
+d0463|le souvenir|souvenir||Ce voyage est mon plus beau souvenir.
+d0464|la solitude|solitude||Un appel peut adoucir la solitude de quelqu'un.
+d0465|pardonner|||Pardonner, c'est se libérer soi-même.
+d0466|chérir|||Chéris les gens qui te font sourire.
+d0467|les retrouvailles|retrouvailles||Nos retrouvailles à l'aéroport étaient pleines de larmes de joie.
+d0468|touchant|touchant, émouvant||Les lettres de remerciement des enfants étaient vraiment touchantes.
+d0469|le manque|manque, désir de revoir||Ses lettres étaient pleines d'un manque silencieux.
+d0470|la nostalgie|nostalgie||Les vieilles chansons me remplissent de nostalgie.
+d0471|la sérénité|sérénité||Je trouve la sérénité au bord de la mer à l'aube.
+d0472|l'émerveillement|émerveillement||Nous regardions le ciel étoilé avec émerveillement.
+d0473|doux-amer|||Le jour de la remise des diplômes était doux-amer.
+d0474|l'appartenance|appartenance||Les amis nous donnent un sentiment d'appartenance.

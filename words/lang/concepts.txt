@@ -170,7 +170,7 @@ d0164|daily|1|v|understand
 d0165|daily|1|v|call
 d0166|daily|1|v|ask
 d0167|daily|1|v|wake up
-d0168|daily|1|v|laugh
+d0168|daily|1|v|laugh|feel
 d0169|daily|1|adv|always
 d0170|daily|1|adv|never
 d0171|daily|1|adv|often
@@ -278,7 +278,7 @@ d0271|daily|2|v|visit
 d0272|daily|2|v|return
 d0273|daily|2|v|change
 d0274|daily|2|v|try
-d0275|daily|2|v|hope
+d0275|daily|2|v|hope|feel
 d0276|daily|2|v|worry
 d0277|daily|2|v|believe
 d0278|daily|2|v|agree
@@ -339,7 +339,7 @@ d0332|daily|2|adj|simple
 d0333|daily|2|adj|ready
 d0334|daily|2|adj|wrong
 d0335|daily|2|adj|afraid
-d0336|daily|2|adj|proud
+d0336|daily|2|adj|proud|feel
 d0337|daily|2|adj|nervous
 d0338|daily|2|adj|bored
 d0339|daily|2|adj|surprised
@@ -347,7 +347,7 @@ d0340|daily|2|adj|angry
 d0341|daily|2|adj|friendly
 d0342|daily|2|adj|kind
 d0343|daily|2|adj|patient
-d0344|daily|2|adj|brave
+d0344|daily|2|adj|brave|feel
 d0345|daily|2|adj|curious
 d0346|daily|2|adj|clever
 d0347|daily|2|adj|heavy
@@ -423,7 +423,7 @@ d0415|daily|3|v|neglect
 d0416|daily|3|v|distinguish
 d0417|daily|3|v|rely
 d0418|daily|3|v|acknowledge
-d0419|daily|3|adj|cozy
+d0419|daily|3|adj|cozy|feel
 d0420|daily|3|adj|meticulous
 d0421|daily|3|adj|clumsy
 d0422|daily|3|adj|reluctant
@@ -455,3 +455,28 @@ d0447|daily|3|adv|meanwhile
 d0448|daily|3|adv|nevertheless
 d0449|daily|3|adv|approximately
 d0450|daily|3|adv|apparently
+# daily — duygusal, paylaşılası kavramlar (her seviyeden; 6. alan: feel)
+d0451|daily|1|n|love|feel
+d0452|daily|1|adj|happy|feel
+d0453|daily|1|n|smile|feel
+d0454|daily|1|n|hug|feel
+d0455|daily|1|n|dream|feel
+d0456|daily|1|v|miss|feel
+d0457|daily|1|n|heart|feel
+d0458|daily|1|n|joy|feel
+d0459|daily|2|n|gratitude|feel
+d0460|daily|2|n|kindness|feel
+d0461|daily|2|n|courage|feel
+d0462|daily|2|n|trust|feel
+d0463|daily|2|n|memory|feel
+d0464|daily|2|n|loneliness|feel
+d0465|daily|2|v|forgive|feel
+d0466|daily|2|v|cherish|feel
+d0467|daily|2|n|reunion|feel
+d0468|daily|2|adj|heartwarming|feel
+d0469|daily|3|n|longing|feel
+d0470|daily|3|n|nostalgia|feel
+d0471|daily|3|n|serenity|feel
+d0472|daily|3|n|awe|feel
+d0473|daily|3|adj|bittersweet|feel
+d0474|daily|3|n|belonging|feel

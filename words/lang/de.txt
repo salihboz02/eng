@@ -449,3 +449,27 @@ d0447|inzwischen|inzwischen, währenddessen||Inzwischen mache ich Kaffee.
 d0448|trotzdem|trotzdem, dennoch||Es regnete, trotzdem sind wir rausgegangen.
 d0449|ungefähr|ungefähr, etwa||Die Fahrt dauert ungefähr drei Stunden.
 d0450|anscheinend|anscheinend, offenbar||Anscheinend ist der Laden heute geschlossen.
+d0451|die Liebe|Liebe||Liebe macht einen gewöhnlichen Tag besonders.
+d0452|glücklich|glücklich, froh||Deine Nachricht hat mich sehr glücklich gemacht.
+d0453|das Lächeln|Lächeln||Ihr Lächeln erhellte den ganzen Raum.
+d0454|die Umarmung|Umarmung||Manchmal sagt eine Umarmung mehr als Worte.
+d0455|der Traum|Traum||Gib deinen Traum niemals auf.
+d0456|vermissen|||Ich vermisse dich jeden Tag mehr.
+d0457|das Herz|Herz||Hör auf dein Herz.
+d0458|die Freude|Freude||Kleine Dinge können große Freude bringen.
+d0459|die Dankbarkeit|Dankbarkeit||Dankbarkeit macht aus dem, was wir haben, genug.
+d0460|die Freundlichkeit|Freundlichkeit, Güte||Ein bisschen Freundlichkeit kann jemandem den Tag retten.
+d0461|der Mut|Mut||Es braucht Mut, noch einmal anzufangen.
+d0462|das Vertrauen|Vertrauen||Vertrauen wächst langsam, Tag für Tag.
+d0463|die Erinnerung|Erinnerung||Diese Reise ist meine schönste Erinnerung.
+d0464|die Einsamkeit|Einsamkeit||Ein Anruf kann jemandes Einsamkeit lindern.
+d0465|verzeihen|verzeihen, vergeben||Verzeihen heißt, sich selbst zu befreien.
+d0466|schätzen|schätzen, wertschätzen||Schätze die Menschen, die dich zum Lächeln bringen.
+d0467|das Wiedersehen|Wiedersehen||Unser Wiedersehen am Flughafen war voller Freudentränen.
+d0468|herzerwärmend|||Die Dankesbriefe der Kinder waren wirklich herzerwärmend.
+d0469|die Sehnsucht|Sehnsucht||Ihre Briefe waren voller stiller Sehnsucht.
+d0470|die Nostalgie|Nostalgie, Wehmut||Alte Lieder erfüllen mich mit Nostalgie.
+d0471|die Gelassenheit|Gelassenheit, innere Ruhe||Bei Sonnenaufgang finde ich am Meer Gelassenheit.
+d0472|die Ehrfurcht|Ehrfurcht, Staunen||Voller Ehrfurcht standen wir unter dem Sternenhimmel.
+d0473|bittersüß|||Der Tag des Abschlusses war bittersüß.
+d0474|die Zugehörigkeit|Zugehörigkeit||Freunde geben uns ein Gefühl der Zugehörigkeit.

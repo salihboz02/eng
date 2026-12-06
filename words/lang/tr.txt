@@ -449,3 +449,27 @@ d0447|bu arada|bu arada, o sırada||Bu arada ben kahve yapayım.
 d0448|yine de|yine de, buna rağmen||Yağmur yağıyordu, yine de dışarı çıktık.
 d0449|yaklaşık|yaklaşık, aşağı yukarı||Yolculuk yaklaşık üç saat sürüyor.
 d0450|görünüşe göre|görünüşe göre, anlaşılan||Görünüşe göre dükkân bugün kapalı.
+d0451|sevgi|sevgi, aşk||Sevgi sıradan bir günü bile özel kılar.
+d0452|mutlu|mutlu, sevinçli||Mesajın beni çok mutlu etti.
+d0453|gülümseme|gülümseme, tebessüm||Onun gülümsemesi bütün odayı aydınlattı.
+d0454|sarılma|sarılma, kucaklama||Bazen bir sarılma kelimelerden çok şey anlatır.
+d0455|hayal|hayal, düş||Hayalinden asla vazgeçme.
+d0456|özlemek|||Seni her gün daha çok özlüyorum.
+d0457|kalp|kalp, gönül||Kalbinin sesini dinle.
+d0458|neşe|neşe, sevinç||Küçük şeyler büyük bir neşe getirebilir.
+d0459|minnettarlık|minnettarlık, şükran||Minnettarlık, sahip olduklarımızı yeterli kılar.
+d0460|iyilik|iyilik, nezaket||Küçük bir iyilik birinin gününü değiştirebilir.
+d0461|cesaret|cesaret, yüreklilik||Yeniden başlamak cesaret ister.
+d0462|güven|||Güven, gün be gün yavaş yavaş kurulur.
+d0463|anı|anı, hatıra||O gezi en sevdiğim anım.
+d0464|yalnızlık|||Bir telefon, birinin yalnızlığını hafifletebilir.
+d0465|affetmek|affetmek, bağışlamak||Affetmek, kendini özgür bırakmaktır.
+d0466|kıymetini bilmek|kıymetini bilmek, değer vermek||Seni gülümseten insanların kıymetini bil.
+d0467|kavuşma|kavuşma, yeniden buluşma||Havalimanındaki kavuşmamız mutluluk gözyaşlarıyla doluydu.
+d0468|içi ısıtan|içi ısıtan, duygulandırıcı||Çocukların teşekkür mektupları gerçekten içimizi ısıttı.
+d0469|özlem|özlem, hasret||Mektupları sessiz bir özlemle doluydu.
+d0470|nostalji|nostalji, geçmişe özlem||Eski şarkılar içimi nostaljiyle dolduruyor.
+d0471|dinginlik|dinginlik, huzur||Şafakta deniz kenarında dinginlik buluyorum.
+d0472|hayranlık|hayranlık, derin saygı||Yıldızlı gökyüzünün altında hayranlıkla durduk.
+d0473|buruk|buruk, hem tatlı hem acı||Mezuniyet günü içimde buruk bir sevinç vardı.
+d0474|aidiyet|aidiyet, bir yere ait olma||Arkadaşlar bize aidiyet duygusu verir.

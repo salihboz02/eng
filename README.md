@@ -137,6 +137,7 @@ python3 tools/build_words.py --scriptable daily travel
 - [x] Dersler sekmesi: her gün 5 kelimelik ders (kartlar ve mini test), haftalık ders takvimi
 - [x] Widget'larda emoji çıkartmaları ve "Sonraki" düğmesi, widget ekleme rehberi
 - [x] Kelime avı: asıl nesneye odaklı tarama, kesinliğe göre ağırlık, makro, "buldum" işareti
+- [x] Her kategoride duygusal, paylaşılası kelimeler (159 İngilizce–Türkçe, 29 kavram × 8 dil)
 - [ ] Çok dilli sözlüğe Seyahat, Aşk ve Duygular, İş, Sağlık kavramları
 - [ ] Arayüz çevirileri (8 dil)
 - [ ] Kelime arama ve favoriler

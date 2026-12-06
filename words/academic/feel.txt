@@ -1,0 +1,26 @@
+# Akademik & Sınav — öğrenmenin güzelliğini anlatan kelimeler (widget'ta kalp çıkartması)
+# biçim: kelime|tür|türkçe|örnek cümle
+@1
+learn|v|öğrenmek|Learn something new today; it is a gift to tomorrow.
+read|v|okumak|Read, and you will live a thousand lives.
+question|n|soru|Never be afraid to ask a question.
+teacher|n|öğretmen|A good teacher can change a life forever.
+wonder|v|merak etmek|I wonder how far a curious mind can go.
+@2
+inspiration|n|ilham|Her lectures were a constant source of inspiration.
+perseverance|n|sebat, azim|Perseverance matters more than talent in the long run.
+insight|n|içgörü, kavrayış|One good book can give you a lifetime of insight.
+aspire|v|hedeflemek, arzulamak|We aspire to understand the world a little better.
+dedicate|v|adamak, ithaf etmek|She dedicated her thesis to her grandmother.
+achievement|n|başarı|Graduation is an achievement your whole family shares.
+wisdom|n|bilgelik|Knowledge speaks, but wisdom listens.
+diligent|adj|çalışkan, özenli|Diligent students turn small steps into big results.
+@3
+epiphany|n|aydınlanma anı, ani kavrayış|Halfway through the lecture, I had an epiphany.
+enlightenment|n|aydınlanma|Education is the path from darkness to enlightenment.
+erudite|adj|çok bilgili, âlim|The erudite professor made every topic feel alive.
+eloquent|adj|etkili konuşan, belagatli|Her eloquent speech moved the whole hall.
+intellectual curiosity|phr|entelektüel merak|Intellectual curiosity keeps a mind young forever.
+tenacity|n|azim, sebat|Her tenacity carried her through seven years of research.
+revelation|n|büyük keşif, aydınlanma|The results were a revelation for the whole team.
+serendipity|n|güzel bir tesadüf|Many discoveries in science began with serendipity.

@@ -449,3 +449,27 @@ d0447|nel frattempo|nel frattempo, intanto||Nel frattempo, preparo il caffè.
 d0448|tuttavia|tuttavia, comunque||Pioveva; tuttavia siamo usciti.
 d0449|circa|circa, all'incirca||Il viaggio dura circa tre ore.
 d0450|a quanto pare|a quanto pare, sembra||A quanto pare, oggi il negozio è chiuso.
+d0451|l'amore|||L'amore rende speciale un giorno qualunque.
+d0452|felice|||Il tuo messaggio mi ha reso molto felice.
+d0453|il sorriso|||Il suo sorriso ha illuminato tutta la stanza.
+d0454|l'abbraccio|||A volte un abbraccio dice più delle parole.
+d0455|il sogno|||Non rinunciare mai al tuo sogno.
+d0456|mancare|mancare, sentire la mancanza||Mi manchi ogni giorno di più.
+d0457|il cuore|||Ascolta il tuo cuore.
+d0458|la gioia|||Le piccole cose possono portare una grande gioia.
+d0459|la gratitudine|||La gratitudine trasforma ciò che abbiamo in abbastanza.
+d0460|la gentilezza|||Un piccolo gesto di gentilezza può cambiare la giornata di qualcuno.
+d0461|il coraggio|||Ci vuole coraggio per ricominciare.
+d0462|la fiducia|||La fiducia si costruisce piano piano, giorno dopo giorno.
+d0463|il ricordo|||Quel viaggio è il mio ricordo preferito.
+d0464|la solitudine|||Una telefonata può alleviare la solitudine di qualcuno.
+d0465|perdonare|||Perdonare significa liberare se stessi.
+d0466|custodire|custodire, avere caro||Custodisci le persone che ti fanno sorridere.
+d0467|il ricongiungimento|ricongiungimento, ritrovarsi||Il nostro ricongiungimento in aeroporto fu pieno di lacrime di gioia.
+d0468|commovente|||Le lettere di ringraziamento dei bambini erano davvero commoventi.
+d0469|lo struggimento|struggimento, desiderio||Le sue lettere erano piene di un silenzioso struggimento.
+d0470|la nostalgia|||Le vecchie canzoni mi riempiono di nostalgia.
+d0471|la serenità|||Trovo serenità al mare all'alba.
+d0472|lo stupore|stupore, meraviglia||Restammo pieni di stupore sotto il cielo stellato.
+d0473|agrodolce|||Il giorno della laurea è stato agrodolce.
+d0474|l'appartenenza|||Gli amici ci danno un senso di appartenenza.

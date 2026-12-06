@@ -1,0 +1,27 @@
+# Seyahat — gezme tutkusunu anlatan, paylaşılası kelimeler (widget'ta kalp çıkartması)
+# biçim: kelime|tür|türkçe|örnek cümle
+@1
+journey|n|yolculuk|Life is a journey, not a destination.
+free|adj|özgür|On the open road, I felt truly free.
+sunset|n|gün batımı|We watched the sunset in silence, holding hands.
+sea|n|deniz|The sea always calls me back.
+explore|v|keşfetmek|Explore the world while your heart is young.
+memory|n|anı, hatıra|Travel makes you richer in memories.
+@2
+adventure|n|macera|Say yes to adventure; you can rest later.
+breathtaking|adj|nefes kesici|The view from the mountain top was breathtaking.
+horizon|n|ufuk|Every horizon hides a new beginning.
+homesick|adj|evini özleyen, sıla hasreti çeken|After a month abroad, I felt homesick for my mother's cooking.
+stranger|n|yabancı|A stranger's kindness can become your favorite memory.
+serene|adj|sakin, huzurlu|The lake was serene at dawn.
+unforgettable|adj|unutulmaz|Our night under the stars was unforgettable.
+souvenir|n|hatıra eşyası|The best souvenir is a story you tell for years.
+@3
+wanderlust|n|gezme tutkusu|My wanderlust grows with every map I open.
+reverie|n|hayale dalma, dalgınlık|The rhythm of the train carried me into a gentle reverie.
+odyssey|n|uzun ve maceralı yolculuk|Our road trip became a three-month odyssey.
+solitude|n|yalnızlık, baş başa kalma|In the desert, I found a peaceful solitude.
+awe|n|hayranlık, derin saygı|Standing before the pyramids, we were silent with awe.
+ephemeral|adj|kısa ömürlü, gelip geçici|Travel friendships are ephemeral, yet they live in memory.
+picturesque|adj|pitoresk, resim gibi|We stayed in a picturesque village by the sea.
+sojourn|n|kısa konaklama|Our brief sojourn in Lisbon changed how I see life.
