@@ -35,7 +35,7 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: eng
+        CFBundleDisplayName: Polyglow
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         AppGroup: $(APP_GROUP)
@@ -47,10 +47,11 @@ targets:
         NSSpeechRecognitionUsageDescription: Söylediğin kelimeyi yazıya çevirip telaffuzunu puanlamak için.
         # Paylaşım penceresindeki "Görseli Kaydet" için (yalnızca ekleme izni; fotoğraflar okunmaz).
         NSPhotoLibraryAddUsageDescription: Paylaşım kartlarını fotoğraflarına kaydedebilmen için.
-        # Kilitli büyük widget'a dokununca ödeme ekranı: eng://premium
+        # Widget bağlantıları: polyglow://premium (kilitli büyük widget), polyglow://journey (seri).
+        # Eski eng:// adresleri de çalışmaya devam eder.
         CFBundleURLTypes:
-          - CFBundleURLName: eng
-            CFBundleURLSchemes: [eng]
+          - CFBundleURLName: polyglow
+            CFBundleURLSchemes: [polyglow, eng]
     entitlements:
       path: App/Eng.entitlements
       properties:
@@ -69,7 +70,7 @@ targets:
     info:
       path: Widget/Info.plist
       properties:
-        CFBundleDisplayName: eng
+        CFBundleDisplayName: Polyglow
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         AppGroup: $(APP_GROUP)

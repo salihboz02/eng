@@ -75,7 +75,7 @@ struct StreakWidgetView: View {
     var body: some View {
         content
             .containerBackground(for: .widget) { background }
-            .widgetURL(URL(string: "eng://journey"))
+            .widgetURL(URL(string: "polyglow://journey"))
     }
 
     @ViewBuilder

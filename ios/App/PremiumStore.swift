@@ -4,18 +4,18 @@ import StoreKit
 /// App Store satın alımları (StoreKit 2): ürünleri yükler, satın alır ve Premium hakkını takip eder.
 ///
 /// Ürünler App Store Connect'te bu kimliklerle açılmalı (bkz. docs/PREMIUM.md):
-/// - `eng.premium.yearly`  — yıllık abonelik (7 gün ücretsiz deneme)
-/// - `eng.premium.monthly` — aylık abonelik
-/// - `eng.premium.lifetime` — tek seferlik, ömür boyu
+/// - `polyglow.premium.yearly`  — yıllık abonelik (7 gün ücretsiz deneme)
+/// - `polyglow.premium.monthly` — aylık abonelik
+/// - `polyglow.premium.lifetime` — tek seferlik, ömür boyu
 @MainActor
 final class PremiumStore: ObservableObject {
     enum LoadState: Equatable {
         case idle, loading, loaded, failed
     }
 
-    nonisolated static let yearlyID = "eng.premium.yearly"
-    nonisolated static let monthlyID = "eng.premium.monthly"
-    nonisolated static let lifetimeID = "eng.premium.lifetime"
+    nonisolated static let yearlyID = "polyglow.premium.yearly"
+    nonisolated static let monthlyID = "polyglow.premium.monthly"
+    nonisolated static let lifetimeID = "polyglow.premium.lifetime"
     nonisolated static let productIDs = [yearlyID, monthlyID, lifetimeID]
 
     @Published private(set) var products: [Product] = []

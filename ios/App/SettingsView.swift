@@ -85,8 +85,8 @@ struct SettingsView: View {
                 Section("Widget nasıl eklenir?") {
                     HelpRow(number: 1, text: "Kilit ekranına basılı tut, **Özelleştir**'e dokun.")
                     HelpRow(number: 2, text: "**Kilit Ekranı**'nı seç, saatin altındaki alana dokun.")
-                    HelpRow(number: 3, text: "Listeden **eng**'i bul, istediğin boyutu ekle.")
-                    HelpRow(number: 4, text: "Ana ekran için: boş bir yere basılı tut → **+** → **eng**.")
+                    HelpRow(number: 3, text: "Listeden **Polyglow**'u bul, istediğin boyutu ekle.")
+                    HelpRow(number: 4, text: "Ana ekran için: boş bir yere basılı tut → **+** → **Polyglow**.")
                 }
 
                 Section("Bildiklerim") {
@@ -117,7 +117,7 @@ struct SettingsView: View {
                     .environmentObject(premium)
             }
             .manageSubscriptionsSheet(isPresented: $showManage)
-            .alert("eng Premium", isPresented: $premium.showsMessage) {
+            .alert("Polyglow Premium", isPresented: $premium.showsMessage) {
                 Button("Tamam", role: .cancel) {}
             } message: {
                 Text(premium.message ?? "")
@@ -137,7 +137,7 @@ struct SettingsView: View {
             if premium.isActive {
                 Label {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("eng Premium açık")
+                        Text("Polyglow Premium açık")
                             .font(.headline)
                         Text(premium.isLifetime ? "Ömür boyu" : "Tüm kategoriler ve temalar senin")
                             .font(.caption)

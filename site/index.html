@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polyglow · Her gün yeni bir kelime, 8 dilde</title>
+<meta name="description" content="Polyglow: kilit ekranında ve ana ekranda her gün yeni bir kelime. 8 dil, gündüz/gece manzaralı widget'lar, görevler, kamerayla kelime avı ve telaffuz koçu.">
+<meta property="og:title" content="Polyglow · Her gün yeni bir kelime">
+<meta property="og:description" content="Kilit ekranında öğren, gökyüzünü yıldızlarla doldur. İngilizce, İspanyolca, Almanca, Fransızca, İtalyanca, Japonca, Korece ve Türkçe.">
+<meta property="og:image" content="og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f0d33">
+<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root {
+    --gold: #ffcc61; --pink: #fa78b8; --violet: #8f73ff;
+    --ink: #f4f1ff; --soft: rgba(244, 241, 255, .72); --line: rgba(255, 255, 255, .12);
+    --card: rgba(255, 255, 255, .06);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.55;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(143, 115, 255, .35), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(250, 120, 184, .18), transparent 60%),
+      linear-gradient(180deg, #0a0c28 0%, #171242 55%, #2b1650 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .7;
+    background-image:
+      radial-gradient(1.2px 1.2px at 12% 18%, #fff, transparent),
+      radial-gradient(1px 1px at 28% 72%, #fff, transparent),
+      radial-gradient(1.4px 1.4px at 44% 30%, #fff, transparent),
+      radial-gradient(1px 1px at 63% 12%, #fff, transparent),
+      radial-gradient(1.2px 1.2px at 78% 58%, #fff, transparent),
+      radial-gradient(1px 1px at 90% 26%, #fff, transparent),
+      radial-gradient(1.3px 1.3px at 52% 88%, #fff, transparent),
+      radial-gradient(1px 1px at 8% 92%, #fff, transparent),
+      radial-gradient(1px 1px at 70% 80%, #fff, transparent);
+  }
+  a { color: var(--gold); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; position: relative; }
+  header.top { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: .2px; color: var(--ink); text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .lang { color: var(--soft); text-decoration: none; font-size: 14px; border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; }
+  .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 36px; align-items: center; padding: 34px 0 30px; }
+  .hero h1 { font-size: clamp(38px, 6vw, 62px); line-height: 1.05; margin: 0 0 14px; letter-spacing: -.5px; }
+  .glow { background: linear-gradient(120deg, var(--gold), var(--pink) 50%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { font-size: 19px; color: var(--soft); margin: 0 0 22px; max-width: 34em; }
+  .pill { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 14px; font-weight: 700; background: linear-gradient(120deg, var(--gold), var(--pink) 55%, var(--violet)); color: #1c1336; }
+  .pill small { font-weight: 600; opacity: .8; }
+  .note { color: var(--soft); font-size: 14px; margin-top: 10px; }
+  .icon-big { justify-self: center; width: min(300px, 70vw); aspect-ratio: 1; border-radius: 23.5%; box-shadow: 0 30px 80px rgba(250, 120, 184, .28), 0 0 0 1px var(--line); }
+  .flags { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
+  .flags li { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 14px; }
+  h2 { font-size: 28px; margin: 46px 0 16px; letter-spacing: -.2px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; }
+  .card .ic { font-size: 26px; }
+  .card h3 { margin: 8px 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--soft); font-size: 15px; }
+  .privacy { display: flex; gap: 14px; align-items: flex-start; }
+  footer { border-top: 1px solid var(--line); margin-top: 54px; padding: 22px 0 40px; color: var(--soft); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; }
+  footer a { color: var(--soft); }
+  section#en { margin-top: 30px; }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; text-align: left; }
+    .icon-big { order: -1; width: 150px; justify-self: start; }
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="icon-512.png" alt="">Polyglow</a>
+    <a class="lang" href="#en" hreflang="en">English</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Her gün yeni bir kelime, <span class="glow">8 dilde.</span></h1>
+        <p class="lead">Polyglow kilit ekranında ve ana ekranında her gün yeni bir kelime gösterir.
+          Gündüz ve gece değişen manzaralı widget'lar, günlük görevler, oyunlar ve her öğrendiğin
+          kelimenin bir yıldız olduğu kişisel gökyüzün.</p>
+        <span class="pill">iPhone için · <small>yakında App Store'da</small></span>
+        <p class="note">Ana dilini ve öğrenmek istediğin dili sen seçersin.</p>
+        <ul class="flags" aria-label="Diller">
+          <li>🇬🇧 İngilizce</li><li>🇪🇸 İspanyolca</li><li>🇩🇪 Almanca</li><li>🇫🇷 Fransızca</li>
+          <li>🇮🇹 İtalyanca</li><li>🇯🇵 Japonca</li><li>🇰🇷 Korece</li><li>🇹🇷 Türkçe</li>
+        </ul>
+      </div>
+      <img class="icon-big" src="icon-512.png" alt="Polyglow simgesi">
+    </section>
+
+    <h2>Neler var?</h2>
+    <div class="grid">
+      <div class="card"><div class="ic">🌄</div><h3>Manzaralı widget'lar</h3><p>Dağ gölü, Kapadokya, Boğaz, kuzey ışıkları… Telefon koyu moddayken gece hali gelir. Her widget'ın temasını ayrı seç.</p></div>
+      <div class="card"><div class="ic">🔒</div><h3>Kilit ekranında öğren</h3><p>Telefonu her açışında yeni bir kelime, okunuşu, anlamı ve örnek cümlesi.</p></div>
+      <div class="card"><div class="ic">✨</div><h3>Görevler ve gökyüzü</h3><p>Günde üç görev, seri, seviyeler ve rozetler. Öğrendiğin her kelime gökyüzünde bir yıldız.</p></div>
+      <div class="card"><div class="ic">🎮</div><h3>Pratik oyunları</h3><p>Hızlı test, dinle ve bul, boşluk doldur, harfleri diz, eşleştir ve aralıklı tekrar kutuları.</p></div>
+      <div class="card"><div class="ic">📸</div><h3>Kamerayla kelime avı</h3><p>Kamerayı bir nesneye tut, öğrendiğin dildeki adını gör ve koleksiyonuna ekle.</p></div>
+      <div class="card"><div class="ic">🎙️</div><h3>Telaffuz koçu</h3><p>Kelimeyi söyle, telaffuzunu puanlasın. Doğru söyleyişi dinle, tekrar dene.</p></div>
+    </div>
+
+    <h2>Gizliliğin senin</h2>
+    <div class="card privacy">
+      <div class="ic">🛡️</div>
+      <p>Hesap yok, reklam yok, takip yok. Polyglow kişisel veri toplamaz; ilerlemen yalnızca
+        telefonunda durur. Kamera ve mikrofon telefonun içinde işlenir, kaydedilmez.
+        <a href="gizlilik.html">Gizlilik politikası</a></p>
+    </div>
+
+    <section id="en" lang="en">
+      <h2>Polyglow in English</h2>
+      <div class="card">
+        <p><strong>A new word every day, in 8 languages.</strong> Polyglow puts a fresh word on your
+          Lock Screen and Home Screen, with day and night landscape widgets you can theme one by one,
+          daily quests, streaks and badges, mini games with spaced repetition, a camera word hunt and a
+          pronunciation coach. Every word you learn becomes a star in your own sky.</p>
+        <p style="margin-top:10px">Pick your native language and the one you want to learn: English, Spanish,
+          German, French, Italian, Japanese, Korean or Turkish. No account, no ads, no tracking;
+          your progress stays on your iPhone. Coming soon to the App Store.
+          <a href="gizlilik.html#en">Privacy policy</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Polyglow</span>
+    <span><a href="gizlilik.html">Gizlilik / Privacy</a></span>
+  </footer>
+</div>
+</body>
+</html>

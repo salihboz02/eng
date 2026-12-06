@@ -60,10 +60,10 @@ struct RootView: View {
         .onChange(of: premium.isActive, initial: true) { _, active in
             model.setPremium(active)
         }
-        // Widget bağlantıları: eng://premium (kilitli büyük widget), eng://journey (seri widget'ı).
-        // Bilinmeyen adresler yok sayılır.
+        // Widget bağlantıları: polyglow://premium (kilitli büyük widget), polyglow://journey (seri
+        // widget'ı). Eski eng:// adresleri de kabul edilir; bilinmeyen adresler yok sayılır.
         .onOpenURL { url in
-            guard url.scheme == "eng" else { return }
+            guard let scheme = url.scheme?.lowercased(), scheme == "polyglow" || scheme == "eng" else { return }
             switch url.host() {
             case "premium":
                 if !premium.isActive { model.paywallRequested = true }

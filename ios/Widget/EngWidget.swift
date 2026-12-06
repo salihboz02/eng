@@ -298,7 +298,7 @@ struct WordWidgetView: View {
                     }
                 }
                 Spacer(minLength: 0)
-                Text("eng · her gün yeni bir kelime")
+                Text("Polyglow · her gün yeni bir kelime")
                     .font(.caption2.weight(.medium))
                     .foregroundStyle(ink.opacity(0.6))
             }
@@ -360,7 +360,7 @@ struct WordWidgetView: View {
         }
         .foregroundStyle(ink)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .widgetURL(URL(string: "eng://premium"))
+        .widgetURL(URL(string: "polyglow://premium"))
     }
 
     private var header: some View {

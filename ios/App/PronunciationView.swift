@@ -69,7 +69,7 @@ final class SpeechCoach: ObservableObject {
     }
 
     private static let permissionMessage =
-        "Mikrofon ve konuşma tanıma izni gerekli. Ayarlar → eng'den açabilirsin."
+        "Mikrofon ve konuşma tanıma izni gerekli. Ayarlar → Polyglow'dan açabilirsin."
 
     private func begin() {
         guard let recognizer, recognizer.isAvailable else {

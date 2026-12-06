@@ -1,0 +1,170 @@
+# Polyglow — App Store sayfası
+
+App Store Connect'te uygulama kaydını açarken ve ilk sürümü gönderirken buradaki metinleri kullan.
+Karakter sınırları App Store Connect'inkiler; parantez içindeki sayılar metnin uzunluğu.
+
+## Kimlikler
+
+| | Değer | Not |
+|---|---|---|
+| Ad | Polyglow | Ana ekranda görünen ad (`CFBundleDisplayName`) |
+| Paket kimliği | `com.example.eng` → hesap açılınca `<senin-önekin>.eng` | CI'da `BUNDLE_PREFIX` secret'ı ile değişir; sonradan değiştirilemez |
+| Ürünler | `polyglow.premium.yearly`, `polyglow.premium.monthly`, `polyglow.premium.lifetime` | Adımlar: [PREMIUM.md](PREMIUM.md) |
+| Bağlantı adresi | `polyglow://` (eski `eng://` da çalışır) | Widget'lar kullanır |
+| Kategori | Eğitim (birincil), Başvuru (ikincil) | |
+| Yaş derecesi | 4+ | Reklam, sohbet, kullanıcı içeriği yok |
+| Fiyat | Ücretsiz, uygulama içi satın alma var | |
+| Uygulama gizliliği | Veri toplanmıyor (Data Not Collected) | [GIZLILIK.md](GIZLILIK.md) |
+
+**Ad müsait mi?** App Store'da aynı ad başka uygulamadaysa kayıt açılmaz. Kayıt açarken
+"Polyglow: Günün Kelimesi" dene; olmazsa "Polyglow – Kelime Widget'ı" ya da "Polyglow Words".
+
+## Bağlantılar
+
+Tanıtım sayfası `site/` klasöründe (QR kodun açtığı sayfa). Yayınlanınca:
+
+- **Destek URL'si:** `https://salihboz02.github.io/polyglow/`
+- **Pazarlama URL'si:** aynı sayfa
+- **Gizlilik politikası URL'si:** `https://salihboz02.github.io/polyglow/gizlilik.html`
+
+Sayfa yayınlanmadan önce gizlilik politikası için
+<https://github.com/salihboz02/eng/blob/main/docs/GIZLILIK.md> kullanılabilir. Repo gizli yapılırsa
+bu bağlantı açılmaz; o durumda tanıtım sayfası şart.
+
+Uygulama yayınlanınca `ios/Shared/Brand.swift` içindeki `shareURL`, App Store bağlantısıyla
+(`https://apps.apple.com/app/id<numara>`) değiştirilir. Kartlardaki QR kod o zaman doğrudan
+mağazayı açar.
+
+## Türkçe
+
+**Ad** (24/30): Polyglow: Günün Kelimesi
+
+**Alt başlık** (27/30): Kilit ekranında 8 dil öğren
+
+**Anahtar kelimeler** (95/100):
+`ingilizce,kelime,widget,kilit ekranı,ispanyolca,almanca,fransızca,japonca,korece,yds,sözlük,dil`
+
+**Tanıtım metni** (147/170):
+Her gün yeni bir kelime: gündüz/gece manzaralı widget'lar, günlük görevler, oyunlar ve her
+öğrendiğin kelimenin bir yıldız olduğu kişisel gökyüzün.
+
+**Açıklama:**
+
+> Polyglow, telefonu her açışında sana yeni bir kelime öğretir. Kilit ekranında, ana ekranda ve
+> uygulamada; kelime, okunuşu, anlamı ve örnek cümlesiyle.
+>
+> 8 DİL, HER YÖNDE
+> Ana dilini ve öğrenmek istediğin dili sen seç: İngilizce, İspanyolca, Almanca, Fransızca,
+> İtalyanca, Japonca, Korece ve Türkçe. Japonca ve Korecede okunuşlar da yazılı.
+>
+> MANZARALI WIDGET'LAR
+> Dağ gölü, Kapadokya balonları, Boğaz, kuzey ışıkları, sakura, neon şehir, mermer… Telefon koyu
+> moddayken her manzaranın gece hali gelir. Her widget'ın temasını ayrı seç: tatlı, havalı ya da
+> sade ve şık.
+>
+> GÖREVLER VE GÖKYÜZÜN
+> Her gün üç yeni görev, gün serisi, seviyeler ve rozetler. Öğrendiğin her kelime kişisel
+> gökyüzünde bir yıldız olur; her on yıldız bir takımyıldız.
+>
+> PRATİK OYUNLARI
+> Hızlı test, dinle ve bul, boşluk doldur, harfleri diz, süreli eşleştirme. Aralıklı tekrar
+> kutuları unuttuğun kelimeleri tam zamanında geri getirir.
+>
+> KAMERAYLA KELİME AVI
+> Kamerayı bir nesneye tut, öğrendiğin dildeki adını gör, koleksiyonuna ekle.
+>
+> TELAFFUZ KOÇU
+> Kelimeyi söyle, telaffuzunu puanlasın; doğru söyleyişi dinleyip tekrar dene.
+>
+> PAYLAŞ
+> Günün kelimesini, "bil bakalım" sorusunu, gökyüzünü ya da rozetini Instagram hikayesi ve
+> WhatsApp durumu için hazır kartlarla paylaş.
+>
+> GİZLİLİĞİN SENİN
+> Hesap yok, reklam yok, takip yok. İlerlemen yalnızca telefonunda durur.
+>
+> POLYGLOW PREMIUM
+> Bütün kategoriler (Aşk ve Duygular, İş, Seyahat, Sağlık, Mühendislik, Akademik/YDS), bütün
+> temalar, büyük widget ve sınırsız telaffuz koçu, kelime avı ve oyun. Yıllık (7 gün ücretsiz
+> deneme), aylık ya da ömür boyu. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse
+> kendiliğinden yenilenir; App Store hesap ayarlarından yönetilir.
+>
+> Kullanım koşulları: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+
+## English
+
+**Name** (25/30): Polyglow: Word of the Day
+
+**Subtitle** (29/30): New words on your Lock Screen
+
+**Keywords** (95/100):
+`vocabulary,widget,lock screen,spanish,german,french,japanese,korean,italian,flashcards,language`
+
+**Promotional text** (141/170):
+A new word every day: day and night landscape widgets, daily quests, mini games and a personal
+sky where every word you learn becomes a star.
+
+**Description:**
+
+> Polyglow teaches you a new word every time you pick up your phone: on your Lock Screen, Home
+> Screen and in the app, with pronunciation, meaning and an example sentence.
+>
+> 8 LANGUAGES, ANY DIRECTION
+> Choose your native language and the one you want to learn: English, Spanish, German, French,
+> Italian, Japanese, Korean or Turkish. Japanese and Korean words come with readings.
+>
+> LANDSCAPE WIDGETS
+> Mountain lake, Cappadocia balloons, the Bosphorus, northern lights, sakura, neon city, marble…
+> Each scene switches to its night version in Dark Mode. Theme every widget on its own: cute,
+> cool or clean and elegant.
+>
+> QUESTS AND YOUR SKY
+> Three new quests every day, streaks, levels and badges. Every word you learn becomes a star in
+> your own sky; every ten stars form a constellation.
+>
+> PRACTICE GAMES
+> Quick quiz, listen and pick, fill the gap, spell it, timed matching. Spaced-repetition boxes
+> bring back the words you forget right on time.
+>
+> CAMERA WORD HUNT
+> Point your camera at an object and see its name in the language you are learning.
+>
+> PRONUNCIATION COACH
+> Say the word and get a score; listen to the right pronunciation and try again.
+>
+> SHARE
+> Share the word of the day, a "guess what" quiz, your sky or a badge with cards made for
+> Instagram Stories and WhatsApp Status.
+>
+> YOUR PRIVACY
+> No account, no ads, no tracking. Your progress stays on your iPhone.
+>
+> POLYGLOW PREMIUM
+> All categories, all themes, the large widget and unlimited coach, word hunt and games. Yearly
+> (7-day free trial), monthly or lifetime. Subscriptions renew automatically unless cancelled at
+> least 24 hours before the end of the period; manage them in your App Store account settings.
+>
+> Terms of use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+
+## Ekran görüntüleri
+
+iPhone için 6,9 inç (1320×2868) ekran görüntüleri yeterli; App Store küçük ekranlara kendisi
+küçültür. Önerilen sıra (her birinin üstünde kısa bir başlık):
+
+1. **"Kilit ekranında her gün yeni bir kelime"**: Dağ gölü teması, kilit ekranı widget'ları.
+2. **"Gündüz ve gece manzaraları"**: aynı ana ekran, açık ve koyu modda yan yana.
+3. **"Her widget'a ayrı tema"**: tatlı, havalı ve sade temalardan üç widget.
+4. **"8 dil, her yönde"**: açılış ekranının dil seçimi.
+5. **"Görevler, seri ve gökyüzün"**: İlerleme sekmesi.
+6. **"Oyunlarla pekiştir"**: Pratik sekmesi ve bir oyun.
+7. **"Kamerayla kelime avı"**: kameranın bir nesneyi tanıdığı an.
+8. **"Arkadaşlarınla paylaş"**: hikaye ve "bil bakalım" kartları.
+
+Ekran görüntüleri için gerçek bir iPhone'da ekran görüntüsü al (yan tuş + ses açma). Başlıklar ve
+çerçeve sonra eklenebilir.
+
+## İnceleme notu (App Review)
+
+> Polyglow hesap gerektirmez. Premium özellikleri denemek için ödeme ekranındaki sandbox satın alma
+> kullanılabilir. Kamera kelime avı ve telaffuz koçu için izin istenir; görüntü ve ses telefon
+> dışına gönderilmez (konuşma tanıma Apple'ın hizmetini kullanabilir).

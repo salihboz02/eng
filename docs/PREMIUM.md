@@ -1,4 +1,4 @@
-# eng Premium — App Store'da satışa açmak
+# Polyglow Premium — App Store'da satışa açmak
 
 Kod hazır. App Store'dan para almak için App Store Connect'te aşağıdakileri **bir kez**
 yapman gerekiyor. Önce [BULUT_MAC.md](BULUT_MAC.md)'deki geliştirici hesabı ve TestFlight
@@ -37,13 +37,13 @@ Yılda 1 milyon $'ın altında kazanıyorsan Apple'ın payı %30 yerine **%15** 
 Kimlikler **birebir** aynı olmalı; kod bunları arıyor (`ios/App/PremiumStore.swift`).
 
 **Abonelikler** (App Store Connect → uygulaman → Para Kazanma → Abonelikler):
-1. Abonelik grubu oluştur: `eng Premium`.
+1. Abonelik grubu oluştur: `Polyglow Premium`.
 2. Gruba iki abonelik ekle:
 
 | Referans adı | Ürün kimliği | Süre |
 |---|---|---|
-| Yıllık | `eng.premium.yearly` | 1 yıl |
-| Aylık | `eng.premium.monthly` | 1 ay |
+| Yıllık | `polyglow.premium.yearly` | 1 yıl |
+| Aylık | `polyglow.premium.monthly` | 1 ay |
 
 3. Her birine fiyat seç (bir ülke için girince diğer ülkeler otomatik hesaplanır) ve
    Türkçe görünen ad/açıklama ekle.
@@ -54,7 +54,7 @@ Kimlikler **birebir** aynı olmalı; kod bunları arıyor (`ios/App/PremiumStore
 
 | Referans adı | Ürün kimliği |
 |---|---|
-| Ömür boyu | `eng.premium.lifetime` |
+| Ömür boyu | `polyglow.premium.lifetime` |
 
 Her ürüne inceleme için ödeme ekranının bir ekran görüntüsünü ekle.
 

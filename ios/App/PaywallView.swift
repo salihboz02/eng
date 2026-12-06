@@ -57,7 +57,7 @@ struct PaywallView: View {
         .onChange(of: premium.isActive) { _, active in
             if active { dismiss() }
         }
-        .alert("eng Premium", isPresented: $premium.showsMessage) {
+        .alert("Polyglow Premium", isPresented: $premium.showsMessage) {
             Button("Tamam", role: .cancel) {}
         } message: {
             Text(premium.message ?? "")
@@ -68,9 +68,11 @@ struct PaywallView: View {
 
     private var hero: some View {
         VStack(alignment: .leading, spacing: 10) {
+            PolyglowMark(size: 46)
+                .shadow(color: .black.opacity(0.25), radius: 10, y: 4)
             HStack(spacing: 6) {
                 Image(systemName: "crown.fill")
-                Text("eng PREMIUM")
+                Text("POLYGLOW PREMIUM")
                     .tracking(1.4)
             }
             .font(.caption.weight(.heavy))
@@ -378,7 +380,7 @@ struct PremiumNudge: View {
                     .background(WordTheme.rose.gradient(for: .love),
                                 in: RoundedRectangle(cornerRadius: 11, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("eng Premium")
+                    Text("Polyglow Premium")
                         .font(.subheadline.weight(.bold))
                     Text("Aşk & Duygular, tüm temalar, sınırsız pratik")
                         .font(.caption)
