@@ -24,6 +24,8 @@ struct EngApp: App {
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .active:
+                // Widget'taki "Sonraki" sırayı ilerletmiş olabilir; uygulama aynı kelimeyi göstersin.
+                model.syncFromWidget()
                 // Uygulamaya her dönüşte widget'ları tazele.
                 WidgetCenter.shared.reloadAllTimelines()
             case .background:
@@ -174,6 +176,12 @@ final class AppModel: ObservableObject {
     }
 
     var isPremium: Bool { settings.premium }
+
+    /// Ana ekran widget'ındaki "Sonraki" düğmesi sırayı (shift) diskte ilerletir; burada alınır.
+    func syncFromWidget() {
+        let stored = AppSettings.load()
+        if stored.shift != settings.shift { settings.shift = stored.shift }
+    }
 
     // MARK: - Yedek (Ayarlar → Hesap)
 

@@ -164,3 +164,28 @@ struct WordRecord: Decodable {
     let t: String
     let e: String
 }
+
+// MARK: - Çıkartmalar
+
+extension Topic {
+    /// Widget'ta ve önizlemelerde kelimenin yanındaki çıkartma: kategoriye göre sevimli emojiler.
+    var stickers: [String] {
+        switch self {
+        case .daily: return ["💬", "☀️", "😊", "☕️", "🌈"]
+        case .business: return ["💼", "📈", "🤝", "💡", "🗂️"]
+        case .engineering: return ["⚙️", "💡", "🔧", "🚀", "🤖"]
+        case .academic: return ["🎓", "📚", "✏️", "🧠", "🔬"]
+        case .travel: return ["✈️", "🧳", "🌍", "🗺️", "🏝️"]
+        case .health: return ["🩺", "💪", "🍎", "🧘", "🌿"]
+        case .love: return ["❤️", "💕", "🥰", "💘", "🌹"]
+        }
+    }
+}
+
+extension Word {
+    /// Kelimenin çıkartması; aynı kelime hep aynı emojiyle görünür.
+    var sticker: String {
+        let set = topic.stickers
+        return set[Int(Journey.stableHash(id) % UInt64(set.count))]
+    }
+}

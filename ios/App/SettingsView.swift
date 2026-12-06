@@ -12,6 +12,7 @@ struct SettingsView: View {
     @State private var showManage = false
     @State private var showMail = false
     @State private var showPlacement = false
+    @State private var showWidgetGuide = false
     #if SIDELOAD
     @State private var devPremium = DevSwitch.premium
     #endif
@@ -108,6 +109,16 @@ struct SettingsView: View {
                         .disabled(model.settings.known.isEmpty)
                 }
 
+                Section {
+                    Button {
+                        showWidgetGuide = true
+                    } label: {
+                        Label("Widget ekle", systemImage: "apps.iphone.badge.plus")
+                    }
+                } footer: {
+                    Text("Kelimeler ana ekranında ve kilit ekranında dursun: adım adım rehber.")
+                }
+
                 supportSection
 
                 aboutSection
@@ -134,6 +145,10 @@ struct SettingsView: View {
                     .environmentObject(premium)
             }
             .manageSubscriptionsSheet(isPresented: $showManage)
+            .sheet(isPresented: $showWidgetGuide) {
+                WidgetGuideView()
+                    .environmentObject(model)
+            }
             .sheet(isPresented: $showPlacement) {
                 PlacementView(pair: pair, current: model.settings.level,
                               onApply: { found in model.settings.level = found })

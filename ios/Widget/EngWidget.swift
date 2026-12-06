@@ -97,6 +97,24 @@ enum WidgetThemeOption: String, AppEnum {
     var theme: WordTheme? { WordTheme(rawValue: rawValue) }
 }
 
+// MARK: - "Sonraki" düğmesi
+
+/// Ana ekran widget'ındaki "Sonraki": uygulamayı açmadan sıradaki kelimeye geçer. Uygulamadaki
+/// "Sonraki" ile aynı sayacı (shift) ilerletir; uygulama açılınca aynı kelimeyi gösterir.
+struct NextWordIntent: AppIntent {
+    static var title: LocalizedStringResource = "Sonraki kelime"
+    static var description = IntentDescription("Widget'ta sıradaki kelimeyi gösterir.")
+    static var isDiscoverable: Bool = false
+
+    func perform() async throws -> some IntentResult {
+        var settings = AppSettings.load()
+        settings.shift += 1
+        settings.save()
+        WidgetCenter.shared.reloadTimelines(ofKind: "WordWidget")
+        return .result()
+    }
+}
+
 // MARK: - Zaman çizelgesi
 
 struct WordEntry: TimelineEntry {
@@ -199,7 +217,7 @@ struct WordWidgetView: View {
         case .accessoryCircular:
             VStack(spacing: 0) {
                 Image(systemName: word.topic.symbol)
-                    .font(.system(size: 10, weight: .bold))
+                    .font(.system(size: 14, weight: .bold))
                     .widgetAccentable()
                 Text(word.text)
                     .font(.system(size: 13, weight: .bold, design: .serif))
@@ -210,24 +228,27 @@ struct WordWidgetView: View {
             .padding(4)
 
         case .accessoryRectangular:
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(spacing: 4) {
-                    Image(systemName: word.topic.symbol)
-                        .font(.system(size: 11, weight: .bold))
+            // Kategorinin sembolü (Aşk'ta kalp) büyük ve solda: kilit ekranında ilk göze çarpan o.
+            HStack(spacing: 8) {
+                Image(systemName: word.topic.symbol)
+                    .font(.system(size: 24, weight: .bold))
+                    .widgetAccentable()
+                VStack(alignment: .leading, spacing: 0) {
                     Text(word.text)
-                        .font(.system(size: 19, weight: .bold, design: .serif))
+                        .font(.system(size: 18, weight: .bold, design: .serif))
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)
+                        .widgetAccentable()
+                    Text(word.meaning)
+                        .font(.system(size: 13, weight: .semibold))
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.75)
                 }
-                .widgetAccentable()
-                Text(word.meaning)
-                    .font(.system(size: 14, weight: .semibold))
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.75)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
         case .systemMedium:
+            HStack(alignment: .top, spacing: 10) {
             VStack(alignment: .leading, spacing: 4) {
                 header
                 Spacer(minLength: 0)
@@ -254,6 +275,13 @@ struct WordWidgetView: View {
                         .padding(.top, 2)
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .trailing, spacing: 0) {
+                sticker(size: 46)
+                Spacer(minLength: 0)
+                nextButton(compact: true)
+            }
+            }
             .foregroundStyle(ink)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
 
@@ -262,7 +290,11 @@ struct WordWidgetView: View {
 
         case .systemLarge:
             VStack(alignment: .leading, spacing: 10) {
-                header
+                HStack(alignment: .top) {
+                    header
+                    Spacer(minLength: 0)
+                    sticker(size: 58)
+                }
                 Spacer(minLength: 0)
                 Text(word.text)
                     .font(.system(size: 50, weight: .heavy, design: .serif))
@@ -298,16 +330,24 @@ struct WordWidgetView: View {
                     }
                 }
                 Spacer(minLength: 0)
-                Text("Polyglow · her gün yeni bir kelime")
-                    .font(.caption2.weight(.medium))
-                    .foregroundStyle(ink.opacity(0.6))
+                HStack(alignment: .center) {
+                    Text("Polyglow · her gün yeni bir kelime")
+                        .font(.caption2.weight(.medium))
+                        .foregroundStyle(ink.opacity(0.6))
+                    Spacer(minLength: 0)
+                    nextButton(compact: false)
+                }
             }
             .foregroundStyle(ink)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
 
         default: // systemSmall
             VStack(alignment: .leading, spacing: 3) {
-                header
+                HStack(alignment: .top, spacing: 4) {
+                    header
+                    Spacer(minLength: 0)
+                    sticker(size: 28)
+                }
                 Spacer(minLength: 0)
                 Text(word.text)
                     .font(.system(size: 28, weight: .heavy, design: .serif))
@@ -318,20 +358,58 @@ struct WordWidgetView: View {
                     .foregroundStyle(ink.opacity(0.95))
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
-                Text(word.readingLine ?? word.posLabel)
-                    .font(.caption2.italic())
-                    .foregroundStyle(ink.opacity(0.7))
-                    .lineLimit(1)
+                HStack(alignment: .center, spacing: 4) {
+                    Text(word.readingLine ?? word.posLabel)
+                        .font(.caption2.italic())
+                        .foregroundStyle(ink.opacity(0.7))
+                        .lineLimit(1)
+                    Spacer(minLength: 0)
+                    nextButton(compact: true)
+                }
             }
             .foregroundStyle(ink)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         }
     }
 
+    /// Kategoriye göre emoji çıkartması (Aşk'ta kalpler): widget'ı canlı ve dikkat çekici yapar.
+    private func sticker(size: CGFloat) -> some View {
+        Text(verbatim: word.sticker)
+            .font(.system(size: size))
+            .rotationEffect(.degrees(12))
+            .shadow(color: .black.opacity(0.22), radius: 3, y: 2)
+            .accessibilityHidden(true)
+    }
+
+    /// Uygulamayı açmadan sıradaki kelime.
+    private func nextButton(compact: Bool) -> some View {
+        Button(intent: NextWordIntent()) {
+            if compact {
+                Image(systemName: "arrow.forward")
+                    .font(.system(size: 12, weight: .bold))
+                    .frame(width: 28, height: 28)
+                    .background(chip, in: Circle())
+            } else {
+                Label("Sonraki", systemImage: "arrow.forward")
+                    .font(.system(size: 13, weight: .bold))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 7)
+                    .background(chip, in: Capsule())
+            }
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(ink)
+        .accessibilityLabel("Sonraki kelime")
+    }
+
     /// Ücretsiz sürümde büyük widget: kelime bulanık, dokununca ödeme ekranı açılır.
     private var lockedLarge: some View {
         VStack(alignment: .leading, spacing: 12) {
-            header
+            HStack(alignment: .top) {
+                header
+                Spacer(minLength: 0)
+                sticker(size: 58)
+            }
             Spacer(minLength: 0)
             Text(word.text)
                 .font(.system(size: 50, weight: .heavy, design: .serif))
@@ -369,6 +447,8 @@ struct WordWidgetView: View {
             Image(systemName: word.topic.symbol)
             Text(word.topic.shortTitle.uppercased())
                 .tracking(0.8)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
         }
         .font(.system(size: 10, weight: .bold))
         .foregroundStyle(ink.opacity(0.9))

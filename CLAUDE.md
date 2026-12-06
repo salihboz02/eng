@@ -26,6 +26,10 @@ Görünen ad Polyglow; klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği
   - Seviye testi "Seviyemi bul": `App/PlacementView.swift` (12 soruluk uyarlanır test; Ayarlar → Seviye
     ve açılıştaki seviye sorusu). Şıklar `PracticeBuilder.choice` ile üretilir.
   - Widget'lar: `Widget/EngWidget.swift` (Günün Kelimesi, widget başına tema), `StreakWidget.swift`.
+    Ana ekran boylarında kategoriye göre emoji çıkartması (`Word.sticker`, `Shared/Models.swift`) ve
+    uygulamayı açmadan "Sonraki" düğmesi (`NextWordIntent`; sırayı `shift`'te ilerletir, uygulama
+    açılınca `AppModel.syncFromWidget()` alır). iOS widget'ı tek dokunuşla ekletmez: rehber
+    `App/WidgetGuideView.swift`; widget ana ekranda yoksa Bugün ekranında hatırlatma çıkar.
   - Paylaşım: `ShareStudio.swift` (stüdyo, paylaşım penceresi), `ShareCards.swift` (kartlar, QR).
   - Marka: `Shared/Brand.swift` (ad, vektör logo, QR bağlantısı `shareURL`, `appStoreID`).
   - Bağlantı adresi `polyglow://journey|premium`; eski `eng://` da kabul edilir.

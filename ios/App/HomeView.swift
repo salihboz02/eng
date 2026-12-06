@@ -8,6 +8,12 @@ struct HomeView: View {
     @State private var showHunt = false
     @State private var knownTick = 0
     @State private var shareRequest: ShareRequest?
+    @Environment(\.scenePhase) private var scenePhase
+    /// "Widget ekle" hatırlatması kapatıldı mı?
+    @AppStorage("widgetTipHidden") private var widgetTipHidden = false
+    /// Ana ekranda Polyglow widget'ı var mı (öğrenilene kadar var sayılır; hatırlatma yanıp sönmez).
+    @State private var widgetOnHome = true
+    @State private var showWidgetGuide = false
 
     private var slot: Int { model.settings.slot() }
     private var word: Word? {
@@ -58,7 +64,11 @@ struct HomeView: View {
 
             Spacer(minLength: 0)
 
-            if !premium.isActive {
+            if !widgetTipHidden && !widgetOnHome {
+                WidgetTip(onOpen: { showWidgetGuide = true },
+                          onClose: { withAnimation { widgetTipHidden = true } })
+                    .environment(\.colorScheme, glass)
+            } else if !premium.isActive {
                 PremiumNudge { model.paywallRequested = true }
             }
 
@@ -96,6 +106,15 @@ struct HomeView: View {
             CameraHuntView()
                 .environmentObject(model)
                 .environmentObject(premium)
+        }
+        .sheet(isPresented: $showWidgetGuide) {
+            WidgetGuideView()
+                .environmentObject(model)
+        }
+        // Uygulamaya her dönüşte: widget ana ekrana eklendiyse hatırlatma kalkar.
+        .task(id: scenePhase) {
+            guard scenePhase == .active else { return }
+            widgetOnHome = await WidgetPresence.current().home
         }
     }
 

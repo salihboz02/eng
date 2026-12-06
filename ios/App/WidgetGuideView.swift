@@ -1,0 +1,277 @@
+import SwiftUI
+import WidgetKit
+
+// iOS, uygulamaların widget'ı kendiliğinden eklemesine izin vermez (tek dokunuşla ekleme yok).
+// Bu yüzden: kurulu widget'ları WidgetCenter'dan öğrenip, yoksa Bugün ekranında küçük bir
+// hatırlatma ve adım adım, önizlemeli bir rehber gösteriyoruz.
+
+/// Polyglow widget'larının nerede kurulu olduğu.
+struct WidgetPresence: Equatable {
+    var home = false
+    var lock = false
+
+    static func current() async -> WidgetPresence {
+        await withCheckedContinuation { continuation in
+            WidgetCenter.shared.getCurrentConfigurations { result in
+                var presence = WidgetPresence()
+                if case .success(let widgets) = result {
+                    for info in widgets {
+                        switch info.family {
+                        case .accessoryCircular, .accessoryRectangular, .accessoryInline:
+                            presence.lock = true
+                        default:
+                            presence.home = true
+                        }
+                    }
+                }
+                continuation.resume(returning: presence)
+            }
+        }
+    }
+}
+
+/// Bugün ekranındaki hatırlatma: widget ana ekranda yoksa görünür, kapatılabilir.
+struct WidgetTip: View {
+    let onOpen: () -> Void
+    let onClose: () -> Void
+    @Environment(\.accentInk) private var ink
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "apps.iphone.badge.plus")
+                .font(.title2)
+                .foregroundStyle(.tint)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Kelimeler ana ekranında da dursun")
+                    .font(.subheadline.weight(.semibold))
+                Text("Widget'ı eklemek bir dakika sürer")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+            Button(action: onOpen) {
+                Text("Ekle")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(ink)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
+                    .background(.tint, in: Capsule())
+            }
+            .buttonStyle(.plain)
+            Button(action: onClose) {
+                Image(systemName: "xmark")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(.secondary)
+                    .frame(width: 28, height: 28)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Gizle")
+        }
+        .padding(14)
+        .background(Material.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+}
+
+/// "Widget ekle" rehberi: ana ekran ve kilit ekranı için adımlar, önizleme ve kurulu mu bilgisi.
+struct WidgetGuideView: View {
+    @EnvironmentObject private var model: AppModel
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var scheme
+    @State private var place: Place = .home
+    @State private var presence = WidgetPresence()
+
+    enum Place: Hashable {
+        case home, lock
+    }
+
+    private var word: Word {
+        let s = model.settings
+        return model.store.word(at: s.wordIndex(forSlot: s.slot()), settings: s) ?? .sample
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 20) {
+                    Picker("Yer", selection: $place) {
+                        Text("Ana ekran").tag(Place.home)
+                        Text("Kilit ekranı").tag(Place.lock)
+                    }
+                    .pickerStyle(.segmented)
+
+                    Group {
+                        if place == .home { homeMock } else { lockMock }
+                    }
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 260)
+                    .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
+                    .accessibilityHidden(true)
+
+                    if (place == .home ? presence.home : presence.lock) {
+                        Label(place == .home ? "Ana ekranında Polyglow widget'ı var"
+                                             : "Kilit ekranında Polyglow widget'ı var",
+                              systemImage: "checkmark.circle.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.green)
+                    }
+
+                    VStack(alignment: .leading, spacing: 14) {
+                        ForEach(Array(steps.enumerated()), id: \.offset) { i, step in
+                            stepRow(i + 1, step.symbol, step.text)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(16)
+                    .background(Color(.secondarySystemGroupedBackground),
+                                in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+
+                    Text("iOS, uygulamaların widget'ı kendiliğinden eklemesine izin vermiyor; bu adımlar bir kez yeterli. Temasını değiştirmek için widget'a basılı tutup Widget'ı Düzenle'yi seç.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+                .padding(20)
+            }
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle("Widget ekle")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Tamam") { dismiss() }
+                }
+            }
+        }
+        .themeAccent(model.settings.activeTheme)
+        .task { presence = await WidgetPresence.current() }
+    }
+
+    // MARK: Adımlar
+
+    private struct Step {
+        let symbol: String
+        let text: LocalizedStringKey
+    }
+
+    private var steps: [Step] {
+        switch place {
+        case .home:
+            return [
+                Step(symbol: "hand.tap.fill", text: "Ana ekranda boş bir yere basılı tut; simgeler sallanmaya başlar."),
+                Step(symbol: "plus.circle.fill", text: "Sol üstteki **Düzenle**'ye, sonra **Widget Ekle**'ye dokun (iOS 17'de sol üstteki **+**)."),
+                Step(symbol: "magnifyingglass", text: "Listede **Polyglow**'u bul ya da arama kutusuna yaz."),
+                Step(symbol: "square.grid.2x2.fill", text: "Küçük, orta ya da büyük boyutu seç ve **Widget Ekle**'ye dokun."),
+                Step(symbol: "arrow.forward.circle.fill", text: "Widget'taki **›** düğmesiyle uygulamayı açmadan sıradaki kelimeye geç."),
+            ]
+        case .lock:
+            return [
+                Step(symbol: "hand.tap.fill", text: "Kilit ekranında basılı tut, **Özelleştir**'e dokun."),
+                Step(symbol: "lock.fill", text: "**Kilit Ekranı**'nı seç, saatin altındaki widget alanına dokun."),
+                Step(symbol: "plus.circle.fill", text: "Listeden **Polyglow**'u seç: Günün Kelimesi ya da Seri ve görevler."),
+                Step(symbol: "checkmark.circle.fill", text: "Sağ üstteki **Bitti**'ye dokun. Kelime her açışında karşında."),
+            ]
+        }
+    }
+
+    private func stepRow(_ number: Int, _ symbol: String, _ text: LocalizedStringKey) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Text(verbatim: "\(number)")
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(.tint)
+                .frame(width: 28, height: 28)
+                .background(.tint.opacity(0.14), in: Circle())
+            Text(text)
+                .font(.subheadline)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            Image(systemName: symbol)
+                .foregroundStyle(.tint)
+        }
+    }
+
+    // MARK: Önizlemeler
+
+    /// Ana ekran: widget ve birkaç uygulama simgesi.
+    private var homeMock: some View {
+        ZStack {
+            LinearGradient(colors: [Color(red: 0.36, green: 0.33, blue: 0.86), Color(red: 0.86, green: 0.42, blue: 0.70)],
+                           startPoint: .topLeading, endPoint: .bottomTrailing)
+            VStack(spacing: 14) {
+                HStack(alignment: .top, spacing: 14) {
+                    widgetMock
+                    VStack(spacing: 14) {
+                        HStack(spacing: 14) { appIcon; appIcon }
+                        HStack(spacing: 14) { appIcon; appIcon }
+                    }
+                }
+                HStack(spacing: 14) { appIcon; appIcon; appIcon; appIcon }
+            }
+        }
+    }
+
+    private var appIcon: some View {
+        RoundedRectangle(cornerRadius: 13, style: .continuous)
+            .fill(.white.opacity(0.28))
+            .frame(width: 52, height: 52)
+    }
+
+    private var widgetMock: some View {
+        let theme = model.settings.activeTheme
+        return VStack(alignment: .leading, spacing: 3) {
+            HStack(alignment: .top) {
+                Text(verbatim: word.language.flag)
+                    .font(.caption2)
+                Spacer(minLength: 0)
+                Text(verbatim: word.sticker)
+                    .font(.system(size: 24))
+                    .rotationEffect(.degrees(12))
+            }
+            Spacer(minLength: 0)
+            Text(word.text)
+                .font(.system(size: 20, weight: .heavy, design: .serif))
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+            Text(word.shortMeaning)
+                .font(.system(size: 12, weight: .semibold))
+                .lineLimit(1)
+        }
+        .foregroundStyle(theme.ink(for: scheme))
+        .padding(12)
+        .frame(width: 118, height: 118)
+        .background {
+            ThemedBackground(theme: theme, topic: word.topic, symbolSize: 70)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .shadow(color: .black.opacity(0.2), radius: 6, y: 3)
+    }
+
+    /// Kilit ekranı: saat ve altındaki dikdörtgen widget.
+    private var lockMock: some View {
+        ZStack {
+            LinearGradient(colors: [Color(red: 0.08, green: 0.10, blue: 0.28), Color(red: 0.36, green: 0.20, blue: 0.52)],
+                           startPoint: .top, endPoint: .bottom)
+            VStack(spacing: 6) {
+                Text(Date.now, format: .dateTime.weekday(.wide).day().month(.wide))
+                    .font(.subheadline.weight(.semibold))
+                Text(verbatim: "09:41")
+                    .font(.system(size: 64, weight: .bold, design: .rounded))
+                HStack(spacing: 8) {
+                    Image(systemName: word.topic.symbol)
+                        .font(.system(size: 22, weight: .bold))
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(word.text)
+                            .font(.system(size: 17, weight: .bold, design: .serif))
+                            .lineLimit(1)
+                        Text(word.shortMeaning)
+                            .font(.system(size: 13, weight: .semibold))
+                            .lineLimit(1)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .padding(10)
+                .frame(width: 190)
+                .background(.white.opacity(0.14), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            }
+            .foregroundStyle(.white)
+        }
+    }
+}
