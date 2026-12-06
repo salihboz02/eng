@@ -2,7 +2,6 @@
 # biçim: kimlik|konu|seviye|tür|en
 # kimlik: konu harfi + 4 rakam (d=daily, t=travel, l=love, b=business, h=health)
 # seviye: 1 (A1–A2), 2 (B1–B2), 3 (C1–C2). Her dilin karşılığı words/lang/<dil>.txt içinde.
-#
 # daily — seviye 1
 d0001|daily|1|n|mother
 d0002|daily|1|n|father

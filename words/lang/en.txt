@@ -1,0 +1,451 @@
+# Polyglow — en: kimlik|kelime|anlam|okunuş|örnek
+d0001|mother|mother, mom||My mother calls me every Sunday.
+d0002|father|father, dad||My father cooks dinner on Fridays.
+d0003|brother|||The two brothers play football together.
+d0004|sister|||The two sisters look very alike.
+d0005|son|||My son is five years old.
+d0006|daughter|||Our daughter wants to be a doctor.
+d0007|baby|||The baby is sleeping now.
+d0008|child|child, kid||Every child loves this park.
+d0009|friend|||I'm meeting a friend for coffee.
+d0010|family|||My family lives near the sea.
+d0011|man|||A man is waiting at the door.
+d0012|woman|||That woman is my teacher.
+d0013|grandmother|grandmother, grandma||My grandmother makes the best soup.
+d0014|grandfather|grandfather, grandpa||My grandfather tells funny stories.
+d0015|neighbor|||Our neighbor has a big dog.
+d0016|teacher|||The teacher is writing on the board.
+d0017|student|||He is a student at this university.
+d0018|name|||What is your name?
+d0019|house|||They live in a small house.
+d0020|room|||This room is very big.
+d0021|kitchen|||We eat breakfast in the kitchen.
+d0022|bedroom|||The bedroom has a large window.
+d0023|bathroom|||The bathroom is next to the kitchen.
+d0024|door|||Please close the door.
+d0025|window|||I open the window every morning.
+d0026|table|||The keys are on the table.
+d0027|chair|||This chair is very comfortable.
+d0028|bed|||I go to bed at eleven.
+d0029|key|||I can't find my key.
+d0030|garden|||There are roses in our garden.
+d0031|cup|||Be careful, the cup is hot.
+d0032|plate|||Put the plates on the table.
+d0033|glass|||Can I have a glass of water?
+d0034|spoon|||Eat your soup with a spoon.
+d0035|knife|||This knife is very sharp.
+d0036|bottle|||He bought a bottle of water.
+d0037|bag|||Her bag is very heavy.
+d0038|phone|phone, telephone||The phone is ringing.
+d0039|clock|||There is a clock on the wall.
+d0040|photo|photo, picture||Can you take a photo of us?
+d0041|water|||Drink more water when it's hot.
+d0042|bread|||I buy fresh bread every morning.
+d0043|milk|||The children drink milk at breakfast.
+d0044|coffee|||I need a coffee before work.
+d0045|tea|||Would you like some tea?
+d0046|egg|||I eat two eggs for breakfast.
+d0047|apple|||She eats an apple every day.
+d0048|cheese|||I like bread with cheese.
+d0049|rice|||Wash the rice before you cook it.
+d0050|meat|||He doesn't eat meat.
+d0051|fish|||We often eat fish on Fridays.
+d0052|chicken|||We're having chicken for dinner tonight.
+d0053|soup|||This soup is too hot.
+d0054|sugar|||Do you take sugar in your coffee?
+d0055|salt|||Can you pass me the salt?
+d0056|fruit|||Fresh fruit is cheap in summer.
+d0057|vegetable|||Eat more vegetables every day.
+d0058|breakfast|||Breakfast is ready!
+d0059|lunch|||Lunch is at one o'clock.
+d0060|dinner|||Dinner is at seven tonight.
+d0061|dog|||The dog is sleeping on the sofa.
+d0062|cat|||Our cat loves warm places.
+d0063|bird|||A bird is singing in the tree.
+d0064|horse|||She rides a horse every weekend.
+d0065|tree|||There is a big tree behind the house.
+d0066|flower|||He gave her some flowers.
+d0067|sun|||The sun is shining today.
+d0068|moon|||The moon is very bright tonight.
+d0069|rain|||Take an umbrella, rain is coming.
+d0070|snow|||The children are playing in the snow.
+d0071|sea|||The sea is calm this morning.
+d0072|river|||We walked along the river.
+d0073|mountain|||They climbed the mountain in summer.
+d0074|weather|||The weather is nice today.
+d0075|day|||Have a nice day!
+d0076|night|||I couldn't sleep last night.
+d0077|morning|||I run in the park every morning.
+d0078|evening|||We watch movies in the evening.
+d0079|week|||I go swimming twice a week.
+d0080|month|||My birthday is next month.
+d0081|year|||We moved here two years ago.
+d0082|hour|||The train ride takes one hour.
+d0083|minute|||Wait a minute, please.
+d0084|today|||Today is a beautiful day.
+d0085|tomorrow|||See you tomorrow!
+d0086|yesterday|||I saw her yesterday.
+d0087|red|||She is wearing a red dress.
+d0088|blue|||The sky is blue today.
+d0089|green|||I painted the door green.
+d0090|yellow|||The taxis here are yellow.
+d0091|black|||He has a black cat.
+d0092|white|||The walls are white.
+d0093|shirt|||He is ironing his shirt.
+d0094|shoe|||These shoes are too small.
+d0095|dress|||She bought a new dress for the party.
+d0096|coat|||Wear your coat, it's cold outside.
+d0097|hat|||My grandfather always wears a hat.
+d0098|clothes|||I need to buy new clothes.
+d0099|street|||The shop is on this street.
+d0100|city|||I love this city at night.
+d0101|shop|shop, store||The shop closes at six.
+d0102|school|||Our children walk to school.
+d0103|park|||Let's have a picnic in the park.
+d0104|car|||They bought a new car.
+d0105|money|||I don't have much money right now.
+d0106|book|||I'm reading a good book.
+d0107|job|job, work||She found a new job.
+d0108|birthday|||Happy birthday!
+d0109|music|||What kind of music do you like?
+d0110|movie|movie, film||Let's watch a movie tonight.
+d0111|big|big, large||They live in a big house.
+d0112|small|small, little||I have a small apartment.
+d0113|hot|||It's very hot today.
+d0114|cold|||The water is too cold for swimming.
+d0115|new|||I like your new haircut.
+d0116|old|||This is a very old building.
+d0117|good|||This is a really good idea.
+d0118|bad|||I had a bad day at work.
+d0119|easy|||The test was very easy.
+d0120|difficult|difficult, hard||This question is very difficult.
+d0121|fast|fast, quick||He is a very fast runner.
+d0122|slow|||The internet is very slow today.
+d0123|cheap|cheap, inexpensive||The food here is good and cheap.
+d0124|expensive|||This watch is too expensive.
+d0125|clean|||The kitchen is clean now.
+d0126|dirty|||Your shoes are dirty.
+d0127|full|||The bus is full.
+d0128|empty|||The fridge is empty.
+d0129|long|||She has long hair.
+d0130|young|||My parents were very young then.
+d0131|hungry|||I'm hungry, let's eat.
+d0132|tired|||I'm too tired to cook tonight.
+d0133|busy|||I'm very busy this week.
+d0134|open|||Is the bank open on Saturday?
+d0135|eat|||We usually eat at home.
+d0136|drink|||I drink tea every afternoon.
+d0137|sleep|||The baby sleeps a lot.
+d0138|go|||I go to work by bus.
+d0139|come|||Can you come to my party?
+d0140|see|||I can see the sea from my window.
+d0141|listen|||I listen to the radio in the car.
+d0142|speak|speak, talk||Do you speak English?
+d0143|read|||I read the news every morning.
+d0144|write|||She writes in her diary every night.
+d0145|buy|||I need to buy some bread.
+d0146|open|||Can you open the window?
+d0147|close|close, shut||Don't forget to close the door.
+d0148|give|||I gave my sister a book.
+d0149|cook|||My father loves to cook.
+d0150|wash|||Wash your hands before dinner.
+d0151|walk|||We walk to the beach every evening.
+d0152|run|||I run five kilometers every morning.
+d0153|sit|||Please sit here.
+d0154|wait|||I'll wait for you at the station.
+d0155|help|||Can you help me with this bag?
+d0156|play|||The kids are playing in the garden.
+d0157|sing|||She sings in a choir.
+d0158|swim|||Can you swim?
+d0159|learn|||I want to learn Japanese.
+d0160|work|||She works in a hospital.
+d0161|live|||We live in a small town.
+d0162|like|||I like chocolate ice cream.
+d0163|want|||I want a cup of coffee.
+d0164|understand|||Sorry, I don't understand.
+d0165|call|||I'll call you tonight.
+d0166|ask|||Can I ask you a question?
+d0167|wake up|||I wake up at six every day.
+d0168|laugh|||Everyone laughed at his joke.
+d0169|always|||She always arrives on time.
+d0170|never|||I never drink coffee at night.
+d0171|often|||We often go to the cinema.
+d0172|sometimes|||Sometimes I work from home.
+d0173|here|||Come here, please.
+d0174|now|||I'm busy right now.
+d0175|very|||The soup is very good.
+d0176|again|||Can you say that again?
+d0177|hello|hello, hi||Hello, how are you?
+d0178|goodbye|goodbye, bye||Goodbye, see you next week.
+d0179|thank you|thank you, thanks||Thank you for your help.
+d0180|sorry|||Sorry, I'm late.
+d0181|apartment|apartment, flat||We rent a small apartment downtown.
+d0182|furniture|||We need new furniture for the living room.
+d0183|fridge|fridge, refrigerator||Put the milk back in the fridge.
+d0184|oven|||The cake is still in the oven.
+d0185|blanket|||It's cold, I need another blanket.
+d0186|pillow|||This pillow is too hard.
+d0187|towel|||There are clean towels in the bathroom.
+d0188|roof|||The cat is sitting on the roof.
+d0189|ceiling|||The rooms have very high ceilings.
+d0190|balcony|||We have breakfast on the balcony in summer.
+d0191|stairs|||Take the stairs, the elevator is broken.
+d0192|drawer|||The scissors are in the top drawer.
+d0193|shelf|||Put the books back on the shelf.
+d0194|trash|trash, garbage||Can you take out the trash?
+d0195|umbrella|||Don't forget your umbrella.
+d0196|wallet|||I left my wallet in the taxi.
+d0197|glasses|||I can't read without my glasses.
+d0198|scissors|||Can I borrow your scissors?
+d0199|candle|||She lit a candle on the table.
+d0200|mirror|||He looked at himself in the mirror.
+d0201|recipe|||Can you send me the recipe for this cake?
+d0202|flour|||Mix the flour with two eggs.
+d0203|butter|||I like toast with butter.
+d0204|honey|||Add a spoon of honey to your tea.
+d0205|pepper|||Add some salt and pepper.
+d0206|garlic|||This sauce has too much garlic.
+d0207|onion|||Cutting onions makes me cry.
+d0208|potato|||We had fish with potatoes.
+d0209|lemon|||I put lemon on my fish.
+d0210|dessert|||What's for dessert?
+d0211|meal|||Breakfast is the most important meal.
+d0212|taste|||I love the taste of fresh bread.
+d0213|smell|||What is that smell?
+d0214|appointment|||I have a dentist appointment at ten.
+d0215|invitation|||Thank you for the invitation.
+d0216|guest|||Our guests arrive at eight.
+d0217|party|||We're having a party on Saturday.
+d0218|neighborhood|||It's a quiet neighborhood.
+d0219|habit|||Smoking is a bad habit.
+d0220|hobby|||My hobby is painting.
+d0221|news|||Have you heard the news?
+d0222|noise|||I can't sleep with all this noise.
+d0223|silence|||There was a long silence.
+d0224|laundry|||I do the laundry on Sundays.
+d0225|housework|||We share the housework.
+d0226|idea|||That's a great idea!
+d0227|problem|||We have a small problem.
+d0228|reason|||What is the reason for the delay?
+d0229|choice|||It's your choice.
+d0230|decision|||It was a difficult decision.
+d0231|mistake|||Everyone makes mistakes.
+d0232|chance|chance, opportunity||This is your chance to try.
+d0233|advice|||Can I give you some advice?
+d0234|opinion|||In my opinion, the movie was too long.
+d0235|experience|||She has a lot of experience with children.
+d0236|future|||Nobody knows the future.
+d0237|past|||Don't think about the past.
+d0238|plan|||What are your plans for the weekend?
+d0239|goal|||My goal is to run a marathon.
+d0240|luck|||Luck was on our side.
+d0241|surprise|||We planned a surprise for her birthday.
+d0242|secret|||Can you keep a secret?
+d0243|truth|||Just tell me the truth.
+d0244|lie|||I know that was a lie.
+d0245|joke|||He told a funny joke.
+d0246|story|||Read me a story, please.
+d0247|question|||Do you have any questions?
+d0248|answer|||I don't know the answer.
+d0249|difference|||Can you see the difference?
+d0250|example|||Can you give me an example?
+d0251|rule|||Those are the rules of the game.
+d0252|situation|||The situation is getting better.
+d0253|weekend|||What did you do at the weekend?
+d0254|environment|||We must protect the environment.
+d0255|borrow|||Can I borrow your pen?
+d0256|lend|||Can you lend me ten euros?
+d0257|forget|||Don't forget to call your mother.
+d0258|remember|||I remember my first day at school.
+d0259|decide|||We decided to stay at home.
+d0260|choose|||Choose one color.
+d0261|explain|||Can you explain this word to me?
+d0262|describe|||Can you describe the man you saw?
+d0263|prepare|||She is preparing dinner for her guests.
+d0264|repair|repair, fix||He repaired the old bicycle.
+d0265|tidy|tidy, clean up||Please tidy your room before dinner.
+d0266|carry|||Can you carry this box for me?
+d0267|throw away|||Don't throw away those old photos.
+d0268|receive|||Did you receive my message?
+d0269|send|||I'll send you the photos tonight.
+d0270|invite|||They invited us to their wedding.
+d0271|visit|||We visit my grandparents every summer.
+d0272|return|return, come back||When do you return from your trip?
+d0273|change|||I want to change my hairstyle.
+d0274|try|||Try this cake, it's delicious.
+d0275|hope|||I hope you feel better soon.
+d0276|worry|||Don't worry, everything will be fine.
+d0277|believe|||I can't believe it!
+d0278|agree|||I agree with you.
+d0279|complain|||He always complains about the weather.
+d0280|apologize|||You should apologize to her.
+d0281|promise|||I promise I'll be back soon.
+d0282|share|||Let's share the pizza.
+d0283|save|||I'm saving money for a new car.
+d0284|spend|||We spent too much money on holiday.
+d0285|pay|||Can I pay by card?
+d0286|order|||We ordered two pizzas.
+d0287|hurry|||Hurry up, the bus is coming!
+d0288|relax|||Sit down and relax.
+d0289|enjoy|||Enjoy your meal!
+d0290|celebrate|||We celebrated her birthday at a restaurant.
+d0291|grow|||My grandmother grows tomatoes.
+d0292|guess|||Guess who called me today!
+d0293|notice|||Did you notice anything strange?
+d0294|recognize|||I didn't recognize you with short hair.
+d0295|suggest|||I suggest we leave early.
+d0296|allow|||Dogs are not allowed in the shop.
+d0297|refuse|||He refused to answer the question.
+d0298|avoid|||I try to avoid sugar.
+d0299|prefer|||I prefer tea to coffee.
+d0300|compare|||Compare the prices before you buy.
+d0301|practice|||I practice the piano every day.
+d0302|continue|continue, go on||Please continue, I'm listening.
+d0303|happen|||What happened here?
+d0304|count|||Count to ten slowly.
+d0305|move|||We're moving to a new apartment.
+d0306|fall|||The leaves fall in autumn.
+d0307|break|||I broke my favorite cup.
+d0308|lose|||I lost my keys again.
+d0309|find|||I found a coin on the street.
+d0310|teach|||She teaches math at a high school.
+d0311|comfortable|||These shoes are really comfortable.
+d0312|dangerous|||It's dangerous to swim here.
+d0313|safe|||This neighborhood is very safe.
+d0314|careful|||Be careful on the stairs.
+d0315|quiet|||The library is very quiet.
+d0316|noisy|||Our neighbors are very noisy.
+d0317|crowded|||The train is always crowded in the morning.
+d0318|polite|||The children were very polite.
+d0319|rude|||Don't be rude to the waiter.
+d0320|lazy|||My cat is very lazy.
+d0321|funny|||My uncle is a very funny man.
+d0322|boring|||The meeting was really boring.
+d0323|interesting|||This is an interesting book.
+d0324|strange|||I heard a strange noise last night.
+d0325|normal|||It's normal to feel nervous before a test.
+d0326|important|||Sleep is very important for children.
+d0327|necessary|||A visa is not necessary for this trip.
+d0328|possible|||Is it possible to change my seat?
+d0329|impossible|||Nothing is impossible.
+d0330|free|free, free of charge||Entry to the museum is free today.
+d0331|similar|||Our ideas are very similar.
+d0332|simple|simple, easy||The recipe is very simple.
+d0333|ready|||Are you ready to go?
+d0334|wrong|||Sorry, I took the wrong bus.
+d0335|afraid|afraid, scared||My little brother is afraid of the dark.
+d0336|proud|||We are very proud of you.
+d0337|nervous|||I'm always nervous before an interview.
+d0338|bored|||The kids are bored at home.
+d0339|surprised|||I was surprised to see him there.
+d0340|angry|||Why are you angry with me?
+d0341|friendly|||The people here are very friendly.
+d0342|kind|||It was very kind of you to help me.
+d0343|patient|||Be patient, the bus will come soon.
+d0344|brave|||The firefighter was very brave.
+d0345|curious|||Children are curious about everything.
+d0346|clever|clever, smart||She's a very clever student.
+d0347|heavy|||This suitcase is too heavy.
+d0348|light|light, not heavy||My new laptop is very light.
+d0349|wet|||My hair is still wet.
+d0350|dry|||The towels are dry now.
+d0351|soft|||The bed is very soft.
+d0352|hard|||This bread is as hard as a rock.
+d0353|sweet|||These grapes are very sweet.
+d0354|delicious|delicious, tasty||Your soup is delicious!
+d0355|already|||I've already eaten, thanks.
+d0356|still|||Are you still at work?
+d0357|almost|||It's almost midnight.
+d0358|probably|||It will probably rain tomorrow.
+d0359|maybe|maybe, perhaps||Maybe we can meet next week.
+d0360|suddenly|||Suddenly, the lights went out.
+d0361|finally|||We finally found the hotel.
+d0362|usually|||I usually walk to work.
+d0363|especially|||I love fruit, especially strawberries.
+d0364|alone|||She lives alone with her cat.
+d0365|enough|||Do we have enough time?
+d0366|actually|||Actually, I prefer the blue one.
+d0367|unfortunately|||Unfortunately, the museum is closed today.
+d0368|luckily|||Luckily, nobody was hurt.
+d0369|immediately|||Call me immediately if you need help.
+d0370|slowly|||Please speak more slowly.
+d0371|together|||Let's cook dinner together.
+d0372|early|||I get up early on weekdays.
+d0373|late|||Sorry, I'm going to be late.
+d0374|soon|||See you soon!
+d0375|excuse me|||Excuse me, where is the station?
+d0376|good luck|||Good luck with your exam!
+d0377|welcome|||Welcome to our home!
+d0378|of course|||Of course you can come with us.
+d0379|no problem|no problem, no worries||No problem, I can wait.
+d0380|see you later|||See you later at the café!
+d0381|routine|routine, daily habit||A morning walk is part of my routine.
+d0382|coincidence|||What a coincidence to meet you here!
+d0383|dilemma|||I'm facing a real dilemma.
+d0384|consequence|||Every decision has consequences.
+d0385|perspective|perspective, point of view||Travel gives you a new perspective.
+d0386|nuance|||Translation often loses the nuance.
+d0387|leisure|leisure, free time||I don't have much time for leisure.
+d0388|etiquette|etiquette, manners||Table etiquette is different in every country.
+d0389|anecdote|||He told us a funny anecdote about his boss.
+d0390|gossip|gossip, rumors||Don't listen to office gossip.
+d0391|hassle|hassle, bother||Changing banks is such a hassle.
+d0392|chaos|||After the party, the kitchen was in chaos.
+d0393|flaw|flaw, defect||Nobody is perfect; we all have flaws.
+d0394|quirk|quirk, odd habit||Talking to plants is one of her quirks.
+d0395|whim|whim, sudden wish||He bought the car on a whim.
+d0396|impulse|impulse, urge||I had a sudden impulse to call her.
+d0397|tendency|||He has a tendency to talk too much.
+d0398|perseverance|perseverance, persistence||Learning a language takes perseverance.
+d0399|dignity|||She faced the problem with dignity.
+d0400|commute|commute, daily journey to work||My commute takes forty minutes.
+d0401|nap|nap, short sleep||I take a short nap after lunch.
+d0402|inconvenience|||We apologize for the inconvenience.
+d0403|procrastinate|procrastinate, put off||Stop procrastinating and start your essay.
+d0404|hesitate|||Don't hesitate to ask for help.
+d0405|ponder|ponder, think deeply||She pondered the question for a long time.
+d0406|endure|endure, bear||They endured a long, cold winter.
+d0407|cope|cope, manage||How do you cope with stress?
+d0408|adapt|adapt, adjust||Children adapt quickly to a new school.
+d0409|indulge|indulge, treat oneself||On Sundays I indulge in a big breakfast.
+d0410|linger|linger, stay longer||We lingered over coffee after dinner.
+d0411|browse|browse, look around||I like to browse in old bookshops.
+d0412|mend|mend, repair||My grandmother mended my old jacket.
+d0413|exaggerate|||Don't exaggerate, it wasn't that bad.
+d0414|persuade|persuade, convince||She persuaded me to join the club.
+d0415|neglect|||Don't neglect your health.
+d0416|distinguish|distinguish, tell apart||I can't distinguish the twins.
+d0417|rely|rely, depend on||You can always rely on me.
+d0418|acknowledge|acknowledge, admit||He finally acknowledged his mistake.
+d0419|cozy|cozy, snug||It's a small but cozy café.
+d0420|meticulous|meticulous, very careful||She is meticulous about her work.
+d0421|clumsy|||I'm so clumsy, I dropped my phone again.
+d0422|reluctant|reluctant, unwilling||He was reluctant to lend me his car.
+d0423|inevitable|inevitable, unavoidable||Change is inevitable.
+d0424|ambiguous|ambiguous, unclear||His answer was deliberately ambiguous.
+d0425|mundane|mundane, ordinary||Even mundane tasks can be relaxing.
+d0426|vague|vague, unclear||I only have a vague memory of that day.
+d0427|subtle|subtle, delicate||There is a subtle difference between the two.
+d0428|genuine|genuine, real||Her smile was genuine.
+d0429|thorough|thorough, complete||The doctor did a thorough check.
+d0430|cautious|cautious, careful||Be cautious with strangers online.
+d0431|stubborn|stubborn, obstinate||My grandfather is very stubborn.
+d0432|modest|modest, humble||Despite her success, she is very modest.
+d0433|frugal|frugal, thrifty||My parents live a frugal life.
+d0434|awkward|awkward, uncomfortable||There was an awkward silence after his joke.
+d0435|lively|lively, busy||The market is lively on Saturdays.
+d0436|trivial|trivial, unimportant||They argued about something trivial.
+d0437|vivid|vivid, bright||I still have a vivid memory of that trip.
+d0438|witty|witty, clever||She always has a witty answer.
+d0439|hectic|hectic, very busy||It was a hectic week at work.
+d0440|spacious|spacious, roomy||The new apartment is bright and spacious.
+d0441|fragile|fragile, easily broken||Be careful, the vase is fragile.
+d0442|sturdy|sturdy, strong||We need a sturdy table for the garden.
+d0443|deliberately|deliberately, on purpose||He broke the rule deliberately.
+d0444|barely|barely, hardly||I could barely hear him.
+d0445|seldom|seldom, rarely||We seldom go out on weekdays.
+d0446|gradually|gradually, little by little||The weather is gradually getting warmer.
+d0447|meanwhile|meanwhile, in the meantime||Meanwhile, I'll make some coffee.
+d0448|nevertheless|nevertheless, still||It was raining; nevertheless, we went out.
+d0449|approximately|approximately, about||The trip takes approximately three hours.
+d0450|apparently|apparently, it seems||Apparently, the shop is closed today.

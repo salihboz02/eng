@@ -1,0 +1,451 @@
+# Polyglow — tr: kimlik|kelime|anlam|okunuş|örnek
+d0001|anne|||Annem beni her pazar arar.
+d0002|baba|||Babam cuma günleri akşam yemeği yapar.
+d0003|erkek kardeş|erkek kardeş, ağabey||İki erkek kardeş birlikte futbol oynuyor.
+d0004|kız kardeş|kız kardeş, abla||İki kız kardeş birbirine çok benziyor.
+d0005|oğul|||Oğlum beş yaşında.
+d0006|kız evlat|kız, kız evlat||Kızımız doktor olmak istiyor.
+d0007|bebek|||Bebek şimdi uyuyor.
+d0008|çocuk|||Her çocuk bu parkı sever.
+d0009|arkadaş|arkadaş, dost||Bir arkadaşımla kahve içmeye gidiyorum.
+d0010|aile|||Ailem denize yakın oturuyor.
+d0011|adam|adam, erkek||Kapıda bir adam bekliyor.
+d0012|kadın|||O kadın benim öğretmenim.
+d0013|büyükanne|büyükanne, nine||Büyükannem en güzel çorbayı yapar.
+d0014|büyükbaba|büyükbaba, dede||Dedem komik hikâyeler anlatır.
+d0015|komşu|||Komşumuzun büyük bir köpeği var.
+d0016|öğretmen|||Öğretmen tahtaya yazıyor.
+d0017|öğrenci|||O bu üniversitede öğrenci.
+d0018|isim|isim, ad||İsmin ne?
+d0019|ev|||Küçük bir evde yaşıyorlar.
+d0020|oda|||Bu oda çok büyük.
+d0021|mutfak|||Kahvaltıyı mutfakta yaparız.
+d0022|yatak odası|||Yatak odasının büyük bir penceresi var.
+d0023|banyo|||Banyo mutfağın yanında.
+d0024|kapı|||Lütfen kapıyı kapat.
+d0025|pencere|||Her sabah pencereyi açarım.
+d0026|masa|||Anahtarlar masanın üstünde.
+d0027|sandalye|||Bu sandalye çok rahat.
+d0028|yatak|||Saat on birde yatağa girerim.
+d0029|anahtar|||Anahtarımı bulamıyorum.
+d0030|bahçe|||Bahçemizde güller var.
+d0031|fincan|fincan, bardak||Dikkat et, fincan sıcak.
+d0032|tabak|||Tabakları masaya koy.
+d0033|bardak|||Bir bardak su alabilir miyim?
+d0034|kaşık|||Çorbanı kaşıkla iç.
+d0035|bıçak|||Bu bıçak çok keskin.
+d0036|şişe|||Bir şişe su aldı.
+d0037|çanta|||Onun çantası çok ağır.
+d0038|telefon|||Telefon çalıyor.
+d0039|saat|||Duvarda bir saat var.
+d0040|fotoğraf|||Bizim bir fotoğrafımızı çekebilir misin?
+d0041|su|||Hava sıcakken daha çok su iç.
+d0042|ekmek|||Her sabah taze ekmek alırım.
+d0043|süt|||Çocuklar kahvaltıda süt içer.
+d0044|kahve|||İşten önce bir kahveye ihtiyacım var.
+d0045|çay|||Çay ister misin?
+d0046|yumurta|||Kahvaltıda iki yumurta yerim.
+d0047|elma|||Her gün bir elma yer.
+d0048|peynir|||Peynirli ekmeği severim.
+d0049|pirinç|||Pişirmeden önce pirinci yıka.
+d0050|et|||O et yemez.
+d0051|balık|||Cuma günleri sık sık balık yeriz.
+d0052|tavuk|||Bu akşam yemekte tavuk var.
+d0053|çorba|||Bu çorba çok sıcak.
+d0054|şeker|||Kahvene şeker alır mısın?
+d0055|tuz|||Tuzu uzatır mısın?
+d0056|meyve|||Yazın taze meyve ucuzdur.
+d0057|sebze|||Her gün daha çok sebze ye.
+d0058|kahvaltı|||Kahvaltı hazır!
+d0059|öğle yemeği|||Öğle yemeği saat birde.
+d0060|akşam yemeği|||Akşam yemeği bu akşam saat yedide.
+d0061|köpek|||Köpek kanepede uyuyor.
+d0062|kedi|||Kedimiz sıcak yerleri çok sever.
+d0063|kuş|||Ağaçta bir kuş ötüyor.
+d0064|at|||Her hafta sonu ata biner.
+d0065|ağaç|||Evin arkasında büyük bir ağaç var.
+d0066|çiçek|||Ona birkaç çiçek verdi.
+d0067|güneş|||Bugün güneş parlıyor.
+d0068|ay|||Bu gece ay çok parlak.
+d0069|yağmur|||Şemsiye al, yağmur geliyor.
+d0070|kar|||Çocuklar karda oynuyor.
+d0071|deniz|||Deniz bu sabah sakin.
+d0072|nehir|nehir, ırmak||Nehir boyunca yürüdük.
+d0073|dağ|||Yazın dağa tırmandılar.
+d0074|hava|hava, hava durumu||Bugün hava güzel.
+d0075|gün|||İyi günler!
+d0076|gece|||Dün gece uyuyamadım.
+d0077|sabah|||Her sabah parkta koşarım.
+d0078|akşam|||Akşamları film izleriz.
+d0079|hafta|||Haftada iki kez yüzmeye giderim.
+d0080|ay|||Doğum günüm gelecek ay.
+d0081|yıl|yıl, sene||İki yıl önce buraya taşındık.
+d0082|saat|||Tren yolculuğu bir saat sürüyor.
+d0083|dakika|||Bir dakika bekle lütfen.
+d0084|bugün|||Bugün çok güzel bir gün.
+d0085|yarın|||Yarın görüşürüz!
+d0086|dün|||Onu dün gördüm.
+d0087|kırmızı|||Kırmızı bir elbise giyiyor.
+d0088|mavi|||Bugün gökyüzü mavi.
+d0089|yeşil|||Kapıyı yeşile boyadım.
+d0090|sarı|||Buradaki taksiler sarı.
+d0091|siyah|siyah, kara||Siyah bir kedisi var.
+d0092|beyaz|||Duvarlar beyaz.
+d0093|gömlek|||Gömleğini ütülüyor.
+d0094|ayakkabı|||Bu ayakkabılar çok küçük.
+d0095|elbise|||Parti için yeni bir elbise aldı.
+d0096|mont|mont, palto||Montunu giy, dışarısı soğuk.
+d0097|şapka|||Dedem her zaman şapka takar.
+d0098|kıyafet|kıyafet, giysi||Yeni kıyafetler almam lazım.
+d0099|sokak|sokak, cadde||Dükkân bu sokakta.
+d0100|şehir|şehir, kent||Bu şehri geceleri çok seviyorum.
+d0101|dükkân|dükkân, mağaza||Dükkân saat altıda kapanıyor.
+d0102|okul|||Çocuklarımız okula yürüyerek gider.
+d0103|park|||Parkta piknik yapalım.
+d0104|araba|||Yeni bir araba aldılar.
+d0105|para|||Şu an fazla param yok.
+d0106|kitap|||Güzel bir kitap okuyorum.
+d0107|iş|iş, meslek||Yeni bir iş buldu.
+d0108|doğum günü|||Doğum günün kutlu olsun!
+d0109|müzik|||Ne tür müzik seversin?
+d0110|film|||Bu akşam bir film izleyelim.
+d0111|büyük|||Büyük bir evde yaşıyorlar.
+d0112|küçük|||Küçük bir dairem var.
+d0113|sıcak|||Bugün hava çok sıcak.
+d0114|soğuk|||Su yüzmek için çok soğuk.
+d0115|yeni|||Yeni saç kesimini beğendim.
+d0116|eski|||Bu çok eski bir bina.
+d0117|iyi|iyi, güzel||Bu gerçekten iyi bir fikir.
+d0118|kötü|||İşte kötü bir gün geçirdim.
+d0119|kolay|||Sınav çok kolaydı.
+d0120|zor|||Bu soru çok zor.
+d0121|hızlı|||O çok hızlı bir koşucu.
+d0122|yavaş|||İnternet bugün çok yavaş.
+d0123|ucuz|||Buradaki yemekler hem güzel hem ucuz.
+d0124|pahalı|||Bu saat çok pahalı.
+d0125|temiz|||Mutfak artık temiz.
+d0126|kirli|||Ayakkabıların kirli.
+d0127|dolu|||Otobüs dolu.
+d0128|boş|||Buzdolabı boş.
+d0129|uzun|||Uzun saçları var.
+d0130|genç|||Annemle babam o zaman çok gençti.
+d0131|aç|||Acıktım, hadi yemek yiyelim.
+d0132|yorgun|||Bu akşam yemek yapamayacak kadar yorgunum.
+d0133|meşgul|meşgul, yoğun||Bu hafta çok meşgulüm.
+d0134|açık|||Banka cumartesi açık mı?
+d0135|yemek|yemek yemek||Genellikle evde yemek yeriz.
+d0136|içmek|||Her öğleden sonra çay içerim.
+d0137|uyumak|||Bebek çok uyuyor.
+d0138|gitmek|||İşe otobüsle giderim.
+d0139|gelmek|||Partime gelebilir misin?
+d0140|görmek|||Penceremden denizi görebiliyorum.
+d0141|dinlemek|||Arabada radyo dinlerim.
+d0142|konuşmak|||İngilizce konuşuyor musun?
+d0143|okumak|||Her sabah haberleri okurum.
+d0144|yazmak|||Her gece günlüğüne yazar.
+d0145|satın almak|satın almak, almak||Biraz ekmek almam lazım.
+d0146|açmak|||Pencereyi açabilir misin?
+d0147|kapatmak|||Kapıyı kapatmayı unutma.
+d0148|vermek|||Kız kardeşime bir kitap verdim.
+d0149|yemek yapmak|yemek yapmak, pişirmek||Babam yemek yapmayı çok sever.
+d0150|yıkamak|||Yemekten önce ellerini yıka.
+d0151|yürümek|||Her akşam sahile yürürüz.
+d0152|koşmak|||Her sabah beş kilometre koşarım.
+d0153|oturmak|||Lütfen buraya oturun.
+d0154|beklemek|||Seni istasyonda bekleyeceğim.
+d0155|yardım etmek|||Bu çantayla bana yardım eder misin?
+d0156|oynamak|||Çocuklar bahçede oynuyor.
+d0157|şarkı söylemek|||Bir korroda şarkı söylüyor.
+d0158|yüzmek|||Yüzebiliyor musun?
+d0159|öğrenmek|||Japonca öğrenmek istiyorum.
+d0160|çalışmak|||Bir hastanede çalışıyor.
+d0161|yaşamak|yaşamak, oturmak||Küçük bir kasabada yaşıyoruz.
+d0162|sevmek|sevmek, hoşlanmak||Çikolatalı dondurmayı severim.
+d0163|istemek|||Bir fincan kahve istiyorum.
+d0164|anlamak|||Pardon, anlamıyorum.
+d0165|aramak|aramak, telefon etmek||Bu akşam seni ararım.
+d0166|sormak|||Sana bir soru sorabilir miyim?
+d0167|uyanmak|||Her gün altıda uyanırım.
+d0168|gülmek|||Herkes onun şakasına güldü.
+d0169|her zaman|her zaman, hep||Her zaman zamanında gelir.
+d0170|asla|asla, hiç||Gece asla kahve içmem.
+d0171|sık sık|sık sık, çoğu zaman||Sık sık sinemaya gideriz.
+d0172|bazen|||Bazen evden çalışırım.
+d0173|burada|burada, buraya||Buraya gel lütfen.
+d0174|şimdi|şimdi, şu an||Şimdi meşgulüm.
+d0175|çok|||Çorba çok güzel.
+d0176|tekrar|tekrar, yine||Bunu tekrar söyler misin?
+d0177|merhaba|merhaba, selam||Merhaba, nasılsın?
+d0178|hoşça kal|hoşça kal, güle güle||Hoşça kal, haftaya görüşürüz.
+d0179|teşekkür ederim|teşekkür ederim, sağ ol||Yardımın için teşekkür ederim.
+d0180|özür dilerim|özür dilerim, pardon||Özür dilerim, geç kaldım.
+d0181|daire|daire, apartman dairesi||Şehir merkezinde küçük bir daire kiralıyoruz.
+d0182|mobilya|||Oturma odası için yeni mobilyaya ihtiyacımız var.
+d0183|buzdolabı|||Sütü buzdolabına geri koy.
+d0184|fırın|||Kek hâlâ fırında.
+d0185|battaniye|||Hava soğuk, bir battaniye daha lazım.
+d0186|yastık|||Bu yastık çok sert.
+d0187|havlu|||Banyoda temiz havlular var.
+d0188|çatı|||Kedi çatıda oturuyor.
+d0189|tavan|||Odaların tavanları çok yüksek.
+d0190|balkon|||Yazın kahvaltıyı balkonda yaparız.
+d0191|merdiven|||Merdivenleri kullan, asansör bozuk.
+d0192|çekmece|||Makas üst çekmecede.
+d0193|raf|||Kitapları rafa geri koy.
+d0194|çöp|||Çöpü dışarı çıkarabilir misin?
+d0195|şemsiye|||Şemsiyeni unutma.
+d0196|cüzdan|||Cüzdanımı takside unuttum.
+d0197|gözlük|||Gözlüğüm olmadan okuyamam.
+d0198|makas|||Makasını ödünç alabilir miyim?
+d0199|mum|||Masadaki mumu yaktı.
+d0200|ayna|||Aynada kendine baktı.
+d0201|tarif|tarif, yemek tarifi||Bu kekin tarifini bana gönderebilir misin?
+d0202|un|||Unu iki yumurtayla karıştır.
+d0203|tereyağı|||Tereyağlı kızarmış ekmeği severim.
+d0204|bal|||Çayına bir kaşık bal ekle.
+d0205|karabiber|karabiber, biber||Biraz tuz ve karabiber ekle.
+d0206|sarımsak|||Bu sosta çok fazla sarımsak var.
+d0207|soğan|||Soğan doğramak beni ağlatıyor.
+d0208|patates|||Patatesle balık yedik.
+d0209|limon|||Balığımın üstüne limon sıkarım.
+d0210|tatlı|||Tatlı olarak ne var?
+d0211|öğün|öğün, yemek||Kahvaltı en önemli öğündür.
+d0212|tat|||Taze ekmeğin tadına bayılırım.
+d0213|koku|||Bu koku ne?
+d0214|randevu|||Saat onda dişçi randevum var.
+d0215|davet|||Davetin için teşekkürler.
+d0216|misafir|misafir, konuk||Misafirlerimiz sekizde geliyor.
+d0217|parti|||Cumartesi parti veriyoruz.
+d0218|mahalle|mahalle, semt||Burası sakin bir mahalle.
+d0219|alışkanlık|||Sigara içmek kötü bir alışkanlık.
+d0220|hobi|hobi, uğraş||Hobim resim yapmak.
+d0221|haber|haber, haberler||Haberleri duydun mu?
+d0222|gürültü|||Bu kadar gürültüyle uyuyamıyorum.
+d0223|sessizlik|||Uzun bir sessizlik oldu.
+d0224|çamaşır|||Pazar günleri çamaşır yıkarım.
+d0225|ev işi|||Ev işlerini paylaşıyoruz.
+d0226|fikir|||Bu harika bir fikir!
+d0227|sorun|sorun, problem||Küçük bir sorunumuz var.
+d0228|sebep|sebep, neden||Gecikmenin sebebi ne?
+d0229|seçim|seçim, tercih||Bu senin seçimin.
+d0230|karar|||Zor bir karardı.
+d0231|hata|hata, yanlış||Herkes hata yapar.
+d0232|fırsat|fırsat, şans||Bu denemen için bir fırsat.
+d0233|tavsiye|tavsiye, öğüt||Sana bir tavsiye verebilir miyim?
+d0234|fikir|fikir, görüş||Bence film çok uzundu.
+d0235|deneyim|deneyim, tecrübe||Çocuklar konusunda çok deneyimi var.
+d0236|gelecek|gelecek, istikbal||Kimse geleceği bilemez.
+d0237|geçmiş|||Geçmişi düşünme.
+d0238|plan|||Hafta sonu için planların ne?
+d0239|hedef|hedef, amaç||Hedefim bir maraton koşmak.
+d0240|şans|şans, talih||Şans bizden yanaydı.
+d0241|sürpriz|||Doğum günü için ona bir sürpriz hazırladık.
+d0242|sır|||Sır tutabilir misin?
+d0243|gerçek|gerçek, hakikat||Bana sadece gerçeği söyle.
+d0244|yalan|||Bunun bir yalan olduğunu biliyorum.
+d0245|şaka|şaka, fıkra||Komik bir şaka yaptı.
+d0246|hikâye|hikâye, öykü||Bana bir hikâye okur musun?
+d0247|soru|||Sorunuz var mı?
+d0248|cevap|cevap, yanıt||Cevabı bilmiyorum.
+d0249|fark|||Farkı görebiliyor musun?
+d0250|örnek|||Bana bir örnek verebilir misin?
+d0251|kural|||Oyunun kuralları bunlar.
+d0252|durum|||Durum iyiye gidiyor.
+d0253|hafta sonu|||Hafta sonu ne yaptın?
+d0254|çevre|||Çevreyi korumalıyız.
+d0255|ödünç almak|||Kalemini ödünç alabilir miyim?
+d0256|ödünç vermek|||Bana on avro ödünç verebilir misin?
+d0257|unutmak|||Anneni aramayı unutma.
+d0258|hatırlamak|||Okuldaki ilk günümü hatırlıyorum.
+d0259|karar vermek|||Evde kalmaya karar verdik.
+d0260|seçmek|||Bir renk seç.
+d0261|açıklamak|||Bu kelimeyi bana açıklayabilir misin?
+d0262|tarif etmek|tarif etmek, betimlemek||Gördüğün adamı tarif edebilir misin?
+d0263|hazırlamak|||Misafirleri için akşam yemeği hazırlıyor.
+d0264|tamir etmek|tamir etmek, onarmak||Eski bisikleti tamir etti.
+d0265|toplamak|toplamak, toparlamak||Yemekten önce lütfen odanı topla.
+d0266|taşımak|||Bu kutuyu benim için taşıyabilir misin?
+d0267|atmak|atmak, çöpe atmak||O eski fotoğrafları atma.
+d0268|almak|almak, teslim almak||Mesajımı aldın mı?
+d0269|göndermek|göndermek, yollamak||Fotoğrafları bu akşam sana gönderirim.
+d0270|davet etmek|||Bizi düğünlerine davet ettiler.
+d0271|ziyaret etmek|||Her yaz büyükannemle büyükbabamı ziyaret ederiz.
+d0272|dönmek|dönmek, geri gelmek||Geziden ne zaman dönüyorsun?
+d0273|değiştirmek|||Saç modelimi değiştirmek istiyorum.
+d0274|denemek|denemek, tatmak||Bu keki dene, çok lezzetli.
+d0275|umut etmek|umut etmek, ummak||Umarım yakında iyileşirsin.
+d0276|endişelenmek|endişelenmek, merak etmek||Endişelenme, her şey yoluna girecek.
+d0277|inanmak|||Buna inanamıyorum!
+d0278|katılmak|katılmak, aynı fikirde olmak||Sana katılıyorum.
+d0279|şikâyet etmek|||Hep havadan şikâyet ediyor.
+d0280|özür dilemek|||Ondan özür dilemelisin.
+d0281|söz vermek|||Söz veriyorum, yakında döneceğim.
+d0282|paylaşmak|||Pizzayı paylaşalım.
+d0283|biriktirmek|biriktirmek, para biriktirmek||Yeni bir araba için para biriktiriyorum.
+d0284|harcamak|||Tatilde çok fazla para harcadık.
+d0285|ödemek|||Kartla ödeyebilir miyim?
+d0286|sipariş etmek|||İki pizza sipariş ettik.
+d0287|acele etmek|||Acele et, otobüs geliyor!
+d0288|dinlenmek|dinlenmek, rahatlamak||Otur ve rahatla.
+d0289|keyfini çıkarmak|keyfini çıkarmak, tadını çıkarmak||Yemeğinizin keyfini çıkarın!
+d0290|kutlamak|||Onun doğum gününü bir restoranda kutladık.
+d0291|yetiştirmek|||Büyükannem domates yetiştirir.
+d0292|tahmin etmek|||Tahmin et bugün beni kim aradı!
+d0293|fark etmek|||Garip bir şey fark ettin mi?
+d0294|tanımak|||Seni kısa saçla tanıyamadım.
+d0295|önermek|||Erken çıkmamızı öneriyorum.
+d0296|izin vermek|||Dükkâna köpeklerin girmesine izin verilmiyor.
+d0297|reddetmek|||Soruyu yanıtlamayı reddetti.
+d0298|kaçınmak|||Şekerden kaçınmaya çalışıyorum.
+d0299|tercih etmek|||Çayı kahveye tercih ederim.
+d0300|karşılaştırmak|||Almadan önce fiyatları karşılaştır.
+d0301|pratik yapmak|pratik yapmak, çalışmak||Her gün piyano çalışırım.
+d0302|devam etmek|||Lütfen devam et, dinliyorum.
+d0303|olmak|olmak, meydana gelmek||Burada ne oldu?
+d0304|saymak|||Yavaşça ona kadar say.
+d0305|taşınmak|||Yeni bir daireye taşınıyoruz.
+d0306|düşmek|düşmek, dökülmek||Sonbaharda yapraklar düşer.
+d0307|kırmak|||En sevdiğim fincanı kırdım.
+d0308|kaybetmek|||Anahtarlarımı yine kaybettim.
+d0309|bulmak|||Sokakta bozuk para buldum.
+d0310|öğretmek|||Bir lisede matematik öğretiyor.
+d0311|rahat|||Bu ayakkabılar gerçekten rahat.
+d0312|tehlikeli|||Burada yüzmek tehlikeli.
+d0313|güvenli|||Bu mahalle çok güvenli.
+d0314|dikkatli|||Merdivenlerde dikkatli ol.
+d0315|sessiz|sessiz, sakin||Kütüphane çok sessiz.
+d0316|gürültülü|||Komşularımız çok gürültücü.
+d0317|kalabalık|||Tren sabahları hep kalabalık.
+d0318|kibar|||Çocuklar çok kibardı.
+d0319|kaba|||Garsona karşı kaba olma.
+d0320|tembel|||Kedim çok tembel.
+d0321|komik|komik, eğlenceli||Amcam çok komik bir adam.
+d0322|sıkıcı|||Toplantı gerçekten sıkıcıydı.
+d0323|ilginç|||Bu ilginç bir kitap.
+d0324|garip|garip, tuhaf||Dün gece garip bir ses duydum.
+d0325|normal|||Sınavdan önce gergin hissetmek normal.
+d0326|önemli|||Uyku çocuklar için çok önemli.
+d0327|gerekli|||Bu yolculuk için vize gerekli değil.
+d0328|mümkün|||Yerimi değiştirmem mümkün mü?
+d0329|imkânsız|imkânsız, olanaksız||Hiçbir şey imkânsız değildir.
+d0330|ücretsiz|ücretsiz, bedava||Müzeye giriş bugün ücretsiz.
+d0331|benzer|||Fikirlerimiz çok benzer.
+d0332|basit|basit, kolay||Tarif çok basit.
+d0333|hazır|||Gitmeye hazır mısın?
+d0334|yanlış|||Pardon, yanlış otobüse bindim.
+d0335|korkmak|korkmak, korkmuş||Küçük kardeşim karanlıktan korkuyor.
+d0336|gururlu|||Seninle çok gurur duyuyoruz.
+d0337|gergin|gergin, heyecanlı||Görüşmeden önce hep gergin olurum.
+d0338|sıkılmış|sıkılmış, canı sıkılan||Çocuklar evde sıkılıyor.
+d0339|şaşırmış|şaşırmış, şaşkın||Onu orada görünce şaşırdım.
+d0340|kızgın|kızgın, öfkeli||Bana neden kızgınsın?
+d0341|arkadaş canlısı|arkadaş canlısı, samimi||Buradaki insanlar çok arkadaş canlısı.
+d0342|nazik|nazik, iyi kalpli||Bana yardım etmen çok nazikçeydi.
+d0343|sabırlı|||Sabırlı ol, otobüs birazdan gelir.
+d0344|cesur|||İtfaiyeci çok cesurdu.
+d0345|meraklı|||Çocuklar her şeyi merak eder.
+d0346|akıllı|akıllı, zeki||O çok akıllı bir öğrenci.
+d0347|ağır|||Bu bavul çok ağır.
+d0348|hafif|||Yeni dizüstü bilgisayarım çok hafif.
+d0349|ıslak|||Saçım hâlâ ıslak.
+d0350|kuru|||Havlular artık kuru.
+d0351|yumuşak|||Yatak çok yumuşak.
+d0352|sert|||Bu ekmek taş gibi sert.
+d0353|tatlı|||Bu üzümler çok tatlı.
+d0354|lezzetli|||Çorban çok lezzetli!
+d0355|zaten|zaten, çoktan||Ben zaten yedim, teşekkürler.
+d0356|hâlâ|||Hâlâ işte misin?
+d0357|neredeyse|||Neredeyse gece yarısı oldu.
+d0358|muhtemelen|||Yarın muhtemelen yağmur yağacak.
+d0359|belki|||Belki gelecek hafta buluşabiliriz.
+d0360|aniden|aniden, birden||Aniden ışıklar söndü.
+d0361|sonunda|sonunda, nihayet||Sonunda oteli bulduk.
+d0362|genellikle|genellikle, çoğunlukla||Genellikle işe yürüyerek giderim.
+d0363|özellikle|||Meyveyi çok severim, özellikle çileği.
+d0364|tek başına|tek başına, yalnız||Kedisiyle tek başına yaşıyor.
+d0365|yeterince|yeterince, yeterli||Yeterince vaktimiz var mı?
+d0366|aslında|||Aslında maviyi tercih ederim.
+d0367|maalesef|maalesef, ne yazık ki||Maalesef müze bugün kapalı.
+d0368|neyse ki|neyse ki, şans eseri||Neyse ki kimse yaralanmadı.
+d0369|hemen|hemen, derhal||Yardıma ihtiyacın olursa beni hemen ara.
+d0370|yavaşça|yavaşça, yavaş yavaş||Lütfen daha yavaş konuş.
+d0371|birlikte|birlikte, beraber||Akşam yemeğini birlikte yapalım.
+d0372|erken|||Hafta içi erken kalkarım.
+d0373|geç|||Kusura bakma, geç kalacağım.
+d0374|yakında|||Yakında görüşürüz!
+d0375|affedersiniz|affedersiniz, pardon||Affedersiniz, istasyon nerede?
+d0376|iyi şanslar|iyi şanslar, bol şans||Sınavında iyi şanslar!
+d0377|hoş geldiniz|hoş geldiniz, hoş geldin||Evimize hoş geldiniz!
+d0378|tabii ki|tabii ki, elbette||Tabii ki bizimle gelebilirsin.
+d0379|sorun değil|sorun değil, önemli değil||Sorun değil, bekleyebilirim.
+d0380|sonra görüşürüz|sonra görüşürüz, görüşmek üzere||Sonra kafede görüşürüz!
+d0381|rutin|rutin, günlük düzen||Sabah yürüyüşü rutinimin bir parçası.
+d0382|tesadüf|tesadüf, rastlantı||Seninle burada karşılaşmak ne tesadüf!
+d0383|ikilem|ikilem, çıkmaz||Gerçek bir ikilemle karşı karşıyayım.
+d0384|sonuç|sonuç, netice||Her kararın sonuçları vardır.
+d0385|bakış açısı|bakış açısı, perspektif||Seyahat insana yeni bir bakış açısı kazandırır.
+d0386|nüans|nüans, ince ayrım||Çeviride nüans çoğu zaman kaybolur.
+d0387|boş zaman|boş zaman, dinlenme||Boş zamana pek vaktim yok.
+d0388|görgü kuralları|görgü kuralları, adap||Sofra görgü kuralları her ülkede farklıdır.
+d0389|anekdot|anekdot, fıkra||Bize patronu hakkında komik bir anekdot anlattı.
+d0390|dedikodu|||Ofis dedikodularını dinleme.
+d0391|zahmet|zahmet, uğraş||Banka değiştirmek tam bir zahmet.
+d0392|kaos|kaos, karmaşa||Partiden sonra mutfak kaos içindeydi.
+d0393|kusur|kusur, eksik||Kimse mükemmel değil, hepimizin kusurları var.
+d0394|tuhaf huy|tuhaf huy, garip alışkanlık||Bitkilerle konuşmak onun tuhaf huylarından biri.
+d0395|heves|heves, kapris||Arabayı bir anlık hevesle aldı.
+d0396|dürtü|dürtü, içgüdü||Birden onu arama dürtüsü duydum.
+d0397|eğilim|eğilim, meyil||Çok konuşmaya eğilimi var.
+d0398|azim|azim, sebat||Dil öğrenmek azim ister.
+d0399|onur|onur, haysiyet||Sorunla onurlu bir şekilde yüzleşti.
+d0400|işe gidip gelme|işe gidip gelme, yol||İşe gidip gelmem kırk dakika sürüyor.
+d0401|şekerleme|şekerleme, kısa uyku||Öğle yemeğinden sonra kısa bir şekerleme yaparım.
+d0402|rahatsızlık|rahatsızlık, zahmet||Verdiğimiz rahatsızlıktan dolayı özür dileriz.
+d0403|ağırdan almak|ağırdan almak, işi sürekli ertelemek||Ağırdan almayı bırak ve makaleye başla.
+d0404|tereddüt etmek|||Yardım istemekten tereddüt etme.
+d0405|derin derin düşünmek|derin derin düşünmek, tartmak||Soruyu uzun süre derin derin düşündü.
+d0406|katlanmak|katlanmak, dayanmak||Uzun ve soğuk bir kışa katlandılar.
+d0407|başa çıkmak|||Stresle nasıl başa çıkıyorsun?
+d0408|uyum sağlamak|uyum sağlamak, alışmak||Çocuklar yeni okula çabucak uyum sağlar.
+d0409|kendini şımartmak|kendini şımartmak, keyif yapmak||Pazar günleri büyük bir kahvaltıyla kendimi şımartırım.
+d0410|oyalanmak|oyalanmak, ayrılamamak||Akşam yemeğinden sonra kahve içerek oyalandık.
+d0411|göz gezdirmek|göz gezdirmek, dolaşmak||Eski kitapçılarda göz gezdirmeyi severim.
+d0412|yamamak|yamamak, onarmak||Büyükannem eski ceketimi yamadı.
+d0413|abartmak|||Abartma, o kadar da kötü değildi.
+d0414|ikna etmek|||Beni kulübe katılmaya ikna etti.
+d0415|ihmal etmek|ihmal etmek, boşlamak||Sağlığını ihmal etme.
+d0416|ayırt etmek|ayırt etmek, ayırmak||İkizleri ayırt edemiyorum.
+d0417|güvenmek|güvenmek, bel bağlamak||Bana her zaman güvenebilirsin.
+d0418|kabul etmek|kabul etmek, itiraf etmek||Sonunda hatasını kabul etti.
+d0419|sıcacık|sıcacık, rahat||Küçük ama sıcacık bir kafe.
+d0420|titiz|titiz, kılı kırk yaran||İşi konusunda çok titizdir.
+d0421|sakar|||Çok sakarım, telefonumu yine düşürdüm.
+d0422|isteksiz|isteksiz, gönülsüz||Arabasını bana ödünç vermeye isteksizdi.
+d0423|kaçınılmaz|||Değişim kaçınılmazdır.
+d0424|muğlak|muğlak, iki anlamlı||Cevabı kasten muğlaktı.
+d0425|sıradan|sıradan, gündelik||Sıradan işler bile rahatlatıcı olabilir.
+d0426|belli belirsiz|belli belirsiz, bulanık||O günü belli belirsiz hatırlıyorum.
+d0427|ince|ince, belli belirsiz||İkisi arasında ince bir fark var.
+d0428|içten|içten, gerçek||Gülümsemesi içtendi.
+d0429|kapsamlı|kapsamlı, eksiksiz||Doktor kapsamlı bir kontrol yaptı.
+d0430|temkinli|temkinli, ihtiyatlı||İnternette yabancılara karşı temkinli ol.
+d0431|inatçı|||Dedem çok inatçıdır.
+d0432|alçakgönüllü|alçakgönüllü, mütevazı||Başarısına rağmen çok alçakgönüllü.
+d0433|tutumlu|tutumlu, idareli||Ailem tutumlu bir hayat sürüyor.
+d0434|tuhaf|tuhaf, rahatsız edici||Şakasından sonra tuhaf bir sessizlik oldu.
+d0435|hareketli|hareketli, canlı||Pazar yeri cumartesileri çok hareketli.
+d0436|önemsiz|önemsiz, ufak tefek||Önemsiz bir şey yüzünden tartıştılar.
+d0437|canlı|canlı, parlak||O geziye dair hâlâ canlı bir anım var.
+d0438|nükteli|nükteli, esprili||Her zaman nükteli bir cevabı vardır.
+d0439|yoğun|yoğun, telaşlı||İşte çok yoğun bir hafta geçti.
+d0440|ferah|ferah, geniş||Yeni daire aydınlık ve ferah.
+d0441|kırılgan|kırılgan, nazik||Dikkat et, vazo kırılgan.
+d0442|sağlam|sağlam, dayanıklı||Bahçe için sağlam bir masaya ihtiyacımız var.
+d0443|kasten|kasten, bile bile||Kuralı kasten çiğnedi.
+d0444|zar zor|zar zor, güçbela||Onu zar zor duyabiliyordum.
+d0445|nadiren|||Hafta içi nadiren dışarı çıkarız.
+d0446|giderek|giderek, yavaş yavaş||Hava giderek ısınıyor.
+d0447|bu arada|bu arada, o sırada||Bu arada ben kahve yapayım.
+d0448|yine de|yine de, buna rağmen||Yağmur yağıyordu, yine de dışarı çıktık.
+d0449|yaklaşık|yaklaşık, aşağı yukarı||Yolculuk yaklaşık üç saat sürüyor.
+d0450|görünüşe göre|görünüşe göre, anlaşılan||Görünüşe göre dükkân bugün kapalı.

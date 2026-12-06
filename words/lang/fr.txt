@@ -1,0 +1,451 @@
+# Polyglow — fr: kimlik|kelime|anlam|okunuş|örnek
+d0001|la mère|mère, maman||Ma mère m'appelle tous les dimanches.
+d0002|le père|père, papa||Mon père prépare le dîner le vendredi.
+d0003|le frère|||Les deux frères jouent au foot ensemble.
+d0004|la sœur|||Les deux sœurs se ressemblent beaucoup.
+d0005|le fils|||Mon fils a cinq ans.
+d0006|la fille|||Notre fille veut devenir médecin.
+d0007|le bébé|||Le bébé dort en ce moment.
+d0008|l'enfant|enfant, gamin||Tous les enfants adorent ce parc.
+d0009|l'ami|ami, copain||Je retrouve un ami pour prendre un café.
+d0010|la famille|||Ma famille habite près de la mer.
+d0011|l'homme|||Un homme attend à la porte.
+d0012|la femme|||Cette femme est ma professeure.
+d0013|la grand-mère|grand-mère, mamie||Ma grand-mère fait la meilleure soupe.
+d0014|le grand-père|grand-père, papi||Mon grand-père raconte des histoires drôles.
+d0015|le voisin|||Notre voisin a un gros chien.
+d0016|le professeur|professeur, prof||Le professeur écrit au tableau.
+d0017|l'étudiant|étudiant, élève||Il est étudiant dans cette université.
+d0018|le nom|||Quel est ton nom ?
+d0019|la maison|||Ils habitent dans une petite maison.
+d0020|la pièce|pièce, salle||Cette pièce est très grande.
+d0021|la cuisine|||Nous prenons le petit-déjeuner dans la cuisine.
+d0022|la chambre|chambre, chambre à coucher||La chambre a une grande fenêtre.
+d0023|la salle de bains|||La salle de bains est à côté de la cuisine.
+d0024|la porte|||Ferme la porte, s'il te plaît.
+d0025|la fenêtre|||J'ouvre la fenêtre tous les matins.
+d0026|la table|||Les clés sont sur la table.
+d0027|la chaise|||Cette chaise est très confortable.
+d0028|le lit|||Je vais au lit à onze heures.
+d0029|la clé|||Je ne trouve pas ma clé.
+d0030|le jardin|||Il y a des roses dans notre jardin.
+d0031|la tasse|||Attention, la tasse est chaude.
+d0032|l'assiette|||Mets les assiettes sur la table.
+d0033|le verre|||Je peux avoir un verre d'eau ?
+d0034|la cuillère|||Mange ta soupe avec une cuillère.
+d0035|le couteau|||Ce couteau est très tranchant.
+d0036|la bouteille|||Il a acheté une bouteille d'eau.
+d0037|le sac|||Son sac est très lourd.
+d0038|le téléphone|téléphone, portable||Le téléphone sonne.
+d0039|l'horloge|horloge, pendule||Il y a une horloge au mur.
+d0040|la photo|||Tu peux prendre une photo de nous ?
+d0041|l'eau|||Bois plus d'eau quand il fait chaud.
+d0042|le pain|||J'achète du pain frais tous les matins.
+d0043|le lait|||Les enfants boivent du lait au petit-déjeuner.
+d0044|le café|||J'ai besoin d'un café avant le travail.
+d0045|le thé|||Tu veux du thé ?
+d0046|l'œuf|||Je mange deux œufs au petit-déjeuner.
+d0047|la pomme|||Elle mange une pomme tous les jours.
+d0048|le fromage|||J'aime le pain avec du fromage.
+d0049|le riz|||Lave le riz avant de le faire cuire.
+d0050|la viande|||Il ne mange pas de viande.
+d0051|le poisson|||Nous mangeons souvent du poisson le vendredi.
+d0052|le poulet|||Ce soir, on mange du poulet.
+d0053|la soupe|||Cette soupe est trop chaude.
+d0054|le sucre|||Tu prends du sucre dans ton café ?
+d0055|le sel|||Tu peux me passer le sel ?
+d0056|le fruit|||Les fruits frais sont bon marché en été.
+d0057|le légume|||Mange plus de légumes chaque jour.
+d0058|le petit-déjeuner|||Le petit-déjeuner est prêt !
+d0059|le déjeuner|||Le déjeuner est à une heure.
+d0060|le dîner|||Le dîner est à sept heures ce soir.
+d0061|le chien|||Le chien dort sur le canapé.
+d0062|le chat|||Notre chat adore les endroits chauds.
+d0063|l'oiseau|||Un oiseau chante dans l'arbre.
+d0064|le cheval|||Elle monte à cheval tous les week-ends.
+d0065|l'arbre|||Il y a un grand arbre derrière la maison.
+d0066|la fleur|||Il lui a offert des fleurs.
+d0067|le soleil|||Aujourd'hui, le soleil brille.
+d0068|la lune|||La lune est très brillante ce soir.
+d0069|la pluie|||Prends un parapluie, la pluie arrive.
+d0070|la neige|||Les enfants jouent dans la neige.
+d0071|la mer|||La mer est calme ce matin.
+d0072|la rivière|rivière, fleuve||Nous avons marché le long de la rivière.
+d0073|la montagne|||Ils ont escaladé la montagne en été.
+d0074|le temps|temps, météo||Il fait beau temps aujourd'hui.
+d0075|le jour|jour, journée||Bonne journée !
+d0076|la nuit|||Je n'ai pas pu dormir la nuit dernière.
+d0077|le matin|||Je cours au parc tous les matins.
+d0078|le soir|soir, soirée||Le soir, nous regardons des films.
+d0079|la semaine|||Je vais nager deux fois par semaine.
+d0080|le mois|||Mon anniversaire est le mois prochain.
+d0081|l'an|an, année||Nous avons déménagé ici il y a deux ans.
+d0082|l'heure|||Le trajet en train dure une heure.
+d0083|la minute|||Attends une minute, s'il te plaît.
+d0084|aujourd'hui|||Aujourd'hui, c'est une belle journée.
+d0085|demain|||À demain !
+d0086|hier|||Je l'ai vue hier.
+d0087|rouge|||Elle porte une robe rouge.
+d0088|bleu|||Le ciel est bleu aujourd'hui.
+d0089|vert|||J'ai peint la porte en vert.
+d0090|jaune|||Les taxis d'ici sont jaunes.
+d0091|noir|||Il a un chat noir.
+d0092|blanc|||Les murs sont blancs.
+d0093|la chemise|||Il repasse sa chemise.
+d0094|la chaussure|||Ces chaussures sont trop petites.
+d0095|la robe|||Elle a acheté une nouvelle robe pour la fête.
+d0096|le manteau|||Mets ton manteau, il fait froid dehors.
+d0097|le chapeau|||Mon grand-père porte toujours un chapeau.
+d0098|les vêtements|vêtements, habits||Je dois acheter de nouveaux vêtements.
+d0099|la rue|||Le magasin est dans cette rue.
+d0100|la ville|||J'adore cette ville la nuit.
+d0101|le magasin|magasin, boutique||Le magasin ferme à six heures.
+d0102|l'école|||Nos enfants vont à l'école à pied.
+d0103|le parc|||Faisons un pique-nique au parc.
+d0104|la voiture|||Ils ont acheté une nouvelle voiture.
+d0105|l'argent|||Je n'ai pas beaucoup d'argent en ce moment.
+d0106|le livre|||Je lis un bon livre.
+d0107|le travail|travail, emploi, boulot||Elle a trouvé un nouveau travail.
+d0108|l'anniversaire|||Joyeux anniversaire !
+d0109|la musique|||Quel genre de musique aimes-tu ?
+d0110|le film|||Regardons un film ce soir.
+d0111|grand|||Ils habitent une grande maison.
+d0112|petit|||J'ai un petit appartement.
+d0113|chaud|||Il fait très chaud aujourd'hui.
+d0114|froid|||L'eau est trop froide pour nager.
+d0115|nouveau|||J'aime ta nouvelle coupe de cheveux.
+d0116|vieux|vieux, ancien||C'est un très vieux bâtiment.
+d0117|bon|bon, bien||C'est une très bonne idée.
+d0118|mauvais|||J'ai passé une mauvaise journée au travail.
+d0119|facile|||L'examen était très facile.
+d0120|difficile|||Cette question est très difficile.
+d0121|rapide|||C'est un coureur très rapide.
+d0122|lent|||Internet est très lent aujourd'hui.
+d0123|bon marché|bon marché, pas cher||Ici, la nourriture est bonne et bon marché.
+d0124|cher|cher, coûteux||Cette montre est trop chère.
+d0125|propre|||La cuisine est propre maintenant.
+d0126|sale|||Tes chaussures sont sales.
+d0127|plein|plein, complet||Le bus est plein.
+d0128|vide|||Le frigo est vide.
+d0129|long|||Elle a les cheveux longs.
+d0130|jeune|||Mes parents étaient très jeunes à l'époque.
+d0131|avoir faim|avoir faim, affamé||J'ai faim, allons manger.
+d0132|fatigué|||Je suis trop fatigué pour cuisiner ce soir.
+d0133|occupé|occupé, débordé||Je suis très occupé cette semaine.
+d0134|ouvert|||La banque est-elle ouverte le samedi ?
+d0135|manger|||Nous mangeons souvent à la maison.
+d0136|boire|||Je bois du thé tous les après-midi.
+d0137|dormir|||Le bébé dort beaucoup.
+d0138|aller|||Je vais au travail en bus.
+d0139|venir|||Tu peux venir à ma fête ?
+d0140|voir|||Je vois la mer de ma fenêtre.
+d0141|écouter|||J'écoute la radio dans la voiture.
+d0142|parler|||Tu parles anglais ?
+d0143|lire|||Je lis les nouvelles tous les matins.
+d0144|écrire|||Elle écrit dans son journal tous les soirs.
+d0145|acheter|||Je dois acheter du pain.
+d0146|ouvrir|||Tu peux ouvrir la fenêtre ?
+d0147|fermer|||N'oublie pas de fermer la porte.
+d0148|donner|||J'ai donné un livre à ma sœur.
+d0149|cuisiner|||Mon père adore cuisiner.
+d0150|laver|||Lave-toi les mains avant le dîner.
+d0151|marcher|||Nous marchons jusqu'à la plage chaque soir.
+d0152|courir|||Je cours cinq kilomètres tous les matins.
+d0153|s'asseoir|||Asseyez-vous ici, s'il vous plaît.
+d0154|attendre|||Je t'attends à la gare.
+d0155|aider|||Tu peux m'aider avec ce sac ?
+d0156|jouer|||Les enfants jouent dans le jardin.
+d0157|chanter|||Elle chante dans une chorale.
+d0158|nager|||Tu sais nager ?
+d0159|apprendre|||Je veux apprendre le japonais.
+d0160|travailler|||Elle travaille dans un hôpital.
+d0161|habiter|habiter, vivre||Nous habitons dans une petite ville.
+d0162|aimer|||J'aime la glace au chocolat.
+d0163|vouloir|||Je veux une tasse de café.
+d0164|comprendre|||Pardon, je ne comprends pas.
+d0165|appeler|||Je t'appelle ce soir.
+d0166|demander|||Je peux te demander quelque chose ?
+d0167|se réveiller|||Je me réveille à six heures tous les jours.
+d0168|rire|||Tout le monde a ri de sa blague.
+d0169|toujours|||Elle arrive toujours à l'heure.
+d0170|jamais|||Je ne bois jamais de café le soir.
+d0171|souvent|||Nous allons souvent au cinéma.
+d0172|parfois|parfois, quelquefois||Parfois, je travaille à la maison.
+d0173|ici|||Viens ici, s'il te plaît.
+d0174|maintenant|||Je suis occupé maintenant.
+d0175|très|||La soupe est très bonne.
+d0176|encore une fois|encore une fois, de nouveau||Tu peux répéter encore une fois ?
+d0177|bonjour|bonjour, salut||Bonjour, comment ça va ?
+d0178|au revoir|||Au revoir, à la semaine prochaine.
+d0179|merci|||Merci pour ton aide.
+d0180|désolé|désolé, pardon||Désolé, je suis en retard.
+d0181|l'appartement|||Nous louons un petit appartement en centre-ville.
+d0182|les meubles|meubles, mobilier||Il nous faut de nouveaux meubles pour le salon.
+d0183|le frigo|frigo, réfrigérateur||Remets le lait dans le frigo.
+d0184|le four|||Le gâteau est encore au four.
+d0185|la couverture|||Il fait froid, j'ai besoin d'une autre couverture.
+d0186|l'oreiller|||Cet oreiller est trop dur.
+d0187|la serviette|serviette, serviette de bain||Il y a des serviettes propres dans la salle de bains.
+d0188|le toit|||Le chat est assis sur le toit.
+d0189|le plafond|||Les pièces ont de très hauts plafonds.
+d0190|le balcon|||En été, nous prenons le petit-déjeuner sur le balcon.
+d0191|l'escalier|||Prends l'escalier, l'ascenseur est en panne.
+d0192|le tiroir|||Les ciseaux sont dans le tiroir du haut.
+d0193|l'étagère|||Remets les livres sur l'étagère.
+d0194|les poubelles|poubelles, ordures||Tu peux sortir les poubelles ?
+d0195|le parapluie|||N'oublie pas ton parapluie.
+d0196|le portefeuille|||J'ai oublié mon portefeuille dans le taxi.
+d0197|les lunettes|||Je ne peux pas lire sans mes lunettes.
+d0198|les ciseaux|||Je peux emprunter tes ciseaux ?
+d0199|la bougie|||Elle a allumé une bougie sur la table.
+d0200|le miroir|miroir, glace||Il s'est regardé dans le miroir.
+d0201|la recette|||Tu peux m'envoyer la recette de ce gâteau ?
+d0202|la farine|||Mélange la farine avec deux œufs.
+d0203|le beurre|||J'aime les tartines au beurre.
+d0204|le miel|||Ajoute une cuillère de miel dans ton thé.
+d0205|le poivre|||Ajoute un peu de sel et de poivre.
+d0206|l'ail|||Il y a trop d'ail dans cette sauce.
+d0207|l'oignon|||Couper des oignons me fait pleurer.
+d0208|la pomme de terre|||Nous avons mangé du poisson avec des pommes de terre.
+d0209|le citron|||Je mets du citron sur mon poisson.
+d0210|le dessert|||Qu'est-ce qu'il y a comme dessert ?
+d0211|le repas|||Le petit-déjeuner est le repas le plus important.
+d0212|le goût|||J'adore le goût du pain frais.
+d0213|l'odeur|||Qu'est-ce que c'est que cette odeur ?
+d0214|le rendez-vous|||J'ai rendez-vous chez le dentiste à dix heures.
+d0215|l'invitation|||Merci pour l'invitation.
+d0216|l'invité|||Nos invités arrivent à huit heures.
+d0217|la fête|fête, soirée||On fait une fête samedi.
+d0218|le quartier|||C'est un quartier calme.
+d0219|l'habitude|||Fumer est une mauvaise habitude.
+d0220|le passe-temps|passe-temps, loisir||Mon passe-temps, c'est la peinture.
+d0221|les nouvelles|nouvelles, informations||Tu as entendu les nouvelles ?
+d0222|le bruit|||Je ne peux pas dormir avec tout ce bruit.
+d0223|le silence|||Il y a eu un long silence.
+d0224|la lessive|lessive, linge||Je fais la lessive le dimanche.
+d0225|les tâches ménagères|tâches ménagères, ménage||Nous partageons les tâches ménagères.
+d0226|l'idée|||C'est une super idée !
+d0227|le problème|||Nous avons un petit problème.
+d0228|la raison|||Quelle est la raison du retard ?
+d0229|le choix|||C'est ton choix.
+d0230|la décision|||C'était une décision difficile.
+d0231|l'erreur|erreur, faute||Tout le monde fait des erreurs.
+d0232|l'occasion|occasion, chance||C'est l'occasion d'essayer.
+d0233|le conseil|||Je peux te donner un conseil ?
+d0234|l'avis|avis, opinion||À mon avis, le film était trop long.
+d0235|l'expérience|||Elle a beaucoup d'expérience avec les enfants.
+d0236|l'avenir|avenir, futur||Personne ne connaît l'avenir.
+d0237|le passé|||Ne pense pas au passé.
+d0238|le projet|projet, plan||Quels sont tes projets pour le week-end ?
+d0239|le but|but, objectif||Mon but est de courir un marathon.
+d0240|la chance|||La chance était de notre côté.
+d0241|la surprise|||Nous lui avons préparé une surprise pour son anniversaire.
+d0242|le secret|||Tu sais garder un secret ?
+d0243|la vérité|||Dis-moi simplement la vérité.
+d0244|le mensonge|||Je sais que c'était un mensonge.
+d0245|la blague|||Il a raconté une blague drôle.
+d0246|l'histoire|histoire, conte||Lis-moi une histoire, s'il te plaît.
+d0247|la question|||Vous avez des questions ?
+d0248|la réponse|||Je ne connais pas la réponse.
+d0249|la différence|||Tu vois la différence ?
+d0250|l'exemple|||Tu peux me donner un exemple ?
+d0251|la règle|||Ce sont les règles du jeu.
+d0252|la situation|||La situation s'améliore.
+d0253|le week-end|||Qu'est-ce que tu as fait ce week-end ?
+d0254|l'environnement|||Nous devons protéger l'environnement.
+d0255|emprunter|||Je peux emprunter ton stylo ?
+d0256|prêter|||Tu peux me prêter dix euros ?
+d0257|oublier|||N'oublie pas d'appeler ta mère.
+d0258|se souvenir|se souvenir, se rappeler||Je me souviens de mon premier jour d'école.
+d0259|décider|||Nous avons décidé de rester à la maison.
+d0260|choisir|||Choisis une couleur.
+d0261|expliquer|||Tu peux m'expliquer ce mot ?
+d0262|décrire|||Tu peux décrire l'homme que tu as vu ?
+d0263|préparer|||Elle prépare le dîner pour ses invités.
+d0264|réparer|||Il a réparé le vieux vélo.
+d0265|ranger|||Range ta chambre avant le dîner, s'il te plaît.
+d0266|porter|||Tu peux porter ce carton pour moi ?
+d0267|jeter|||Ne jette pas ces vieilles photos.
+d0268|recevoir|||Tu as reçu mon message ?
+d0269|envoyer|||Je t'envoie les photos ce soir.
+d0270|inviter|||Ils nous ont invités à leur mariage.
+d0271|rendre visite|||Nous rendons visite à mes grands-parents chaque été.
+d0272|revenir|revenir, rentrer||Quand est-ce que tu reviens de voyage ?
+d0273|changer|||Je veux changer de coiffure.
+d0274|goûter|goûter, essayer||Goûte ce gâteau, il est délicieux.
+d0275|espérer|||J'espère que tu iras mieux bientôt.
+d0276|s'inquiéter|||Ne t'inquiète pas, tout ira bien.
+d0277|croire|||Je n'arrive pas à y croire !
+d0278|être d'accord|||Je suis d'accord avec toi.
+d0279|se plaindre|||Il se plaint toujours du temps.
+d0280|s'excuser|||Tu devrais t'excuser auprès d'elle.
+d0281|promettre|||Je te promets que je reviens bientôt.
+d0282|partager|||Partageons la pizza.
+d0283|économiser|économiser, épargner||J'économise pour une nouvelle voiture.
+d0284|dépenser|||Nous avons dépensé trop d'argent en vacances.
+d0285|payer|||Je peux payer par carte ?
+d0286|commander|||Nous avons commandé deux pizzas.
+d0287|se dépêcher|||Dépêche-toi, le bus arrive !
+d0288|se détendre|||Assieds-toi et détends-toi.
+d0289|profiter|profiter, apprécier||Profite bien de ton repas !
+d0290|fêter|fêter, célébrer||Nous avons fêté son anniversaire au restaurant.
+d0291|cultiver|||Ma grand-mère cultive des tomates.
+d0292|deviner|||Devine qui m'a appelé aujourd'hui !
+d0293|remarquer|||Tu as remarqué quelque chose de bizarre ?
+d0294|reconnaître|||Je ne t'ai pas reconnu avec les cheveux courts.
+d0295|suggérer|suggérer, proposer||Je suggère qu'on parte tôt.
+d0296|autoriser|autoriser, permettre||Les chiens ne sont pas autorisés dans le magasin.
+d0297|refuser|||Il a refusé de répondre à la question.
+d0298|éviter|||J'essaie d'éviter le sucre.
+d0299|préférer|||Je préfère le thé au café.
+d0300|comparer|||Compare les prix avant d'acheter.
+d0301|s'entraîner|s'entraîner, pratiquer||Je m'entraîne au piano tous les jours.
+d0302|continuer|||Continue, s'il te plaît, je t'écoute.
+d0303|se passer|se passer, arriver||Qu'est-ce qui s'est passé ici ?
+d0304|compter|||Compte lentement jusqu'à dix.
+d0305|déménager|||Nous déménageons dans un nouvel appartement.
+d0306|tomber|||Les feuilles tombent en automne.
+d0307|casser|||J'ai cassé ma tasse préférée.
+d0308|perdre|||J'ai encore perdu mes clés.
+d0309|trouver|||J'ai trouvé une pièce dans la rue.
+d0310|enseigner|||Elle enseigne les maths dans un lycée.
+d0311|confortable|confortable, agréable||Ces chaussures sont vraiment confortables.
+d0312|dangereux|||C'est dangereux de nager ici.
+d0313|sûr|sûr, sans danger||Ce quartier est très sûr.
+d0314|prudent|prudent, attentif||Sois prudent dans l'escalier.
+d0315|calme|calme, silencieux||La bibliothèque est très calme.
+d0316|bruyant|||Nos voisins sont très bruyants.
+d0317|bondé|||Le matin, le train est toujours bondé.
+d0318|poli|||Les enfants ont été très polis.
+d0319|impoli|impoli, grossier||Ne sois pas impoli avec le serveur.
+d0320|paresseux|||Mon chat est très paresseux.
+d0321|drôle|||Mon oncle est un homme très drôle.
+d0322|ennuyeux|||La réunion était vraiment ennuyeuse.
+d0323|intéressant|||C'est un livre intéressant.
+d0324|bizarre|bizarre, étrange||J'ai entendu un bruit bizarre cette nuit.
+d0325|normal|||C'est normal d'être nerveux avant un examen.
+d0326|important|||Le sommeil est très important pour les enfants.
+d0327|nécessaire|||Un visa n'est pas nécessaire pour ce voyage.
+d0328|possible|||Est-il possible de changer de place ?
+d0329|impossible|||Rien n'est impossible.
+d0330|gratuit|||L'entrée du musée est gratuite aujourd'hui.
+d0331|semblable|semblable, similaire||Nos idées sont très semblables.
+d0332|simple|||La recette est très simple.
+d0333|prêt|||Tu es prêt à partir ?
+d0334|mauvais|mauvais, faux||Pardon, j'ai pris le mauvais bus.
+d0335|avoir peur|avoir peur, effrayé||Mon petit frère a peur du noir.
+d0336|fier|||Nous sommes très fiers de toi.
+d0337|nerveux|nerveux, stressé||Je suis toujours nerveux avant un entretien.
+d0338|s'ennuyer|s'ennuyer, ennuyé||Les enfants s'ennuient à la maison.
+d0339|surpris|surpris, étonné||J'ai été surpris de le voir là-bas.
+d0340|fâché|fâché, en colère||Pourquoi tu es fâché contre moi ?
+d0341|sympathique|sympathique, accueillant||Les gens d'ici sont très sympathiques.
+d0342|gentil|||C'était très gentil de ta part de m'aider.
+d0343|patient|||Sois patient, le bus va bientôt arriver.
+d0344|courageux|||Le pompier a été très courageux.
+d0345|curieux|||Les enfants sont curieux de tout.
+d0346|intelligent|intelligent, malin||C'est une étudiante très intelligente.
+d0347|lourd|||Cette valise est trop lourde.
+d0348|léger|||Mon nouvel ordinateur portable est très léger.
+d0349|mouillé|||Mes cheveux sont encore mouillés.
+d0350|sec|||Les serviettes sont sèches maintenant.
+d0351|mou|mou, doux||Le lit est très mou.
+d0352|dur|||Ce pain est dur comme de la pierre.
+d0353|sucré|sucré, doux||Ces raisins sont très sucrés.
+d0354|délicieux|délicieux, bon||Ta soupe est délicieuse !
+d0355|déjà|||J'ai déjà mangé, merci.
+d0356|encore|encore, toujours||Tu es encore au travail ?
+d0357|presque|||Il est presque minuit.
+d0358|probablement|||Il va probablement pleuvoir demain.
+d0359|peut-être|||On peut peut-être se voir la semaine prochaine.
+d0360|soudain|soudain, tout à coup||Soudain, la lumière s'est éteinte.
+d0361|enfin|enfin, finalement||Nous avons enfin trouvé l'hôtel.
+d0362|d'habitude|d'habitude, généralement||D'habitude, je vais au travail à pied.
+d0363|surtout|surtout, particulièrement||J'adore les fruits, surtout les fraises.
+d0364|seul|seul, seule||Elle vit seule avec son chat.
+d0365|assez|assez, suffisamment||Nous avons assez de temps ?
+d0366|en fait|||En fait, je préfère le bleu.
+d0367|malheureusement|||Malheureusement, le musée est fermé aujourd'hui.
+d0368|heureusement|||Heureusement, personne n'a été blessé.
+d0369|immédiatement|immédiatement, tout de suite||Appelle-moi immédiatement si tu as besoin d'aide.
+d0370|lentement|lentement, doucement||Parle plus lentement, s'il te plaît.
+d0371|ensemble|||Préparons le dîner ensemble.
+d0372|tôt|||En semaine, je me lève tôt.
+d0373|en retard|en retard, tard||Désolé, je vais être en retard.
+d0374|bientôt|||À bientôt !
+d0375|excusez-moi|excusez-moi, pardon||Excusez-moi, où est la gare ?
+d0376|bonne chance|||Bonne chance pour ton examen !
+d0377|bienvenue|||Bienvenue chez nous !
+d0378|bien sûr|||Bien sûr que tu peux venir avec nous.
+d0379|pas de problème|pas de problème, pas de souci||Pas de problème, je peux attendre.
+d0380|à plus tard|à plus tard, à tout à l'heure||À plus tard au café !
+d0381|la routine|routine, habitudes||La promenade du matin fait partie de ma routine.
+d0382|la coïncidence|coïncidence, hasard||Quelle coïncidence de te croiser ici !
+d0383|le dilemme|||Je suis face à un vrai dilemme.
+d0384|la conséquence|||Chaque décision a des conséquences.
+d0385|le point de vue|point de vue, perspective||Voyager donne un nouveau point de vue.
+d0386|la nuance|||La traduction perd souvent la nuance.
+d0387|les loisirs|loisirs, temps libre||Je n'ai pas beaucoup de temps pour les loisirs.
+d0388|le savoir-vivre|savoir-vivre, bonnes manières||Le savoir-vivre à table change d'un pays à l'autre.
+d0389|l'anecdote|||Il nous a raconté une anecdote drôle sur son patron.
+d0390|les ragots|ragots, commérages||N'écoute pas les ragots du bureau.
+d0391|la galère|galère, tracas||Changer de banque, quelle galère !
+d0392|le chaos|||Après la fête, la cuisine était un vrai chaos.
+d0393|le défaut|||Personne n'est parfait, nous avons tous des défauts.
+d0394|la manie|manie, bizarrerie||Parler aux plantes est une de ses manies.
+d0395|le caprice|caprice, coup de tête||Il a acheté la voiture sur un coup de tête.
+d0396|l'impulsion|impulsion, envie soudaine||J'ai eu l'impulsion soudaine de l'appeler.
+d0397|la tendance|||Il a tendance à trop parler.
+d0398|la persévérance|||Apprendre une langue demande de la persévérance.
+d0399|la dignité|||Elle a affronté le problème avec dignité.
+d0400|le trajet|trajet, trajet domicile-travail||Mon trajet jusqu'au travail dure quarante minutes.
+d0401|la sieste|||Je fais une petite sieste après le déjeuner.
+d0402|le désagrément|désagrément, dérangement||Nous nous excusons pour le désagrément.
+d0403|procrastiner|procrastiner, remettre à plus tard||Arrête de procrastiner et commence ta dissertation.
+d0404|hésiter|||N'hésite pas à demander de l'aide.
+d0405|réfléchir|réfléchir, méditer||Elle a longuement réfléchi à la question.
+d0406|endurer|endurer, supporter||Ils ont enduré un long hiver glacial.
+d0407|faire face|faire face, gérer||Comment fais-tu face au stress ?
+d0408|s'adapter|||Les enfants s'adaptent vite à une nouvelle école.
+d0409|se faire plaisir|se faire plaisir, s'offrir||Le dimanche, je me fais plaisir avec un grand petit-déjeuner.
+d0410|s'attarder|||Nous nous sommes attardés autour d'un café après le dîner.
+d0411|flâner|flâner, fouiner||J'aime flâner dans les vieilles librairies.
+d0412|raccommoder|raccommoder, réparer||Ma grand-mère a raccommodé ma vieille veste.
+d0413|exagérer|||N'exagère pas, ce n'était pas si grave.
+d0414|persuader|persuader, convaincre||Elle m'a persuadé de rejoindre le club.
+d0415|négliger|||Ne néglige pas ta santé.
+d0416|distinguer|||Je n'arrive pas à distinguer les jumeaux.
+d0417|compter sur|||Tu peux toujours compter sur moi.
+d0418|reconnaître|reconnaître, admettre||Il a enfin reconnu son erreur.
+d0419|douillet|douillet, chaleureux||C'est un petit café, mais chaleureux et douillet.
+d0420|méticuleux|||Elle est méticuleuse dans son travail.
+d0421|maladroit|||Je suis si maladroit, j'ai encore fait tomber mon téléphone.
+d0422|réticent|réticent, peu disposé||Il était réticent à me prêter sa voiture.
+d0423|inévitable|||Le changement est inévitable.
+d0424|ambigu|||Sa réponse était volontairement ambiguë.
+d0425|banal|banal, terre à terre||Même les tâches banales peuvent être relaxantes.
+d0426|vague|vague, flou||Je n'ai qu'un vague souvenir de ce jour-là.
+d0427|subtil|||Il y a une différence subtile entre les deux.
+d0428|sincère|sincère, véritable||Son sourire était sincère.
+d0429|approfondi|approfondi, minutieux||Le médecin a fait un examen approfondi.
+d0430|prudent|prudent, circonspect||Sois prudent avec les inconnus en ligne.
+d0431|têtu|têtu, obstiné||Mon grand-père est très têtu.
+d0432|modeste|modeste, humble||Malgré son succès, elle reste très modeste.
+d0433|économe|économe, sobre||Mes parents mènent une vie économe.
+d0434|gênant|gênant, embarrassant||Après sa blague, il y a eu un silence gênant.
+d0435|animé|||Le marché est très animé le samedi.
+d0436|insignifiant|insignifiant, futile||Ils se sont disputés pour une chose insignifiante.
+d0437|vif|vif, vivace||J'ai encore un souvenir très vif de ce voyage.
+d0438|spirituel|spirituel, plein d'esprit||Elle a toujours une réponse spirituelle.
+d0439|mouvementé|mouvementé, chargé||C'était une semaine mouvementée au travail.
+d0440|spacieux|||Le nouvel appartement est lumineux et spacieux.
+d0441|fragile|||Attention, le vase est fragile.
+d0442|solide|solide, robuste||Il nous faut une table solide pour le jardin.
+d0443|délibérément|délibérément, exprès||Il a délibérément enfreint la règle.
+d0444|à peine|||Je l'entendais à peine.
+d0445|rarement|||Nous sortons rarement en semaine.
+d0446|peu à peu|peu à peu, progressivement||Il fait peu à peu plus chaud.
+d0447|pendant ce temps|pendant ce temps, en attendant||Pendant ce temps, je vais faire du café.
+d0448|pourtant|pourtant, néanmoins||Il pleuvait, et pourtant nous sommes sortis.
+d0449|environ|environ, à peu près||Le trajet dure environ trois heures.
+d0450|apparemment|||Apparemment, le magasin est fermé aujourd'hui.
