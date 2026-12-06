@@ -60,7 +60,9 @@ Görünen ad Polyglow; klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği
   gizli. Kurulum: `docs/GIRIS.md`. Geri bildirim adresi `Brand.feedbackEmail`.
 - Mağaza: metinler `docs/MAGAZA.md`, gizlilik `docs/GIZLILIK.md` (kopyası `site/gizlilik.html`,
   birlikte güncellenir), güvenlik denetimi `docs/GUVENLIK.md`. `site/` QR kodun açtığı tanıtım
-  sayfası; henüz yayınlanmadı.
+  ve gizlilik sayfası; https://salihboz02.github.io/polyglow/ adresinde yayında (ayrı public depo
+  salihboz02/polyglow, GitHub Pages, main kökü). `site/` değişince `python3 tools/publish_site.py`
+  ile gönderilir (tek commit, noreply kimliğiyle; force push yok).
 - Scriptable sürümü (`scriptable/eng.template.js`) Mac'siz eski alternatif; JS'i Browser pane'de yerel
   http.server üzerinden sahte Scriptable API ile test et.
 - Görseller: `python3 tools/make_backgrounds.py` (tema manzaraları), `python3 tools/make_icon.py`

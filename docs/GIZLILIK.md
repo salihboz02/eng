@@ -96,5 +96,5 @@ Optional account: if you sign in with Apple or Google, sign-in is handled by Goo
 Authentication (a user ID and your email address, or Apple's private relay address), and your progress
 is backed up to Google Cloud Firestore under your account so it can be restored on another device. It
 is never used for ads, analytics or tracking, never sold or shared, and you can delete the account and
-all cloud data in Settings → Account → Delete Account.
+all cloud data in Settings → Account → Delete account.
 Contact: <eng.feedback@gmail.com>

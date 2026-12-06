@@ -21,15 +21,14 @@ Karakter sınırları App Store Connect'inkiler; parantez içindeki sayılar met
 
 ## Bağlantılar
 
-Tanıtım sayfası `site/` klasöründe (QR kodun açtığı sayfa). Yayınlanınca:
+Tanıtım sayfası `site/` klasöründe (QR kodun açtığı sayfa); salihboz02/polyglow deposundan GitHub
+Pages ile yayında. `site/` değişince `python3 tools/publish_site.py` ile güncellenir.
 
 - **Destek URL'si:** `https://salihboz02.github.io/polyglow/`
 - **Pazarlama URL'si:** aynı sayfa
 - **Gizlilik politikası URL'si:** `https://salihboz02.github.io/polyglow/gizlilik.html`
 
-Sayfa yayınlanmadan önce gizlilik politikası için
-<https://github.com/salihboz02/eng/blob/main/docs/GIZLILIK.md> kullanılabilir. Repo gizli yapılırsa
-bu bağlantı açılmaz; o durumda tanıtım sayfası şart.
+Site ayrı bir public depoda olduğu için eng deposu gizli yapılsa da bu bağlantılar açılır.
 
 Uygulama yayınlanınca `ios/Shared/Brand.swift` içindeki `shareURL`, App Store bağlantısıyla
 (`https://apps.apple.com/app/id<numara>`) değiştirilir. Kartlardaki QR kod o zaman doğrudan
