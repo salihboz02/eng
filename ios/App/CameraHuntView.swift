@@ -1,5 +1,6 @@
 import SwiftUI
 import AVFoundation
+import CoreImage
 import Vision
 import Translation
 
@@ -22,7 +23,11 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
     @Published private(set) var torchOn = false
 
     let session = AVCaptureSession()
-    private let queue = DispatchQueue(label: "eng.camera")
+    private let queue = DispatchQueue(label: "polyglow.camera")
+    /// Son kare (paylaşım kartındaki av fotoğrafı için). Duraklatılınca seçilen andaki kare kalır.
+    /// Yalnızca bir kare tutulur; kameranın kare havuzu tükenmesin.
+    private var latestFrame: CVPixelBuffer?
+    private lazy var imageContext = CIContext()
     private var device: AVCaptureDevice?
     private var configured = false
     private var paused = false
@@ -53,6 +58,21 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         queue.async {
             if self.torchActive { self.setTorch(false) }
             if self.session.isRunning { self.session.stopRunning() }
+            self.latestFrame = nil
+        }
+    }
+
+    /// Son karenin dik (portre) fotoğrafı; paylaşım kartı için. Telefonda kalır, kaydedilmez.
+    func snapshot(_ completion: @escaping (UIImage?) -> Void) {
+        queue.async {
+            var image: UIImage?
+            if let frame = self.latestFrame {
+                let oriented = CIImage(cvPixelBuffer: frame).oriented(.right)
+                if let cgImage = self.imageContext.createCGImage(oriented, from: oriented.extent) {
+                    image = UIImage(cgImage: cgImage)
+                }
+            }
+            DispatchQueue.main.async { completion(image) }
         }
     }
 
@@ -147,8 +167,9 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
 
     func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer,
                        from connection: AVCaptureConnection) {
-        guard !paused, Date().timeIntervalSince(lastRun) > 0.4,
-              let buffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
+        guard !paused, let buffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
+        latestFrame = buffer
+        guard Date().timeIntervalSince(lastRun) > 0.4 else { return }
         lastRun = Date()
 
         // Vizörün çevresi (ortadaki nesne) ve tüm kare birlikte: biri kaçırırsa öbürü yakalar.
@@ -232,6 +253,9 @@ struct CameraHuntView: View {
     @StateObject private var camera = CameraModel()
     @State private var selected: String?
     @State private var showPaywall = false
+    /// Seçilen andaki kare: av fotoğrafı kartı için.
+    @State private var photo: UIImage?
+    @State private var shareRequest: ShareRequest?
     /// Dokunarak odaklanınca kısa süre görünen kare.
     @State private var focusPoint: CGPoint?
     @State private var focusTick = 0
@@ -242,7 +266,7 @@ struct CameraHuntView: View {
                 if camera.denied {
                     ContentUnavailableView("Kamera izni yok",
                                            systemImage: "camera.fill",
-                                           description: Text("Ayarlar → eng → Kamera'yı aç."))
+                                           description: Text("Ayarlar → Polyglow → Kamera'yı aç."))
                 } else {
                     CameraPreview(session: camera.session) { viewPoint, devicePoint in
                         camera.focus(at: devicePoint)
@@ -300,6 +324,11 @@ struct CameraHuntView: View {
                 PaywallView(highlight: "Bugünkü \(DailyUsage.freeLimit) ücretsiz kelime avı hakkın doldu")
                     .environmentObject(premium)
             }
+            .sheet(item: $shareRequest) { request in
+                ShareStudioView(request: request)
+                    .environmentObject(model)
+                    .environmentObject(premium)
+            }
         }
     }
 
@@ -317,10 +346,16 @@ struct CameraHuntView: View {
     @ViewBuilder
     private var panel: some View {
         if let selected {
-            HuntResultCard(label: selected) {
-                self.selected = nil
-                camera.setPaused(false)
-            }
+            HuntResultCard(label: selected,
+                           canShare: photo != nil,
+                           onShare: { word in
+                               if let photo { shareRequest = ShareRequest(subject: .hunt(word, photo)) }
+                           },
+                           onContinue: {
+                               self.selected = nil
+                               photo = nil
+                               camera.setPaused(false)
+                           })
         } else {
             VStack(spacing: 10) {
                 Text(panelTitle)
@@ -337,6 +372,10 @@ struct CameraHuntView: View {
                         if model.useFeature(.hunt) {
                             selected = guess.label
                             camera.setPaused(true)
+                            camera.snapshot { image in
+                                // "Devam et"e çoktan basıldıysa eski kare gelmesin.
+                                if self.selected != nil { photo = image }
+                            }
                             model.record(.hunt)
                         } else {
                             showPaywall = true
@@ -415,13 +454,18 @@ struct CameraHuntView: View {
 private struct HuntResultCard: View {
     @EnvironmentObject private var model: AppModel
     let label: String
+    /// Av fotoğrafı hazır mı? (Paylaş düğmesi ancak o zaman çıkar.)
+    let canShare: Bool
+    let onShare: (Word) -> Void
     let onContinue: () -> Void
     @State private var translated: String?
     @State private var translatedWord: String?
     @State private var added = false
 
-    init(label: String, onContinue: @escaping () -> Void) {
+    init(label: String, canShare: Bool, onShare: @escaping (Word) -> Void, onContinue: @escaping () -> Void) {
         self.label = label
+        self.canShare = canShare
+        self.onShare = onShare
         self.onContinue = onContinue
     }
 
@@ -441,6 +485,11 @@ private struct HuntResultCard: View {
     private var wordLanguage: Language {
         known != nil || pair.target == .en || translatedWord != nil ? pair.target : .en
     }
+    /// Paylaşım kartı için kelime: sözlükteki kayıt ya da çevrilen ad ve anlamı.
+    private var shareWord: Word {
+        known ?? Word(text: word, level: .beginner, pos: "n", meaning: meaning ?? "", example: "",
+                      topic: .daily, language: wordLanguage)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -450,11 +499,21 @@ private struct HuntResultCard: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
                 Spacer()
+                if canShare {
+                    Button { onShare(shareWord) } label: {
+                        Image(systemName: "square.and.arrow.up")
+                            .frame(width: 40, height: 40)
+                            .background(Theme.accentSoft, in: Circle())
+                    }
+                    .accessibilityLabel("Avı paylaş")
+                    .accessibilityHint("Fotoğraf ve kelimeyle bir paylaşım kartı hazırlar")
+                }
                 Button { model.speak(word, language: wordLanguage) } label: {
                     Image(systemName: "speaker.wave.2.fill")
                         .frame(width: 40, height: 40)
                         .background(Theme.accentSoft, in: Circle())
                 }
+                .accessibilityLabel("Okunuşu dinle")
             }
 
             Group {
