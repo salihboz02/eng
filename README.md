@@ -76,6 +76,25 @@ python3 tools/build_words.py
 Bu komut kelimeleri doğrular, `ios/Resources/words/*.json` (uygulama) ve `scriptable/eng.js`
 (Scriptable) dosyalarını üretir; ikisi de üretilmiş dosyadır. `--check` sadece sayar.
 
+## Arayüz çevirileri
+
+Uygulama telefonun diline göre 8 dilde açılır (en, tr, es, de, fr, it, ja, ko); telefonun dili
+bunlardan biri değilse İngilizce açılır. Swift kodundaki Türkçe metinler anahtardır, çevirileri
+`strings/*.json` dosyalarında durur:
+
+```json
+"Bugün": {"en": "Today", "es": "Hoy", "de": "Heute", "fr": "Aujourd'hui", ...}
+```
+
+```bash
+python3 tools/build_strings.py             # denetle, .lproj dosyalarını üret
+python3 tools/build_strings.py --missing   # çevirisi eksik metinler
+```
+
+Betik Swift dosyalarındaki arayüz metinlerini bulur, her birinin 8 dilde çevirisi olduğunu ve
+`%lld` / `%@` belirteçlerinin uyduğunu denetler. Ürettiği `ios/Shared/<dil>.lproj` ve
+`ios/App/<dil>.lproj` dosyaları commit edilmez; CI derlemeden önce üretir.
+
 ## Görseller
 
 ```bash
@@ -138,7 +157,7 @@ python3 tools/build_words.py --scriptable daily travel
 - [x] Widget'larda emoji çıkartmaları ve "Sonraki" düğmesi, widget ekleme rehberi
 - [x] Kelime avı: asıl nesneye odaklı tarama, kesinliğe göre ağırlık, makro, "buldum" işareti
 - [x] Her kategoride duygusal, paylaşılası kelimeler (159 İngilizce–Türkçe, 29 kavram × 8 dil)
+- [x] Arayüz çevirileri: 8 dil, telefonun diline göre (izin metinleri dahil)
 - [ ] Çok dilli sözlüğe Seyahat, Aşk ve Duygular, İş, Sağlık kavramları
-- [ ] Arayüz çevirileri (8 dil)
 - [ ] Kelime arama ve favoriler
 - [ ] Sınav paketleri (YDS, YÖKDİL, YDT, LGS)

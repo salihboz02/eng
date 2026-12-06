@@ -55,8 +55,13 @@ jobs:
         working-directory: .
         run: python3 tools/build_words.py
 
-      # Sabit sürüm + SHA-256 doğrulaması (brew her seferinde en yenisini kurardı).
-      # Güncellerken: sürümü ve releases sayfasındaki xcodegen.zip'in sha256'sını değiştir.
+      # Arayüz çevirileri: strings/*.json → Shared/<dil>.lproj (uygulama + widget) ve
+      # App/<dil>.lproj/InfoPlist.strings. XcodeGen'den önce çalışmalı. Eksik çeviri ya da biçim
+      # belirteci hatası varsa derleme burada durur. Üretilen dosyalar commit edilmez.
+      - name: Arayüz çevirilerini üret
+        working-directory: .
+        run: python3 tools/build_strings.py --github
+
       # İsteğe bağlı hesap (Apple/Google ile giriş) için Firebase ayarı (docs/GIRIS.md). Secret yoksa
       # ya da bozuksa giriş kapalı derlenir (uyarı); TestFlight'ta bozuk secret derlemeyi durdurur.
       # Dosya commit edilmez; secret'ın değeri loga yazılmaz.
@@ -66,6 +71,8 @@ jobs:
           FIREBASE_STRICT: "0"
         run: python3 ../tools/firebase_plist.py App/GoogleService-Info.plist
 
+      # Sabit sürüm + SHA-256 doğrulaması (brew her seferinde en yenisini kurardı).
+      # Güncellerken: sürümü ve releases sayfasındaki xcodegen.zip'in sha256'sını değiştir.
       - name: XcodeGen
         env:
           XCODEGEN_VERSION: "2.49.0"
@@ -93,6 +100,11 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) SIDELOAD' \
             build 2>&1 | tee build/xcodebuild.log | tail -40
+
+      # Derleyicinin çıkardığı arayüz metinleri (SWIFT_EMIT_LOC_STRINGS) çevirilerle karşılaştırılır:
+      # betiğin gözden kaçırdığı bir metin varsa uyarı olarak görünür. Derlemeyi durdurmaz.
+      - name: Çevirileri denetle
+        run: python3 ../tools/build_strings.py --verify-build build/dd --github
 
       # Derleme kırılırsa hataları özet (annotation) olarak göster; log açmadan okunur.
       - name: Derleme hatalarını göster
@@ -168,6 +180,13 @@ jobs:
         working-directory: .
         run: python3 tools/build_words.py
 
+      # Arayüz çevirileri: strings/*.json → Shared/<dil>.lproj (uygulama + widget) ve
+      # App/<dil>.lproj/InfoPlist.strings. XcodeGen'den önce çalışmalı. Eksik çeviri ya da biçim
+      # belirteci hatası varsa derleme burada durur. Üretilen dosyalar commit edilmez.
+      - name: Arayüz çevirilerini üret
+        working-directory: .
+        run: python3 tools/build_strings.py --github
+
       # İsteğe bağlı hesap (Apple/Google ile giriş) için Firebase ayarı (docs/GIRIS.md). Secret yoksa
       # ya da bozuksa giriş kapalı derlenir (uyarı); TestFlight'ta bozuk secret derlemeyi durdurur.
       # Dosya commit edilmez; secret'ın değeri loga yazılmaz.
@@ -177,6 +196,8 @@ jobs:
           FIREBASE_STRICT: "1"
         run: python3 ../tools/firebase_plist.py App/GoogleService-Info.plist
 
+      # Sabit sürüm + SHA-256 doğrulaması (brew her seferinde en yenisini kurardı).
+      # Güncellerken: sürümü ve releases sayfasındaki xcodegen.zip'in sha256'sını değiştir.
       - name: XcodeGen
         env:
           XCODEGEN_VERSION: "2.49.0"

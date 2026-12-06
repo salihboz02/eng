@@ -47,14 +47,14 @@ struct HomeView: View {
             }
 
             HStack(spacing: 12) {
-                ActionButton(title: "Biliyorum", symbol: "checkmark", filled: false) {
+                ActionButton(title: String(localized: "Biliyorum"), symbol: "checkmark", filled: false) {
                     guard let word else { return }
                     knownTick += 1
                     withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) {
                         model.markKnown(word)
                     }
                 }
-                ActionButton(title: "Sonraki", symbol: "arrow.right", filled: true) {
+                ActionButton(title: String(localized: "Sonraki"), symbol: "arrow.right", filled: true) {
                     withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) { model.next() }
                 }
             }
@@ -177,8 +177,8 @@ struct WordCard: View {
                         .accessibilityLabel("Duygusal kelime")
                 }
                 Spacer()
-                CircleButton(symbol: "mic.fill", label: "Telaffuzunu dene", action: onPractice)
-                CircleButton(symbol: "speaker.wave.2.fill", label: "Okunuşu dinle", action: onSpeak)
+                CircleButton(symbol: "mic.fill", label: String(localized: "Telaffuzunu dene"), action: onPractice)
+                CircleButton(symbol: "speaker.wave.2.fill", label: String(localized: "Okunuşu dinle"), action: onSpeak)
             }
 
             VStack(alignment: .leading, spacing: 6) {

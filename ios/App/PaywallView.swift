@@ -1,9 +1,10 @@
 import SwiftUI
 import StoreKit
 
-/// eng Premium ödeme ekranı.
+/// Polyglow Premium ödeme ekranı.
 struct PaywallView: View {
     @EnvironmentObject private var premium: PremiumStore
+    @EnvironmentObject private var model: AppModel
     @Environment(\.dismiss) private var dismiss
     @State private var selectedID = PremiumStore.yearlyID
     let highlight: String?
@@ -15,6 +16,16 @@ struct PaywallView: View {
 
     private var selected: Product? {
         premium.product(selectedID) ?? premium.products.first
+    }
+
+    /// İngilizce–Türkçe listede 7 kategori ve 6.000+ kelime var. Diğer dil çiftlerinde kategori
+    /// ve kelime daha az; orada sayı vermeden, o çiftte gerçekten açılan kategorileri sayıyoruz.
+    private var isClassic: Bool { model.store.effectivePair(model.settings).isClassic }
+
+    private var premiumTopics: String {
+        let pair = model.store.effectivePair(model.settings)
+        return model.store.topics(for: pair).filter { $0 != .daily }
+            .map(\.shortTitle).joined(separator: ", ")
     }
 
     var body: some View {
@@ -83,7 +94,13 @@ struct PaywallView: View {
             Text("Kelimelerin hepsi.\nRenklerin hepsi.")
                 .font(.system(size: 30, weight: .heavy, design: .serif))
                 .fixedSize(horizontal: false, vertical: true)
-            Text("Aşk & Duygular dahil 7 kategori, bütün temalar ve sınırsız pratik.")
+            Group {
+                if isClassic {
+                    Text("Aşk & Duygular dahil 7 kategori, bütün temalar ve sınırsız pratik.")
+                } else {
+                    Text("Aşk & Duygular dahil bütün kategoriler, bütün temalar ve sınırsız pratik.")
+                }
+            }
                 .font(.subheadline)
                 .foregroundStyle(.white.opacity(0.85))
                 .fixedSize(horizontal: false, vertical: true)
@@ -108,20 +125,22 @@ struct PaywallView: View {
     private var features: some View {
         VStack(alignment: .leading, spacing: 14) {
             FeatureRow(symbol: "heart.fill", color: .pink,
-                       title: "7 kategori, 6.000+ kelime",
-                       detail: "Aşk & Duygular, İş, Mühendislik, Akademik/YDS, Seyahat, Sağlık")
+                       title: isClassic ? String(localized: "7 kategori, 6.000+ kelime")
+                                        : String(localized: "Bütün kategoriler"),
+                       detail: isClassic ? String(localized: "Aşk & Duygular, İş, Mühendislik, Akademik/YDS, Seyahat, Sağlık")
+                                         : premiumTopics)
             FeatureRow(symbol: "paintpalette.fill", color: .orange,
-                       title: "Tüm temalar ve büyük widget",
-                       detail: "Kilit ve ana ekranın sana özel renklerde")
+                       title: String(localized: "Tüm temalar ve büyük widget"),
+                       detail: String(localized: "Kilit ve ana ekranın sana özel renklerde"))
             FeatureRow(symbol: "mic.fill", color: .purple,
-                       title: "Sınırsız telaffuz koçu",
-                       detail: "Günde \(DailyUsage.freeLimit) deneme sınırı kalkar")
+                       title: String(localized: "Sınırsız telaffuz koçu"),
+                       detail: String(localized: "Günde \(DailyUsage.freeLimit) deneme sınırı kalkar"))
             FeatureRow(symbol: "camera.viewfinder", color: .teal,
-                       title: "Sınırsız kelime avı",
-                       detail: "Etrafındaki her şeyin öğrendiğin dildeki adı")
+                       title: String(localized: "Sınırsız kelime avı"),
+                       detail: String(localized: "Etrafındaki her şeyin öğrendiğin dildeki adı"))
             FeatureRow(symbol: "gamecontroller.fill", color: .blue,
-                       title: "Sınırsız pratik oyunları",
-                       detail: "Hızlı test, dinle ve bul, boşluk doldur, harfleri diz, eşleştir")
+                       title: String(localized: "Sınırsız pratik oyunları"),
+                       detail: String(localized: "Hızlı test, dinle ve bul, boşluk doldur, harfleri diz, eşleştir"))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(18)
@@ -211,35 +230,35 @@ struct PaywallView: View {
 
     private var unavailableHint: String {
         #if SIDELOAD
-        return "Bu deneme sürümünde satın alma çalışmaz. Premium'u Ayarlar → Geliştirici bölümünden açıp kapatabilirsin."
+        return String(localized: "Bu deneme sürümünde satın alma çalışmaz. Premium'u Ayarlar → Geliştirici bölümünden açıp kapatabilirsin.")
         #else
-        return "İnternet bağlantını kontrol edip tekrar dene."
+        return String(localized: "İnternet bağlantını kontrol edip tekrar dene.")
         #endif
     }
 
     private var buttonTitle: String {
-        guard let product = selected else { return "Premium'a geç" }
-        if let trial = trialText(for: product) { return "\(trial) ücretsiz dene" }
-        return product.id == PremiumStore.lifetimeID ? "Ömür boyu Premium al" : "Premium'a geç"
+        guard let product = selected else { return String(localized: "Premium'a geç") }
+        if let trial = trialText(for: product) { return String(localized: "\(trial) ücretsiz dene") }
+        return product.id == PremiumStore.lifetimeID ? String(localized: "Ömür boyu Premium al") : String(localized: "Premium'a geç")
     }
 
     private var termsText: String {
         guard let product = selected else { return "" }
         if product.id == PremiumStore.lifetimeID {
-            return "Tek seferlik ödeme, abonelik değildir. Ödeme Apple Kimliği hesabından alınır."
+            return String(localized: "Tek seferlik ödeme, abonelik değildir. Ödeme Apple Kimliği hesabından alınır.")
         }
-        var text = "Ödeme Apple Kimliği hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse otomatik yenilenir. İstediğin zaman Ayarlar → Apple Kimliği → Abonelikler'den iptal edebilirsin."
+        var text = String(localized: "Ödeme Apple Kimliği hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse otomatik yenilenir. İstediğin zaman Ayarlar → Apple Kimliği → Abonelikler'den iptal edebilirsin.")
         if trialText(for: product) != nil {
-            text = "Deneme bitmeden iptal edersen ücret alınmaz. " + text
+            text = String(localized: "Deneme bitmeden iptal edersen ücret alınmaz.") + " " + text
         }
         return text
     }
 
     private func title(for product: Product) -> String {
         switch product.id {
-        case PremiumStore.yearlyID: return "Yıllık"
-        case PremiumStore.monthlyID: return "Aylık"
-        case PremiumStore.lifetimeID: return "Ömür boyu"
+        case PremiumStore.yearlyID: return String(localized: "Yıllık")
+        case PremiumStore.monthlyID: return String(localized: "Aylık")
+        case PremiumStore.lifetimeID: return String(localized: "Ömür boyu")
         default: return product.displayName
         }
     }
@@ -248,11 +267,11 @@ struct PaywallView: View {
         switch product.id {
         case PremiumStore.yearlyID:
             let perMonth = (product.price / 12).formatted(product.priceFormatStyle)
-            return "\(product.displayPrice) / yıl · aylık \(perMonth)"
+            return String(localized: "\(product.displayPrice) / yıl · aylık \(perMonth)")
         case PremiumStore.monthlyID:
-            return "\(product.displayPrice) / ay"
+            return String(localized: "\(product.displayPrice) / ay")
         default:
-            return "\(product.displayPrice) · tek sefer öde, hep senin"
+            return String(localized: "\(product.displayPrice) · tek sefer öde, hep senin")
         }
     }
 
@@ -260,11 +279,11 @@ struct PaywallView: View {
         switch product.id {
         case PremiumStore.yearlyID:
             if let trial = trialText(for: product) {
-                return "\(trial.uppercased(with: Locale(identifier: "tr_TR"))) ÜCRETSİZ"
+                return String(localized: "\(trial.uppercased(with: .ui)) ÜCRETSİZ")
             }
-            return "EN AVANTAJLI"
+            return String(localized: "EN AVANTAJLI")
         case PremiumStore.lifetimeID:
-            return "ABONELİK YOK"
+            return String(localized: "ABONELİK YOK")
         default:
             return nil
         }
@@ -405,10 +424,10 @@ extension Product.SubscriptionPeriod {
     /// "7 gün", "1 ay", "1 yıl" gibi.
     var turkish: String {
         switch unit {
-        case .day: return "\(value) gün"
-        case .week: return "\(value * 7) gün"
-        case .month: return "\(value) ay"
-        case .year: return "\(value) yıl"
+        case .day: return String(localized: "\(value) gün")
+        case .week: return String(localized: "\(value * 7) gün")
+        case .month: return String(localized: "\(value) ay")
+        case .year: return String(localized: "\(value) yıl")
         @unknown default: return "\(value)"
         }
     }

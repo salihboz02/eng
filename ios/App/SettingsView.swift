@@ -55,7 +55,7 @@ struct SettingsView: View {
                             .disabled(model.settings.activeTopics == [topic])
                         } else {
                             Button {
-                                openPaywall("\(topic.title) Premium'a özel")
+                                openPaywall(String(localized: "\(topic.title) Premium'a özel"))
                             } label: {
                                 HStack {
                                     topicLabel(topic)
@@ -285,7 +285,7 @@ struct SettingsView: View {
                                           selected: model.settings.activeTheme == theme,
                                           locked: locked) {
                                     if locked {
-                                        openPaywall("\(theme.title) teması Premium'a özel")
+                                        openPaywall(String(localized: "\(theme.title) teması Premium'a özel"))
                                     } else {
                                         model.settings.theme = theme
                                     }
@@ -455,7 +455,8 @@ struct SettingsView: View {
     }
 
     private func intervalText(_ minutes: Int) -> String {
-        minutes < 60 ? "\(minutes) dakikada bir" : "\(minutes / 60) saatte bir"
+        if minutes == 60 { return String(localized: "Saatte bir") }
+        return minutes < 60 ? String(localized: "\(minutes) dakikada bir") : String(localized: "\(minutes / 60) saatte bir")
     }
 }
 
@@ -470,7 +471,7 @@ private struct ThemeTile: View {
 
     private let side: CGFloat = 92
     private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: 18, style: .continuous) }
-    private var stateText: String { selected ? "Seçili" : (locked ? "Premium" : "") }
+    private var stateText: String { selected ? String(localized: "Seçili") : (locked ? String(localized: "Premium") : "") }
 
     var body: some View {
         Button(action: action) {

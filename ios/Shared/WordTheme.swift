@@ -13,11 +13,11 @@ enum ThemeFamily: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .landscape: return "Manzaralar"
-        case .cute: return "Tatlı"
-        case .cool: return "Havalı"
-        case .minimal: return "Sade ve şık"
-        case .color: return "Renkler"
+        case .landscape: return String(localized: "Manzaralar")
+        case .cute: return String(localized: "Tatlı")
+        case .cool: return String(localized: "Havalı")
+        case .minimal: return String(localized: "Sade ve şık")
+        case .color: return String(localized: "Renkler")
         }
     }
 
@@ -99,36 +99,36 @@ enum WordTheme: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .lake: return "Dağ gölü"
-        case .seaside: return "Sahil"
-        case .cappadocia: return "Kapadokya"
-        case .bosphorus: return "Boğaz"
-        case .northern: return "Kuzey ışıkları"
-        case .desert: return "Çöl"
-        case .sakura: return "Sakura"
-        case .blossom: return "Çiçek bahçesi"
-        case .kitten: return "Pamuk"
-        case .teddy: return "Ayıcık"
-        case .bunny: return "Tavşan ve bulutlar"
-        case .candy: return "Şeker"
-        case .neon: return "Neon şehir"
-        case .carbon: return "Karbon"
-        case .galaxy: return "Galaksi"
-        case .nightdrive: return "Gece sürüşü"
-        case .storm: return "Fırtına"
-        case .paper: return "Kağıt"
-        case .marble: return "Mermer"
-        case .mono: return "Siyah beyaz"
-        case .sand: return "Kum"
-        case .sage: return "Adaçayı"
-        case .auto: return "Kategoriye göre"
-        case .violet: return "Mor"
-        case .midnight: return "Gece"
-        case .sunset: return "Gün batımı"
-        case .ocean: return "Okyanus"
-        case .forest: return "Orman"
-        case .rose: return "Gül kurusu"
-        case .aurora: return "Kutup ışığı"
+        case .lake: return String(localized: "Dağ gölü")
+        case .seaside: return String(localized: "Sahil")
+        case .cappadocia: return String(localized: "Kapadokya")
+        case .bosphorus: return String(localized: "Boğaz")
+        case .northern: return String(localized: "Kuzey ışıkları")
+        case .desert: return String(localized: "Çöl")
+        case .sakura: return String(localized: "Sakura")
+        case .blossom: return String(localized: "Çiçek bahçesi")
+        case .kitten: return String(localized: "Pamuk")
+        case .teddy: return String(localized: "Ayıcık")
+        case .bunny: return String(localized: "Tavşan ve bulutlar")
+        case .candy: return String(localized: "Şeker")
+        case .neon: return String(localized: "Neon şehir")
+        case .carbon: return String(localized: "Karbon")
+        case .galaxy: return String(localized: "Galaksi")
+        case .nightdrive: return String(localized: "Gece sürüşü")
+        case .storm: return String(localized: "Fırtına")
+        case .paper: return String(localized: "Kağıt")
+        case .marble: return String(localized: "Mermer")
+        case .mono: return String(localized: "Siyah beyaz")
+        case .sand: return String(localized: "Kum")
+        case .sage: return String(localized: "Adaçayı")
+        case .auto: return String(localized: "Kategoriye göre")
+        case .violet: return String(localized: "Mor")
+        case .midnight: return String(localized: "Gece")
+        case .sunset: return String(localized: "Gün batımı")
+        case .ocean: return String(localized: "Okyanus")
+        case .forest: return String(localized: "Orman")
+        case .rose: return String(localized: "Gül kurusu")
+        case .aurora: return String(localized: "Kutup ışığı")
         }
     }
 
@@ -338,9 +338,9 @@ enum Appearance: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .auto: return "Otomatik"
-        case .day: return "Gündüz"
-        case .night: return "Gece"
+        case .auto: return String(localized: "Otomatik")
+        case .day: return String(localized: "Gündüz")
+        case .night: return String(localized: "Gece")
         }
     }
 

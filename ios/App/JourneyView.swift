@@ -116,12 +116,12 @@ private struct StreakCard: View {
     private var streak: Int { journey.currentStreak() }
 
     var body: some View {
-        Card(title: "Gün serisi", symbol: "flame.fill") {
+        Card(title: String(localized: "Gün serisi"), symbol: "flame.fill") {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text("\(streak)")
                     .font(.system(size: 44, weight: .heavy, design: .rounded))
                     .foregroundStyle(streak > 0 ? AnyShapeStyle(Glow.flame) : AnyShapeStyle(Color.white))
-                Text("gün")
+                Text("\(streak) gün (birim)")  // yalnızca "gün"; sayı solda büyük yazılı
                     .font(.title3.weight(.semibold))
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
@@ -140,9 +140,9 @@ private struct StreakCard: View {
     }
 
     private var hint: String {
-        if journey.isActive() { return "Bugünü tamamladın. Yarın görüşürüz!" }
-        if streak > 0 { return "Serin bugün bozulmasın: bir kelimeye göz atman yeter." }
-        return "Bugün bir kelimeyle yeni bir seri başlat."
+        if journey.isActive() { return String(localized: "Bugünü tamamladın. Yarın görüşürüz!") }
+        if streak > 0 { return String(localized: "Serin bugün bozulmasın: bir kelimeye göz atman yeter.") }
+        return String(localized: "Bugün bir kelimeyle yeni bir seri başlat.")
     }
 }
 
@@ -205,7 +205,7 @@ private struct QuestsCard: View {
 
     var body: some View {
         let quests = Journey.quests(seed: seed)
-        Card(title: "Bugünün görevleri", symbol: "checklist") {
+        Card(title: String(localized: "Bugünün görevleri"), symbol: "checklist") {
             ForEach(quests, id: \.self) { quest in
                 QuestRow(quest: quest, progress: journey.progress(of: quest), done: journey.isDone(quest))
             }
@@ -286,7 +286,7 @@ private struct SkyCard: View {
     let onShare: () -> Void
 
     var body: some View {
-        Card(title: "Gökyüzün", symbol: "sparkles") {
+        Card(title: String(localized: "Gökyüzün"), symbol: "sparkles") {
             StarSkyView(stars: stars, seed: seed)
                 .frame(height: 250)
                 .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
@@ -295,7 +295,7 @@ private struct SkyCard: View {
                 .foregroundStyle(Color.white.opacity(0.8))
         }
         .overlay(alignment: .topTrailing) {
-            ShareCornerButton(label: "Gökyüzünü paylaş", action: onShare)
+            ShareCornerButton(label: String(localized: "Gökyüzünü paylaş"), action: onShare)
         }
     }
 
@@ -303,9 +303,9 @@ private struct SkyCard: View {
         let n = stars.count
         let size = SkyLayout.groupSize
         if n == 0 {
-            return "Öğrendiğin her kelime gökyüzünde bir yıldız olur; \(size) yıldız bir takımyıldız."
+            return String(localized: "Öğrendiğin her kelime gökyüzünde bir yıldız olur; \(size) yıldız bir takımyıldız.")
         }
-        return "\(n) yıldız · \(n / size) takımyıldız · yeni takımyıldıza \(size - n % size) yıldız kaldı"
+        return String(localized: "\(n) yıldız · \(n / size) takımyıldız · yeni takımyıldıza \(size - n % size) yıldız kaldı")
     }
 }
 
@@ -316,7 +316,7 @@ private struct BadgesCard: View {
     private var earned: Int { Badge.allCases.filter { journey.badges[$0.rawValue] != nil }.count }
 
     var body: some View {
-        Card(title: "Rozetler · \(earned)/\(Badge.allCases.count)", symbol: "rosette") {
+        Card(title: String(localized: "Rozetler · \(earned)/\(Badge.allCases.count)"), symbol: "rosette") {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 16) {
                 ForEach(Badge.allCases) { badge in
                     let isEarned = journey.badges[badge.rawValue] != nil
@@ -426,7 +426,7 @@ private struct ActivityCard: View {
     private var activeDays: Int { history.values.filter { $0 > 0 }.count }
 
     var body: some View {
-        Card(title: "Son \(Self.weeks) hafta", symbol: "calendar") {
+        Card(title: String(localized: "Son \(Self.weeks) hafta"), symbol: "calendar") {
             HStack(spacing: 4) {
                 ForEach(Array(columns.enumerated()), id: \.offset) { _, column in
                     VStack(spacing: 4) {

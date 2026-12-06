@@ -427,7 +427,7 @@ struct CameraHuntView: View {
             // Nesne kararlı biçimde tanınınca hafif bir titreşim: "buldum".
             .sensoryFeedback(.success, trigger: camera.steady) { _, found in found != nil }
             .sheet(isPresented: $showPaywall) {
-                PaywallView(highlight: "Bugünkü \(DailyUsage.freeLimit) ücretsiz kelime avı hakkın doldu")
+                PaywallView(highlight: String(localized: "Bugünkü \(DailyUsage.freeLimit) ücretsiz kelime avı hakkın doldu"))
                     .environmentObject(premium)
             }
             .sheet(item: $shareRequest) { request in
@@ -441,13 +441,13 @@ struct CameraHuntView: View {
     private var huntPair: LanguagePair { model.store.effectivePair(model.settings) }
 
     private var panelTitle: String {
-        let base = camera.steady != nil ? "Buldum! Kelimeye dokun"
-            : camera.guesses.isEmpty ? "Kamerayı bir nesneye tut" : "Ne görüyorum? Birine dokun"
+        let base = camera.steady != nil ? String(localized: "Buldum! Kelimeye dokun")
+            : camera.guesses.isEmpty ? String(localized: "Kamerayı bir nesneye tut") : String(localized: "Ne görüyorum? Birine dokun")
         if premium.isActive { return base }
         let left = model.remainingUses(.hunt)
         return left > 0
-            ? "\(base) · bugün \(left) ücretsiz av"
-            : "Bugünkü ücretsiz avlar bitti · Premium'la sınırsız"
+            ? String(localized: "\(base) · bugün \(left) ücretsiz av")
+            : String(localized: "Bugünkü ücretsiz avlar bitti · Premium'la sınırsız")
     }
 
     @ViewBuilder
@@ -528,7 +528,7 @@ struct CameraHuntView: View {
 
     /// Karanlıkta tarama için fener.
     private var torchButton: some View {
-        let label: String = camera.torchOn ? "Feneri kapat" : "Feneri aç"
+        let label: String = camera.torchOn ? String(localized: "Feneri kapat") : String(localized: "Feneri aç")
         return Button { camera.toggleTorch() } label: {
             Image(systemName: camera.torchOn ? "flashlight.on.fill" : "flashlight.off.fill")
                 .font(.title3)

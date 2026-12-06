@@ -52,8 +52,8 @@ struct Journey: Equatable {
     var xpToNextLevel: Int { Self.threshold(level + 1) - xp }
 
     static func rankName(_ level: Int) -> String {
-        let names = ["Kıvılcım", "Yıldız tozu", "Kuyruklu yıldız", "Takımyıldız", "Nova",
-                     "Süpernova", "Nebula", "Galaksi", "Kuasar", "Evren"]
+        let names = [String(localized: "Kıvılcım"), String(localized: "Yıldız tozu"), String(localized: "Kuyruklu yıldız"), String(localized: "Takımyıldız"), String(localized: "Nova"),
+                     String(localized: "Süpernova"), String(localized: "Nebula"), String(localized: "Galaksi"), String(localized: "Kuasar"), String(localized: "Evren")]
         return names[min(max(level, 1), names.count) - 1]
     }
 
@@ -396,14 +396,14 @@ enum QuestKind: String, CaseIterable, Codable {
 
     var title: String {
         switch self {
-        case .browse: return "5 kelimeye göz at"
-        case .listen: return "3 kelimenin okunuşunu dinle"
-        case .learn: return "3 kelimeyi “Biliyorum” diye işaretle"
-        case .review: return "5 kelimeyi tekrar et"
-        case .coach: return "Telaffuz koçundan 70+ puan al"
-        case .hunt: return "Kamerayla bir nesne avla"
-        case .practice: return "Bir pratik turunu %80 ile bitir"
-        case .share: return "Bir kart paylaş"
+        case .browse: return String(localized: "5 kelimeye göz at")
+        case .listen: return String(localized: "3 kelimenin okunuşunu dinle")
+        case .learn: return String(localized: "3 kelimeyi “Biliyorum” diye işaretle")
+        case .review: return String(localized: "5 kelimeyi tekrar et")
+        case .coach: return String(localized: "Telaffuz koçundan 70+ puan al")
+        case .hunt: return String(localized: "Kamerayla bir nesne avla")
+        case .practice: return String(localized: "Bir pratik turunu %\(80) ile bitir")
+        case .share: return String(localized: "Bir kart paylaş")
         }
     }
 
@@ -443,41 +443,41 @@ enum Badge: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .firstStar: return "İlk yıldız"
-        case .constellation: return "Takımyıldız"
-        case .cluster: return "Yıldız kümesi"
-        case .hundred: return "Yüz yıldız"
-        case .galaxy: return "Galaksi"
-        case .streak3: return "Isınma turu"
-        case .streak7: return "Bir hafta"
-        case .streak30: return "Ay ışığı"
-        case .questMaster: return "Görev ustası"
-        case .hunter: return "Avcı"
-        case .nightingale: return "Bülbül"
-        case .ambassador: return "Elçi"
-        case .athlete: return "Antrenman"
-        case .flawless: return "Kusursuz"
-        case .polyglot: return "Poliglot"
+        case .firstStar: return String(localized: "İlk yıldız")
+        case .constellation: return String(localized: "Takımyıldız")
+        case .cluster: return String(localized: "Yıldız kümesi")
+        case .hundred: return String(localized: "Yüz yıldız")
+        case .galaxy: return String(localized: "Galaksi")
+        case .streak3: return String(localized: "Isınma turu")
+        case .streak7: return String(localized: "Bir hafta")
+        case .streak30: return String(localized: "Ay ışığı")
+        case .questMaster: return String(localized: "Görev ustası")
+        case .hunter: return String(localized: "Avcı")
+        case .nightingale: return String(localized: "Bülbül")
+        case .ambassador: return String(localized: "Elçi")
+        case .athlete: return String(localized: "Antrenman")
+        case .flawless: return String(localized: "Kusursuz")
+        case .polyglot: return String(localized: "Poliglot")
         }
     }
 
     var detail: String {
         switch self {
-        case .firstStar: return "İlk kelimeni öğrendin"
-        case .constellation: return "10 kelime öğrendin"
-        case .cluster: return "50 kelime öğrendin"
-        case .hundred: return "100 kelime öğrendin"
-        case .galaxy: return "500 kelime öğrendin"
-        case .streak3: return "3 gün üst üste"
-        case .streak7: return "7 gün üst üste"
-        case .streak30: return "30 gün üst üste"
-        case .questMaster: return "Bir günün bütün görevlerini bitirdin"
-        case .hunter: return "Kamerayla 10 nesne avladın"
-        case .nightingale: return "10 kez 70+ telaffuz puanı"
-        case .ambassador: return "3 kelime kartı paylaştın"
-        case .athlete: return "10 pratik turu bitirdin"
-        case .flawless: return "Bir pratik turunda hepsini bildin"
-        case .polyglot: return "İki ayrı dilde kelime öğrendin"
+        case .firstStar: return String(localized: "İlk kelimeni öğrendin")
+        case .constellation: return String(localized: "10 kelime öğrendin")
+        case .cluster: return String(localized: "50 kelime öğrendin")
+        case .hundred: return String(localized: "100 kelime öğrendin")
+        case .galaxy: return String(localized: "500 kelime öğrendin")
+        case .streak3: return String(localized: "3 gün üst üste")
+        case .streak7: return String(localized: "7 gün üst üste")
+        case .streak30: return String(localized: "30 gün üst üste")
+        case .questMaster: return String(localized: "Bir günün bütün görevlerini bitirdin")
+        case .hunter: return String(localized: "Kamerayla 10 nesne avladın")
+        case .nightingale: return String(localized: "10 kez 70+ telaffuz puanı")
+        case .ambassador: return String(localized: "3 kelime kartı paylaştın")
+        case .athlete: return String(localized: "10 pratik turu bitirdin")
+        case .flawless: return String(localized: "Bir pratik turunda hepsini bildin")
+        case .polyglot: return String(localized: "İki ayrı dilde kelime öğrendin")
         }
     }
 

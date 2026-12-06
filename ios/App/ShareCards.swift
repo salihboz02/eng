@@ -16,8 +16,8 @@ enum ShareFormat: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .story: return "Hikaye"
-        case .square: return "Kare"
+        case .story: return String(localized: "Hikaye")
+        case .square: return String(localized: "Kare")
         }
     }
 
@@ -157,7 +157,7 @@ struct WordShareCard: View {
                 Spacer(minLength: compact ? 10 : 16)
                 panel
                 Spacer(minLength: compact ? 10 : 16)
-                ShareCardFooter(line: "\(word.language.title) öğreniyorum · sen de başla",
+                ShareCardFooter(line: String(localized: "\(word.language.nameInSentence) öğreniyorum · sen de başla"),
                                 ink: ink, compact: compact)
             }
             .foregroundStyle(ink)
@@ -172,7 +172,7 @@ struct WordShareCard: View {
     private var panel: some View {
         VStack(alignment: .leading, spacing: compact ? 7 : 12) {
             if !compact {
-                Text("\(word.language.flag) Bugünün \(word.language.title) kelimesi")
+                Text("\(word.language.flag) Bugünün \(word.language.nameInSentence) kelimesi")
                     .font(.system(size: 16, weight: .medium))
                     .foregroundStyle(ink.opacity(0.75))
             }
@@ -242,7 +242,7 @@ struct QuizShareCard: View {
                              tall: !compact, scrim: 0.75)
             VStack(alignment: .leading, spacing: 0) {
                 HStack {
-                    ShareChip(symbol: "questionmark.bubble.fill", text: "Bil bakalım",
+                    ShareChip(symbol: "questionmark.bubble.fill", text: String(localized: "Bil bakalım"),
                               fill: resolved.chip(for: scheme), compact: compact)
                     Spacer(minLength: 8)
                     Text("\(word.language.flag) \(word.language.title)")
@@ -279,7 +279,7 @@ struct QuizShareCard: View {
                         .padding(.top, 14)
                 }
                 Spacer(minLength: compact ? 8 : 16)
-                ShareCardFooter(line: "Cevap Polyglow'da · kodu okut", ink: ink, compact: compact)
+                ShareCardFooter(line: String(localized: "Cevap Polyglow'da · kodu okut"), ink: ink, compact: compact)
             }
             .foregroundStyle(ink)
             .padding(.horizontal, compact ? 22 : 28)
@@ -323,14 +323,14 @@ struct SkyShareCard: View {
     private var constellations: Int { stars.count / SkyLayout.groupSize }
 
     private var headline: String {
-        stars.isEmpty ? "Gökyüzüm yeni doğuyor" : "Gökyüzümde \(stars.count) yıldız var"
+        stars.isEmpty ? String(localized: "Gökyüzüm yeni doğuyor") : String(localized: "Gökyüzümde \(stars.count) yıldız var")
     }
 
     var body: some View {
         ZStack {
             NightBackground(dust: compact ? 40 : 70)
             VStack(alignment: .leading, spacing: 0) {
-                ShareChip(symbol: "sparkles", text: "Gökyüzüm", fill: Color.white.opacity(0.14), compact: compact)
+                ShareChip(symbol: "sparkles", text: String(localized: "Gökyüzüm"), fill: Color.white.opacity(0.14), compact: compact)
                 Text(headline)
                     .font(.system(size: compact ? 21 : 30, weight: .heavy, design: .rounded))
                     .lineLimit(2)
@@ -347,13 +347,13 @@ struct SkyShareCard: View {
                     .frame(height: compact ? 110 : 220)
                     .padding(.vertical, compact ? 4 : 10)
                 HStack(spacing: compact ? 6 : 8) {
-                    stat(symbol: "star.fill", value: "\(stars.count)", label: "yıldız")
-                    stat(symbol: "sparkles", value: "\(constellations)", label: "takımyıldız")
-                    stat(symbol: "flame.fill", value: "\(streak)", label: "gün seri")
+                    stat(symbol: "star.fill", value: "\(stars.count)", label: String(localized: "\(stars.count) yıldız (birim)"))
+                    stat(symbol: "sparkles", value: "\(constellations)", label: String(localized: "\(constellations) takımyıldız (birim)"))
+                    stat(symbol: "flame.fill", value: "\(streak)", label: String(localized: "\(streak) gün seri (birim)"))
                     stat(symbol: "star.circle.fill", value: "\(level)", label: Journey.rankName(level))
                 }
                 Spacer(minLength: compact ? 8 : 16)
-                ShareCardFooter(line: "Her gün bir kelime · sen de başla", ink: .white, compact: compact)
+                ShareCardFooter(line: String(localized: "Her gün bir kelime · sen de başla"), ink: .white, compact: compact)
             }
             .foregroundStyle(.white)
             .padding(.horizontal, compact ? 22 : 28)
@@ -399,8 +399,8 @@ struct BadgeShareCard: View {
     private var medal: CGFloat { compact ? 96 : 168 }
 
     private var statsLine: String {
-        var parts = ["Seviye \(level) · \(Journey.rankName(level))"]
-        if streak > 0 { parts.append("\(streak) günlük seri") }
+        var parts = [String(localized: "Seviye \(level) · \(Journey.rankName(level))")]
+        if streak > 0 { parts.append(String(localized: "\(streak) günlük seri")) }
         if let earnedAt { parts.append(earnedAt.formatted(.dateTime.day().month(.wide).year())) }
         return parts.joined(separator: " · ")
     }
@@ -413,7 +413,7 @@ struct BadgeShareCard: View {
                 .offset(y: compact ? -36 : -70)
             VStack(spacing: 0) {
                 HStack {
-                    ShareChip(symbol: "rosette", text: "Yeni rozet", fill: Color.white.opacity(0.14), compact: compact)
+                    ShareChip(symbol: "rosette", text: String(localized: "Yeni rozet"), fill: Color.white.opacity(0.14), compact: compact)
                     Spacer(minLength: 0)
                 }
                 Spacer(minLength: compact ? 6 : 16)
@@ -437,7 +437,7 @@ struct BadgeShareCard: View {
                     .lineLimit(2)
                     .padding(.top, compact ? 4 : 14)
                 Spacer(minLength: compact ? 8 : 16)
-                ShareCardFooter(line: "Polyglow'da kazandım · sen de başla", ink: .white, compact: compact)
+                ShareCardFooter(line: String(localized: "Polyglow'da kazandım · sen de başla"), ink: .white, compact: compact)
             }
             .foregroundStyle(.white)
             .padding(.horizontal, compact ? 22 : 28)
@@ -497,7 +497,7 @@ struct HuntShareCard: View {
                 .init(color: Color.black.opacity(0.82), location: 1),
             ], startPoint: .top, endPoint: .bottom)
             VStack(alignment: .leading, spacing: 0) {
-                ShareChip(symbol: "camera.viewfinder", text: "Kelime avı",
+                ShareChip(symbol: "camera.viewfinder", text: String(localized: "Kelime avı"),
                           fill: Color.white.opacity(0.2), compact: compact)
                 Spacer(minLength: 8)
                 Text("\(word.language.flag) Kamerayla yakaladım")
@@ -519,7 +519,7 @@ struct HuntShareCard: View {
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
                     .padding(.top, compact ? 2 : 6)
-                ShareCardFooter(line: "\(word.language.title) öğreniyorum · sen de başla",
+                ShareCardFooter(line: String(localized: "\(word.language.nameInSentence) öğreniyorum · sen de başla"),
                                 ink: .white, compact: compact)
                     .padding(.top, compact ? 10 : 22)
             }

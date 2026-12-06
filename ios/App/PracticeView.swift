@@ -41,7 +41,7 @@ struct PracticeView: View {
                 .environmentObject(premium)
         }
         .sheet(isPresented: $showPaywall) {
-            PaywallView(highlight: "Bugünkü \(DailyUsage.freeLimit) ücretsiz oyun turun bitti")
+            PaywallView(highlight: String(localized: "Bugünkü \(DailyUsage.freeLimit) ücretsiz oyun turun bitti"))
                 .environmentObject(premium)
         }
     }
@@ -57,8 +57,8 @@ struct PracticeView: View {
 
     private var footnote: String {
         premium.isActive
-            ? "Premium: oyunlar sınırsız. Doğru ve yanlışların görevlere ve tekrar kutularına işlenir."
-            : "Ücretsiz sürümde günde \(DailyUsage.freeLimit) oyun turu; bugün \(remaining) tur kaldı. Tekrar herkese sınırsız."
+            ? String(localized: "Premium: oyunlar sınırsız. Doğru ve yanlışların görevlere ve tekrar kutularına işlenir.")
+            : String(localized: "Ücretsiz sürümde günde \(DailyUsage.freeLimit) oyun turu; bugün \(remaining) tur kaldı. Tekrar herkese sınırsız.")
     }
 
     private func start(_ mode: PracticeMode) {
@@ -214,7 +214,7 @@ struct PracticeSessionView: View {
         .overlay(alignment: .top) { ToastOverlay() }
         .task(id: round) { prepare() }
         .sheet(isPresented: $showPaywall) {
-            PaywallView(highlight: "Bugünkü \(DailyUsage.freeLimit) ücretsiz oyun turun bitti")
+            PaywallView(highlight: String(localized: "Bugünkü \(DailyUsage.freeLimit) ücretsiz oyun turun bitti"))
                 .environmentObject(premium)
         }
     }
@@ -371,7 +371,7 @@ private struct ChoiceGame: View {
                     .font(.system(size: 24, weight: .medium, design: .serif))
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.6)
-                Text(word.exampleMeaning.isEmpty ? "İpucu: \(word.meaning)" : word.exampleMeaning)
+                Text(word.exampleMeaning.isEmpty ? String(localized: "İpucu: \(word.meaning)") : word.exampleMeaning)
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -577,7 +577,7 @@ private struct LetterGame: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(chosen.isEmpty ? "Boş" : chosen.map(\.letter).joined())
+        .accessibilityLabel(chosen.isEmpty ? String(localized: "Boş") : chosen.map(\.letter).joined())
     }
 
     private var tiles: some View {
@@ -923,10 +923,10 @@ private struct PracticeResultView: View {
     }
 
     private var headline: String {
-        if ratio >= 1 { return "Kusursuz!" }
-        if ratio >= 0.8 { return "Harika!" }
-        if ratio >= 0.5 { return "İyi gidiyorsun" }
-        return "Biraz daha pratik"
+        if ratio >= 1 { return String(localized: "Kusursuz!") }
+        if ratio >= 0.8 { return String(localized: "Harika!") }
+        if ratio >= 0.5 { return String(localized: "İyi gidiyorsun") }
+        return String(localized: "Biraz daha pratik")
     }
 }
 

@@ -147,7 +147,7 @@ struct PlacementView: View {
                 .foregroundStyle(.tint)
                 .frame(width: 104, height: 104)
                 .background(.tint.opacity(0.14), in: Circle())
-            Text("\(pair.target.title) seviyeni bulalım")
+            Text("\(pair.target.nameInSentence) seviyeni bulalım")
                 .font(.title2.weight(.bold))
                 .multilineTextAlignment(.center)
             Text("12 kısa soru, yaklaşık bir dakika. Bildikçe sorular zorlaşır. Emin değilsen \"Bilmiyorum\"a bas; tahmin etmek sonucu şaşırtır.")
@@ -258,7 +258,7 @@ struct PlacementView: View {
                 .background(.tint.opacity(0.14), in: Circle())
                 .overlay(Circle().strokeBorder(.tint, lineWidth: 3))
                 .padding(.top, 8)
-                Text("\(pair.target.title) seviyen")
+                Text("\(pair.target.nameInSentence) seviyen")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 Text(Self.message(for: level))
@@ -349,7 +349,7 @@ struct PlacementView: View {
     }
 
     private func shareText(_ level: Level) -> String {
-        let language = pair.target.title
+        let language = pair.target.nameInSentence
         let title = level.title
         let cefr = level.cefr
         var text = String(localized: "Polyglow'daki testte \(language) seviyem: \(title) (\(cefr)). Sen de seviyeni bul!")

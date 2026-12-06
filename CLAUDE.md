@@ -15,6 +15,14 @@ Görünen ad Polyglow; klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği
   - `python3 tools/build_words.py` doğrular ve `ios/Resources/words/*.json` + `scriptable/eng.js`
     üretir (ikisi de üretilmiş dosya, elle düzenlenmez; JSON'lar commit edilmez, CI üretir).
     `--check` sadece sayar.
+- Arayüz çevirileri (8 dil, telefonun dilini izler; desteklenmeyen dilde İngilizce): kaynak dil Türkçe,
+  Swift'teki Türkçe metin anahtardır. Çeviriler `strings/*.json` (dosya grubuna göre; `InfoPlist.json`
+  izin metinleri). `python3 tools/build_strings.py` denetler ve `ios/{Shared,App}/<dil>.lproj` üretir
+  (commit edilmez, CI üretir); `--missing` eksikleri listeler, `--check` yalnızca denetler.
+  `Text("…")` gibi SwiftUI yerleri kendiliğinden çevrilir; `String` türündeki arayüz metni
+  `String(localized:)` ile sarılır, arayüz dışı satıra `// l10n-ignore`, hiç değişmeyecek metne
+  `Text(verbatim:)`. Sayının yanındaki etiketler `" (birim)"` ile biten anahtarlar (çoğulda sayı
+  yazılmaz, `tr` çoğulu da verilir). Cümle içinde dil adı `Language.nameInSentence`, başlıkta `title`.
 - iOS: `ios/` — SwiftUI + WidgetKit, iOS 17+, bağımlılık yok. Proje XcodeGen ile `ios/project.yml`'den
   üretilir; `.xcodeproj`, Info.plist ve entitlements commit edilmez. App ↔ widget ayarları App Group
   UserDefaults ile paylaşılır (`AppSettings`); grup adı Info.plist'teki `AppGroup` anahtarından okunur.

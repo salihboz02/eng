@@ -1,2 +1,4 @@
 .DS_Store
 __pycache__/
+# Firebase ayarı: hiçbir yerde commit edilmez (CI secret'tan yazar, docs/GIRIS.md)
+GoogleService-Info.plist

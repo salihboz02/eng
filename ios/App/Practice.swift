@@ -17,23 +17,23 @@ enum PracticeMode: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .review: return "Tekrar"
-        case .quiz: return "Hızlı test"
-        case .listen: return "Dinle ve bul"
-        case .blank: return "Boşluk doldur"
-        case .letters: return "Harfleri diz"
-        case .match: return "Eşleştir"
+        case .review: return String(localized: "Tekrar")
+        case .quiz: return String(localized: "Hızlı test")
+        case .listen: return String(localized: "Dinle ve bul")
+        case .blank: return String(localized: "Boşluk doldur")
+        case .letters: return String(localized: "Harfleri diz")
+        case .match: return String(localized: "Eşleştir")
         }
     }
 
     var subtitle: String {
         switch self {
-        case .review: return "Unutmak üzere olduğun kelimeler, tam zamanında"
-        case .quiz: return "Kelimeyi gör anlamını seç, anlamı gör kelimeyi seç"
-        case .listen: return "Dinle, duyduğun kelimeyi bul"
-        case .blank: return "Örnek cümledeki boşluğa doğru kelimeyi koy"
-        case .letters: return "Karışık harflerden kelimeyi kur"
-        case .match: return "Kelimeleri anlamlarıyla saate karşı eşleştir"
+        case .review: return String(localized: "Unutmak üzere olduğun kelimeler, tam zamanında")
+        case .quiz: return String(localized: "Kelimeyi gör anlamını seç, anlamı gör kelimeyi seç")
+        case .listen: return String(localized: "Dinle, duyduğun kelimeyi bul")
+        case .blank: return String(localized: "Örnek cümledeki boşluğa doğru kelimeyi koy")
+        case .letters: return String(localized: "Karışık harflerden kelimeyi kur")
+        case .match: return String(localized: "Kelimeleri anlamlarıyla saate karşı eşleştir")
         }
     }
 
@@ -122,7 +122,7 @@ struct PracticeOutcome {
 enum PracticeBuilder {
     static func make(_ mode: PracticeMode, settings: AppSettings, journey: Journey, store: WordStore) -> PracticeContent {
         let pool = deck(settings: settings, store: store)
-        let shortage = "Bu seviye ve kategorilerde yeterli kelime yok. Ayarlar'dan başka bir seviye ya da kategori seç."
+        let shortage = String(localized: "Bu seviye ve kategorilerde yeterli kelime yok. Ayarlar'dan başka bir seviye ya da kategori seç.")
         guard pool.count >= 4 else { return .empty(shortage) }
         let count = mode.length
 
@@ -155,7 +155,7 @@ enum PracticeBuilder {
                 if questions.count == count { break }
             }
             return questions.count < 3
-                ? .empty("Bu kelimelerde boşluk doldurmaya uygun örnek cümle az. Başka bir oyun dene.")
+                ? .empty(String(localized: "Bu kelimelerde boşluk doldurmaya uygun örnek cümle az. Başka bir oyun dene."))
                 : .choices(questions, note: nil)
 
         case .letters:
@@ -168,7 +168,7 @@ enum PracticeBuilder {
                 puzzles += extra
             }
             return puzzles.count < 3
-                ? .empty("Bu dilde harf oyununa uygun kelime az. Başka bir oyun dene.")
+                ? .empty(String(localized: "Bu dilde harf oyununa uygun kelime az. Başka bir oyun dene."))
                 : .letters(puzzles)
 
         case .match:
@@ -226,8 +226,8 @@ enum PracticeBuilder {
             choice(word, prompt: .word, correct: word.shortMeaning,
                    pool: store.siblings(of: word, native: native), value: { $0.shortMeaning })
         }
-        guard !questions.isEmpty else { return .empty("Tekrar edilecek kelime bulunamadı.") }
-        let note = due == 0 ? "Bugün tekrar zamanı gelen kelime yok; öğrendiklerinden karışık sorular." : nil
+        guard !questions.isEmpty else { return .empty(String(localized: "Tekrar edilecek kelime bulunamadı.")) }
+        let note = due == 0 ? String(localized: "Bugün tekrar zamanı gelen kelime yok; öğrendiklerinden karışık sorular.") : nil
         return .choices(questions, note: note)
     }
 

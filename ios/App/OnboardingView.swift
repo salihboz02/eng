@@ -31,10 +31,10 @@ struct OnboardingView: View {
     }
 
     private static let paces: [Pace] = [
-        Pace(minutes: 60, title: "Saatte bir", detail: "Rahat: günde birkaç yeni kelime", icon: "tortoise.fill"),
-        Pace(minutes: 30, title: "Yarım saatte bir", detail: "Dengeli, önerilen", icon: "figure.walk"),
-        Pace(minutes: 15, title: "15 dakikada bir", detail: "Hızlı: her bakışta yeni kelime", icon: "hare.fill"),
-        Pace(minutes: 5, title: "5 dakikada bir", detail: "Çok hızlı: bol tekrar", icon: "bolt.fill"),
+        Pace(minutes: 60, title: String(localized: "Saatte bir"), detail: String(localized: "Rahat: günde birkaç yeni kelime"), icon: "tortoise.fill"),
+        Pace(minutes: 30, title: String(localized: "Yarım saatte bir"), detail: String(localized: "Dengeli, önerilen"), icon: "figure.walk"),
+        Pace(minutes: 15, title: String(localized: "15 dakikada bir"), detail: String(localized: "Hızlı: her bakışta yeni kelime"), icon: "hare.fill"),
+        Pace(minutes: 5, title: String(localized: "5 dakikada bir"), detail: String(localized: "Çok hızlı: bol tekrar"), icon: "bolt.fill"),
     ]
 
     /// Açılışta seçilebilen manzaralar: ücretsiz görselli temalar.
@@ -85,7 +85,7 @@ struct OnboardingView: View {
         .animation(.spring(response: 0.45, dampingFraction: 0.9), value: step)
         .onAppear(perform: chooseDefaults)
         .sheet(isPresented: $showPaywall, onDismiss: { step = .pace }) {
-            PaywallView(highlight: "Seçtiğin kategorilerin bazıları Premium'a özel")
+            PaywallView(highlight: String(localized: "Seçtiğin kategorilerin bazıları Premium'a özel"))
                 .environmentObject(premium)
         }
     }
@@ -150,9 +150,9 @@ struct OnboardingView: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             VStack(alignment: .leading, spacing: 10) {
-                feature("globe.europe.africa.fill", "8 dil: ana dilinden istediğin dile")
-                feature("moon.stars.fill", "Gündüz ve gece değişen manzaralar")
-                feature("camera.viewfinder", "Kamerayla çevrendeki nesneleri öğren")
+                feature("globe.europe.africa.fill", String(localized: "8 dil: ana dilinden istediğin dile"))
+                feature("moon.stars.fill", String(localized: "Gündüz ve gece değişen manzaralar"))
+                feature("camera.viewfinder", String(localized: "Kamerayla çevrendeki nesneleri öğren"))
             }
             .padding(.top, 4)
             Spacer().frame(height: 16)
@@ -175,7 +175,7 @@ struct OnboardingView: View {
     private var nativeStep: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                title("Ana dilin hangisi?", "Kelimelerin anlamlarını bu dilde göstereceğim.")
+                title(String(localized: "Ana dilin hangisi?"), String(localized: "Kelimelerin anlamlarını bu dilde göstereceğim."))
                 ForEach(Language.allCases) { language in
                     let available = store.nativeLanguages().contains(language)
                     LanguageRow(language: language, selected: native == language, available: available) {
@@ -194,7 +194,7 @@ struct OnboardingView: View {
     private var targetStep: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                title("Hangi dili öğrenmek istiyorsun?", "İstediğin zaman Ayarlar'dan değiştirebilirsin.")
+                title(String(localized: "Hangi dili öğrenmek istiyorsun?"), String(localized: "İstediğin zaman Ayarlar'dan değiştirebilirsin."))
                 ForEach(Language.allCases.filter { $0 != native }) { language in
                     let available = store.isAvailable(LanguagePair(native: native, target: language))
                     LanguageRow(language: language, selected: target == language, available: available) {
@@ -211,7 +211,7 @@ struct OnboardingView: View {
     private var levelStep: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                title("\(target.title) seviyen ne?", "Emin değilsen kısa testle bulalım. Sonradan Ayarlar'dan da değiştirebilirsin.")
+                title(String(localized: "\(target.nameInSentence) seviyen ne?"), String(localized: "Emin değilsen kısa testle bulalım. Sonradan Ayarlar'dan da değiştirebilirsin."))
                 placementCard
                 ForEach(Level.allCases) { item in
                     SelectCard(selected: level == item) {
@@ -277,7 +277,7 @@ struct OnboardingView: View {
     private var topicStep: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                title("Ne için öğreniyorsun?", "Birden fazla seçebilirsin.")
+                title(String(localized: "Ne için öğreniyorsun?"), String(localized: "Birden fazla seçebilirsin."))
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                     ForEach(store.topics(for: pair)) { item in
                         TopicTile(topic: item,
@@ -296,7 +296,7 @@ struct OnboardingView: View {
     private var paceStep: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                title("Kelimeler ne sıklıkla değişsin?", "Kilit ekranındaki widget her seferinde yeni bir kelime gösterir.")
+                title(String(localized: "Kelimeler ne sıklıkla değişsin?"), String(localized: "Kilit ekranındaki widget her seferinde yeni bir kelime gösterir."))
                 ForEach(Self.paces) { pace in
                     SelectCard(selected: interval == pace.minutes) {
                         interval = pace.minutes
@@ -326,7 +326,7 @@ struct OnboardingView: View {
     private var sceneryStep: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                title("Hangi manzarayı seversin?", "Uygulamanın ve widget'ın arka planı olur. Gündüz açık, gece bu koyu hali gelir.")
+                title(String(localized: "Hangi manzarayı seversin?"), String(localized: "Uygulamanın ve widget'ın arka planı olur. Gündüz açık, gece bu koyu hali gelir."))
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                     ForEach(Self.freeScenes) { item in
                         SceneTile(theme: item, selected: theme == item) { theme = item }
@@ -344,7 +344,7 @@ struct OnboardingView: View {
     private var reminderStep: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                title("Her gün hatırlatayım mı?", "Seçtiğin saatte günün kelimesini gönderirim; serin de bozulmaz.")
+                title(String(localized: "Her gün hatırlatayım mı?"), String(localized: "Seçtiğin saatte günün kelimesini gönderirim; serin de bozulmaz."))
                 HStack(spacing: 14) {
                     Image(systemName: "bell.badge.fill")
                         .font(.title2)
@@ -375,7 +375,7 @@ struct OnboardingView: View {
     private var readyStep: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                title("Hazırsın! 🎉", "İşte ilk kelimen. Widget'ı ekleyince kilit ekranında her gün yenileri gelecek.")
+                title(String(localized: "Hazırsın! 🎉"), String(localized: "İşte ilk kelimen. Widget'ı ekleyince kilit ekranında her gün yenileri gelecek."))
                 if let word = firstWord {
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
@@ -457,10 +457,10 @@ struct OnboardingView: View {
 
     private var buttonTitle: String {
         switch step {
-        case .welcome: return "Başlayalım"
-        case .reminder: return "Hatırlat"
-        case .ready: return "Başla"
-        default: return "Devam"
+        case .welcome: return String(localized: "Başlayalım")
+        case .reminder: return String(localized: "Hatırlat")
+        case .ready: return String(localized: "Başla")
+        default: return String(localized: "Devam")
         }
     }
 
@@ -578,7 +578,7 @@ struct LanguageRow: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(language.nativeName)
                         .font(.headline)
-                    Text(available ? language.title : "\(language.title) · yakında")
+                    Text(available ? language.title : String(localized: "\(language.title) · yakında"))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }

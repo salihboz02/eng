@@ -56,7 +56,7 @@ final class SpeechCoach: ObservableObject {
         guard phase == .listening else { return }
         stopAudio()
         if bestHeard.isEmpty {
-            phase = .failed("Bir şey duyamadım. Telefonu biraz yaklaştırıp tekrar dene.")
+            phase = .failed(String(localized: "Bir şey duyamadım. Telefonu biraz yaklaştırıp tekrar dene."))
         } else {
             phase = .result(heard: bestHeard, score: bestScore)
         }
@@ -69,11 +69,11 @@ final class SpeechCoach: ObservableObject {
     }
 
     private static let permissionMessage =
-        "Mikrofon ve konuşma tanıma izni gerekli. Ayarlar → Polyglow'dan açabilirsin."
+        String(localized: "Mikrofon ve konuşma tanıma izni gerekli. Ayarlar → Polyglow'dan açabilirsin.")
 
     private func begin() {
         guard let recognizer, recognizer.isAvailable else {
-            phase = .failed("Konuşma tanıma şu an kullanılamıyor.")
+            phase = .failed(String(localized: "Konuşma tanıma şu an kullanılamıyor."))
             return
         }
         stopAudio()
@@ -119,7 +119,7 @@ final class SpeechCoach: ObservableObject {
             DispatchQueue.main.asyncAfter(deadline: .now() + 4, execute: item)
         } catch {
             stopAudio()
-            phase = .failed("Mikrofon başlatılamadı.")
+            phase = .failed(String(localized: "Mikrofon başlatılamadı."))
         }
     }
 
@@ -288,17 +288,17 @@ struct PronunciationView: View {
             }
             .overlay(alignment: .top) { ToastOverlay() }
             .sheet(isPresented: $showPaywall) {
-                PaywallView(highlight: "Bugünkü \(DailyUsage.freeLimit) ücretsiz deneme hakkın doldu")
+                PaywallView(highlight: String(localized: "Bugünkü \(DailyUsage.freeLimit) ücretsiz deneme hakkın doldu"))
                     .environmentObject(premium)
             }
         }
     }
 
     private var hint: String {
-        if coach.isListening { return "Bitince dokun ya da bekle" }
-        if premium.isActive { return "Mikrofona dokun ve kelimeyi söyle" }
-        if remaining == 0 { return "Bugünkü ücretsiz denemeler bitti. Premium'la sınırsız." }
-        return "Mikrofona dokun ve kelimeyi söyle · bugün \(remaining) ücretsiz deneme"
+        if coach.isListening { return String(localized: "Bitince dokun ya da bekle") }
+        if premium.isActive { return String(localized: "Mikrofona dokun ve kelimeyi söyle") }
+        if remaining == 0 { return String(localized: "Bugünkü ücretsiz denemeler bitti. Premium'la sınırsız.") }
+        return String(localized: "Mikrofona dokun ve kelimeyi söyle · bugün \(remaining) ücretsiz deneme")
     }
 
     @ViewBuilder
@@ -314,7 +314,7 @@ struct PronunciationView: View {
                     .font(.system(size: 64, weight: .light))
                     .foregroundStyle(theme.gradient(for: word.topic))
                     .symbolEffect(.variableColor.iterative, isActive: true)
-                Text(coach.live.isEmpty ? "Dinliyorum…" : coach.live)
+                Text(coach.live.isEmpty ? String(localized: "Dinliyorum…") : coach.live)
                     .font(.title3)
                     .foregroundStyle(.secondary)
             }
@@ -365,9 +365,9 @@ struct PronunciationView: View {
 
     private func verdict(_ score: Int) -> String {
         switch score {
-        case 90...: return "Mükemmel! 🎉"
-        case 70..<90: return "Çok yakın, bir kez daha!"
-        default: return "Tekrar dene. Önce dinlemek işe yarar."
+        case 90...: return String(localized: "Mükemmel! 🎉")
+        case 70..<90: return String(localized: "Çok yakın, bir kez daha!")
+        default: return String(localized: "Tekrar dene. Önce dinlemek işe yarar.")
         }
     }
 }

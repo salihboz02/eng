@@ -112,14 +112,14 @@ final class PremiumStore: ObservableObject {
             switch try await product.purchase() {
             case .success(let verification):
                 guard case .verified(let transaction) = verification else {
-                    message = "Satın alma doğrulanamadı. Biraz sonra tekrar dene."
+                    message = String(localized: "Satın alma doğrulanamadı. Biraz sonra tekrar dene.")
                     return false
                 }
                 await transaction.finish()
                 await refreshEntitlements()
                 return isActive
             case .pending:
-                message = "Satın alma onay bekliyor. Onaylanınca Premium kendiliğinden açılır."
+                message = String(localized: "Satın alma onay bekliyor. Onaylanınca Premium kendiliğinden açılır.")
                 return false
             case .userCancelled:
                 return false
@@ -127,7 +127,7 @@ final class PremiumStore: ObservableObject {
                 return false
             }
         } catch {
-            message = "Satın alma tamamlanamadı: \(error.localizedDescription)"
+            message = String(localized: "Satın alma tamamlanamadı: \(error.localizedDescription)")
             return false
         }
     }
@@ -139,8 +139,8 @@ final class PremiumStore: ObservableObject {
         try? await AppStore.sync()
         await refreshEntitlements()
         message = isActive
-            ? "Premium geri yüklendi."
-            : "Bu Apple Kimliği'nde Premium satın alımı bulunamadı."
+            ? String(localized: "Premium geri yüklendi.")
+            : String(localized: "Bu Apple Kimliği'nde Premium satın alımı bulunamadı.")
     }
 
     private static func rank(_ id: String) -> Int {

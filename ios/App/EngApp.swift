@@ -115,6 +115,7 @@ struct MainTabView: View {
         .sheet(isPresented: $model.paywallRequested) {
             PaywallView()
                 .environmentObject(premium)
+                .environmentObject(model)
         }
         // Mutlu bir anda (seri, seviye, bütün görevler) sürüm başına bir kez puan iste;
         // kutlama görünsün diye biraz bekle. Apple yılda en çok 3 kez gösterir.
@@ -288,19 +289,19 @@ final class AppModel: ObservableObject {
     private func celebrate(_ update: JourneyUpdate) {
         var queue: [Toast] = []
         for quest in update.quests {
-            queue.append(Toast(symbol: quest.symbol, title: "Görev tamam · +\(QuestKind.reward) XP", detail: quest.title))
+            queue.append(Toast(symbol: quest.symbol, title: String(localized: "Görev tamam · +\(QuestKind.reward) XP"), detail: quest.title))
         }
         if update.allQuests {
-            queue.append(Toast(symbol: "sparkles", title: "Bugünün görevleri bitti!",
-                               detail: "Bonus +\(QuestKind.bonus) XP. Yarın yeni görevler gelecek.",
+            queue.append(Toast(symbol: "sparkles", title: String(localized: "Bugünün görevleri bitti!"),
+                               detail: String(localized: "Bonus +\(QuestKind.bonus) XP. Yarın yeni görevler gelecek."),
                                share: .sky))
         }
         if let level = update.levelUp {
-            queue.append(Toast(symbol: "star.circle.fill", title: "Seviye \(level): \(Journey.rankName(level))",
-                               detail: "Yeni bir seviyeye yükseldin", share: .sky))
+            queue.append(Toast(symbol: "star.circle.fill", title: String(localized: "Seviye \(level): \(Journey.rankName(level))"),
+                               detail: String(localized: "Yeni bir seviyeye yükseldin"), share: .sky))
         }
         for badge in update.badges {
-            queue.append(Toast(symbol: badge.symbol, title: "Yeni rozet: \(badge.title)", detail: badge.detail,
+            queue.append(Toast(symbol: badge.symbol, title: String(localized: "Yeni rozet: \(badge.title)"), detail: badge.detail,
                                share: .badge(badge)))
         }
         // Çok sayıda kutlama birikmesin.

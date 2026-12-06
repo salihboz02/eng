@@ -9,3 +9,6 @@ DerivedData/
 Resources/words/
 # Firebase ayarı: CI, FIREBASE_PLIST_B64 secret'ından yazar (docs/GIRIS.md)
 App/GoogleService-Info.plist
+# Arayüz çevirileri: CI, strings/*.json'dan üretir (python3 tools/build_strings.py)
+Shared/*.lproj/
+App/*.lproj/

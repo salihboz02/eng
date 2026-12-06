@@ -17,22 +17,29 @@ enum Language: String, CaseIterable, Identifiable, Codable {
     /// Dilin kendi dilindeki adı: "Español", "日本語"…
     var nativeName: String {
         switch self {
-        case .en: return "English"
-        case .tr: return "Türkçe"
-        case .es: return "Español"
-        case .de: return "Deutsch"
-        case .fr: return "Français"
-        case .it: return "Italiano"
-        case .ja: return "日本語"
-        case .ko: return "한국어"
+        case .en: return "English"  // l10n-ignore
+        case .tr: return "Türkçe"  // l10n-ignore
+        case .es: return "Español"  // l10n-ignore
+        case .de: return "Deutsch"  // l10n-ignore
+        case .fr: return "Français"  // l10n-ignore
+        case .it: return "Italiano"  // l10n-ignore
+        case .ja: return "日本語"  // l10n-ignore
+        case .ko: return "한국어"  // l10n-ignore
         }
     }
 
-    /// Arayüz dilindeki adı ("İngilizce", "Inglés"…). Sistem çevirir.
+    /// Cümle içindeki adı, arayüz dilinde: "İngilizce", "inglés", "anglais", "Englisch"…
+    /// İspanyolca, Fransızca ve İtalyancada dil adları cümle içinde küçük harfle yazılır.
+    var nameInSentence: String {
+        Locale.ui.localizedString(forLanguageCode: rawValue) ?? nativeName
+    }
+
+    /// Arayüz dilindeki adı, tek başına (liste, başlık): "İngilizce", "Inglés"…
     var title: String {
-        let name = Locale.current.localizedString(forLanguageCode: rawValue) ?? nativeName
+        let ui = Locale.ui
+        let name = ui.localizedString(forLanguageCode: rawValue) ?? nativeName
         guard let first = name.first else { return nativeName }
-        return String(first).uppercased(with: Locale.current) + name.dropFirst()
+        return String(first).uppercased(with: ui) + name.dropFirst()
     }
 
     var flag: String {
@@ -100,4 +107,13 @@ struct LanguagePair: Hashable {
     static let classic = LanguagePair(native: .tr, target: .en)
 
     var isClassic: Bool { self == .classic }
+}
+
+extension Locale {
+    /// Arayüzün gösterildiği dil: uygulamanın çevirileri arasından telefonun diline en yakını
+    /// (telefonun dili desteklenmiyorsa İngilizce). Dil adları ve büyük harfe çevirme bunu kullanır;
+    /// `Locale.current` telefonun bölge ayarıdır ve arayüz dilinden farklı olabilir.
+    static var ui: Locale {
+        Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
+    }
 }

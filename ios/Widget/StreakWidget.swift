@@ -162,9 +162,9 @@ struct StreakWidgetView: View {
     }
 
     private var footer: String {
-        if entry.doneCount == entry.quests.count { return "Bugünün görevleri bitti" }
-        if !entry.activeToday && entry.streak > 0 { return "Serin bugün bozulmasın" }
-        return "Bugün \(entry.doneCount)/\(entry.quests.count) görev"
+        if entry.doneCount == entry.quests.count { return String(localized: "Bugünün görevleri bitti") }
+        if !entry.activeToday && entry.streak > 0 { return String(localized: "Serin bugün bozulmasın") }
+        return String(localized: "Bugün \(entry.doneCount)/\(entry.quests.count) görev")
     }
 
     @ViewBuilder

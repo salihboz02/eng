@@ -46,8 +46,8 @@ struct AccountUser: Codable, Equatable {
 
         var title: String {
             switch self {
-            case .apple: return "Apple"
-            case .google: return "Google"
+            case .apple: return "Apple"  // l10n-ignore
+            case .google: return "Google"  // l10n-ignore
             }
         }
 
@@ -174,7 +174,7 @@ struct Backup: Codable {
     var summary: String {
         let xp = journey.xp
         let words = known.count
-        return String(localized: "\(xp) XP · \(words) kelime")
+        return "\(xp) XP · " + String(localized: "\(words) kelime")
     }
 }
 
@@ -267,7 +267,7 @@ struct FirebaseClient {
             URLQueryItem(name: "redirect_uri", value: redirect),
             URLQueryItem(name: "response_type", value: "code"),
             // Yalnızca kimlik ve e-posta: ad ve profil fotoğrafı Firebase'e gitmez (docs/GIZLILIK.md).
-            URLQueryItem(name: "scope", value: "openid email"),
+            URLQueryItem(name: "scope", value: "openid email"),  // l10n-ignore
             URLQueryItem(name: "code_challenge", value: challenge),
             URLQueryItem(name: "code_challenge_method", value: "S256"),
             URLQueryItem(name: "state", value: state),
@@ -335,14 +335,14 @@ struct FirebaseClient {
         request.timeoutInterval = 20
         // Google Cloud'da API anahtarı iOS uygulamasına kısıtlanırsa bu başlık gerekir.
         if let bundle = Bundle.main.bundleIdentifier {
-            request.setValue(bundle, forHTTPHeaderField: "X-Ios-Bundle-Identifier")
+            request.setValue(bundle, forHTTPHeaderField: "X-Ios-Bundle-Identifier")  // l10n-ignore
         }
-        if let bearer { request.setValue("Bearer \(bearer)", forHTTPHeaderField: "Authorization") }
+        if let bearer { request.setValue("Bearer \(bearer)", forHTTPHeaderField: "Authorization") }  // l10n-ignore
         if let json {
-            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")  // l10n-ignore
             request.httpBody = try JSONSerialization.data(withJSONObject: json)
         } else if let form {
-            request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+            request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")  // l10n-ignore
             request.httpBody = Data(Self.formEncode(form).utf8)
         }
         let (data, response) = try await URLSession.shared.data(for: request)

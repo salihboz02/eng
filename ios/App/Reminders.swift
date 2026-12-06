@@ -50,12 +50,12 @@ enum Reminders {
                 content.title = "\(word.language.flag) \(word.text)"
                 content.body = word.meaning
             } else {
-                content.title = "Günün kelimesi hazır"
+                content.title = String(localized: "Günün kelimesi hazır")
             }
             if offset == 0 && streak > 0 {
-                content.subtitle = "🔥 \(streak) günlük serin bugün bozulmasın"
+                content.subtitle = String(localized: "🔥 \(streak) günlük serin bugün bozulmasın")
             } else {
-                content.subtitle = "Bugünkü görevlerin seni bekliyor"
+                content.subtitle = String(localized: "Bugünkü görevlerin seni bekliyor")
             }
             content.sound = .default
             content.threadIdentifier = "daily"

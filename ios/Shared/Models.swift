@@ -10,9 +10,9 @@ enum Level: Int, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .beginner: return "Başlangıç"
-        case .intermediate: return "Orta"
-        case .advanced: return "İleri"
+        case .beginner: return String(localized: "Başlangıç")
+        case .intermediate: return String(localized: "Orta")
+        case .advanced: return String(localized: "İleri")
         }
     }
 
@@ -26,9 +26,9 @@ enum Level: Int, CaseIterable, Identifiable, Codable {
 
     var detail: String {
         switch self {
-        case .beginner: return "Temel kelimeleri biliyorum, kendimi geliştirmek istiyorum."
-        case .intermediate: return "Konuşmaları anlıyorum, kelime dağarcığımı büyütmek istiyorum."
-        case .advanced: return "Rahat okuyorum, ileri seviye ve uzmanlık kelimeleri istiyorum."
+        case .beginner: return String(localized: "Temel kelimeleri biliyorum, kendimi geliştirmek istiyorum.")
+        case .intermediate: return String(localized: "Konuşmaları anlıyorum, kelime dağarcığımı büyütmek istiyorum.")
+        case .advanced: return String(localized: "Rahat okuyorum, ileri seviye ve uzmanlık kelimeleri istiyorum.")
         }
     }
 }
@@ -50,37 +50,37 @@ enum Topic: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .daily: return "Günlük Konuşma"
-        case .business: return "İş & Ofis"
-        case .engineering: return "Mühendislik & Teknoloji"
-        case .academic: return "Akademik & Sınav"
-        case .travel: return "Seyahat"
-        case .health: return "Sağlık & Tıp"
-        case .love: return "Aşk & Duygular"
+        case .daily: return String(localized: "Günlük Konuşma")
+        case .business: return String(localized: "İş & Ofis")
+        case .engineering: return String(localized: "Mühendislik & Teknoloji")
+        case .academic: return String(localized: "Akademik & Sınav")
+        case .travel: return String(localized: "Seyahat")
+        case .health: return String(localized: "Sağlık & Tıp")
+        case .love: return String(localized: "Aşk & Duygular")
         }
     }
 
     var shortTitle: String {
         switch self {
-        case .daily: return "Günlük"
-        case .business: return "İş"
-        case .engineering: return "Mühendislik"
-        case .academic: return "Akademik"
-        case .travel: return "Seyahat"
-        case .health: return "Sağlık"
-        case .love: return "Aşk"
+        case .daily: return String(localized: "Günlük")
+        case .business: return String(localized: "İş")
+        case .engineering: return String(localized: "Mühendislik")
+        case .academic: return String(localized: "Akademik")
+        case .travel: return String(localized: "Seyahat")
+        case .health: return String(localized: "Sağlık")
+        case .love: return String(localized: "Aşk")
         }
     }
 
     var subtitle: String {
         switch self {
-        case .daily: return "Sohbet, kalıplar, gündelik hayat"
-        case .business: return "Toplantı, e-posta, finans"
-        case .engineering: return "Yazılım, donanım, üretim"
-        case .academic: return "YDS, YÖKDİL, IELTS, TOEFL"
-        case .travel: return "Havalimanı, otel, yol tarifi"
-        case .health: return "Vücut, hastane, tedavi"
-        case .love: return "Özlem, sevgi, şiirsel kelimeler"
+        case .daily: return String(localized: "Sohbet, kalıplar, gündelik hayat")
+        case .business: return String(localized: "Toplantı, e-posta, finans")
+        case .engineering: return String(localized: "Yazılım, donanım, üretim")
+        case .academic: return String(localized: "YDS, YÖKDİL, IELTS, TOEFL")
+        case .travel: return String(localized: "Havalimanı, otel, yol tarifi")
+        case .health: return String(localized: "Vücut, hastane, tedavi")
+        case .love: return String(localized: "Özlem, sevgi, şiirsel kelimeler")
         }
     }
 
@@ -132,19 +132,19 @@ struct Word: Hashable, Identifiable {
         return reading
     }
 
-    /// Kelime türünün Türkçe kısaltması.
+    /// Kelime türünün arayüz dilindeki adı.
     var posLabel: String {
         switch pos {
-        case "n": return "isim"
-        case "v": return "fiil"
-        case "adj": return "sıfat"
-        case "adv": return "zarf"
-        case "phr": return "kalıp"
-        case "prep": return "edat"
-        case "conj": return "bağlaç"
-        case "pron": return "zamir"
-        case "int": return "ünlem"
-        case "abbr": return "kısaltma"
+        case "n": return String(localized: "isim")
+        case "v": return String(localized: "fiil")
+        case "adj": return String(localized: "sıfat")
+        case "adv": return String(localized: "zarf")
+        case "phr": return String(localized: "kalıp")
+        case "prep": return String(localized: "edat")
+        case "conj": return String(localized: "bağlaç")
+        case "pron": return String(localized: "zamir")
+        case "int": return String(localized: "ünlem")
+        case "abbr": return String(localized: "kısaltma")
         default: return pos
         }
     }
@@ -153,8 +153,8 @@ struct Word: Hashable, Identifiable {
         text: "resilient",
         level: .intermediate,
         pos: "adj",
-        meaning: "dayanıklı, çabuk toparlanan",
-        example: "Children are often more resilient than adults.",
+        meaning: String(localized: "dayanıklı, çabuk toparlanan"),
+        example: "Children are often more resilient than adults.",  // l10n-ignore
         topic: .daily
     )
 }

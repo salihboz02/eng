@@ -209,7 +209,7 @@ enum Feedback {
         let version = Brand.version
         let system = UIDevice.current.systemVersion
         let pair = "\(settings.nativeLanguage.rawValue) → \(settings.targetLanguage.rawValue)"
-        return "\n\n\n—\nPolyglow \(version) · iOS \(system) · \(pair)"
+        return "\n\n\n—\nPolyglow \(version) · iOS \(system) · \(pair)"  // l10n-ignore
     }
 
     static func mailtoURL(settings: AppSettings) -> URL? {

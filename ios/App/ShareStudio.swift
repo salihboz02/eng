@@ -31,11 +31,11 @@ enum ShareCardKind: String, Identifiable {
 
     var title: String {
         switch self {
-        case .word: return "Kelime"
-        case .quiz: return "Bil bakalım"
-        case .sky: return "Gökyüzü"
-        case .badge: return "Rozet"
-        case .hunt: return "Av"
+        case .word: return String(localized: "Kelime")
+        case .quiz: return String(localized: "Bil bakalım")
+        case .sky: return String(localized: "Gökyüzü")
+        case .badge: return String(localized: "Rozet")
+        case .hunt: return String(localized: "Av")
         }
     }
 
@@ -301,13 +301,13 @@ struct ShareStudioView: View {
     private var shareTitle: String {
         switch request.subject {
         case .word(let word):
-            return currentKind == .quiz ? "Bil bakalım: \(word.text)" : "\(Brand.name) · \(word.text)"
+            return currentKind == .quiz ? String(localized: "Bil bakalım: \(word.text)") : "\(Brand.name) · \(word.text)"
         case .sky:
-            return "Gökyüzüm · \(model.journey.stars.count) yıldız"
+            return String(localized: "Gökyüzüm · \(model.journey.stars.count) yıldız")
         case .badge(let badge):
-            return "Rozet: \(badge.title)"
+            return String(localized: "Rozet: \(badge.title)")
         case .hunt(let word, _):
-            return "Kelime avı: \(word.text)"
+            return String(localized: "Kelime avı: \(word.text)")
         }
     }
 }
@@ -346,7 +346,7 @@ private struct StudioThemeChip: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(theme.title)
-        .accessibilityValue(selected ? "Seçili" : (locked ? "Premium" : ""))
+        .accessibilityValue(selected ? String(localized: "Seçili") : (locked ? String(localized: "Premium") : ""))
     }
 
     @ViewBuilder

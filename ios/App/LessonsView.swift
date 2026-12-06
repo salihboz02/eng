@@ -82,7 +82,7 @@ struct LessonsView: View {
                 .environmentObject(model)
         }
         .sheet(isPresented: $showPaywall) {
-            PaywallView(highlight: "Günde bir ders ücretsiz; ek dersler Premium'a özel")
+            PaywallView(highlight: String(localized: "Günde bir ders ücretsiz; ek dersler Premium'a özel"))
                 .environmentObject(premium)
         }
     }
@@ -587,7 +587,7 @@ struct LessonSessionView: View {
                         stat("\(correct)/\(questions.count)", "doğru", "checkmark.circle.fill")
                     }
                     stat("+\(gained)", "XP", "sparkles")
-                    stat("\(words.count)", "yeni yıldız", "star.fill")
+                    stat("\(words.count)", "\(words.count) yeni yıldız (birim)", "star.fill")
                 }
                 VStack(spacing: 0) {
                     ForEach(words, id: \.id) { word in

@@ -1,0 +1,44 @@
+{
+ "//": "İzin metinleri (Info.plist). Anahtar Info.plist anahtarıdır; Türkçesi de burada yazılır. Üretici: tools/build_strings.py → ios/App/<dil>.lproj/InfoPlist.strings",
+
+ "NSCameraUsageDescription": {
+  "tr": "Kamerayı bir nesneye tuttuğunda öğrendiğin dildeki adını göstermek için.",
+  "en": "To show an object's name in the language you're learning when you point the camera at it.",
+  "es": "Para mostrar el nombre de un objeto en el idioma que aprendes cuando lo enfocas con la cámara.",
+  "de": "Damit du den Namen eines Objekts in deiner Lernsprache siehst, wenn du die Kamera darauf richtest.",
+  "fr": "Pour afficher le nom d'un objet dans la langue que tu apprends quand tu pointes la caméra vers lui.",
+  "it": "Per mostrare il nome di un oggetto nella lingua che stai imparando quando lo inquadri con la fotocamera.",
+  "ja": "カメラをものに向けたとき、学んでいる言語でその名前を表示するために使います。",
+  "ko": "카메라를 사물에 비추면 배우는 언어로 그 이름을 보여 주기 위해 사용해요."
+ },
+ "NSMicrophoneUsageDescription": {
+  "tr": "Telaffuz koçunun seni dinleyebilmesi için.",
+  "en": "So the pronunciation coach can listen to you.",
+  "es": "Para que el entrenador de pronunciación pueda escucharte.",
+  "de": "Damit der Aussprachetrainer dir zuhören kann.",
+  "fr": "Pour que le coach de prononciation puisse t'écouter.",
+  "it": "Per permettere al coach di pronuncia di ascoltarti.",
+  "ja": "発音コーチがあなたの声を聞き取るために使います。",
+  "ko": "발음 코치가 목소리를 들을 수 있도록 사용해요."
+ },
+ "NSSpeechRecognitionUsageDescription": {
+  "tr": "Söylediğin kelimeyi yazıya çevirip telaffuzunu puanlamak için.",
+  "en": "To turn the word you say into text and score your pronunciation.",
+  "es": "Para convertir en texto la palabra que dices y puntuar tu pronunciación.",
+  "de": "Um das gesprochene Wort in Text umzuwandeln und deine Aussprache zu bewerten.",
+  "fr": "Pour transcrire le mot que tu prononces et noter ta prononciation.",
+  "it": "Per trasformare in testo la parola che pronunci e valutare la tua pronuncia.",
+  "ja": "話した単語を文字にして、発音を採点するために使います。",
+  "ko": "말한 단어를 글자로 바꾸고 발음 점수를 매기기 위해 사용해요."
+ },
+ "NSPhotoLibraryAddUsageDescription": {
+  "tr": "Paylaşım kartlarını fotoğraflarına kaydedebilmen için.",
+  "en": "So you can save share cards to your photos.",
+  "es": "Para que puedas guardar las tarjetas en tus fotos.",
+  "de": "Damit du Karten zum Teilen in deinen Fotos sichern kannst.",
+  "fr": "Pour que tu puisses enregistrer les cartes dans tes photos.",
+  "it": "Per poter salvare le card nelle tue foto.",
+  "ja": "シェア用カードを写真に保存するために使います。",
+  "ko": "공유 카드를 사진에 저장할 수 있도록 사용해요."
+ }
+}

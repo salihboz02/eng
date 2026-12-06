@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Polyglow'un adı, bağlantısı ve logosu. Uygulama, widget ve paylaşım kartları buradan okur.
 enum Brand {
-    static let name = "Polyglow"
+    static let name = "Polyglow"  // l10n-ignore
 
     /// Paylaşım kartlarındaki QR kodun açtığı sayfa (tanıtım sayfası). Uygulama mağazaya
     /// çıkınca App Store bağlantısıyla değiştirilecek. nil olursa kartlarda QR kod çıkmaz.
