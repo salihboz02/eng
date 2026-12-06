@@ -27,13 +27,18 @@ struct StoryCard: View {
 
                 // ImageRenderer bulanık cam (Material) çizemez; yarı saydam düz bir panel kullanılır.
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("Bugünün kelimesi")
+                    Text("\(word.language.flag) Bugünün \(word.language.title) kelimesi")
                         .font(.system(size: 16, weight: .medium))
                         .foregroundStyle(ink.opacity(0.75))
                     Text(word.text)
                         .font(.system(size: 60, weight: .heavy, design: .serif))
                         .lineLimit(2)
                         .minimumScaleFactor(0.4)
+                    if let reading = word.readingLine {
+                        Text(reading)
+                            .font(.system(size: 22, weight: .medium))
+                            .foregroundStyle(ink.opacity(0.85))
+                    }
                     Text("\(word.posLabel) · \(word.level.cefr)")
                         .font(.system(size: 17).italic())
                         .foregroundStyle(ink.opacity(0.75))
@@ -49,6 +54,12 @@ struct StoryCard: View {
                             .italic()
                             .foregroundStyle(ink.opacity(0.88))
                             .fixedSize(horizontal: false, vertical: true)
+                        if !word.exampleMeaning.isEmpty {
+                            Text(word.exampleMeaning)
+                                .font(.system(size: 16))
+                                .foregroundStyle(ink.opacity(0.7))
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                     }
                 }
                 .padding(22)

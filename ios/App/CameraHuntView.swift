@@ -164,6 +164,8 @@ struct CameraHuntView: View {
         }
     }
 
+    private var huntPair: LanguagePair { model.store.effectivePair(model.settings) }
+
     private var panelTitle: String {
         let base = camera.guesses.isEmpty ? "Kamerayı bir nesneye tut" : "Ne görüyorum? Birine dokun"
         if premium.isActive { return base }
@@ -196,11 +198,12 @@ struct CameraHuntView: View {
                             showPaywall = true
                         }
                     } label: {
+                        let found = model.store.hunt(guess.label, pair: huntPair)
                         HStack {
-                            Text(guess.label)
+                            Text(found?.text ?? guess.label)
                                 .font(.system(.title3, design: .serif).weight(.bold))
                             Spacer()
-                            if let word = model.store.lookup(guess.label) {
+                            if let word = found {
                                 Text(word.meaning)
                                     .font(.subheadline)
                                     .foregroundStyle(.secondary)
@@ -222,12 +225,14 @@ struct CameraHuntView: View {
     }
 }
 
-/// Seçilen nesnenin İngilizcesi, Türkçesi ve koleksiyona ekleme.
+/// Seçilen nesnenin öğrenilen dildeki adı, ana dildeki anlamı ve koleksiyona ekleme.
+/// Vision etiketleri İngilizcedir: önce sözlükte aranır, yoksa iOS 18'in çeviri motoruna sorulur.
 private struct HuntResultCard: View {
     @EnvironmentObject private var model: AppModel
     let label: String
     let onContinue: () -> Void
     @State private var translated: String?
+    @State private var translatedWord: String?
     @State private var added = false
 
     init(label: String, onContinue: @escaping () -> Void) {
@@ -235,18 +240,32 @@ private struct HuntResultCard: View {
         self.onContinue = onContinue
     }
 
-    private var known: Word? { model.store.lookup(label) }
-    private var meaning: String? { known?.meaning ?? translated }
+    private var pair: LanguagePair { model.store.effectivePair(model.settings) }
+    private var known: Word? { model.store.hunt(label, pair: pair) }
+    /// Öğrenilen dildeki ad: sözlükten, çeviriden ya da (İngilizce öğreniliyorsa) etiketin kendisi.
+    private var word: String {
+        if let known { return known.text }
+        if pair.target == .en { return label }
+        return translatedWord ?? label
+    }
+    private var meaning: String? {
+        if let known { return known.meaning }
+        if pair.native == .en { return label }
+        return translated
+    }
+    private var wordLanguage: Language {
+        known != nil || pair.target == .en || translatedWord != nil ? pair.target : .en
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                Text(label)
+                Text(word)
                     .font(.system(size: 34, weight: .bold, design: .serif))
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
                 Spacer()
-                Button { model.speak(label) } label: {
+                Button { model.speak(word, language: wordLanguage) } label: {
                     Image(systemName: "speaker.wave.2.fill")
                         .frame(width: 40, height: 40)
                         .background(Theme.accentSoft, in: Circle())
@@ -255,6 +274,9 @@ private struct HuntResultCard: View {
 
             Group {
                 if let known {
+                    if let reading = known.readingLine {
+                        Text(reading).foregroundStyle(.secondary)
+                    }
                     Text(known.meaning).font(.title3.weight(.semibold))
                     if !known.example.isEmpty {
                         Text("“\(known.example)”")
@@ -262,9 +284,18 @@ private struct HuntResultCard: View {
                             .foregroundStyle(.secondary)
                     }
                 } else if #available(iOS 18.0, *) {
-                    TranslatedMeaning(text: label, result: $translated)
+                    VStack(alignment: .leading, spacing: 6) {
+                        if pair.target != .en {
+                            TranslatedText(text: label, target: pair.target, result: $translatedWord, showsText: false)
+                        }
+                        if pair.native == .en {
+                            Text(label).font(.title3.weight(.semibold))
+                        } else {
+                            TranslatedText(text: label, target: pair.native, result: $translated, showsText: true)
+                        }
+                    }
                 } else {
-                    Text("Türkçesi sözlükte yok.")
+                    Text("Bu kelime sözlükte yok.")
                         .foregroundStyle(.secondary)
                 }
             }
@@ -277,7 +308,7 @@ private struct HuntResultCard: View {
                 .buttonStyle(.bordered)
 
                 Button {
-                    model.addHunted(english: label, turkish: meaning ?? "")
+                    model.addHunted(word: word, meaning: meaning ?? "")
                     added = true
                 } label: {
                     Label(added ? "Eklendi" : "Koleksiyona ekle",
@@ -295,36 +326,30 @@ private struct HuntResultCard: View {
     }
 }
 
-/// iOS 18+: sözlükte olmayan kelimeyi Apple'ın çeviri motoruyla Türkçeye çevirir.
+/// iOS 18+: sözlükte olmayan İngilizce etiketi Apple'ın çeviri motoruyla verilen dile çevirir.
+/// showsText false ise sadece sonucu bağlar (kelimenin kendisi başlıkta gösterilir).
 @available(iOS 18.0, *)
-private struct TranslatedMeaning: View {
+private struct TranslatedText: View {
     let text: String
+    let target: Language
     @Binding var result: String?
+    let showsText: Bool
     @State private var configuration: TranslationSession.Configuration?
     @State private var failed = false
 
-    init(text: String, result: Binding<String?>) {
+    init(text: String, target: Language, result: Binding<String?>, showsText: Bool) {
         self.text = text
+        self.target = target
         self._result = result
+        self.showsText = showsText
     }
 
     var body: some View {
-        Group {
-            if let result {
-                Text(result).font(.title3.weight(.semibold))
-            } else if failed {
-                Text("Çeviri yapılamadı.").foregroundStyle(.secondary)
-            } else {
-                HStack(spacing: 8) {
-                    ProgressView()
-                    Text("Çevriliyor…").foregroundStyle(.secondary)
-                }
-            }
-        }
+        content
         .onAppear {
             configuration = TranslationSession.Configuration(
                 source: Locale.Language(identifier: "en"),
-                target: Locale.Language(identifier: "tr"))
+                target: Locale.Language(identifier: target.rawValue))
         }
         .translationTask(configuration) { session in
             do {
@@ -332,6 +357,22 @@ private struct TranslatedMeaning: View {
                 result = response.targetText
             } catch {
                 failed = true
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        if !showsText {
+            Color.clear.frame(width: 1, height: 1)
+        } else if let result {
+            Text(result).font(.title3.weight(.semibold))
+        } else if failed {
+            Text("Çeviri yapılamadı.").foregroundStyle(.secondary)
+        } else {
+            HStack(spacing: 8) {
+                ProgressView()
+                Text("Çevriliyor…").foregroundStyle(.secondary)
             }
         }
     }

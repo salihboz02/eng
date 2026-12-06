@@ -42,7 +42,7 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        NSCameraUsageDescription: Kamerayı bir nesneye tuttuğunda İngilizcesini göstermek için.
+        NSCameraUsageDescription: Kamerayı bir nesneye tuttuğunda öğrendiğin dildeki adını göstermek için.
         NSMicrophoneUsageDescription: Telaffuz koçunun seni dinleyebilmesi için.
         NSSpeechRecognitionUsageDescription: Söylediğin kelimeyi yazıya çevirip telaffuzunu puanlamak için.
         # Kilitli büyük widget'a dokununca ödeme ekranı: eng://premium

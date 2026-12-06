@@ -29,7 +29,7 @@ struct HomeView: View {
             if let word {
                 WordCard(word: word,
                          theme: theme,
-                         onSpeak: { model.speak(word.text) },
+                         onSpeak: { model.speak(word.text, language: word.language) },
                          onPractice: { showCoach = true })
                     .id(word.id)
                     .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
@@ -188,6 +188,11 @@ struct WordCard: View {
                     .font(.system(size: 44, weight: .heavy, design: .serif))
                     .minimumScaleFactor(0.5)
                     .lineLimit(2)
+                if let reading = word.readingLine {
+                    Text(reading)
+                        .font(.title3.weight(.medium))
+                        .foregroundStyle(ink.opacity(0.8))
+                }
                 Text(word.posLabel)
                     .font(.subheadline.italic())
                     .foregroundStyle(ink.opacity(0.7))
@@ -202,11 +207,18 @@ struct WordCard: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             if !word.example.isEmpty {
-                Text("“\(word.example)”")
-                    .font(.system(.body, design: .serif))
-                    .italic()
-                    .foregroundStyle(ink.opacity(0.85))
-                    .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("“\(word.example)”")
+                        .font(.system(.body, design: .serif))
+                        .italic()
+                        .foregroundStyle(ink.opacity(0.85))
+                    if !word.exampleMeaning.isEmpty {
+                        Text(word.exampleMeaning)
+                            .font(.callout)
+                            .foregroundStyle(ink.opacity(0.65))
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
             }
         }
         .foregroundStyle(ink)

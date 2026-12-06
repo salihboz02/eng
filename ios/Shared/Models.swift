@@ -102,11 +102,32 @@ struct Word: Hashable, Identifiable {
     let text: String
     let level: Level
     let pos: String
+    /// Ana dildeki anlamı.
     let meaning: String
+    /// Öğrenilen dilde örnek cümle.
     let example: String
     let topic: Topic
+    /// Okunuş (Japonca: "ねこ · neko", Korece: "goyangi"); diğer dillerde boş.
+    var reading: String = ""
+    /// Örnek cümlenin ana dildeki karşılığı (çok dilli sözlükte var).
+    var exampleMeaning: String = ""
+    /// Kelimenin dili (seslendirme ve telaffuz koçu için).
+    var language: Language = .en
+    /// Çok dilli sözlükteki kavram kimliği (d0001…); İngilizce–Türkçe listede nil.
+    var conceptID: String? = nil
 
-    var id: String { "\(topic.rawValue):\(text)" }
+    /// "Biliyorum" listesinde tutulan kimlik. İngilizce–Türkçe listede eski biçim korunur
+    /// ("daily:resilient"); diğer çiftlerde "es:d0001" gibi dil + kavram.
+    var id: String {
+        if let conceptID { return "\(language.rawValue):\(conceptID)" }
+        return "\(topic.rawValue):\(text)"
+    }
+
+    /// Okunuşun, kelimenin kendisinden farklı olan kısmı (gösterilecekse).
+    var readingLine: String? {
+        guard language.showsReading, !reading.isEmpty, reading != text else { return nil }
+        return reading
+    }
 
     /// Kelime türünün Türkçe kısaltması.
     var posLabel: String {

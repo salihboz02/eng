@@ -18,6 +18,8 @@ struct SettingsView: View {
             Form {
                 premiumSection
 
+                languageSection
+
                 Section("Seviye") {
                     Picker("Seviye", selection: $model.settings.level) {
                         ForEach(Level.allCases) { level in
@@ -30,7 +32,7 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    ForEach(Topic.allCases) { topic in
+                    ForEach(model.store.topics(for: pair)) { topic in
                         if premium.isActive || topic.isFree {
                             Toggle(isOn: binding(for: topic)) {
                                 topicLabel(topic)
@@ -216,11 +218,56 @@ struct SettingsView: View {
         }
     }
 
+    /// Kelimelerin geldiği dil çifti.
+    private var pair: LanguagePair { model.store.effectivePair(model.settings) }
+
+    private var languageSection: some View {
+        Section {
+            Picker(selection: nativeBinding) {
+                ForEach(model.store.nativeLanguages()) { language in
+                    Text("\(language.flag) \(language.nativeName)").tag(language)
+                }
+            } label: {
+                Label("Ana dilim", systemImage: "person.wave.2.fill")
+            }
+            Picker(selection: targetBinding) {
+                ForEach(model.store.targetLanguages(for: model.settings.nativeLanguage)) { language in
+                    Text("\(language.flag) \(language.nativeName)").tag(language)
+                }
+            } label: {
+                Label("Öğrendiğim dil", systemImage: "character.bubble.fill")
+            }
+        } header: {
+            Text("Diller")
+        } footer: {
+            Text("Anlamlar ana dilinde gösterilir; her dilin kendi \"biliyorum\" listesi olur. Uygulamanın yazıları telefonunun dilini izler.")
+        }
+    }
+
+    private var nativeBinding: Binding<Language> {
+        Binding(
+            get: { model.settings.nativeLanguage },
+            set: { language in
+                var s = model.settings
+                s.nativeLanguage = language
+                if s.targetLanguage == language || !model.store.isAvailable(s.pair) {
+                    let targets = model.store.targetLanguages(for: language)
+                    s.targetLanguage = targets.contains(.en) && language != .en ? .en : targets.first ?? .en
+                }
+                model.settings = s
+            }
+        )
+    }
+
+    private var targetBinding: Binding<Language> {
+        Binding(get: { model.settings.targetLanguage }, set: { model.settings.targetLanguage = $0 })
+    }
+
     private func topicLabel(_ topic: Topic) -> some View {
         Label {
             VStack(alignment: .leading, spacing: 2) {
                 Text(topic.title)
-                Text("\(model.store.count(in: topic, level: model.settings.level)) kelime")
+                Text("\(model.store.count(in: topic, level: model.settings.level, pair: pair)) kelime")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

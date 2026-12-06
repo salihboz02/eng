@@ -94,11 +94,12 @@ final class AppModel: ObservableObject {
         return true
     }
 
-    func speak(_ text: String) {
+    /// Metni seslendirir; dil verilmezse öğrenilen dil.
+    func speak(_ text: String, language: Language? = nil) {
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
         speech.stopSpeaking(at: .immediate)
         let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
+        utterance.voice = AVSpeechSynthesisVoice(language: (language ?? settings.targetLanguage).voiceCode)
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.9
         speech.speak(utterance)
     }
@@ -108,10 +109,10 @@ final class AppModel: ObservableObject {
         settings.shift += 1
     }
 
-    /// Kamerayla bulunan kelimeyi koleksiyonun başına ekler.
-    func addHunted(english: String, turkish: String) {
-        var list = settings.hunted.filter { !$0.hasPrefix(english + "|") }
-        list.insert("\(english)|\(turkish)", at: 0)
+    /// Kamerayla bulunan kelimeyi koleksiyonun başına ekler ("kelime|anlam").
+    func addHunted(word: String, meaning: String) {
+        var list = settings.hunted.filter { !$0.hasPrefix(word + "|") }
+        list.insert("\(word)|\(meaning)", at: 0)
         settings.hunted = list
     }
 

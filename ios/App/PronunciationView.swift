@@ -14,19 +14,26 @@ final class SpeechCoach: ObservableObject {
     @Published private(set) var phase: Phase = .idle
     @Published private(set) var live = ""
 
-    private let recognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
+    private let language: Language
+    private let recognizer: SFSpeechRecognizer?
     private let engine = AVAudioEngine()
     private var request: SFSpeechAudioBufferRecognitionRequest?
     private var task: SFSpeechRecognitionTask?
     private var timer: DispatchWorkItem?
-    private var target = ""
+    /// Kabul edilen söyleyişler: kelimenin kendisi, artikelsiz hali, Japoncada kana okunuşu.
+    private var targets: [String] = []
     private var bestScore = 0
     private var bestHeard = ""
 
+    init(language: Language = .en) {
+        self.language = language
+        recognizer = SFSpeechRecognizer(locale: language.locale)
+    }
+
     var isListening: Bool { phase == .listening }
 
-    func start(word: String) {
-        target = word
+    func start(word: Word) {
+        targets = Self.accepted(for: word)
         SFSpeechRecognizer.requestAuthorization { status in
             guard status == .authorized else {
                 DispatchQueue.main.async { self.phase = .failed(Self.permissionMessage) }
@@ -82,7 +89,7 @@ final class SpeechCoach: ObservableObject {
 
             let request = SFSpeechAudioBufferRecognitionRequest()
             request.shouldReportPartialResults = true
-            request.contextualStrings = [target]
+            request.contextualStrings = targets
             if recognizer.supportsOnDeviceRecognition {
                 request.requiresOnDeviceRecognition = true
             }
@@ -120,7 +127,7 @@ final class SpeechCoach: ObservableObject {
         guard phase == .listening else { return }
         if let first = texts.first { live = first }
         for text in texts {
-            let score = Self.score(heard: text, target: target)
+            let score = targets.map { Self.score(heard: text, target: $0, substring: language == .ja) }.max() ?? 0
             if score > bestScore {
                 bestScore = score
                 bestHeard = text
@@ -143,13 +150,29 @@ final class SpeechCoach: ObservableObject {
 
     // MARK: - Puanlama
 
+    /// Bir kelimenin kabul edilen söyleyişleri.
+    static func accepted(for word: Word) -> [String] {
+        var list = [word.text]
+        let lowered = word.text.lowercased()
+        for article in word.language.articles where lowered.hasPrefix(article) {
+            list.append(String(word.text.dropFirst(article.count)))
+        }
+        if word.language == .ja, let kana = word.reading.components(separatedBy: "·").first {
+            let trimmed = kana.trimmingCharacters(in: .whitespaces)
+            if !trimmed.isEmpty { list.append(trimmed) }
+        }
+        return list
+    }
+
     /// 0–100: duyulan metnin hedef kelimeye (ya da kalıba) ne kadar benzediği.
-    static func score(heard: String, target: String) -> Int {
+    /// substring: boşluksuz yazılan dillerde (Japonca) cümlenin içinde geçmesi yeter.
+    static func score(heard: String, target: String, substring: Bool = false) -> Int {
         let h = normalize(heard)
         let t = normalize(target)
         guard !h.isEmpty, !t.isEmpty else { return 0 }
         let words = h.split(separator: " ").map(String.init)
         if h == t || words.contains(t) || (t.contains(" ") && h.contains(t)) { return 100 }
+        if substring && h.replacingOccurrences(of: " ", with: "").contains(t) { return 100 }
 
         // Duyulanın içinde hedef kadar kelimelik en benzer parçayı bul.
         let n = max(t.split(separator: " ").count, 1)
@@ -164,7 +187,7 @@ final class SpeechCoach: ObservableObject {
 
     static func normalize(_ text: String) -> String {
         let lowered = text.lowercased()
-            .folding(options: .diacriticInsensitive, locale: Locale(identifier: "en_US"))
+            .folding(options: .diacriticInsensitive, locale: nil)
         let chars = lowered.unicodeScalars.map { scalar -> Character in
             CharacterSet.letters.contains(scalar) ? Character(scalar) : " "
         }
@@ -193,12 +216,13 @@ struct PronunciationView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
     @Environment(\.dismiss) private var dismiss
-    @StateObject private var coach = SpeechCoach()
+    @StateObject private var coach: SpeechCoach
     @State private var showPaywall = false
     let word: Word
 
     init(word: Word) {
         self.word = word
+        _coach = StateObject(wrappedValue: SpeechCoach(language: word.language))
     }
 
     private var theme: WordTheme { model.settings.activeTheme }
@@ -217,12 +241,17 @@ struct PronunciationView: View {
                         .lineLimit(2)
                         .minimumScaleFactor(0.5)
                         .multilineTextAlignment(.center)
+                    if let reading = word.readingLine {
+                        Text(reading)
+                            .font(.title3)
+                            .foregroundStyle(.secondary)
+                    }
                     Text(word.meaning)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                     Button {
                         coach.cancel()
-                        model.speak(word.text)
+                        model.speak(word.text, language: word.language)
                     } label: {
                         Label("Önce dinle", systemImage: "speaker.wave.2.fill")
                     }
@@ -310,7 +339,7 @@ struct PronunciationView: View {
             } else if locked {
                 showPaywall = true
             } else {
-                coach.start(word: word.text)
+                coach.start(word: word)
             }
         } label: {
             Image(systemName: coach.isListening ? "stop.fill" : locked ? "lock.fill" : "mic.fill")

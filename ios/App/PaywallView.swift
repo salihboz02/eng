@@ -116,7 +116,7 @@ struct PaywallView: View {
                        detail: "Günde \(DailyUsage.freeLimit) deneme sınırı kalkar")
             FeatureRow(symbol: "camera.viewfinder", color: .teal,
                        title: "Sınırsız kelime avı",
-                       detail: "Etrafındaki her şeyin İngilizcesi")
+                       detail: "Etrafındaki her şeyin öğrendiğin dildeki adı")
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(18)

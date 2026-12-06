@@ -13,12 +13,18 @@ struct AppSettings: Equatable {
     var theme: WordTheme = .fallback
     /// Otomatik (telefonu izle), hep gündüz ya da hep gece.
     var appearance: Appearance = .auto
-    /// Kamerayla avlanan kelimeler, "english|türkçe" biçiminde, en yenisi başta.
+    /// Anlamların gösterildiği dil.
+    var nativeLanguage: Language = .tr
+    /// Öğrenilen dil.
+    var targetLanguage: Language = .en
+    /// Kamerayla avlanan kelimeler, "kelime|anlam" biçiminde, en yenisi başta.
     var hunted: [String] = []
     /// Premium açık mı? Uygulama App Store'dan öğrenip buraya yazar; widget buradan okur.
     var premium: Bool = false
 
     static let intervalOptions = [5, 15, 30, 60, 120, 240]
+
+    var pair: LanguagePair { LanguagePair(native: nativeLanguage, target: targetLanguage) }
 
     /// Seçili kategoriler, sabit sırada.
     var orderedTopics: [Topic] { Topic.allCases.filter { topics.contains($0) } }
@@ -115,8 +121,10 @@ struct AppSettings: Equatable {
         static let premium = "premium"
         static let appearance = "appearance"
         static let themeMigrated = "themeMigrated"
+        static let nativeLanguage = "nativeLanguage"
+        static let targetLanguage = "targetLanguage"
         static let all = [onboarded, level, topics, interval, seed, known, shift, theme, hunted, premium,
-                          appearance, themeMigrated]
+                          appearance, themeMigrated, nativeLanguage, targetLanguage]
     }
 
     static func load() -> AppSettings {
@@ -152,6 +160,16 @@ struct AppSettings: Equatable {
         if let raw = d.string(forKey: Key.appearance), let appearance = Appearance(rawValue: raw) {
             s.appearance = appearance
         }
+        if let native = d.string(forKey: Key.nativeLanguage).flatMap(Language.init(rawValue:)),
+           let target = d.string(forKey: Key.targetLanguage).flatMap(Language.init(rawValue:)) {
+            s.nativeLanguage = native
+            s.targetLanguage = target
+        } else if !s.onboarded {
+            // Yeni kurulum: ana dil telefonun dili; karşılama ekranında değiştirilebilir.
+            s.nativeLanguage = Language.device
+            s.targetLanguage = s.nativeLanguage == .en ? .es : .en
+        }
+        // Önceki sürümleri kullananlar Türkçe → İngilizce'de kalır (varsayılan değerler).
         s.hunted = d.stringArray(forKey: Key.hunted) ?? []
         s.premium = d.bool(forKey: Key.premium)
         return s
@@ -170,6 +188,8 @@ struct AppSettings: Equatable {
         d.set(hunted, forKey: Key.hunted)
         d.set(premium, forKey: Key.premium)
         d.set(appearance.rawValue, forKey: Key.appearance)
+        d.set(nativeLanguage.rawValue, forKey: Key.nativeLanguage)
+        d.set(targetLanguage.rawValue, forKey: Key.targetLanguage)
     }
 
     // MARK: - Zaman dilimi

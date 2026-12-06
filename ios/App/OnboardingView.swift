@@ -1,13 +1,19 @@
 import SwiftUI
 
-/// İlk açılış: hoş geldin → seviye → kategoriler.
+/// İlk açılış: hoş geldin → ana dil → öğrenilecek dil → seviye → kategoriler.
 struct OnboardingView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
     @State private var step = 0
+    @State private var native: Language = .tr
+    @State private var target: Language = .en
     @State private var level: Level = .intermediate
     @State private var topics: Set<Topic> = []
     @State private var showPaywall = false
+
+    private static let lastStep = 4
+    private var store: WordStore { model.store }
+    private var pair: LanguagePair { LanguagePair(native: native, target: target) }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -15,7 +21,9 @@ struct OnboardingView: View {
             Group {
                 switch step {
                 case 0: welcome
-                case 1: levelStep
+                case 1: nativeStep
+                case 2: targetStep
+                case 3: levelStep
                 default: topicStep
                 }
             }
@@ -26,6 +34,7 @@ struct OnboardingView: View {
         }
         .background(Color(.systemGroupedBackground).ignoresSafeArea())
         .animation(.spring(response: 0.4, dampingFraction: 0.9), value: step)
+        .onAppear(perform: chooseDefaultLanguages)
         .sheet(isPresented: $showPaywall, onDismiss: { finish() }) {
             PaywallView(highlight: "Seçtiğin kategorilerin bazıları Premium'a özel")
                 .environmentObject(premium)
@@ -48,7 +57,7 @@ struct OnboardingView: View {
             }
             Spacer()
             HStack(spacing: 6) {
-                ForEach(0..<3) { i in
+                ForEach(0...Self.lastStep, id: \.self) { i in
                     Capsule()
                         .fill(i <= step ? Theme.accent : Color.secondary.opacity(0.25))
                         .frame(width: i == step ? 22 : 8, height: 8)
@@ -74,7 +83,7 @@ struct OnboardingView: View {
             }
             Text("Her gün yeni\nbir kelime.")
                 .font(.system(size: 40, weight: .bold))
-            Text("Kilit ekranına bakarken İngilizce öğren. Sana uygun kelimeleri seçmemiz için iki kısa soru soracağız.")
+            Text("Kilit ekranına her baktığında yeni bir dil öğren. Sana uygun kelimeleri seçmemiz için birkaç kısa soru soracağız.")
                 .font(.title3)
                 .foregroundStyle(.secondary)
             Spacer()
@@ -82,10 +91,46 @@ struct OnboardingView: View {
         .padding(.horizontal, 28)
     }
 
+    private var nativeStep: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                title("Ana dilin hangisi?", "Kelimelerin anlamlarını bu dilde göstereceğiz.")
+                ForEach(Language.allCases) { language in
+                    let available = store.nativeLanguages().contains(language)
+                    LanguageRow(language: language, selected: native == language, available: available) {
+                        native = language
+                        if target == native || !store.isAvailable(pair) {
+                            target = store.targetLanguages(for: native).first ?? .en
+                        }
+                    }
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 20)
+        }
+    }
+
+    private var targetStep: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                title("Hangi dili öğrenmek istiyorsun?", "İstediğin zaman ayarlardan değiştirebilirsin.")
+                ForEach(Language.allCases.filter { $0 != native }) { language in
+                    let available = store.isAvailable(LanguagePair(native: native, target: language))
+                    LanguageRow(language: language, selected: target == language, available: available) {
+                        target = language
+                        topics = topics.filter { store.topics(for: pair).contains($0) }
+                    }
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 20)
+        }
+    }
+
     private var levelStep: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                title("İngilizce seviyen ne?", "Sonradan ayarlardan değiştirebilirsin.")
+                title("\(target.title) seviyen ne?", "Sonradan ayarlardan değiştirebilirsin.")
                 ForEach(Level.allCases) { item in
                     SelectCard(selected: level == item) {
                         level = item
@@ -113,7 +158,7 @@ struct OnboardingView: View {
             VStack(alignment: .leading, spacing: 14) {
                 title("Ne için öğreniyorsun?", "Birden fazla seçebilirsin.")
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                    ForEach(Topic.allCases) { item in
+                    ForEach(store.topics(for: pair)) { item in
                         TopicTile(topic: item,
                                   selected: topics.contains(item),
                                   locked: !premium.isActive && !item.isFree) {
@@ -129,7 +174,7 @@ struct OnboardingView: View {
 
     private var footer: some View {
         Button(action: advance) {
-            Text(step == 0 ? "Başlayalım" : step == 1 ? "Devam" : "Bitir")
+            Text(step == 0 ? "Başlayalım" : step < Self.lastStep ? "Devam" : "Bitir")
                 .font(.headline)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 16)
@@ -151,10 +196,27 @@ struct OnboardingView: View {
         .padding(.bottom, 8)
     }
 
-    private var canAdvance: Bool { step < 2 || !topics.isEmpty }
+    private var canAdvance: Bool {
+        switch step {
+        case 1, 2: return store.isAvailable(pair)
+        case Self.lastStep: return !topics.isEmpty
+        default: return true
+        }
+    }
+
+    /// Telefonun dili destekleniyorsa ana dil o olur; öğrenilecek dil İngilizce (ana dil
+    /// İngilizceyse İspanyolca). Sözlüğü henüz pakette olmayan diller seçilemez.
+    private func chooseDefaultLanguages() {
+        let natives = store.nativeLanguages()
+        native = natives.contains(model.settings.nativeLanguage) ? model.settings.nativeLanguage
+            : (natives.contains(.tr) ? .tr : natives.first ?? .tr)
+        let targets = store.targetLanguages(for: native)
+        let preferred: Language = native == .en ? .es : .en
+        target = targets.contains(preferred) ? preferred : targets.first ?? .en
+    }
 
     private func advance() {
-        if step < 2 {
+        if step < Self.lastStep {
             step += 1
             return
         }
@@ -174,10 +236,38 @@ struct OnboardingView: View {
             chosen.insert(.daily)
         }
         var s = model.settings
+        s.nativeLanguage = native
+        s.targetLanguage = target
         s.level = level
         s.topics = chosen
         s.onboarded = true
         model.settings = s
+    }
+}
+
+/// Dil seçimi satırı: bayrak, dilin kendi adı, arayüz dilindeki adı.
+struct LanguageRow: View {
+    let language: Language
+    let selected: Bool
+    let available: Bool
+    let action: () -> Void
+
+    var body: some View {
+        SelectCard(selected: selected, action: action) {
+            HStack(spacing: 14) {
+                Text(language.flag)
+                    .font(.system(size: 34))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(language.nativeName)
+                        .font(.headline)
+                    Text(available ? language.title : "\(language.title) · yakında")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+        .disabled(!available)
+        .opacity(available ? 1 : 0.45)
     }
 }
 

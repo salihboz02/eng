@@ -17,7 +17,7 @@ struct WordWidget: Widget {
             WordWidgetView(entry: entry)
         }
         .configurationDisplayName("Günün Kelimesi")
-        .description("Seçtiğin kategori ve seviyeden yeni bir İngilizce kelime. Temasını değiştirmek için widget'a basılı tut.")
+        .description("Öğrendiğin dilden, seçtiğin kategori ve seviyede yeni bir kelime. Temasını değiştirmek için widget'a basılı tut.")
         .supportedFamilies([
             .accessoryRectangular,
             .accessoryInline,
@@ -235,9 +235,10 @@ struct WordWidgetView: View {
                         .font(.system(size: 34, weight: .heavy, design: .serif))
                         .lineLimit(1)
                         .minimumScaleFactor(0.55)
-                    Text(word.posLabel)
+                    Text(word.readingLine ?? word.posLabel)
                         .font(.caption.italic())
                         .foregroundStyle(ink.opacity(0.7))
+                        .lineLimit(1)
                 }
                 Text(word.meaning)
                     .font(.system(size: 17, weight: .semibold))
@@ -266,6 +267,11 @@ struct WordWidgetView: View {
                     .font(.system(size: 50, weight: .heavy, design: .serif))
                     .lineLimit(2)
                     .minimumScaleFactor(0.5)
+                if let reading = word.readingLine {
+                    Text(reading)
+                        .font(.title3.weight(.medium))
+                        .foregroundStyle(ink.opacity(0.85))
+                }
                 Text("\(word.posLabel) · \(word.level.cefr)")
                     .font(.subheadline.italic())
                     .foregroundStyle(ink.opacity(0.75))
@@ -283,6 +289,12 @@ struct WordWidgetView: View {
                         .foregroundStyle(ink.opacity(0.85))
                         .lineLimit(4)
                         .fixedSize(horizontal: false, vertical: true)
+                    if !word.exampleMeaning.isEmpty {
+                        Text(word.exampleMeaning)
+                            .font(.system(size: 14))
+                            .foregroundStyle(ink.opacity(0.7))
+                            .lineLimit(2)
+                    }
                 }
                 Spacer(minLength: 0)
                 Text("eng · her gün yeni bir kelime")
@@ -305,9 +317,10 @@ struct WordWidgetView: View {
                     .foregroundStyle(ink.opacity(0.95))
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
-                Text(word.posLabel)
+                Text(word.readingLine ?? word.posLabel)
                     .font(.caption2.italic())
                     .foregroundStyle(ink.opacity(0.7))
+                    .lineLimit(1)
             }
             .foregroundStyle(ink)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
@@ -351,6 +364,7 @@ struct WordWidgetView: View {
 
     private var header: some View {
         HStack(spacing: 5) {
+            Text(word.language.flag)
             Image(systemName: word.topic.symbol)
             Text(word.topic.shortTitle.uppercased())
                 .tracking(0.8)
