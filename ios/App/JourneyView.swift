@@ -4,6 +4,8 @@ import SwiftUI
 /// Telefonun açık/koyu ayarından bağımsız olarak hep gece gökyüzü görünümündedir.
 struct JourneyView: View {
     @EnvironmentObject private var model: AppModel
+    @EnvironmentObject private var premium: PremiumStore
+    @State private var shareRequest: ShareRequest?
 
     private var journey: Journey { model.journey }
     private var seed: UInt64 { model.settings.seed }
@@ -17,8 +19,12 @@ struct JourneyView: View {
                 LevelCard(journey: journey)
                 StreakCard(journey: journey)
                 QuestsCard(journey: journey, seed: seed)
-                SkyCard(stars: journey.stars, seed: seed)
-                BadgesCard(journey: journey)
+                SkyCard(stars: journey.stars, seed: seed) {
+                    shareRequest = ShareRequest(subject: .sky)
+                }
+                BadgesCard(journey: journey) { badge in
+                    shareRequest = ShareRequest(subject: .badge(badge))
+                }
                 ActivityCard(history: journey.history)
             }
             .padding(.horizontal, 20)
@@ -28,6 +34,11 @@ struct JourneyView: View {
         .foregroundStyle(.white)
         .background { NightBackground(dust: 70).ignoresSafeArea() }
         .environment(\.colorScheme, .dark)
+        .sheet(item: $shareRequest) { request in
+            ShareStudioView(request: request)
+                .environmentObject(model)
+                .environmentObject(premium)
+        }
     }
 }
 
@@ -272,6 +283,7 @@ private struct GlowBar: View {
 private struct SkyCard: View {
     let stars: [String]
     let seed: UInt64
+    let onShare: () -> Void
 
     var body: some View {
         Card(title: "Gökyüzün", symbol: "sparkles") {
@@ -281,6 +293,9 @@ private struct SkyCard: View {
             Text(summary)
                 .font(.footnote)
                 .foregroundStyle(Color.white.opacity(0.8))
+        }
+        .overlay(alignment: .topTrailing) {
+            ShareCornerButton(label: "Gökyüzünü paylaş", action: onShare)
         }
     }
 
@@ -296,6 +311,7 @@ private struct SkyCard: View {
 
 private struct BadgesCard: View {
     let journey: Journey
+    let onShare: (Badge) -> Void
 
     private var earned: Int { Badge.allCases.filter { journey.badges[$0.rawValue] != nil }.count }
 
@@ -303,10 +319,41 @@ private struct BadgesCard: View {
         Card(title: "Rozetler · \(earned)/\(Badge.allCases.count)", symbol: "rosette") {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 16) {
                 ForEach(Badge.allCases) { badge in
-                    BadgeTile(badge: badge, earned: journey.badges[badge.rawValue] != nil)
+                    let isEarned = journey.badges[badge.rawValue] != nil
+                    BadgeTile(badge: badge, earned: isEarned)
+                        .contentShape(Rectangle())
+                        .onTapGesture {
+                            if isEarned { onShare(badge) }
+                        }
+                        .accessibilityAddTraits(isEarned ? .isButton : [])
+                        .accessibilityHint(isEarned ? "Rozeti paylaşır" : "")
                 }
             }
+            if earned > 0 {
+                Text("Kazandığın bir rozete dokunup paylaşabilirsin.")
+                    .font(.footnote)
+                    .foregroundStyle(Color.white.opacity(0.7))
+            }
         }
+    }
+}
+
+/// Kartın sağ üst köşesindeki küçük paylaş düğmesi.
+private struct ShareCornerButton: View {
+    let label: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: "square.and.arrow.up")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 34, height: 34)
+                .background(Color.white.opacity(0.12), in: Circle())
+        }
+        .buttonStyle(.plain)
+        .padding(12)
+        .accessibilityLabel(label)
     }
 }
 

@@ -45,6 +45,8 @@ targets:
         NSCameraUsageDescription: Kamerayı bir nesneye tuttuğunda öğrendiğin dildeki adını göstermek için.
         NSMicrophoneUsageDescription: Telaffuz koçunun seni dinleyebilmesi için.
         NSSpeechRecognitionUsageDescription: Söylediğin kelimeyi yazıya çevirip telaffuzunu puanlamak için.
+        # Paylaşım penceresindeki "Görseli Kaydet" için (yalnızca ekleme izni; fotoğraflar okunmaz).
+        NSPhotoLibraryAddUsageDescription: Paylaşım kartlarını fotoğraflarına kaydedebilmen için.
         # Kilitli büyük widget'a dokununca ödeme ekranı: eng://premium
         CFBundleURLTypes:
           - CFBundleURLName: eng

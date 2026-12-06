@@ -385,7 +385,7 @@ enum QuestKind: String, CaseIterable, Codable {
         case .coach: return "Telaffuz koçundan 70+ puan al"
         case .hunt: return "Kamerayla bir nesne avla"
         case .practice: return "Bir pratik turunu %80 ile bitir"
-        case .share: return "Bir kelime kartı paylaş"
+        case .share: return "Bir kart paylaş"
         }
     }
 

@@ -7,7 +7,7 @@ struct HomeView: View {
     @State private var showCoach = false
     @State private var showHunt = false
     @State private var knownTick = 0
-    @State private var shareImage: Image?
+    @State private var shareRequest: ShareRequest?
 
     private var slot: Int { model.settings.slot() }
     private var word: Word? {
@@ -17,9 +17,6 @@ struct HomeView: View {
     private var theme: WordTheme { model.settings.activeTheme }
     /// Manzaranın üstündeki cam yüzeylerin görünümü (koyu cam + beyaz yazı ya da tersi).
     private var glass: ColorScheme { theme.glassScheme(for: scheme) }
-    private var shareKey: String {
-        "\(word?.id ?? "")|\(theme.rawValue)|\(scheme == .dark ? "gece" : "gündüz")"
-    }
 
     var body: some View {
         VStack(spacing: 20) {
@@ -81,8 +78,10 @@ struct HomeView: View {
             ThemedBackground(theme: theme, topic: word?.topic ?? .daily, symbolSize: 260, tall: true, scrim: 0)
                 .ignoresSafeArea()
         }
-        .onChange(of: shareKey, initial: true) {
-            refreshShareImage()
+        .sheet(item: $shareRequest) { request in
+            ShareStudioView(request: request)
+                .environmentObject(model)
+                .environmentObject(premium)
         }
         .sheet(isPresented: $showCoach) {
             if let word {
@@ -116,28 +115,17 @@ struct HomeView: View {
 
             Spacer(minLength: 0)
 
-            if let word, let shareImage {
-                ShareLink(item: shareImage,
-                          preview: SharePreview(word.text, image: shareImage)) {
-                    GlassIcon(symbol: "square.and.arrow.up")
-                }
-                .buttonStyle(.plain)
-                .simultaneousGesture(TapGesture().onEnded { model.record(.share) })
-                .accessibilityLabel("Kelime kartını paylaş")
-            } else {
-                Color.clear.frame(width: 40, height: 40)
+            Button {
+                if let word { shareRequest = ShareRequest(subject: .word(word)) }
+            } label: {
+                GlassIcon(symbol: "square.and.arrow.up")
             }
+            .buttonStyle(.plain)
+            .disabled(word == nil)
+            .accessibilityLabel("Kelime kartını paylaş")
+            .accessibilityHint("Hikaye ya da bil bakalım kartı hazırlar")
         }
         .environment(\.colorScheme, glass)
-    }
-
-    @MainActor
-    private func refreshShareImage() {
-        guard let word else {
-            shareImage = nil
-            return
-        }
-        shareImage = StoryCard.render(word: word, theme: theme, scheme: scheme)
     }
 }
 

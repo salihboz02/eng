@@ -243,14 +243,16 @@ final class AppModel: ObservableObject {
         }
         if update.allQuests {
             queue.append(Toast(symbol: "sparkles", title: "Bugünün görevleri bitti!",
-                               detail: "Bonus +\(QuestKind.bonus) XP. Yarın yeni görevler gelecek."))
+                               detail: "Bonus +\(QuestKind.bonus) XP. Yarın yeni görevler gelecek.",
+                               share: .sky))
         }
         if let level = update.levelUp {
             queue.append(Toast(symbol: "star.circle.fill", title: "Seviye \(level): \(Journey.rankName(level))",
-                               detail: "Yeni bir seviyeye yükseldin"))
+                               detail: "Yeni bir seviyeye yükseldin", share: .sky))
         }
         for badge in update.badges {
-            queue.append(Toast(symbol: badge.symbol, title: "Yeni rozet: \(badge.title)", detail: badge.detail))
+            queue.append(Toast(symbol: badge.symbol, title: "Yeni rozet: \(badge.title)", detail: badge.detail,
+                               share: .badge(badge)))
         }
         // Çok sayıda kutlama birikmesin.
         toasts = Array((toasts + queue).prefix(5))

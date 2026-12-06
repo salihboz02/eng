@@ -7,6 +7,8 @@ struct StarSkyView: View {
     let stars: [String]
     let seed: UInt64
     var showsGhosts = true
+    /// Gece zemini çizilsin mi? (Paylaşım kartında zemini kart çizer, sınır görünmesin diye.)
+    var drawsBackground = true
 
     var body: some View {
         Canvas { context, size in
@@ -47,7 +49,9 @@ struct StarSkyView: View {
                 }
             }
         }
-        .background(NightBackground(dust: 60))
+        .background {
+            if drawsBackground { NightBackground(dust: 60) }
+        }
         .accessibilityElement()
         .accessibilityLabel("Gökyüzün: \(stars.count) yıldız, \(stars.count / SkyLayout.groupSize) takımyıldız")
     }
