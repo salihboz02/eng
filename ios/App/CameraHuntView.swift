@@ -4,6 +4,9 @@ import Vision
 import Translation
 
 /// Kamerayı açar, görüntüdeki nesneleri telefonun içinde (Vision) tanır.
+/// Daha güvenilir tarama için: vizörün çevresi ve tüm kare birlikte sınıflandırılır, sonuçlar
+/// kareler arasında yumuşatılır (titremez, bir anlık bulanıklıkta kaybolmaz), odak ve pozlama
+/// ortaya ya da dokunulan yere ayarlanır, karanlıkta fener açılabilir.
 final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSampleBufferDelegate {
     struct Guess: Identifiable, Equatable {
         let label: String
@@ -13,12 +16,21 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
 
     @Published private(set) var guesses: [Guess] = []
     @Published private(set) var denied = false
+    /// Birkaç saniyedir hiçbir şey bulunamadı: ipuçlarını göster.
+    @Published private(set) var struggling = false
+    @Published private(set) var hasTorch = false
+    @Published private(set) var torchOn = false
 
     let session = AVCaptureSession()
     private let queue = DispatchQueue(label: "eng.camera")
+    private var device: AVCaptureDevice?
     private var configured = false
     private var paused = false
+    private var torchActive = false
     private var lastRun = Date.distantPast
+    private var lastFound = Date()
+    /// Etiket → kareler arası yumuşatılmış güven.
+    private var scores: [String: Float] = [:]
 
     func start() {
         switch AVCaptureDevice.authorizationStatus(for: .video) {
@@ -39,12 +51,60 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
 
     func stop() {
         queue.async {
+            if self.torchActive { self.setTorch(false) }
             if self.session.isRunning { self.session.stopRunning() }
         }
     }
 
     func setPaused(_ value: Bool) {
-        queue.async { self.paused = value }
+        queue.async {
+            self.paused = value
+            if !value { self.forget() }
+        }
+    }
+
+    /// "Yeniden tara": eski tahminleri unut, baştan bak.
+    func rescan() {
+        queue.async { self.forget() }
+    }
+
+    func toggleTorch() {
+        queue.async { self.setTorch(!self.torchActive) }
+    }
+
+    /// Ekranda dokunulan yere odaklan ve pozlamayı oraya göre ayarla.
+    /// `point` kameranın kendi koordinatlarında (0…1), önizleme katmanından çevrilmiş.
+    func focus(at point: CGPoint) {
+        queue.async {
+            guard let device = self.device else { return }
+            do { try device.lockForConfiguration() } catch { return }
+            if device.isFocusPointOfInterestSupported { device.focusPointOfInterest = point }
+            if device.isFocusModeSupported(.continuousAutoFocus) { device.focusMode = .continuousAutoFocus }
+            if device.isExposurePointOfInterestSupported { device.exposurePointOfInterest = point }
+            if device.isExposureModeSupported(.continuousAutoExposure) {
+                device.exposureMode = .continuousAutoExposure
+            }
+            device.unlockForConfiguration()
+            self.forget()
+        }
+    }
+
+    private func forget() {
+        scores.removeAll()
+        lastFound = Date()
+        DispatchQueue.main.async {
+            self.guesses = []
+            self.struggling = false
+        }
+    }
+
+    private func setTorch(_ on: Bool) {
+        guard let device = device, device.hasTorch, device.isTorchAvailable else { return }
+        do { try device.lockForConfiguration() } catch { return }
+        device.torchMode = on ? .on : .off
+        device.unlockForConfiguration()
+        torchActive = on
+        DispatchQueue.main.async { self.torchOn = on }
     }
 
     private func run() {
@@ -55,6 +115,8 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
                let input = try? AVCaptureDeviceInput(device: device),
                session.canAddInput(input) {
                 session.addInput(input)
+                self.device = device
+                configure(device)
             }
             let output = AVCaptureVideoDataOutput()
             output.alwaysDiscardsLateVideoFrames = true
@@ -62,27 +124,64 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
             if session.canAddOutput(output) { session.addOutput(output) }
             session.commitConfiguration()
             configured = true
+            let torch = device?.hasTorch ?? false
+            DispatchQueue.main.async { self.hasTorch = torch }
         }
         if !session.isRunning { session.startRunning() }
+        lastFound = Date()
+    }
+
+    /// Yakındaki nesneler net çıksın: sürekli odak ve pozlama ortada, hızlı (yumuşatılmamış)
+    /// odak, destekleniyorsa düşük ışıkta otomatik güçlendirme.
+    private func configure(_ device: AVCaptureDevice) {
+        do { try device.lockForConfiguration() } catch { return }
+        let center = CGPoint(x: 0.5, y: 0.5)
+        if device.isFocusPointOfInterestSupported { device.focusPointOfInterest = center }
+        if device.isFocusModeSupported(.continuousAutoFocus) { device.focusMode = .continuousAutoFocus }
+        if device.isSmoothAutoFocusSupported { device.isSmoothAutoFocusEnabled = false }
+        if device.isExposurePointOfInterestSupported { device.exposurePointOfInterest = center }
+        if device.isExposureModeSupported(.continuousAutoExposure) { device.exposureMode = .continuousAutoExposure }
+        if device.isLowLightBoostSupported { device.automaticallyEnablesLowLightBoostWhenAvailable = true }
+        device.unlockForConfiguration()
     }
 
     func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer,
                        from connection: AVCaptureConnection) {
-        guard !paused, Date().timeIntervalSince(lastRun) > 0.7,
+        guard !paused, Date().timeIntervalSince(lastRun) > 0.4,
               let buffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
         lastRun = Date()
 
-        let request = VNClassifyImageRequest()
+        // Vizörün çevresi (ortadaki nesne) ve tüm kare birlikte: biri kaçırırsa öbürü yakalar.
+        let center = VNClassifyImageRequest()
+        center.regionOfInterest = CGRect(x: 0.18, y: 0.18, width: 0.64, height: 0.64)
+        let whole = VNClassifyImageRequest()
         let handler = VNImageRequestHandler(cvPixelBuffer: buffer, orientation: .right)
-        try? handler.perform([request])
-        let observations: [VNClassificationObservation] = request.results ?? []
-        let found = observations
-            .filter { $0.confidence > 0.12 && !Self.generic.contains($0.identifier) }
+        try? handler.perform([center, whole])
+
+        var frame: [String: Float] = [:]
+        let centerResults: [VNClassificationObservation] = center.results ?? []
+        let wholeResults: [VNClassificationObservation] = whole.results ?? []
+        for (observations, weight) in [(centerResults, Float(1)), (wholeResults, Float(0.8))] {
+            for o in observations where o.confidence > 0.02 && !Self.generic.contains(o.identifier) {
+                frame[o.identifier] = max(frame[o.identifier] ?? 0, o.confidence * weight)
+            }
+        }
+        // Üstel ortalama: yeni kare %45, geçmiş %55. Artık görünmeyen etiket yavaşça söner.
+        for key in Set(scores.keys).union(frame.keys) {
+            let value = (scores[key] ?? 0) * 0.55 + (frame[key] ?? 0) * 0.45
+            scores[key] = value > 0.015 ? value : nil
+        }
+        let found = scores
+            .filter { $0.value > 0.07 }
+            .sorted { $0.value > $1.value }
             .prefix(3)
-            .map { Guess(label: $0.identifier.replacingOccurrences(of: "_", with: " "),
-                         confidence: $0.confidence) }
+            .map { Guess(label: $0.key.replacingOccurrences(of: "_", with: " "), confidence: $0.value) }
+        if !found.isEmpty { lastFound = Date() }
+        let struggling = found.isEmpty && Date().timeIntervalSince(lastFound) > 4
         DispatchQueue.main.async {
-            if !self.paused { self.guesses = Array(found) }
+            guard !self.paused else { return }
+            self.guesses = Array(found)
+            self.struggling = struggling
         }
     }
 
@@ -94,22 +193,34 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
     ]
 }
 
-/// Kamera görüntüsü.
+/// Kamera görüntüsü. Dokununca o noktaya odaklanılır.
 private struct CameraPreview: UIViewRepresentable {
     let session: AVCaptureSession
+    /// (ekrandaki nokta, kameranın 0…1 koordinatlarındaki karşılığı)
+    var onTap: (CGPoint, CGPoint) -> Void = { _, _ in }
 
     func makeUIView(context: Context) -> PreviewView {
         let view = PreviewView()
         view.previewLayer.session = session
         view.previewLayer.videoGravity = .resizeAspectFill
+        view.onTap = onTap
+        view.addGestureRecognizer(UITapGestureRecognizer(target: view, action: #selector(PreviewView.handleTap(_:))))
         return view
     }
 
-    func updateUIView(_ uiView: PreviewView, context: Context) {}
+    func updateUIView(_ uiView: PreviewView, context: Context) {
+        uiView.onTap = onTap
+    }
 
     final class PreviewView: UIView {
+        var onTap: (CGPoint, CGPoint) -> Void = { _, _ in }
         override class var layerClass: AnyClass { AVCaptureVideoPreviewLayer.self }
         var previewLayer: AVCaptureVideoPreviewLayer { layer as! AVCaptureVideoPreviewLayer }
+
+        @objc func handleTap(_ gesture: UITapGestureRecognizer) {
+            let point = gesture.location(in: self)
+            onTap(point, previewLayer.captureDevicePointConverted(fromLayerPoint: point))
+        }
     }
 }
 
@@ -121,6 +232,9 @@ struct CameraHuntView: View {
     @StateObject private var camera = CameraModel()
     @State private var selected: String?
     @State private var showPaywall = false
+    /// Dokunarak odaklanınca kısa süre görünen kare.
+    @State private var focusPoint: CGPoint?
+    @State private var focusTick = 0
 
     var body: some View {
         NavigationStack {
@@ -130,15 +244,39 @@ struct CameraHuntView: View {
                                            systemImage: "camera.fill",
                                            description: Text("Ayarlar → eng → Kamera'yı aç."))
                 } else {
-                    CameraPreview(session: camera.session)
-                        .ignoresSafeArea()
+                    CameraPreview(session: camera.session) { viewPoint, devicePoint in
+                        camera.focus(at: devicePoint)
+                        focusPoint = viewPoint
+                        focusTick += 1
+                    }
+                    .overlay {
+                        if let focusPoint {
+                            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                .stroke(Color.yellow, lineWidth: 2)
+                                .frame(width: 74, height: 74)
+                                .position(focusPoint)
+                                .allowsHitTesting(false)
+                                .transition(.opacity)
+                        }
+                    }
+                    .ignoresSafeArea()
                     Viewfinder()
                         .frame(width: 240, height: 240)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .allowsHitTesting(false)
+                    if camera.hasTorch {
+                        torchButton
+                            .padding(16)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                    }
                     panel
                         .padding(16)
                 }
+            }
+            .task(id: focusTick) {
+                guard focusTick > 0 else { return }
+                try? await Task.sleep(for: .seconds(0.9))
+                withAnimation { focusPoint = nil }
             }
             .navigationTitle("Kelime avı")
             .navigationBarTitleDisplayMode(.inline)
@@ -189,6 +327,10 @@ struct CameraHuntView: View {
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.white)
                     .shadow(radius: 4)
+                if camera.guesses.isEmpty && camera.struggling {
+                    tips
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
                 ForEach(camera.guesses) { guess in
                     Button {
                         // Ücretsiz sürümde günde 3 av; sonra ödeme ekranı.
@@ -223,7 +365,48 @@ struct CameraHuntView: View {
                 }
             }
             .animation(.easeInOut(duration: 0.25), value: camera.guesses)
+            .animation(.easeInOut(duration: 0.25), value: camera.struggling)
         }
+    }
+
+    /// Karanlıkta tarama için fener.
+    private var torchButton: some View {
+        let label: String = camera.torchOn ? "Feneri kapat" : "Feneri aç"
+        return Button { camera.toggleTorch() } label: {
+            Image(systemName: camera.torchOn ? "flashlight.on.fill" : "flashlight.off.fill")
+                .font(.title3)
+                .foregroundStyle(camera.torchOn ? Color.yellow : Color.white)
+                .frame(width: 48, height: 48)
+                .background(.ultraThinMaterial, in: Circle())
+        }
+        .accessibilityLabel(label)
+    }
+
+    /// Birkaç saniye hiçbir şey bulunamazsa ne yapılabileceğini söyler.
+    private var tips: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Henüz bir şey göremedim", systemImage: "magnifyingglass")
+                .font(.subheadline.weight(.semibold))
+            VStack(alignment: .leading, spacing: 4) {
+                Text("• Nesneyi vizörün ortasına al; tek bir nesne olsun.")
+                Text("• Biraz uzaklaş: çok yakında görüntü bulanıklaşır.")
+                Text("• Ekrana dokunup odakla; ışık azsa feneri aç.")
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            Button {
+                camera.rescan()
+            } label: {
+                Label("Yeniden tara", systemImage: "arrow.clockwise")
+                    .font(.subheadline.weight(.semibold))
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }
 

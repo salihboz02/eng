@@ -1,45 +1,89 @@
 import SwiftUI
 
-/// İlk açılış: hoş geldin → ana dil → öğrenilecek dil → seviye → kategoriler → hatırlatma.
+/// Açılış ekranlarındaki vurgu rengi (gece manzarası üstünde parlayan mor).
+private let onboardingGlow = Color(red: 0.66, green: 0.58, blue: 1.0)
+private let onboardingGradient = LinearGradient(
+    colors: [Color(red: 0.45, green: 0.38, blue: 0.98), Color(red: 0.86, green: 0.42, blue: 0.92)],
+    startPoint: .leading, endPoint: .trailing)
+
+/// İlk açılış: gece manzaraları üstünde kısa sorular. Önce ana dil, sonra öğrenilecek dil sorulur.
+/// Merhaba → ana dil → öğrenilecek dil → seviye → amaç (kategoriler) → hız → manzara →
+/// hatırlatma → ilk kelime. Her adımda arkadaki gece manzarası değişir.
 struct OnboardingView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
-    @State private var step = 0
+    @State private var step: Step = .welcome
     @State private var native: Language = .tr
     @State private var target: Language = .en
     @State private var level: Level = .intermediate
     @State private var topics: Set<Topic> = []
+    @State private var interval = 30
+    @State private var theme: WordTheme = .fallback
     @State private var reminderTime = Calendar.current.date(bySettingHour: 20, minute: 0, second: 0, of: Date()) ?? Date()
+    @State private var reminderOn = false
+    @State private var firstWord: Word?
     @State private var showPaywall = false
     @State private var paywallShown = false
 
-    private static let topicsIndex = 4
-    private static let lastStep = 5
+    private enum Step: Int, CaseIterable {
+        case welcome, native, target, level, topics, pace, scenery, reminder, ready
+    }
+
+    private static let paces: [Pace] = [
+        Pace(minutes: 60, title: "Saatte bir", detail: "Rahat: günde birkaç yeni kelime", icon: "tortoise.fill"),
+        Pace(minutes: 30, title: "Yarım saatte bir", detail: "Dengeli, önerilen", icon: "figure.walk"),
+        Pace(minutes: 15, title: "15 dakikada bir", detail: "Hızlı: her bakışta yeni kelime", icon: "hare.fill"),
+        Pace(minutes: 5, title: "5 dakikada bir", detail: "Çok hızlı: bol tekrar", icon: "bolt.fill"),
+    ]
+
+    /// Açılışta seçilebilen manzaralar: ücretsiz görselli temalar.
+    private static let freeScenes: [WordTheme] = WordTheme.allCases.filter { $0.isFree && $0.artName != nil }
+
     private var store: WordStore { model.store }
     private var pair: LanguagePair { LanguagePair(native: native, target: target) }
 
-    var body: some View {
-        VStack(spacing: 0) {
-            header
-            Group {
-                switch step {
-                case 0: welcome
-                case 1: nativeStep
-                case 2: targetStep
-                case 3: levelStep
-                case 4: topicStep
-                default: reminderStep
-                }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
-                                    removal: .move(edge: .leading).combined(with: .opacity)))
-            footer
+    /// Her adımın arkasındaki gece manzarası; manzara sorusundan sonra seçilen tema.
+    private var scene: WordTheme {
+        switch step {
+        case .welcome: return .northern
+        case .native: return .lake
+        case .target: return .bosphorus
+        case .level: return .cappadocia
+        case .topics: return .sakura
+        case .pace: return .seaside
+        case .scenery, .reminder, .ready: return theme
         }
-        .background(Color(.systemGroupedBackground).ignoresSafeArea())
-        .animation(.spring(response: 0.4, dampingFraction: 0.9), value: step)
-        .onAppear(perform: chooseDefaultLanguages)
-        .sheet(isPresented: $showPaywall, onDismiss: { step = Self.lastStep }) {
+    }
+
+    var body: some View {
+        ZStack {
+            backdrop
+            VStack(spacing: 0) {
+                header
+                Group {
+                    switch step {
+                    case .welcome: welcome
+                    case .native: nativeStep
+                    case .target: targetStep
+                    case .level: levelStep
+                    case .topics: topicStep
+                    case .pace: paceStep
+                    case .scenery: sceneryStep
+                    case .reminder: reminderStep
+                    case .ready: readyStep
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                                        removal: .move(edge: .leading).combined(with: .opacity)))
+                footer
+            }
+            // Gece manzarası üstünde her şey koyu görünümde: beyaz yazı, koyu cam.
+            .environment(\.colorScheme, .dark)
+        }
+        .animation(.spring(response: 0.45, dampingFraction: 0.9), value: step)
+        .onAppear(perform: chooseDefaults)
+        .sheet(isPresented: $showPaywall, onDismiss: { step = .pace }) {
             PaywallView(highlight: "Seçtiğin kategorilerin bazıları Premium'a özel")
                 .environmentObject(premium)
         }
@@ -47,24 +91,39 @@ struct OnboardingView: View {
 
     // MARK: - Parçalar
 
+    /// Gece manzarası; adım değişince yumuşakça değişir. Yazılar okunsun diye üstte ve altta karartma.
+    private var backdrop: some View {
+        ZStack {
+            ThemedBackground(theme: scene, topic: .daily, symbolSize: 280, tall: true, scrim: 0)
+                .id(scene)
+                .transition(.opacity)
+            LinearGradient(colors: [.black.opacity(0.55), .black.opacity(0.1), .black.opacity(0.7)],
+                           startPoint: .top, endPoint: .bottom)
+        }
+        .environment(\.colorScheme, .dark)
+        .ignoresSafeArea()
+    }
+
     private var header: some View {
         HStack {
-            if step > 0 {
-                Button { step -= 1 } label: {
+            if step != .welcome {
+                Button { go(-1) } label: {
                     Image(systemName: "chevron.left")
                         .font(.body.weight(.semibold))
                         .frame(width: 36, height: 36)
+                        .background(Material.ultraThinMaterial, in: Circle())
                 }
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.primary)
+                .accessibilityLabel("Geri")
             } else {
                 Color.clear.frame(width: 36, height: 36)
             }
             Spacer()
             HStack(spacing: 6) {
-                ForEach(0...Self.lastStep, id: \.self) { i in
+                ForEach(Step.allCases, id: \.self) { item in
                     Capsule()
-                        .fill(i <= step ? Theme.accent : Color.secondary.opacity(0.25))
-                        .frame(width: i == step ? 22 : 8, height: 8)
+                        .fill(item.rawValue <= step.rawValue ? Color.white : Color.white.opacity(0.25))
+                        .frame(width: item == step ? 20 : 7, height: 7)
                 }
             }
             Spacer()
@@ -75,30 +134,50 @@ struct OnboardingView: View {
     }
 
     private var welcome: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            Spacer().frame(height: 40)
+        VStack(alignment: .leading, spacing: 18) {
+            Spacer()
             ZStack {
                 RoundedRectangle(cornerRadius: 22, style: .continuous)
-                    .fill(Theme.accent.gradient)
+                    .fill(onboardingGradient)
                     .frame(width: 84, height: 84)
+                    .shadow(color: onboardingGlow.opacity(0.6), radius: 24)
                 Text("Aa")
                     .font(.system(size: 38, weight: .bold, design: .serif))
                     .foregroundStyle(.white)
             }
-            Text("Her gün yeni\nbir kelime.")
+            Text("Merhaba!\nHadi tanışalım.")
                 .font(.system(size: 40, weight: .bold))
-            Text("Kilit ekranına her baktığında yeni bir dil öğren. Sana uygun kelimeleri seçmemiz için birkaç kısa soru soracağız.")
+            Text("Kilit ekranına her baktığında yeni bir kelime öğreneceksin. Sana uygun kelimeleri seçebilmem için birkaç kısa soru soracağım.")
                 .font(.title3)
                 .foregroundStyle(.secondary)
-            Spacer()
+                .fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: 10) {
+                feature("globe.europe.africa.fill", "8 dil: ana dilinden istediğin dile")
+                feature("moon.stars.fill", "Gündüz ve gece değişen manzaralar")
+                feature("camera.viewfinder", "Kamerayla çevrendeki nesneleri öğren")
+            }
+            .padding(.top, 4)
+            Spacer().frame(height: 16)
         }
         .padding(.horizontal, 28)
+        .shadow(color: .black.opacity(0.35), radius: 8)
+    }
+
+    private func feature(_ symbol: String, _ text: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: symbol)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(onboardingGlow)
+                .frame(width: 26)
+            Text(text)
+                .font(.subheadline.weight(.medium))
+        }
     }
 
     private var nativeStep: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                title("Ana dilin hangisi?", "Kelimelerin anlamlarını bu dilde göstereceğiz.")
+                title("Ana dilin hangisi?", "Kelimelerin anlamlarını bu dilde göstereceğim.")
                 ForEach(Language.allCases) { language in
                     let available = store.nativeLanguages().contains(language)
                     LanguageRow(language: language, selected: native == language, available: available) {
@@ -117,7 +196,7 @@ struct OnboardingView: View {
     private var targetStep: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                title("Hangi dili öğrenmek istiyorsun?", "İstediğin zaman ayarlardan değiştirebilirsin.")
+                title("Hangi dili öğrenmek istiyorsun?", "İstediğin zaman Ayarlar'dan değiştirebilirsin.")
                 ForEach(Language.allCases.filter { $0 != native }) { language in
                     let available = store.isAvailable(LanguagePair(native: native, target: language))
                     LanguageRow(language: language, selected: target == language, available: available) {
@@ -134,7 +213,7 @@ struct OnboardingView: View {
     private var levelStep: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                title("\(target.title) seviyen ne?", "Sonradan ayarlardan değiştirebilirsin.")
+                title("\(target.title) seviyen ne?", "Sonradan Ayarlar'dan değiştirebilirsin.")
                 ForEach(Level.allCases) { item in
                     SelectCard(selected: level == item) {
                         level = item
@@ -176,6 +255,54 @@ struct OnboardingView: View {
         }
     }
 
+    private var paceStep: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                title("Kelimeler ne sıklıkla değişsin?", "Kilit ekranındaki widget her seferinde yeni bir kelime gösterir.")
+                ForEach(Self.paces) { pace in
+                    SelectCard(selected: interval == pace.minutes) {
+                        interval = pace.minutes
+                    } content: {
+                        HStack(spacing: 14) {
+                            Image(systemName: pace.icon)
+                                .font(.title3)
+                                .foregroundStyle(onboardingGlow)
+                                .frame(width: 42, height: 42)
+                                .background(Color.white.opacity(0.12),
+                                            in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(pace.title).font(.headline)
+                                Text(pace.detail)
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 20)
+        }
+    }
+
+    private var sceneryStep: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                title("Hangi manzarayı seversin?", "Uygulamanın ve widget'ın arka planı olur. Gündüz açık, gece bu koyu hali gelir.")
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                    ForEach(Self.freeScenes) { item in
+                        SceneTile(theme: item, selected: theme == item) { theme = item }
+                    }
+                }
+                Text("Daha fazla tema Ayarlar'da; çoğu Premium'a özel.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 20)
+        }
+    }
+
     private var reminderStep: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
@@ -185,7 +312,7 @@ struct OnboardingView: View {
                         .font(.title2)
                         .foregroundStyle(.white)
                         .frame(width: 52, height: 52)
-                        .background(Theme.accent.gradient, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .background(onboardingGradient, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Günde bir bildirim")
                             .font(.headline)
@@ -199,12 +326,68 @@ struct OnboardingView: View {
                     .datePickerStyle(.wheel)
                     .labelsHidden()
                     .frame(maxWidth: .infinity)
-                    .background(Color(.secondarySystemGroupedBackground),
+                    .background(Material.ultraThinMaterial,
                                 in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 20)
         }
+    }
+
+    private var readyStep: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                title("Hazırsın! 🎉", "İşte ilk kelimen. Widget'ı ekleyince kilit ekranında her gün yenileri gelecek.")
+                if let word = firstWord {
+                    VStack(alignment: .leading, spacing: 10) {
+                        HStack {
+                            Text("\(target.flag) \(target.title)")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                            Spacer()
+                            Button { model.speak(word.text, language: target) } label: {
+                                Image(systemName: "speaker.wave.2.fill")
+                                    .foregroundStyle(.white)
+                                    .frame(width: 40, height: 40)
+                                    .background(Color.white.opacity(0.14), in: Circle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Okunuşu dinle")
+                        }
+                        Text(word.text)
+                            .font(.system(size: 40, weight: .heavy, design: .serif))
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.5)
+                        if let reading = word.readingLine {
+                            Text(reading)
+                                .foregroundStyle(.secondary)
+                        }
+                        Text(word.meaning)
+                            .font(.title3.weight(.semibold))
+                            .fixedSize(horizontal: false, vertical: true)
+                        if !word.example.isEmpty {
+                            Text("“\(word.example)”")
+                                .italic()
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .padding(20)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Material.ultraThinMaterial,
+                                in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                }
+                VStack(alignment: .leading, spacing: 8) {
+                    Label("Kilit ekranı: basılı tut → Özelleştir → widget ekle", systemImage: "lock.fill")
+                    Label("Ana ekran: boş bir yere basılı tut → + → eng", systemImage: "apps.iphone")
+                }
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 20)
+        }
+        .onAppear { firstWord = previewWord }
     }
 
     private var footer: some View {
@@ -214,16 +397,20 @@ struct OnboardingView: View {
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 16)
-                    .background(canAdvance ? Theme.accent : Color.secondary.opacity(0.3),
+                    .background(canAdvance ? AnyShapeStyle(onboardingGradient) : AnyShapeStyle(Color.white.opacity(0.18)),
                                 in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                     .foregroundStyle(.white)
+                    .shadow(color: canAdvance ? onboardingGlow.opacity(0.45) : Color.clear, radius: 16, y: 6)
             }
             .disabled(!canAdvance)
-            if step == Self.lastStep {
-                Button("Şimdilik değil") { finish(reminder: false) }
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .padding(.vertical, 10)
+            if step == .reminder {
+                Button("Şimdilik değil") {
+                    reminderOn = false
+                    go(1)
+                }
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .padding(.vertical, 10)
             }
         }
         .padding(.horizontal, 20)
@@ -232,8 +419,9 @@ struct OnboardingView: View {
 
     private var buttonTitle: String {
         switch step {
-        case 0: return "Başlayalım"
-        case Self.lastStep: return "Hatırlat"
+        case .welcome: return "Başlayalım"
+        case .reminder: return "Hatırlat"
+        case .ready: return "Başla"
         default: return "Devam"
         }
     }
@@ -245,62 +433,96 @@ struct OnboardingView: View {
         }
         .padding(.top, 24)
         .padding(.bottom, 8)
+        .shadow(color: .black.opacity(0.35), radius: 8)
     }
 
     private var canAdvance: Bool {
         switch step {
-        case 1, 2: return store.isAvailable(pair)
-        case Self.topicsIndex: return !topics.isEmpty
+        case .native, .target: return store.isAvailable(pair)
+        case .topics: return !topics.isEmpty
         default: return true
         }
     }
 
+    /// Premium almadıysa en az bir ücretsiz kategori olsun; Premium seçimleri de saklanır,
+    /// Premium alınınca kendiliğinden açılır.
+    private var chosenTopics: Set<Topic> {
+        var chosen = topics
+        if !premium.isActive && !chosen.contains(where: { $0.isFree }) {
+            chosen.insert(.daily)
+        }
+        return chosen
+    }
+
+    /// Seçimlere göre ilk kelime (son adımda gösterilir).
+    private var previewWord: Word? {
+        var s = model.settings
+        s.nativeLanguage = native
+        s.targetLanguage = target
+        s.level = level
+        s.topics = chosenTopics
+        return store.word(at: s.wordIndex(forSlot: s.slot()), settings: s)
+    }
+
+    private func go(_ delta: Int) {
+        step = Step(rawValue: step.rawValue + delta) ?? step
+    }
+
     /// Telefonun dili destekleniyorsa ana dil o olur; öğrenilecek dil İngilizce (ana dil
     /// İngilizceyse İspanyolca). Sözlüğü henüz pakette olmayan diller seçilemez.
-    private func chooseDefaultLanguages() {
+    private func chooseDefaults() {
         let natives = store.nativeLanguages()
         native = natives.contains(model.settings.nativeLanguage) ? model.settings.nativeLanguage
             : (natives.contains(.tr) ? .tr : natives.first ?? .tr)
         let targets = store.targetLanguages(for: native)
         let preferred: Language = native == .en ? .es : .en
         target = targets.contains(preferred) ? preferred : targets.first ?? .en
+        let minutes = model.settings.intervalMinutes
+        interval = Self.paces.contains(where: { $0.minutes == minutes }) ? minutes : 30
+        theme = Self.freeScenes.contains(model.settings.theme) ? model.settings.theme : .fallback
     }
 
     private func advance() {
-        // Premium bir kategori seçtiyse ödeme ekranını bir kez göster; kapanınca hatırlatma adımı gelir.
-        if step == Self.topicsIndex && !paywallShown && !premium.isActive && topics.contains(where: { !$0.isFree }) {
+        switch step {
+        case .topics where !paywallShown && !premium.isActive && topics.contains(where: { !$0.isFree }):
+            // Premium bir kategori seçtiyse ödeme ekranını bir kez göster; kapanınca sonraki soru gelir.
             paywallShown = true
             showPaywall = true
-            return
-        }
-        if step < Self.lastStep {
-            step += 1
-            return
-        }
-        Task { @MainActor in
-            let granted = await Reminders.requestPermission()
-            finish(reminder: granted)
+        case .reminder:
+            Task { @MainActor in
+                reminderOn = await Reminders.requestPermission()
+                go(1)
+            }
+        case .ready:
+            finish()
+        default:
+            go(1)
         }
     }
 
-    private func finish(reminder: Bool) {
-        var chosen = topics
-        // Premium almadıysa en az bir ücretsiz kategori olsun; Premium seçimleri de saklanır,
-        // Premium alınınca kendiliğinden açılır.
-        if !premium.isActive && !chosen.contains(where: { $0.isFree }) {
-            chosen.insert(.daily)
-        }
+    private func finish() {
         var s = model.settings
         s.nativeLanguage = native
         s.targetLanguage = target
         s.level = level
-        s.topics = chosen
-        s.reminderOn = reminder
+        s.topics = chosenTopics
+        s.intervalMinutes = interval
+        s.theme = theme
+        s.reminderOn = reminderOn
         let parts = Calendar.current.dateComponents([.hour, .minute], from: reminderTime)
         s.reminderMinutes = (parts.hour ?? 20) * 60 + (parts.minute ?? 0)
         s.onboarded = true
         model.settings = s
     }
+}
+
+/// Kelimelerin değişme sıklığı seçeneği.
+private struct Pace: Identifiable {
+    let minutes: Int
+    let title: String
+    let detail: String
+    let icon: String
+    var id: Int { minutes }
 }
 
 /// Dil seçimi satırı: bayrak, dilin kendi adı, arayüz dilindeki adı.
@@ -329,7 +551,7 @@ struct LanguageRow: View {
     }
 }
 
-/// Seçilebilir kart (seviye seçimi).
+/// Seçilebilir cam kart (açılış soruları).
 struct SelectCard<Content: View>: View {
     let selected: Bool
     let action: () -> Void
@@ -342,14 +564,13 @@ struct SelectCard<Content: View>: View {
                 Spacer(minLength: 0)
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                     .font(.title2)
-                    .foregroundStyle(selected ? Theme.accent : Color.secondary.opacity(0.4))
+                    .foregroundStyle(selected ? onboardingGlow : Color.white.opacity(0.35))
             }
             .padding(18)
-            .background(Color(.secondarySystemGroupedBackground),
-                        in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .background(Material.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .stroke(selected ? Theme.accent : .clear, lineWidth: 2)
+                    .stroke(selected ? onboardingGlow : Color.white.opacity(0.08), lineWidth: selected ? 2 : 1)
             )
         }
         .buttonStyle(.plain)
@@ -370,14 +591,14 @@ struct TopicTile: View {
                 HStack {
                     Image(systemName: topic.symbol)
                         .font(.title3)
-                        .foregroundStyle(selected ? .white : Theme.accent)
+                        .foregroundStyle(selected ? Color.white : onboardingGlow)
                         .frame(width: 40, height: 40)
-                        .background(selected ? Theme.accent : Theme.accentSoft,
+                        .background(selected ? onboardingGlow : Color.white.opacity(0.12),
                                     in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     Spacer()
                     if selected {
                         Image(systemName: "checkmark.circle.fill")
-                            .foregroundStyle(Theme.accent)
+                            .foregroundStyle(onboardingGlow)
                     }
                 }
                 Text(topic.title)
@@ -396,14 +617,56 @@ struct TopicTile: View {
             }
             .frame(maxWidth: .infinity, minHeight: 130, alignment: .topLeading)
             .padding(14)
-            .background(Color(.secondarySystemGroupedBackground),
-                        in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .background(Material.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .stroke(selected ? Theme.accent : .clear, lineWidth: 2)
+                    .stroke(selected ? onboardingGlow : Color.white.opacity(0.08), lineWidth: selected ? 2 : 1)
             )
         }
         .buttonStyle(.plain)
         .sensoryFeedback(.selection, trigger: selected)
+    }
+}
+
+/// Manzara seçimi: küçük resim (koyu görünümde gece hali) ve adı.
+private struct SceneTile: View {
+    let theme: WordTheme
+    let selected: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 8) {
+                Color.clear
+                    .aspectRatio(1, contentMode: .fit)
+                    .overlay {
+                        if let thumb = theme.thumbName {
+                            Image(thumb)
+                                .resizable()
+                                .scaledToFill()
+                        }
+                    }
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .overlay(alignment: .topTrailing) {
+                        if selected {
+                            Image(systemName: "checkmark.circle.fill")
+                                .font(.title3)
+                                .foregroundStyle(Color.white, onboardingGlow)
+                                .padding(8)
+                        }
+                    }
+                Text(theme.title)
+                    .font(.subheadline.weight(.semibold))
+            }
+            .padding(10)
+            .background(Material.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .stroke(selected ? onboardingGlow : Color.white.opacity(0.08), lineWidth: selected ? 2 : 1)
+            )
+        }
+        .buttonStyle(.plain)
+        .sensoryFeedback(.selection, trigger: selected)
+        .accessibilityLabel(theme.title)
     }
 }
