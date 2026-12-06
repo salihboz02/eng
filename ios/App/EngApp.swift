@@ -1,6 +1,7 @@
 import SwiftUI
 import WidgetKit
 import AVFoundation
+import StoreKit
 
 @main
 struct EngApp: App {
@@ -80,6 +81,7 @@ struct RootView: View {
 struct MainTabView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
+    @Environment(\.requestReview) private var requestReview
 
     var body: some View {
         TabView(selection: $model.tab) {
@@ -102,6 +104,18 @@ struct MainTabView: View {
         .sheet(isPresented: $model.paywallRequested) {
             PaywallView()
                 .environmentObject(premium)
+        }
+        // Mutlu bir anda (seri, seviye, bütün görevler) sürüm başına bir kez puan iste;
+        // kutlama görünsün diye biraz bekle. Apple yılda en çok 3 kez gösterir.
+        .task(id: model.reviewRequested) {
+            guard model.reviewRequested else { return }
+            do {
+                try await Task.sleep(for: .seconds(2.5))
+            } catch {
+                return
+            }
+            model.reviewRequested = false
+            requestReview()
         }
     }
 }
@@ -129,6 +143,8 @@ final class AppModel: ObservableObject {
     @Published private(set) var toasts: [Toast] = []
     /// Ana ekranın ödeme ekranını açması isteniyor (widget bağlantısı, davet kartı).
     @Published var paywallRequested = false
+    /// Puan isteme penceresi gösterilsin (MainTabView gösterir).
+    @Published var reviewRequested = false
     @Published private(set) var usage = DailyUsage.load()
 
     let store = WordStore.shared
@@ -256,6 +272,20 @@ final class AppModel: ObservableObject {
         }
         // Çok sayıda kutlama birikmesin.
         toasts = Array((toasts + queue).prefix(5))
+
+        let happy = (update.allQuests && journey.currentStreak() >= 3)
+            || (update.levelUp ?? 0) >= 3
+            || update.badges.contains(.streak7)
+        if happy { askForReviewOncePerVersion() }
+    }
+
+    /// Bu sürümde daha önce sorulmadıysa puan isteme penceresini ister.
+    private func askForReviewOncePerVersion() {
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+        let key = "reviewAskedVersion"
+        guard UserDefaults.standard.string(forKey: key) != version else { return }
+        UserDefaults.standard.set(version, forKey: key)
+        reviewRequested = true
     }
 
     // MARK: - Hatırlatma

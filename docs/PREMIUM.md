@@ -8,15 +8,19 @@ kurulumu bitmiş olmalı.
 
 | | Ücretsiz | Premium |
 |---|---|---|
-| Kategoriler | Günlük Konuşma | 7 kategorinin hepsi (Aşk & Duygular, İş, Mühendislik, Akademik/YDS, Seyahat, Sağlık) |
-| Temalar | Kategoriye göre, Mor, Gece | 8 temanın hepsi |
-| Widget | Kilit ekranı, küçük, orta | + büyük widget |
+| Diller | 8 dilin hepsi, her yönde | aynı |
+| Kategoriler | Günlük Konuşma | hepsi (Aşk & Duygular, İş, Mühendislik, Akademik/YDS, Seyahat, Sağlık) |
+| Temalar | Dağ gölü, Çiçek bahçesi, Galaksi, Kağıt, Kategoriye göre, Mor, Gece | yaklaşık 30 temanın hepsi |
+| Widget | Kilit ekranı, küçük, orta, "Seri ve görevler" | + büyük widget |
 | Telaffuz koçu | Günde 3 deneme | Sınırsız |
 | Kelime avı | Günde 3 av | Sınırsız |
+| Pratik oyunları | Günde 3 tur (tekrar kutuları sınırsız) | Sınırsız |
+| Görevler, seri, rozetler, gökyüzü | Var | Var |
+| Paylaşım kartları | Var (Premium temalar kilitli) | Bütün temalarla |
 
 Ödeme ekranı şuralarda açılır: karşılama ekranının sonunda (Premium kategori seçildiyse),
-ana ekrandaki davet kartında, Ayarlar'daki kilitli kategori/temalarda, günlük hak bitince
-ve kilitli büyük widget'a dokununca.
+ana ekrandaki davet kartında, Ayarlar'daki kilitli kategori/temalarda, paylaşım stüdyosundaki
+kilitli temalarda, günlük hak bitince ve kilitli büyük widget'a dokununca.
 
 ## 1. Sözleşme, banka, vergi
 

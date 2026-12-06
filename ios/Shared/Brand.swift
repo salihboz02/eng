@@ -8,6 +8,22 @@ enum Brand {
     /// çıkınca App Store bağlantısıyla değiştirilecek. nil olursa kartlarda QR kod çıkmaz.
     static let shareURL: URL? = URL(string: "https://salihboz02.github.io/polyglow/")
 
+    /// App Store'daki uygulama numarası (mağazaya çıkınca doldurulur). Doluysa Ayarlar'da
+    /// "Uygulamayı puanla" çıkar.
+    static let appStoreID: String? = nil
+
+    static var reviewURL: URL? {
+        appStoreID.flatMap { URL(string: "https://apps.apple.com/app/id\($0)?action=write-review") }
+    }
+
+    /// "1.0 (12)" biçiminde sürüm.
+    static var version: String {
+        let info = Bundle.main.infoDictionary
+        let short = info?["CFBundleShortVersionString"] as? String ?? "1.0"
+        let build = info?["CFBundleVersion"] as? String ?? "1"
+        return "\(short) (\(build))"
+    }
+
     /// Logonun gece plakası.
     static let plate = LinearGradient(colors: [Color(red: 0.06, green: 0.05, blue: 0.20),
                                                Color(red: 0.18, green: 0.08, blue: 0.37)],

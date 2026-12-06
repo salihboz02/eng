@@ -95,6 +95,8 @@ struct SettingsView: View {
                         .disabled(model.settings.known.isEmpty)
                 }
 
+                aboutSection
+
                 #if SIDELOAD
                 Section {
                     Toggle("Premium açık", isOn: $devPremium)
@@ -132,6 +134,45 @@ struct SettingsView: View {
     }
 
     @ViewBuilder
+    /// Sürüm, uygulamayı önerme, puanlama ve yasal bağlantılar.
+    private var aboutSection: some View {
+        Section {
+            HStack(spacing: 14) {
+                PolyglowMark(size: 48)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(Brand.name)
+                        .font(.headline)
+                    Text("Sürüm \(Brand.version)")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .padding(.vertical, 4)
+            .accessibilityElement(children: .combine)
+            if let url = Brand.shareURL {
+                ShareLink(item: url,
+                          message: Text("Kilit ekranında her gün yeni bir kelime öğreniyorum. Sen de dene:")) {
+                    Label("Polyglow'u arkadaşına öner", systemImage: "heart.fill")
+                }
+            }
+            if let review = Brand.reviewURL {
+                Link(destination: review) {
+                    Label("Uygulamayı puanla", systemImage: "star.fill")
+                }
+            }
+            Link(destination: Links.privacy) {
+                Label("Gizlilik politikası", systemImage: "hand.raised.fill")
+            }
+            Link(destination: Links.terms) {
+                Label("Kullanım koşulları", systemImage: "doc.text")
+            }
+        } header: {
+            Text("Hakkında")
+        } footer: {
+            Text("Hesap yok, reklam yok, takip yok. İlerlemen yalnızca bu telefonda saklanır.")
+        }
+    }
+
     private var premiumSection: some View {
         Section {
             if premium.isActive {

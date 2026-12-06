@@ -1,16 +1,53 @@
-# eng — iPhone'da her gün yeni İngilizce kelime
+# Polyglow — iPhone'da her gün yeni bir kelime, 8 dilde
 
-Kilit ekranında ve ana ekranda sürekli yeni bir İngilizce kelime (tür, Türkçe anlam,
-örnek cümle) gösterir. İlk açılışta seviyeni (Başlangıç / Orta / İleri) ve neden
-öğrendiğini (6 kategori) seçersin; kelimeler buna göre gelir.
+Kilit ekranında, ana ekranda ve uygulamada sürekli yeni bir kelime gösterir: kelime, okunuşu,
+anlamı ve örnek cümlesi. İlk açılışta ana dilini, öğrenmek istediğin dili, seviyeni ve hedefini
+seçersin; kelimeler buna göre gelir. (Projenin eski adı **eng**; klasör ve hedef adları öyle kaldı.)
 
-> iOS'ta uygulamalar duvar kağıdını kendileri değiştiremez ve "ekran açıldı"
-> olayını yakalayamaz. Bu yüzden kelimeler **widget** ile gösterilir (kendini
-> belirli aralıklarla yeniler).
+> iOS'ta uygulamalar duvar kağıdını kendileri değiştiremez ve "ekran açıldı" olayını
+> yakalayamaz. Bu yüzden kelimeler **widget** ile gösterilir (kendini belirli aralıklarla yeniler).
+
+## Uygulama (Swift + WidgetKit)
+
+`ios/` klasöründe; iOS 17+, bağımlılık yok. Proje dosyası **XcodeGen** ile `ios/project.yml`'den
+üretilir.
+
+- **Diller:** İngilizce, İspanyolca, Almanca, Fransızca, İtalyanca, Japonca, Korece ve Türkçe;
+  her ana dil / öğrenilecek dil çifti seçilebilir. Japonca ve Korecede okunuş da gösterilir.
+- **Açılış:** gece manzaralı karşılama; ana dil → öğrenilecek dil → seviye → hedef → tema →
+  hatırlatma → ilk kelime.
+- **Sekmeler:** Bugün · Pratik · İlerleme · Ayarlar.
+  - **Bugün:** tam ekran manzara üstünde cam kelime kartı, sesli okunuş, "Biliyorum", "Sonraki".
+  - **Pratik:** aralıklı tekrar (Leitner, 5 kutu) ve beş oyun: hızlı test, dinle ve bul,
+    boşluk doldur, harfleri diz, süreli eşleştir.
+  - **İlerleme:** XP ve seviye, gün serisi, günde 3 görev, rozetler, her kelimenin bir yıldız
+    olduğu kişisel gökyüzü, son haftaların etkinliği.
+- **Temalar:** yaklaşık 30 tema, beş ailede (manzaralar, tatlı, havalı, sade ve şık, renkler);
+  her manzaranın gündüz ve gece hali var, telefon koyu moddayken gece hali gelir. Her widget'ın
+  teması ayrı seçilebilir (widget'a basılı tut → Widget'ı Düzenle).
+- **Widget'lar:** "Günün Kelimesi" (kilit ekranı: dikdörtgen, tek satır, yuvarlak; ana ekran:
+  küçük, orta, büyük) ve "Seri ve görevler".
+- **Telaffuz koçu:** kelimeyi söylersin, telefon dinleyip 0–100 puanlar.
+- **Kelime avı:** kamerayı bir nesneye tut, öğrendiğin dildeki adını gör; koleksiyona ekle
+  (sözlükte yoksa iOS 18+ Apple çevirisi).
+- **Paylaşım stüdyosu:** günün kelimesi, "bil bakalım" sorusu, gökyüzü, rozet ve av fotoğrafı
+  kartları; hikaye (9:16) ya da kare, gündüz/gece, tema seçimi. Kartlarda logo ve QR kod var.
+- **Hatırlatma:** seçilen saatte günün kelimesiyle yerel bildirim.
+- **Polyglow Premium:** bütün kategoriler, temaların çoğu, büyük widget ve sınırsız koç, av ve
+  oyun. Diller ve paylaşım herkese ücretsiz. → **[docs/PREMIUM.md](docs/PREMIUM.md)**
+
+Linux'ta derlenemez; **GitHub Actions'taki macOS** derler.
+- **Ücretsiz deneme (99 $ gerekmez):** her push'ta imzasız `Eng.ipa` üretilir; ücretsiz Apple ID
+  ve iloader ile telefona kurulur (7 günde bir yenilenir) → **[docs/TELEFONDA_DENE.md](docs/TELEFONDA_DENE.md)**
+- **TestFlight (ücretli hesap):** → **[docs/BULUT_MAC.md](docs/BULUT_MAC.md)**
+- **Mağaza sayfası metinleri:** → [docs/MAGAZA.md](docs/MAGAZA.md) ·
+  gizlilik → [docs/GIZLILIK.md](docs/GIZLILIK.md) · güvenlik → [docs/GUVENLIK.md](docs/GUVENLIK.md)
 
 ## Kelimeler
 
-7 kategori × 3 seviye, toplam **~6300 kelime**:
+İki kaynak var:
+
+**1. İngilizce → Türkçe zengin liste:** 7 kategori × 3 seviye, **~6300 kelime**.
 
 | Kategori | Klasör |
 |---|---|
@@ -24,42 +61,32 @@ Kilit ekranında ve ana ekranda sürekli yeni bir İngilizce kelime (tür, Türk
 
 Her satır: `kelime|tür|türkçe|örnek cümle`. Dosya adı (`1.txt`, `2.txt`, `3.txt`) seviyeyi
 belirler; `extra.txt` gibi dosyalarda `@1` / `@2` / `@3` satırları seviyeyi değiştirir.
+
+**2. Çok dilli sözlük** (`words/lang/`): diğer bütün dil çiftleri için.
+- `concepts.txt`: kavramlar, satır `kimlik|kategori|seviye|tür|İngilizce`;
+- `<dil>.txt` (en, tr, es, de, fr, it, ja, ko): satır `kimlik|kelime|anlam|okunuş|örnek`.
+
 Düzenledikten sonra:
 
 ```bash
 python3 tools/build_words.py
 ```
 
-Bu komut kelimeleri doğrular, `ios/Resources/words/*.json` (uygulama) ve
-`scriptable/eng.js` (Scriptable) dosyalarını üretir.
+Bu komut kelimeleri doğrular, `ios/Resources/words/*.json` (uygulama) ve `scriptable/eng.js`
+(Scriptable) dosyalarını üretir; ikisi de üretilmiş dosyadır. `--check` sadece sayar.
 
-## Aşama 2 — iOS uygulaması (Swift + WidgetKit)
+## Görseller
 
-`ios/` klasöründe. Proje dosyası **XcodeGen** ile `ios/project.yml`'den üretilir.
+```bash
+python3 tools/make_backgrounds.py   # tema manzaraları (gündüz/gece)
+python3 tools/make_icon.py          # uygulama simgesi (normal, koyu, tinted) ve site görselleri
+```
 
-- **İlk açılış:** hoş geldin → seviye → kategoriler (birden fazla seçilebilir)
-- **Ana ekran:** o anki kelime, sesli okunuş, "Biliyorum" (bir daha gösterme), "Sonraki"
-  (widget da değişir)
-- **Telaffuz koçu:** kelimeyi söylersin, telefon (internetsiz) dinleyip 0–100 puanlar
-- **Kelime avı:** kamerayı bir nesneye tut, İngilizcesi + Türkçesi; koleksiyona ekle
-  (sözlükte yoksa iOS 18+ Apple çevirisi)
-- **Hikaye kartı:** kelimeyi 1080×1920 görsel olarak Instagram/WhatsApp'ta paylaş
-- **Temalar:** 7 renk + "kategoriye göre" (Aşk → gül kurusu); widget, kart ve paylaşımda
-- **Ayarlar:** seviye, kategoriler, tema, widget'ın kelime değiştirme sıklığı, ilerleme
-- **Widget'lar:** kilit ekranı (dikdörtgen, tek satır, yuvarlak), ana ekran (küçük, orta, büyük)
-- **eng Premium:** ücretsiz sürümde Günlük Konuşma, 3 tema, günde 3 telaffuz denemesi ve
-  3 kelime avı; Premium'da hepsi sınırsız (yıllık abonelik + 7 gün deneme, aylık, ömür boyu).
-  App Store Connect kurulumu → **[docs/PREMIUM.md](docs/PREMIUM.md)**,
-  gizlilik politikası → [docs/GIZLILIK.md](docs/GIZLILIK.md)
+`site/` klasörü paylaşım kartlarındaki QR kodun açtığı tanıtım sayfası ve gizlilik politikasıdır.
 
-Linux'ta derlenemez; **GitHub Actions'taki macOS** derler ve TestFlight'a yükler.
-- **Ücretsiz deneme (99 $ gerekmez):** her push'ta imzasız `Eng.ipa` üretilir; ücretsiz Apple ID
-  ve iloader ile telefona kurulur (7 günde bir yenilenir) → **[docs/TELEFONDA_DENE.md](docs/TELEFONDA_DENE.md)**
-- **TestFlight (ücretli hesap):** → **[docs/BULUT_MAC.md](docs/BULUT_MAC.md)**
+## Scriptable (Mac gerektirmeyen eski sürüm)
 
-## Aşama 1 — Scriptable (Mac gerektirmeyen sürüm)
-
-Mac gerekmez. iPhone'daki ücretsiz **Scriptable** uygulamasında çalışır.
+Mac gerekmez. iPhone'daki ücretsiz **Scriptable** uygulamasında çalışır; yalnızca İngilizce–Türkçe.
 
 ### Kurulum
 1. App Store'dan **Scriptable**'ı yükle.
@@ -95,11 +122,16 @@ python3 tools/build_words.py --scriptable daily travel
 ```
 
 ## Yol haritası
-- [x] Seviye ve kategori seçimi, ~6000 kelime
+- [x] Seviye ve kategori seçimi, ~6300 İngilizce kelime
 - [x] Swift/WidgetKit uygulaması, sesli okunuş, "Biliyorum" işaretleme
-- [ ] Aralıklı tekrar (bilinmeyen kelimeler daha sık gelsin)
+- [x] Renk temaları, büyük widget, telaffuz koçu, kamerayla kelime avı
+- [x] Polyglow Premium (StoreKit 2): ücretsiz/Premium ayrımı, ödeme ekranı
+- [x] Manzaralı temalar, gündüz/gece görünümü, widget başına tema
+- [x] 8 dil, ana dil ve öğrenilecek dil seçimi (çok dilli sözlük: Günlük 450 kavram)
+- [x] Görevler, seri, seviye, rozetler, gökyüzü, "Seri ve görevler" widget'ı, hatırlatma
+- [x] Pratik: aralıklı tekrar ve beş oyun
+- [x] Paylaşım stüdyosu, Polyglow adı ve logosu
+- [ ] Çok dilli sözlüğe Seyahat, Aşk ve Duygular, İş, Sağlık kavramları
+- [ ] Arayüz çevirileri (8 dil)
 - [ ] Kelime arama ve favoriler
-- [x] Renk temaları, büyük widget
-- [x] Aşk & Duygular kategorisi, telaffuz koçu, kamerayla kelime avı, hikaye kartı
-- [x] eng Premium (StoreKit 2): ücretsiz/Premium ayrımı, ödeme ekranı
 - [ ] Sınav paketleri (YDS, YÖKDİL, YDT, LGS)
