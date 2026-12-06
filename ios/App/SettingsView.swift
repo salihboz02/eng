@@ -57,28 +57,9 @@ struct SettingsView: View {
                          : "Ücretsiz sürümde Günlük Konuşma açık; diğer kategoriler Premium.")
                 }
 
-                Section {
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 4),
-                              spacing: 14) {
-                        ForEach(WordTheme.allCases) { theme in
-                            let locked = !premium.isActive && !theme.isFree
-                            ThemeSwatch(theme: theme,
-                                        selected: model.settings.activeTheme == theme,
-                                        locked: locked) {
-                                if locked {
-                                    openPaywall("\(theme.title) teması Premium'a özel")
-                                } else {
-                                    model.settings.theme = theme
-                                }
-                            }
-                        }
-                    }
-                    .padding(.vertical, 6)
-                } header: {
-                    Text("Tema")
-                } footer: {
-                    Text("Ana ekran widget'ında, kelime kartında ve paylaşımda görünür. Kilit ekranı widget'larını iOS tek renk gösterir.")
-                }
+                themeSection
+
+                appearanceSection
 
                 Section {
                     Picker("Kelime değişimi", selection: $model.settings.intervalMinutes) {
@@ -181,6 +162,60 @@ struct SettingsView: View {
         }
     }
 
+    /// Tema galerisi: ailelere ayrılmış, büyük önizlemeli.
+    private var themeSection: some View {
+        Section {
+            ForEach(ThemeFamily.allCases) { family in
+                VStack(alignment: .leading, spacing: 10) {
+                    Label(family.title, systemImage: family.symbol)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(alignment: .top, spacing: 12) {
+                            ForEach(family.themes) { theme in
+                                let locked = !premium.isActive && !theme.isFree
+                                ThemeTile(theme: theme,
+                                          selected: model.settings.activeTheme == theme,
+                                          locked: locked) {
+                                    if locked {
+                                        openPaywall("\(theme.title) teması Premium'a özel")
+                                    } else {
+                                        model.settings.theme = theme
+                                    }
+                                }
+                            }
+                        }
+                        .padding(.vertical, 4)
+                        .padding(.trailing, 16)
+                    }
+                }
+                .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 0))
+            }
+        } header: {
+            Text("Tema")
+        } footer: {
+            Text("Uygulamanın arka planında, ana ekran widget'ında ve paylaşım kartında görünür. Her widget'a ayrı tema da verebilirsin: widget'a basılı tut → **Widget'ı Düzenle**. Kilit ekranı widget'larını iOS tek renk gösterir.")
+        }
+    }
+
+    /// Görünüm: Otomatik / Gündüz / Gece.
+    private var appearanceSection: some View {
+        Section {
+            Picker("Görünüm", selection: $model.settings.appearance) {
+                ForEach(Appearance.allCases) { appearance in
+                    Text(appearance.title).tag(appearance)
+                }
+            }
+            .pickerStyle(.segmented)
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets())
+        } header: {
+            Text("Görünüm")
+        } footer: {
+            Text("Otomatik: telefonun açık/koyu ayarını izler. Gece görünümünde manzaralar gece haline geçer.")
+        }
+    }
+
     private func topicLabel(_ topic: Topic) -> some View {
         Label {
             VStack(alignment: .leading, spacing: 2) {
@@ -218,48 +253,79 @@ struct SettingsView: View {
     }
 }
 
-private struct ThemeSwatch: View {
+/// Tema galerisindeki büyük önizleme: görselli temalarda küçük resim (gündüz/gece kendiliğinden),
+/// renk temalarında gradyan.
+private struct ThemeTile: View {
     let theme: WordTheme
     let selected: Bool
     let locked: Bool
     let action: () -> Void
 
+    private let side: CGFloat = 92
+    private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: 18, style: .continuous) }
+    private var stateText: String { selected ? "Seçili" : (locked ? "Premium" : "") }
+
     var body: some View {
         Button(action: action) {
             VStack(spacing: 6) {
-                Circle()
-                    .fill(theme.swatch)
-                    .frame(width: 46, height: 46)
+                preview
+                    .frame(width: side, height: side)
+                    .clipShape(shape)
+                    .overlay(alignment: .topTrailing) { badge }
                     .overlay {
-                        if locked {
-                            Image(systemName: "lock.fill")
-                                .font(.footnote.weight(.bold))
-                                .foregroundStyle(.white.opacity(0.9))
-                        } else if theme == .auto {
-                            Image(systemName: "sparkles")
-                                .font(.callout.weight(.semibold))
-                                .foregroundStyle(.white)
-                        } else if selected {
-                            Image(systemName: "checkmark")
-                                .font(.callout.weight(.bold))
-                                .foregroundStyle(.white)
-                        }
+                        shape.strokeBorder(selected ? Theme.accent : Color.primary.opacity(0.1),
+                                           lineWidth: selected ? 3 : 1)
                     }
-                    .overlay(
-                        Circle()
-                            .stroke(selected ? Theme.accent : Color.clear, lineWidth: 3)
-                            .padding(-5)
-                    )
                 Text(theme.title)
-                    .font(.caption2)
+                    .font(.caption)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                     .foregroundStyle(.primary)
+                    .frame(width: side)
             }
-            .frame(maxWidth: .infinity)
         }
         .buttonStyle(.plain)
         .sensoryFeedback(.selection, trigger: selected)
+        .accessibilityLabel(theme.title)
+        .accessibilityValue(stateText)
+    }
+
+    @ViewBuilder
+    private var preview: some View {
+        if let thumb = theme.thumbName {
+            Image(thumb)
+                .resizable()
+                .scaledToFill()
+        } else {
+            Rectangle()
+                .fill(theme.swatch)
+                .overlay {
+                    if theme == .auto {
+                        Image(systemName: "sparkles")
+                            .font(.title3.weight(.semibold))
+                            .foregroundStyle(.white)
+                    }
+                }
+        }
+    }
+
+    @ViewBuilder
+    private var badge: some View {
+        if locked {
+            Image(systemName: "lock.fill")
+                .font(.caption2.weight(.bold))
+                .foregroundStyle(.white)
+                .padding(6)
+                .background(Color.black.opacity(0.45), in: Circle())
+                .padding(6)
+        } else if selected {
+            Image(systemName: "checkmark")
+                .font(.caption2.weight(.heavy))
+                .foregroundStyle(.white)
+                .padding(6)
+                .background(Theme.accent, in: Circle())
+                .padding(6)
+        }
     }
 }
 

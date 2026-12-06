@@ -3,6 +3,7 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
+    @Environment(\.colorScheme) private var scheme
     @State private var showSettings = false
     @State private var showCoach = false
     @State private var showHunt = false
@@ -14,100 +15,134 @@ struct HomeView: View {
         model.store.word(at: model.settings.wordIndex(forSlot: slot), settings: model.settings)
     }
     private var poolCount: Int { model.store.pool(for: model.settings).count }
-    private var shareKey: String { "\(word?.id ?? "")|\(model.settings.activeTheme.rawValue)" }
+    private var theme: WordTheme { model.settings.activeTheme }
+    /// Manzaranın üstündeki cam yüzeylerin görünümü (koyu cam + beyaz yazı ya da tersi).
+    private var glass: ColorScheme { theme.glassScheme(for: scheme) }
+    private var shareKey: String {
+        "\(word?.id ?? "")|\(theme.rawValue)|\(scheme == .dark ? "gece" : "gündüz")"
+    }
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 20) {
-                if let word {
-                    WordCard(word: word,
-                             theme: model.settings.activeTheme,
-                             onSpeak: { model.speak(word.text) },
-                             onPractice: { showCoach = true })
-                        .id(word.id)
-                        .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
-                                                removal: .move(edge: .leading).combined(with: .opacity)))
-                } else {
-                    ContentUnavailableView("Kelime bulunamadı",
-                                           systemImage: "text.book.closed",
-                                           description: Text("Ayarlardan başka bir seviye ya da kategori seç."))
-                }
+        VStack(spacing: 20) {
+            topBar
 
-                HStack(spacing: 12) {
-                    ActionButton(title: "Biliyorum", symbol: "checkmark", filled: false) {
-                        guard let word else { return }
-                        knownTick += 1
-                        withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) {
-                            model.markKnown(word)
-                        }
-                    }
-                    ActionButton(title: "Sonraki", symbol: "arrow.right", filled: true) {
-                        withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) { model.next() }
-                    }
-                }
-                .disabled(word == nil)
-                .sensoryFeedback(.success, trigger: knownTick)
-
-                Spacer(minLength: 0)
-
-                if !premium.isActive {
-                    PremiumNudge { model.paywallRequested = true }
-                }
-
-                Text("\(model.settings.known.count) kelime biliyorsun · \(poolCount) kelime sırada")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+            if let word {
+                WordCard(word: word,
+                         theme: theme,
+                         onSpeak: { model.speak(word.text) },
+                         onPractice: { showCoach = true })
+                    .id(word.id)
+                    .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                                            removal: .move(edge: .leading).combined(with: .opacity)))
+            } else {
+                ContentUnavailableView("Kelime bulunamadı",
+                                       systemImage: "text.book.closed",
+                                       description: Text("Ayarlardan başka bir seviye ya da kategori seç."))
+                    .padding(.vertical, 24)
+                    .background(Material.ultraThinMaterial,
+                                in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+                    .environment(\.colorScheme, glass)
             }
-            .padding(20)
-            .background(Color(.systemGroupedBackground).ignoresSafeArea())
-            .navigationTitle("Şu anki kelime")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button { showHunt = true } label: {
-                        Image(systemName: "camera.viewfinder")
+
+            HStack(spacing: 12) {
+                ActionButton(title: "Biliyorum", symbol: "checkmark", filled: false) {
+                    guard let word else { return }
+                    knownTick += 1
+                    withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) {
+                        model.markKnown(word)
                     }
-                    .accessibilityLabel("Kamerayla kelime avı")
                 }
-                ToolbarItemGroup(placement: .topBarTrailing) {
-                    if let word, let shareImage {
-                        ShareLink(item: shareImage,
-                                  preview: SharePreview(word.text, image: shareImage)) {
-                            Image(systemName: "square.and.arrow.up")
-                        }
-                        .accessibilityLabel("Kelime kartını paylaş")
-                    }
-                    Button { showSettings = true } label: {
-                        Image(systemName: "slider.horizontal.3")
-                    }
-                    .accessibilityLabel("Ayarlar")
+                ActionButton(title: "Sonraki", symbol: "arrow.right", filled: true) {
+                    withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) { model.next() }
                 }
             }
-            .onChange(of: shareKey, initial: true) {
-                refreshShareImage()
+            .environment(\.colorScheme, glass)
+            .disabled(word == nil)
+            .sensoryFeedback(.success, trigger: knownTick)
+
+            Spacer(minLength: 0)
+
+            if !premium.isActive {
+                PremiumNudge { model.paywallRequested = true }
             }
-            .sheet(isPresented: $showSettings) {
-                SettingsView()
+
+            Text("\(model.settings.known.count) kelime biliyorsun · \(poolCount) kelime sırada")
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(.primary)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 7)
+                .background(Material.ultraThinMaterial, in: Capsule())
+                .environment(\.colorScheme, glass)
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 8)
+        .padding(.bottom, 16)
+        .background {
+            // Tam ekran manzara; yazıların hepsi cam yüzeylerde olduğu için karartma gerekmiyor.
+            ThemedBackground(theme: theme, topic: word?.topic ?? .daily, symbolSize: 260, tall: true, scrim: 0)
+                .ignoresSafeArea()
+        }
+        .onChange(of: shareKey, initial: true) {
+            refreshShareImage()
+        }
+        .sheet(isPresented: $showSettings) {
+            SettingsView()
+                .environmentObject(model)
+                .environmentObject(premium)
+        }
+        .sheet(isPresented: $showCoach) {
+            if let word {
+                PronunciationView(word: word)
                     .environmentObject(model)
-                    .environmentObject(premium)
-            }
-            .sheet(isPresented: $showCoach) {
-                if let word {
-                    PronunciationView(word: word)
-                        .environmentObject(model)
-                        .environmentObject(premium)
-                }
-            }
-            .fullScreenCover(isPresented: $showHunt) {
-                CameraHuntView()
-                    .environmentObject(model)
-                    .environmentObject(premium)
-            }
-            .sheet(isPresented: $model.paywallRequested) {
-                PaywallView()
                     .environmentObject(premium)
             }
         }
+        .fullScreenCover(isPresented: $showHunt) {
+            CameraHuntView()
+                .environmentObject(model)
+                .environmentObject(premium)
+        }
+        .sheet(isPresented: $model.paywallRequested) {
+            PaywallView()
+                .environmentObject(premium)
+        }
+    }
+
+    /// Üst çubuk: kamera, başlık, paylaş ve ayarlar; hepsi manzaranın üstünde cam görünümlü.
+    private var topBar: some View {
+        HStack(spacing: 10) {
+            Button { showHunt = true } label: {
+                GlassIcon(symbol: "camera.viewfinder")
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Kamerayla kelime avı")
+
+            Spacer(minLength: 0)
+
+            Text("Şu anki kelime")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.primary)
+                .padding(.horizontal, 14)
+                .frame(height: 40)
+                .background(Material.ultraThinMaterial, in: Capsule())
+
+            Spacer(minLength: 0)
+
+            if let word, let shareImage {
+                ShareLink(item: shareImage,
+                          preview: SharePreview(word.text, image: shareImage)) {
+                    GlassIcon(symbol: "square.and.arrow.up")
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Kelime kartını paylaş")
+            }
+            Button { showSettings = true } label: {
+                GlassIcon(symbol: "slider.horizontal.3")
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Ayarlar")
+        }
+        .environment(\.colorScheme, glass)
     }
 
     @MainActor
@@ -116,30 +151,36 @@ struct HomeView: View {
             shareImage = nil
             return
         }
-        shareImage = StoryCard.render(word: word, theme: model.settings.activeTheme)
+        shareImage = StoryCard.render(word: word, theme: theme, scheme: scheme)
     }
 }
 
+/// Manzaranın üstünde cam görünümlü kelime kartı.
 struct WordCard: View {
     let word: Word
     let theme: WordTheme
     let onSpeak: () -> Void
     let onPractice: () -> Void
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
+        let ink = theme.ink(for: scheme)
+        let chip = theme.chip(for: scheme)
         VStack(alignment: .leading, spacing: 18) {
             HStack(spacing: 8) {
                 Label(word.topic.shortTitle, systemImage: word.topic.symbol)
                     .font(.caption.weight(.semibold))
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)
-                    .background(.white.opacity(0.18), in: Capsule())
+                    .background(chip, in: Capsule())
                 Text(word.level.cefr)
                     .font(.caption.weight(.medium))
-                    .foregroundStyle(.white.opacity(0.7))
+                    .foregroundStyle(ink.opacity(0.7))
                 Spacer()
-                CircleButton(symbol: "mic.fill", label: "Telaffuzunu dene", action: onPractice)
-                CircleButton(symbol: "speaker.wave.2.fill", label: "Okunuşu dinle", action: onSpeak)
+                CircleButton(symbol: "mic.fill", label: "Telaffuzunu dene", ink: ink, fill: chip,
+                             action: onPractice)
+                CircleButton(symbol: "speaker.wave.2.fill", label: "Okunuşu dinle", ink: ink, fill: chip,
+                             action: onSpeak)
             }
 
             VStack(alignment: .leading, spacing: 6) {
@@ -149,11 +190,11 @@ struct WordCard: View {
                     .lineLimit(2)
                 Text(word.posLabel)
                     .font(.subheadline.italic())
-                    .foregroundStyle(.white.opacity(0.7))
+                    .foregroundStyle(ink.opacity(0.7))
             }
 
             Capsule()
-                .fill(.white.opacity(0.35))
+                .fill(ink.opacity(0.35))
                 .frame(width: 44, height: 3)
 
             Text(word.meaning)
@@ -164,38 +205,61 @@ struct WordCard: View {
                 Text("“\(word.example)”")
                     .font(.system(.body, design: .serif))
                     .italic()
-                    .foregroundStyle(.white.opacity(0.85))
+                    .foregroundStyle(ink.opacity(0.85))
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(ink)
         .padding(24)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background {
-            ThemedBackground(theme: theme, topic: word.topic, symbolSize: 150)
-                .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+            RoundedRectangle(cornerRadius: 28, style: .continuous)
+                .fill(Material.ultraThinMaterial)
+                .environment(\.colorScheme, theme.glassScheme(for: scheme))
         }
-        .shadow(color: theme.colors(for: word.topic)[1].opacity(0.35), radius: 22, y: 10)
+        .overlay {
+            RoundedRectangle(cornerRadius: 28, style: .continuous)
+                .strokeBorder(Color.white.opacity(0.25), lineWidth: 1)
+        }
+        .shadow(color: .black.opacity(0.18), radius: 18, y: 8)
+    }
+}
+
+/// Manzaranın üstündeki yuvarlak cam simge.
+private struct GlassIcon: View {
+    let symbol: String
+
+    var body: some View {
+        Image(systemName: symbol)
+            .font(.system(size: 17, weight: .semibold))
+            .foregroundStyle(.primary)
+            .frame(width: 40, height: 40)
+            .background(Material.ultraThinMaterial, in: Circle())
     }
 }
 
 private struct CircleButton: View {
     let symbol: String
     let label: String
+    let ink: Color
+    let fill: Color
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             Image(systemName: symbol)
                 .font(.body)
-                .foregroundStyle(.white)
+                .foregroundStyle(ink)
                 .frame(width: 40, height: 40)
-                .background(.white.opacity(0.2), in: Circle())
+                .background(fill, in: Circle())
         }
+        .buttonStyle(.plain)
         .accessibilityLabel(label)
     }
 }
 
+/// Ana ekrandaki büyük düğme. Dolu olan mor; diğeri manzaranın üstünde cam görünümlü
+/// (yazı rengi çevredeki renk düzenine uyar).
 struct ActionButton: View {
     let title: String
     let symbol: String
@@ -208,8 +272,8 @@ struct ActionButton: View {
                 .font(.headline)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 15)
-                .foregroundStyle(filled ? Color.white : Theme.accent)
-                .background(filled ? Theme.accent : Theme.accentSoft,
+                .foregroundStyle(filled ? Color.white : Color.primary)
+                .background(filled ? AnyShapeStyle(Theme.accent) : AnyShapeStyle(Material.ultraThinMaterial),
                             in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
         .buttonStyle(.plain)

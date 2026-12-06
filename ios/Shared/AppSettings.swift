@@ -10,7 +10,9 @@ struct AppSettings: Equatable {
     var known: Set<String> = []
     /// "Sonraki"ye her basışta bir artar; uygulama ve widget aynı kelimeyi gösterir.
     var shift: Int = 0
-    var theme: WordTheme = .auto
+    var theme: WordTheme = .fallback
+    /// Otomatik (telefonu izle), hep gündüz ya da hep gece.
+    var appearance: Appearance = .auto
     /// Kamerayla avlanan kelimeler, "english|türkçe" biçiminde, en yenisi başta.
     var hunted: [String] = []
     /// Premium açık mı? Uygulama App Store'dan öğrenip buraya yazar; widget buradan okur.
@@ -27,8 +29,11 @@ struct AppSettings: Equatable {
         return topics.isEmpty ? [.daily] : topics
     }
 
-    /// Gerçekte kullanılan tema: Premium yoksa Premium temalar yerine "Kategoriye göre".
-    var activeTheme: WordTheme { premium || theme.isFree ? theme : .auto }
+    /// Gerçekte kullanılan tema: Premium yoksa Premium temalar yerine ücretsiz varsayılan.
+    var activeTheme: WordTheme { usable(theme) }
+
+    /// Premium yoksa Premium temalar yerine ücretsiz varsayılan tema.
+    func usable(_ theme: WordTheme) -> WordTheme { premium || theme.isFree ? theme : .fallback }
 
     // MARK: - Kalıcılık
 
@@ -108,7 +113,10 @@ struct AppSettings: Equatable {
         static let theme = "theme"
         static let hunted = "hunted"
         static let premium = "premium"
-        static let all = [onboarded, level, topics, interval, seed, known, shift, theme, hunted, premium]
+        static let appearance = "appearance"
+        static let themeMigrated = "themeMigrated"
+        static let all = [onboarded, level, topics, interval, seed, known, shift, theme, hunted, premium,
+                          appearance, themeMigrated]
     }
 
     static func load() -> AppSettings {
@@ -135,6 +143,15 @@ struct AppSettings: Equatable {
         if let raw = d.string(forKey: Key.theme), let theme = WordTheme(rawValue: raw) {
             s.theme = theme
         }
+        // Manzara temaları gelince eski varsayılan "Kategoriye göre" bir kez Dağ gölü'ne geçer.
+        if !d.bool(forKey: Key.themeMigrated) {
+            if s.theme == .auto { s.theme = .fallback }
+            d.set(s.theme.rawValue, forKey: Key.theme)
+            d.set(true, forKey: Key.themeMigrated)
+        }
+        if let raw = d.string(forKey: Key.appearance), let appearance = Appearance(rawValue: raw) {
+            s.appearance = appearance
+        }
         s.hunted = d.stringArray(forKey: Key.hunted) ?? []
         s.premium = d.bool(forKey: Key.premium)
         return s
@@ -152,6 +169,7 @@ struct AppSettings: Equatable {
         d.set(theme.rawValue, forKey: Key.theme)
         d.set(hunted, forKey: Key.hunted)
         d.set(premium, forKey: Key.premium)
+        d.set(appearance.rawValue, forKey: Key.appearance)
     }
 
     // MARK: - Zaman dilimi

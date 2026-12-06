@@ -1,5 +1,6 @@
 import WidgetKit
 import SwiftUI
+import AppIntents
 
 @main
 struct EngWidgetBundle: WidgetBundle {
@@ -12,11 +13,11 @@ struct WordWidget: Widget {
     let kind = "WordWidget"
 
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: kind, provider: WordProvider()) { entry in
+        AppIntentConfiguration(kind: kind, intent: WordWidgetIntent.self, provider: WordProvider()) { entry in
             WordWidgetView(entry: entry)
         }
         .configurationDisplayName("Günün Kelimesi")
-        .description("Seçtiğin kategori ve seviyeden yeni bir İngilizce kelime.")
+        .description("Seçtiğin kategori ve seviyeden yeni bir İngilizce kelime. Temasını değiştirmek için widget'a basılı tut.")
         .supportedFamilies([
             .accessoryRectangular,
             .accessoryInline,
@@ -28,43 +29,124 @@ struct WordWidget: Widget {
     }
 }
 
+// MARK: - Widget ayarı ("Widget'ı Düzenle")
+
+/// Widget'a basılı tutup "Widget'ı Düzenle"ye girince açılan ayar: bu widget'ın teması.
+struct WordWidgetIntent: WidgetConfigurationIntent {
+    static var title: LocalizedStringResource = "Widget teması"
+    static var description = IntentDescription("Bu widget için bir tema seç.")
+
+    @Parameter(title: "Tema", default: .app)
+    var theme: WidgetThemeOption
+}
+
+/// Widget'ın tema seçenekleri: "Uygulamadaki tema" ve tüm temalar.
+/// Ham değerler WordTheme ile aynıdır. App Intents bu listeyi derleme sırasında okuduğu için
+/// başlıklar düz metin yazılır (WordTheme.title'dan hesaplanamaz).
+enum WidgetThemeOption: String, AppEnum {
+    case app
+    // Manzaralar
+    case lake, seaside, cappadocia, bosphorus, northern, desert, sakura
+    // Tatlı
+    case blossom, kitten, teddy, bunny, candy
+    // Havalı
+    case neon, carbon, galaxy, nightdrive, storm
+    // Sade ve şık
+    case paper, marble, mono, sand, sage
+    // Renkler
+    case auto, violet, midnight, sunset, ocean, forest, rose, aurora
+
+    static var typeDisplayRepresentation: TypeDisplayRepresentation = "Tema"
+
+    static var caseDisplayRepresentations: [WidgetThemeOption: DisplayRepresentation] = [
+        .app: DisplayRepresentation(title: "Uygulamadaki tema", subtitle: "Ayarlar'da seçtiğin tema"),
+        .lake: DisplayRepresentation(title: "Dağ gölü", subtitle: "Manzara"),
+        .seaside: DisplayRepresentation(title: "Sahil", subtitle: "Manzara · Premium"),
+        .cappadocia: DisplayRepresentation(title: "Kapadokya", subtitle: "Manzara · Premium"),
+        .bosphorus: DisplayRepresentation(title: "Boğaz", subtitle: "Manzara · Premium"),
+        .northern: DisplayRepresentation(title: "Kuzey ışıkları", subtitle: "Manzara · Premium"),
+        .desert: DisplayRepresentation(title: "Çöl", subtitle: "Manzara · Premium"),
+        .sakura: DisplayRepresentation(title: "Sakura", subtitle: "Manzara · Premium"),
+        .blossom: DisplayRepresentation(title: "Çiçek bahçesi", subtitle: "Tatlı"),
+        .kitten: DisplayRepresentation(title: "Pamuk", subtitle: "Tatlı · Premium"),
+        .teddy: DisplayRepresentation(title: "Ayıcık", subtitle: "Tatlı · Premium"),
+        .bunny: DisplayRepresentation(title: "Tavşan ve bulutlar", subtitle: "Tatlı · Premium"),
+        .candy: DisplayRepresentation(title: "Şeker", subtitle: "Tatlı · Premium"),
+        .neon: DisplayRepresentation(title: "Neon şehir", subtitle: "Havalı · Premium"),
+        .carbon: DisplayRepresentation(title: "Karbon", subtitle: "Havalı · Premium"),
+        .galaxy: DisplayRepresentation(title: "Galaksi", subtitle: "Havalı"),
+        .nightdrive: DisplayRepresentation(title: "Gece sürüşü", subtitle: "Havalı · Premium"),
+        .storm: DisplayRepresentation(title: "Fırtına", subtitle: "Havalı · Premium"),
+        .paper: DisplayRepresentation(title: "Kağıt", subtitle: "Sade ve şık"),
+        .marble: DisplayRepresentation(title: "Mermer", subtitle: "Sade ve şık · Premium"),
+        .mono: DisplayRepresentation(title: "Siyah beyaz", subtitle: "Sade ve şık · Premium"),
+        .sand: DisplayRepresentation(title: "Kum", subtitle: "Sade ve şık · Premium"),
+        .sage: DisplayRepresentation(title: "Adaçayı", subtitle: "Sade ve şık · Premium"),
+        .auto: DisplayRepresentation(title: "Kategoriye göre", subtitle: "Renkler"),
+        .violet: DisplayRepresentation(title: "Mor", subtitle: "Renkler"),
+        .midnight: DisplayRepresentation(title: "Gece", subtitle: "Renkler"),
+        .sunset: DisplayRepresentation(title: "Gün batımı", subtitle: "Renkler · Premium"),
+        .ocean: DisplayRepresentation(title: "Okyanus", subtitle: "Renkler · Premium"),
+        .forest: DisplayRepresentation(title: "Orman", subtitle: "Renkler · Premium"),
+        .rose: DisplayRepresentation(title: "Gül kurusu", subtitle: "Renkler · Premium"),
+        .aurora: DisplayRepresentation(title: "Kutup ışığı", subtitle: "Renkler · Premium"),
+    ]
+
+    /// Seçilen tema; "Uygulamadaki tema" için nil.
+    var theme: WordTheme? { WordTheme(rawValue: rawValue) }
+}
+
 // MARK: - Zaman çizelgesi
 
 struct WordEntry: TimelineEntry {
     let date: Date
     let word: Word?
-    var theme: WordTheme = .auto
+    var theme: WordTheme = .fallback
+    /// Ayarlar → Görünüm: Otomatik (telefonu izle), Gündüz ya da Gece.
+    var appearance: Appearance = .auto
     /// Büyük widget Premium'a özel; ücretsiz sürümde tanıtım gösterir.
     var premium: Bool = true
 }
 
-struct WordProvider: TimelineProvider {
+struct WordProvider: AppIntentTimelineProvider {
     func placeholder(in context: Context) -> WordEntry {
         WordEntry(date: Date(), word: .sample)
     }
 
-    func getSnapshot(in context: Context, completion: @escaping (WordEntry) -> Void) {
+    func snapshot(for configuration: WordWidgetIntent, in context: Context) async -> WordEntry {
         let settings = AppSettings.load()
         let word = WordStore.shared.word(at: settings.wordIndex(forSlot: settings.slot()),
                                          settings: settings) ?? .sample
-        completion(WordEntry(date: Date(), word: word,
-                             theme: settings.activeTheme, premium: settings.premium))
+        return WordEntry(date: Date(), word: word,
+                         theme: Self.theme(for: configuration, settings: settings),
+                         appearance: settings.appearance,
+                         premium: settings.premium)
     }
 
-    func getTimeline(in context: Context, completion: @escaping (Timeline<WordEntry>) -> Void) {
+    func timeline(for configuration: WordWidgetIntent, in context: Context) async -> Timeline<WordEntry> {
         let settings = AppSettings.load()
+        let theme = Self.theme(for: configuration, settings: settings)
         let first = settings.slot()
-        // En az ~12 saati kapsa ki iOS'un yenileme hakkı erken bitmesin.
-        let count = min(max(24, 720 / max(settings.intervalMinutes, 1)), 150)
+        // En az ~6–12 saati kapsa ki iOS'un yenileme hakkı erken bitmesin. Görselli temalarda
+        // zaman çizelgesi büyümesin diye en çok 72 kayıt (5 dakikada birde 6 saat).
+        let count = min(max(24, 720 / max(settings.intervalMinutes, 1)), 72)
         let entries = (0..<count).map { i -> WordEntry in
             let slot = first + i
             return WordEntry(date: settings.slotStart(slot),
                              word: WordStore.shared.word(at: settings.wordIndex(forSlot: slot),
                                                          settings: settings),
-                             theme: settings.activeTheme,
+                             theme: theme,
+                             appearance: settings.appearance,
                              premium: settings.premium)
         }
-        completion(Timeline(entries: entries, policy: .atEnd))
+        return Timeline(entries: entries, policy: .atEnd)
+    }
+
+    /// Widget'ta seçilen tema. "Uygulamadaki tema"da uygulamanınki; Premium yoksa Premium
+    /// temalar yerine ücretsiz varsayılan.
+    private static func theme(for configuration: WordWidgetIntent, settings: AppSettings) -> WordTheme {
+        guard let chosen = configuration.theme.theme else { return settings.activeTheme }
+        return settings.usable(chosen)
     }
 }
 
@@ -72,13 +154,39 @@ struct WordProvider: TimelineProvider {
 
 struct WordWidgetView: View {
     @Environment(\.widgetFamily) private var family
+    @Environment(\.colorScheme) private var systemScheme
     let entry: WordEntry
 
     private var word: Word { entry.word ?? .sample }
+    private var theme: WordTheme { entry.theme }
+    /// Ayarlardaki Görünüm seçimi telefonun açık/koyu ayarından önce gelir.
+    private var scheme: ColorScheme { entry.appearance.colorScheme ?? systemScheme }
+    private var ink: Color { theme.ink(for: scheme) }
+    private var chip: Color { theme.chip(for: scheme) }
+    /// Görselin üstündeki yazıya hafif gölge: parlak yerlerde de okunsun.
+    private var halo: Color {
+        theme.usesDarkInk(for: scheme) ? .white.opacity(0.35) : .black.opacity(0.3)
+    }
+
+    private var isAccessory: Bool {
+        switch family {
+        case .accessoryCircular, .accessoryRectangular, .accessoryInline: return true
+        default: return false
+        }
+    }
 
     var body: some View {
-        content
-            .containerBackground(for: .widget) { background }
+        if isAccessory {
+            content
+                .containerBackground(for: .widget) { background }
+        } else {
+            content
+                .shadow(color: halo, radius: 3, y: 1)
+                .containerBackground(for: .widget) {
+                    // Gündüz/gece görseli bu ortamdan seçilir.
+                    background.environment(\.colorScheme, scheme)
+                }
+        }
     }
 
     @ViewBuilder
@@ -129,7 +237,7 @@ struct WordWidgetView: View {
                         .minimumScaleFactor(0.55)
                     Text(word.posLabel)
                         .font(.caption.italic())
-                        .foregroundStyle(.white.opacity(0.65))
+                        .foregroundStyle(ink.opacity(0.7))
                 }
                 Text(word.meaning)
                     .font(.system(size: 17, weight: .semibold))
@@ -139,12 +247,12 @@ struct WordWidgetView: View {
                     Text("“\(word.example)”")
                         .font(.system(size: 12, design: .serif))
                         .italic()
-                        .foregroundStyle(.white.opacity(0.75))
+                        .foregroundStyle(ink.opacity(0.8))
                         .lineLimit(2)
                         .padding(.top, 2)
                 }
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(ink)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
 
         case .systemLarge where !entry.premium:
@@ -160,9 +268,9 @@ struct WordWidgetView: View {
                     .minimumScaleFactor(0.5)
                 Text("\(word.posLabel) · \(word.level.cefr)")
                     .font(.subheadline.italic())
-                    .foregroundStyle(.white.opacity(0.7))
+                    .foregroundStyle(ink.opacity(0.75))
                 Capsule()
-                    .fill(.white.opacity(0.35))
+                    .fill(ink.opacity(0.35))
                     .frame(width: 44, height: 3)
                 Text(word.meaning)
                     .font(.system(size: 24, weight: .semibold))
@@ -172,16 +280,16 @@ struct WordWidgetView: View {
                     Text("“\(word.example)”")
                         .font(.system(size: 17, design: .serif))
                         .italic()
-                        .foregroundStyle(.white.opacity(0.85))
+                        .foregroundStyle(ink.opacity(0.85))
                         .lineLimit(4)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
                 Text("eng · her gün yeni bir kelime")
                     .font(.caption2.weight(.medium))
-                    .foregroundStyle(.white.opacity(0.5))
+                    .foregroundStyle(ink.opacity(0.6))
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(ink)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
 
         default: // systemSmall
@@ -194,14 +302,14 @@ struct WordWidgetView: View {
                     .minimumScaleFactor(0.5)
                 Text(word.meaning)
                     .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.95))
+                    .foregroundStyle(ink.opacity(0.95))
                     .lineLimit(2)
                     .minimumScaleFactor(0.7)
                 Text(word.posLabel)
                     .font(.caption2.italic())
-                    .foregroundStyle(.white.opacity(0.6))
+                    .foregroundStyle(ink.opacity(0.7))
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(ink)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         }
     }
@@ -229,14 +337,14 @@ struct WordWidgetView: View {
                         .font(.headline)
                     Text("Açmak için dokun")
                         .font(.caption)
-                        .foregroundStyle(.white.opacity(0.75))
+                        .foregroundStyle(ink.opacity(0.75))
                 }
             }
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .background(chip, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(ink)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .widgetURL(URL(string: "eng://premium"))
     }
@@ -248,10 +356,10 @@ struct WordWidgetView: View {
                 .tracking(0.8)
         }
         .font(.system(size: 10, weight: .bold))
-        .foregroundStyle(.white.opacity(0.9))
+        .foregroundStyle(ink.opacity(0.9))
         .padding(.horizontal, 8)
         .padding(.vertical, 4)
-        .background(.white.opacity(0.18), in: Capsule())
+        .background(chip, in: Capsule())
     }
 
     @ViewBuilder
@@ -262,11 +370,11 @@ struct WordWidgetView: View {
         case .accessoryRectangular, .accessoryInline:
             Color.clear
         case .systemLarge:
-            ThemedBackground(theme: entry.theme, topic: word.topic, symbolSize: 190)
+            ThemedBackground(theme: theme, topic: word.topic, symbolSize: 190)
         case .systemMedium:
-            ThemedBackground(theme: entry.theme, topic: word.topic, symbolSize: 130)
+            ThemedBackground(theme: theme, topic: word.topic, symbolSize: 130)
         default:
-            ThemedBackground(theme: entry.theme, topic: word.topic, symbolSize: 100)
+            ThemedBackground(theme: theme, topic: word.topic, symbolSize: 100)
         }
     }
 }

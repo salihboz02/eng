@@ -6,8 +6,16 @@ Kaynak:  words/<kategori>/*.txt
          "@1" / "@2" / "@3" satırı seviyeyi değiştirir (1 başlangıç, 2 orta, 3 ileri).
 Satır:   kelime|tür|türkçe|örnek cümle      (# ile başlayan satırlar yorum)
 
+Çok dilli sözlük (EN–TR dışındaki tüm dil çiftleri):
+  words/lang/concepts.txt   kimlik|konu|seviye|tür|en      (d0001|daily|1|n|dog)
+  words/lang/<dil>.txt      kimlik|kelime|anlam|okunuş|örnek
+                            aynı kimlikler, concepts.txt ile aynı sırada; okunuş yalnızca
+                            ja ("ねこ · neko") ve ko ("goyangi") için, diğerlerinde boş.
+
 Çıktılar:
   ios/Resources/words/<kategori>.json        iOS uygulaması + widget
+  ios/Resources/words/lang-concepts.json     [{"i","c","l","p"}, …]
+  ios/Resources/words/lang-<dil>.json        {"d0001": [kelime, anlam, okunuş, örnek], …}
   scriptable/eng.js                          Scriptable sürümü (varsayılan: daily)
 
 Kullanım:
@@ -17,6 +25,7 @@ Kullanım:
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -24,6 +33,15 @@ ROOT = Path(__file__).resolve().parent.parent
 WORDS = ROOT / "words"
 TOPICS = ["daily", "business", "engineering", "academic", "travel", "health", "love"]
 POS = {"n", "v", "adj", "adv", "phr", "prep", "conj", "pron", "int", "abbr"}
+
+LANG_DIR = WORDS / "lang"
+LANGS = ["en", "tr", "es", "de", "fr", "it", "ja", "ko"]
+LANG_TOPICS = {"d": "daily", "t": "travel", "l": "love", "b": "business", "h": "health"}
+READING_LANGS = {"ja", "ko"}
+MAX_EXAMPLE_WORDS = 12          # boşlukla ayrılan dillerde örnek cümle sınırı (uyarı)
+ID_RE = re.compile(r"^([a-z])\d{4}$")
+KANA_RE = re.compile(r"^[ぁ-ゟ゠-ヿ ]+$")
+LATIN_RE = re.compile(r"^[A-Za-zāīūēōĀĪŪĒŌ' -]+$")
 
 
 def load_topic(topic):
@@ -80,6 +98,141 @@ def build_scriptable(by_topic, topics):
     return len(rows)
 
 
+def read_rows(path):
+    """(konum, alanlar) çiftleri; boş satırları ve # yorumlarını atlar."""
+    for no, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        line = raw.strip()
+        if line and not line.startswith("#"):
+            yield f"{path.relative_to(ROOT)}:{no}", [p.strip() for p in line.split("|")]
+
+
+def load_concepts():
+    path = LANG_DIR / "concepts.txt"
+    concepts, problems, warnings, seen, ids = [], [], [], {}, set()
+    if not path.exists():
+        return concepts, [f"{path.relative_to(ROOT)} yok"], warnings
+    for where, parts in read_rows(path):
+        if len(parts) != 5:
+            problems.append(f"{where}: 5 alan bekleniyordu, {len(parts)} var")
+            continue
+        cid, topic, level, pos, en = parts
+        m = ID_RE.match(cid)
+        if topic not in LANG_TOPICS.values():
+            problems.append(f"{where}: bilinmeyen konu '{topic}'")
+        elif not m or LANG_TOPICS.get(m.group(1)) != topic:
+            problems.append(f"{where}: kimlik '{cid}' '{topic}' konusuna uymuyor")
+        if level not in ("1", "2", "3"):
+            problems.append(f"{where}: seviye 1, 2 ya da 3 olmalı ('{level}')")
+        if pos not in POS:
+            problems.append(f"{where}: bilinmeyen tür '{pos}'")
+        if not en:
+            problems.append(f"{where}: en kelimesi boş")
+        if cid in ids:
+            problems.append(f"{where}: '{cid}' tekrar ediyor")
+            continue
+        ids.add(cid)
+        key = (topic, pos, en.lower())
+        if key in seen:
+            warnings.append(f"{where}: '{en}' ({pos}) {topic} içinde zaten var ({seen[key]})")
+        seen.setdefault(key, cid)
+        concepts.append({"i": cid, "c": topic, "l": int(level) if level in ("1", "2", "3") else 0,
+                         "p": pos, "en": en})
+    return concepts, problems, warnings
+
+
+def load_lang(code, concepts):
+    path = LANG_DIR / f"{code}.txt"
+    rows, order, problems, warnings = {}, [], [], []
+    if not path.exists():
+        return rows, [f"{path.relative_to(ROOT)} yok"], warnings
+    known = {c["i"]: c for c in concepts}
+    for where, parts in read_rows(path):
+        if len(parts) != 5:
+            problems.append(f"{where}: 5 alan bekleniyordu, {len(parts)} var")
+            continue
+        cid, word, gloss, reading, example = parts
+        if cid not in known:
+            problems.append(f"{where}: concepts.txt'de olmayan kimlik '{cid}'")
+            continue
+        if cid in rows:
+            problems.append(f"{where}: '{cid}' tekrar ediyor")
+            continue
+        order.append(cid)
+        if not word or not example:
+            problems.append(f"{where}: kelime ya da örnek boş")
+        if code in READING_LANGS:
+            if not reading:
+                problems.append(f"{where}: okunuş boş")
+            elif code == "ja":
+                kana, sep, romaji = reading.partition(" · ")
+                if not (sep and KANA_RE.match(kana) and LATIN_RE.match(romaji)):
+                    problems.append(f"{where}: okunuş 'かな · romaji' biçiminde değil: {reading}")
+            elif not LATIN_RE.match(reading):
+                problems.append(f"{where}: okunuş Latin harfli olmalı: {reading}")
+        elif reading:
+            problems.append(f"{where}: okunuş yalnızca ja/ko'da dolu olur")
+        if code == "en" and word != known[cid]["en"]:
+            problems.append(f"{where}: '{word}' concepts.txt'deki '{known[cid]['en']}' ile aynı değil")
+        if code != "ja" and len(example.split()) > MAX_EXAMPLE_WORDS:
+            warnings.append(f"{where}: örnek {len(example.split())} kelime (en çok {MAX_EXAMPLE_WORDS})")
+        rows[cid] = [word, gloss, reading, example]
+    missing = [c["i"] for c in concepts if c["i"] not in rows]
+    if missing:
+        more = " …" if len(missing) > 5 else ""
+        problems.append(f"{path.relative_to(ROOT)}: {len(missing)} kavram eksik "
+                        f"({', '.join(missing[:5])}{more})")
+    expected = [c["i"] for c in concepts if c["i"] in rows]
+    if order != expected:
+        first = next(a for a, b in zip(order, expected) if a != b)
+        problems.append(f"{path.relative_to(ROOT)}: sıra concepts.txt ile aynı değil (ilk fark: {first})")
+    return rows, problems, warnings
+
+
+def check_lang():
+    """Çok dilli sözlüğü doğrular, tabloyu basar; (geçti mi, kavramlar, dil→satırlar) döner."""
+    concepts, problems, warnings = load_concepts()
+    topics = list(LANG_TOPICS.values())
+    print(f"\nÇok dilli sözlük (words/lang)\n{'konu':<12} {'başl.':>6} {'orta':>6} {'ileri':>6} {'toplam':>7}")
+    for t in topics:
+        levels = [sum(1 for c in concepts if c["c"] == t and c["l"] == l) for l in (1, 2, 3)]
+        print(f"{t:<12} {levels[0]:>6} {levels[1]:>6} {levels[2]:>6} {sum(levels):>7}")
+    print(f"{'TOPLAM':<12} {'':>6} {'':>6} {'':>6} {len(concepts):>7}\n")
+    print(f"{'dil':<5}" + "".join(f"{t:>10}" for t in topics) + f"{'toplam':>9}")
+    data, missing = {}, []
+    for code in LANGS:
+        # Sözlük yazılırken dil dosyaları tek tek gelir. Dosyası hiç olmayan dil derlemeyi
+        # durdurmaz (uygulama lang-*.json'u henüz okumuyor); olan dosya ise tam denetlenir.
+        if not (LANG_DIR / f"{code}.txt").exists():
+            missing.append(code)
+            print(f"{code:<5}" + "".join(f"{'-':>10}" for _ in topics) + f"{'yok':>9}")
+            continue
+        rows, p, w = load_lang(code, concepts)
+        data[code] = rows
+        problems += p
+        warnings += w
+        counts = [sum(1 for c in concepts if c["c"] == t and c["i"] in rows) for t in topics]
+        print(f"{code:<5}" + "".join(f"{n:>10}" for n in counts) + f"{len(rows):>9}")
+    if missing:
+        warnings.append(f"henüz dosyası olmayan diller: {', '.join(missing)} "
+                        "(sözlük tamamlanınca lang-*.json yazılır)")
+    for w in warnings:
+        print("  UYARI:", w)
+    for p in problems:
+        print("  HATA:", p)
+    ready = not problems and not missing
+    return not problems, ready, concepts, data
+
+
+def write_lang(out_dir, concepts, data):
+    def dump(obj):
+        return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+    plain = [{k: c[k] for k in ("i", "c", "l", "p")} for c in concepts]
+    (out_dir / "lang-concepts.json").write_text(dump(plain), encoding="utf-8")
+    for code, rows in data.items():
+        ordered = {c["i"]: rows[c["i"]] for c in concepts}
+        (out_dir / f"lang-{code}.json").write_text(dump(ordered), encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="sadece doğrula, dosya yazma")
@@ -99,7 +252,8 @@ def main():
             failed = True
     total = sum(len(v) for v in by_topic.values())
     print(f"{'TOPLAM':<12} {'':>6} {'':>6} {'':>6} {total:>7}")
-    if failed:
+    lang_ok, lang_ready, concepts, lang_data = check_lang()
+    if failed or not lang_ok:
         sys.exit(1)
     if args.check:
         return
@@ -111,6 +265,11 @@ def main():
             json.dumps(entries, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     n = build_scriptable(by_topic, args.scriptable)
     print(f"\nios/Resources/words/*.json yazıldı; scriptable/eng.js: {n} kelime ({', '.join(args.scriptable)})")
+    if lang_ready:
+        write_lang(out_dir, concepts, lang_data)
+        print(f"ios/Resources/words/lang-*.json yazıldı: {len(concepts)} kavram × {len(LANGS)} dil")
+    else:
+        print("Çok dilli sözlük henüz tamamlanmadı; lang-*.json yazılmadı.")
 
 
 if __name__ == "__main__":

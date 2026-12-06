@@ -1,7 +1,69 @@
 import SwiftUI
 
-/// Widget'ın, kelime kartının ve paylaşım kartının renk teması.
+/// Tema aileleri; Ayarlar'daki galeri bu sırayla gösterilir.
+enum ThemeFamily: String, CaseIterable, Identifiable {
+    case landscape
+    case cute
+    case cool
+    case minimal
+    case color
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .landscape: return "Manzaralar"
+        case .cute: return "Tatlı"
+        case .cool: return "Havalı"
+        case .minimal: return "Sade ve şık"
+        case .color: return "Renkler"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .landscape: return "mountain.2.fill"
+        case .cute: return "heart.fill"
+        case .cool: return "bolt.fill"
+        case .minimal: return "circle.lefthalf.filled"
+        case .color: return "paintpalette.fill"
+        }
+    }
+
+    var themes: [WordTheme] { WordTheme.allCases.filter { $0.family == self } }
+}
+
+/// Widget'ın, uygulama arka planının ve paylaşım kartlarının teması.
+/// Görselli temaların gündüz ve gece hali vardır; telefon koyu moddayken gece görseli gelir.
+/// Ham değerler kayıtlı ayarlarda ve widget seçeneklerinde kullanılır: değiştirme.
 enum WordTheme: String, CaseIterable, Identifiable {
+    // Manzaralar
+    case lake
+    case seaside
+    case cappadocia
+    case bosphorus
+    case northern
+    case desert
+    case sakura
+    // Tatlı
+    case blossom
+    case kitten
+    case teddy
+    case bunny
+    case candy
+    // Havalı
+    case neon
+    case carbon
+    case galaxy
+    case nightdrive
+    case storm
+    // Sade ve şık
+    case paper
+    case marble
+    case mono
+    case sand
+    case sage
+    // Renkler (ilk sürümdeki temalar)
     case auto
     case violet
     case midnight
@@ -13,11 +75,51 @@ enum WordTheme: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
+    /// Yeni kurulumların ve Premium bitince Premium temaların yerine geçen tema.
+    static let fallback: WordTheme = .lake
+
+    var family: ThemeFamily {
+        switch self {
+        case .lake, .seaside, .cappadocia, .bosphorus, .northern, .desert, .sakura: return .landscape
+        case .blossom, .kitten, .teddy, .bunny, .candy: return .cute
+        case .neon, .carbon, .galaxy, .nightdrive, .storm: return .cool
+        case .paper, .marble, .mono, .sand, .sage: return .minimal
+        case .auto, .violet, .midnight, .sunset, .ocean, .forest, .rose, .aurora: return .color
+        }
+    }
+
     /// Ücretsiz sürümde açık mı? Diğer temalar Premium.
-    var isFree: Bool { self == .auto || self == .violet || self == .midnight }
+    var isFree: Bool {
+        switch self {
+        case .lake, .blossom, .galaxy, .paper, .auto, .violet, .midnight: return true
+        default: return false
+        }
+    }
 
     var title: String {
         switch self {
+        case .lake: return "Dağ gölü"
+        case .seaside: return "Sahil"
+        case .cappadocia: return "Kapadokya"
+        case .bosphorus: return "Boğaz"
+        case .northern: return "Kuzey ışıkları"
+        case .desert: return "Çöl"
+        case .sakura: return "Sakura"
+        case .blossom: return "Çiçek bahçesi"
+        case .kitten: return "Pamuk"
+        case .teddy: return "Ayıcık"
+        case .bunny: return "Tavşan ve bulutlar"
+        case .candy: return "Şeker"
+        case .neon: return "Neon şehir"
+        case .carbon: return "Karbon"
+        case .galaxy: return "Galaksi"
+        case .nightdrive: return "Gece sürüşü"
+        case .storm: return "Fırtına"
+        case .paper: return "Kağıt"
+        case .marble: return "Mermer"
+        case .mono: return "Siyah beyaz"
+        case .sand: return "Kum"
+        case .sage: return "Adaçayı"
         case .auto: return "Kategoriye göre"
         case .violet: return "Mor"
         case .midnight: return "Gece"
@@ -28,6 +130,69 @@ enum WordTheme: String, CaseIterable, Identifiable {
         case .aurora: return "Kutup ışığı"
         }
     }
+
+    // MARK: - Görseller
+
+    /// Kare görselin adı (Art.xcassets). Renk temalarında görsel yok, gradyan çizilir.
+    var artName: String? { family == .color ? nil : rawValue }
+    /// Tema seçicideki küçük resim.
+    var thumbName: String? { artName.map { "\($0)-thumb" } }
+    /// Dikey görsel (Scenes.xcassets): uygulama arka planı ve hikaye kartı. Sadece uygulamada var.
+    var tallName: String? { artName.map { "\($0)-tall" } }
+
+    /// Karakterli temalarda karakter sağ üstte durur: kırpılırken üst kısım görünsün.
+    var artAlignment: Alignment {
+        switch self {
+        case .kitten, .teddy, .bunny: return .top
+        default: return .center
+        }
+    }
+
+    /// Gündüz görseli açık renkli mi? Öyleyse gündüz yazılar koyu renk olur.
+    var isLightByDay: Bool {
+        switch self {
+        case .paper, .marble, .mono, .sand, .sage, .blossom, .kitten, .teddy, .bunny, .candy,
+             .northern, .galaxy:
+            return true
+        default:
+            return false
+        }
+    }
+
+    /// Bu görünümde yazılar koyu mu? (açık renkli gündüz görseli)
+    func usesDarkInk(for scheme: ColorScheme) -> Bool {
+        scheme == .light && isLightByDay
+    }
+
+    /// Görselin üstündeki yazı rengi.
+    func ink(for scheme: ColorScheme) -> Color {
+        usesDarkInk(for: scheme) ? Self.darkInk : .white
+    }
+
+    static let darkInk = Color(red: 0.13, green: 0.11, blue: 0.17)
+
+    /// Görselin üstündeki cam yüzeylerin görünümü: koyu yazıya açık cam, beyaz yazıya koyu cam.
+    func glassScheme(for scheme: ColorScheme) -> ColorScheme {
+        usesDarkInk(for: scheme) ? .light : .dark
+    }
+
+    /// Görselin üstündeki küçük etiketlerin ve düğmelerin zemini.
+    func chip(for scheme: ColorScheme) -> Color {
+        usesDarkInk(for: scheme) ? .white.opacity(0.55) : .white.opacity(0.18)
+    }
+
+    /// Yazının olduğu alt kısmı okunur yapan yumuşak katman.
+    func scrim(for scheme: ColorScheme, strength: Double = 1) -> LinearGradient {
+        let tone: Color = usesDarkInk(for: scheme) ? .white : .black
+        let peak = (usesDarkInk(for: scheme) ? 0.55 : 0.5) * strength
+        return LinearGradient(stops: [
+            .init(color: tone.opacity(peak * 0.15), location: 0),
+            .init(color: tone.opacity(peak * 0.2), location: 0.35),
+            .init(color: tone.opacity(peak), location: 1),
+        ], startPoint: .top, endPoint: .bottom)
+    }
+
+    // MARK: - Renkler
 
     /// "Kategoriye göre" seçiliyse kelimenin kategorisine ait tema.
     func resolved(for topic: Topic) -> WordTheme {
@@ -43,23 +208,39 @@ enum WordTheme: String, CaseIterable, Identifiable {
         }
     }
 
-    /// Gradyan renkleri, koyudan açığa.
+    /// Temanın üç rengi, koyudan açığa: gradyanlar, düğmeler ve gölgeler için.
     func colors(for topic: Topic) -> [Color] {
+        let c = Self.rgb
         switch resolved(for: topic) {
-        case .auto, .violet:
-            return [Self.rgb(0.16, 0.13, 0.45), Self.rgb(0.33, 0.25, 0.76), Self.rgb(0.58, 0.38, 0.93)]
-        case .midnight:
-            return [Self.rgb(0.03, 0.05, 0.13), Self.rgb(0.09, 0.13, 0.30), Self.rgb(0.22, 0.25, 0.50)]
-        case .sunset:
-            return [Self.rgb(0.45, 0.14, 0.45), Self.rgb(0.88, 0.29, 0.42), Self.rgb(0.99, 0.60, 0.36)]
-        case .ocean:
-            return [Self.rgb(0.02, 0.18, 0.38), Self.rgb(0.04, 0.42, 0.66), Self.rgb(0.22, 0.72, 0.82)]
-        case .forest:
-            return [Self.rgb(0.04, 0.18, 0.13), Self.rgb(0.10, 0.38, 0.28), Self.rgb(0.36, 0.60, 0.40)]
-        case .rose:
-            return [Self.rgb(0.30, 0.06, 0.17), Self.rgb(0.60, 0.15, 0.32), Self.rgb(0.93, 0.47, 0.55)]
-        case .aurora:
-            return [Self.rgb(0.04, 0.08, 0.22), Self.rgb(0.07, 0.40, 0.48), Self.rgb(0.42, 0.86, 0.62)]
+        case .auto, .violet: return [c(0.16, 0.13, 0.45), c(0.33, 0.25, 0.76), c(0.58, 0.38, 0.93)]
+        case .midnight: return [c(0.03, 0.05, 0.13), c(0.09, 0.13, 0.30), c(0.22, 0.25, 0.50)]
+        case .sunset: return [c(0.45, 0.14, 0.45), c(0.88, 0.29, 0.42), c(0.99, 0.60, 0.36)]
+        case .ocean: return [c(0.02, 0.18, 0.38), c(0.04, 0.42, 0.66), c(0.22, 0.72, 0.82)]
+        case .forest: return [c(0.04, 0.18, 0.13), c(0.10, 0.38, 0.28), c(0.36, 0.60, 0.40)]
+        case .rose: return [c(0.30, 0.06, 0.17), c(0.60, 0.15, 0.32), c(0.93, 0.47, 0.55)]
+        case .aurora: return [c(0.04, 0.08, 0.22), c(0.07, 0.40, 0.48), c(0.42, 0.86, 0.62)]
+        case .lake: return [c(0.05, 0.12, 0.27), c(0.14, 0.33, 0.55), c(0.45, 0.66, 0.85)]
+        case .seaside: return [c(0.02, 0.20, 0.33), c(0.00, 0.45, 0.60), c(0.30, 0.75, 0.80)]
+        case .cappadocia: return [c(0.35, 0.15, 0.30), c(0.85, 0.45, 0.35), c(0.98, 0.75, 0.50)]
+        case .bosphorus: return [c(0.20, 0.10, 0.25), c(0.75, 0.35, 0.30), c(0.98, 0.70, 0.40)]
+        case .northern: return [c(0.02, 0.10, 0.15), c(0.05, 0.45, 0.45), c(0.30, 0.95, 0.70)]
+        case .desert: return [c(0.35, 0.20, 0.10), c(0.85, 0.55, 0.30), c(0.98, 0.80, 0.55)]
+        case .sakura: return [c(0.40, 0.20, 0.40), c(0.85, 0.45, 0.65), c(1.00, 0.75, 0.85)]
+        case .blossom: return [c(0.45, 0.25, 0.45), c(0.95, 0.50, 0.65), c(1.00, 0.80, 0.60)]
+        case .kitten: return [c(0.45, 0.30, 0.55), c(0.95, 0.55, 0.70), c(1.00, 0.80, 0.85)]
+        case .teddy: return [c(0.45, 0.28, 0.18), c(0.80, 0.55, 0.38), c(1.00, 0.80, 0.65)]
+        case .bunny: return [c(0.30, 0.35, 0.70), c(0.55, 0.65, 0.95), c(0.95, 0.75, 0.90)]
+        case .candy: return [c(0.60, 0.20, 0.50), c(1.00, 0.45, 0.65), c(1.00, 0.80, 0.55)]
+        case .neon: return [c(0.15, 0.03, 0.30), c(0.65, 0.15, 0.60), c(1.00, 0.40, 0.60)]
+        case .carbon: return [c(0.06, 0.06, 0.07), c(0.22, 0.22, 0.25), c(0.88, 0.05, 0.05)]
+        case .galaxy: return [c(0.08, 0.04, 0.20), c(0.35, 0.20, 0.75), c(0.95, 0.45, 0.75)]
+        case .nightdrive: return [c(0.05, 0.05, 0.15), c(0.35, 0.20, 0.45), c(1.00, 0.45, 0.40)]
+        case .storm: return [c(0.05, 0.07, 0.12), c(0.25, 0.30, 0.45), c(0.55, 0.60, 0.85)]
+        case .paper: return [c(0.30, 0.27, 0.22), c(0.55, 0.50, 0.42), c(0.80, 0.75, 0.65)]
+        case .marble: return [c(0.15, 0.14, 0.13), c(0.45, 0.42, 0.38), c(0.80, 0.65, 0.30)]
+        case .mono: return [c(0.05, 0.05, 0.05), c(0.30, 0.30, 0.30), c(0.60, 0.60, 0.60)]
+        case .sand: return [c(0.35, 0.28, 0.20), c(0.60, 0.50, 0.38), c(0.82, 0.72, 0.58)]
+        case .sage: return [c(0.20, 0.28, 0.22), c(0.42, 0.52, 0.42), c(0.65, 0.74, 0.62)]
         }
     }
 
@@ -67,7 +248,7 @@ enum WordTheme: String, CaseIterable, Identifiable {
         LinearGradient(colors: colors(for: topic), startPoint: .bottomLeading, endPoint: .topTrailing)
     }
 
-    /// Ayarlardaki örnek renk için.
+    /// Renk temalarının seçicideki örneği.
     var swatch: LinearGradient {
         if self == .auto {
             let topics: [Topic] = [.love, .travel, .engineering, .academic]
@@ -82,24 +263,68 @@ enum WordTheme: String, CaseIterable, Identifiable {
     }
 }
 
-/// Tema gradyanı + yumuşak ışık + kategorinin büyük, soluk simgesi.
+/// Görünüm tercihi: telefonu izle ya da hep gündüz / hep gece.
+enum Appearance: String, CaseIterable, Identifiable {
+    case auto
+    case day
+    case night
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .auto: return "Otomatik"
+        case .day: return "Gündüz"
+        case .night: return "Gece"
+        }
+    }
+
+    /// nil: telefonun ayarını izle.
+    var colorScheme: ColorScheme? {
+        switch self {
+        case .auto: return nil
+        case .day: return .light
+        case .night: return .dark
+        }
+    }
+}
+
+/// Temanın arka planı: görselli temalarda manzara/çizim, renk temalarında gradyan,
+/// isteğe bağlı olarak altta yazıyı okutan katman.
 struct ThemedBackground: View {
     let theme: WordTheme
     let topic: Topic
     var symbolSize: CGFloat = 110
+    /// Dikey görsel (uygulama arka planı, hikaye kartı). Widget'ta kullanma: sadece uygulamada var.
+    var tall: Bool = false
+    var scrim: Double = 1
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
-        ZStack {
-            theme.gradient(for: topic)
-            RadialGradient(colors: [.white.opacity(0.28), .clear],
-                           center: .topTrailing, startRadius: 0, endRadius: symbolSize * 2.6)
-            GeometryReader { geo in
-                Image(systemName: topic.symbol)
-                    .font(.system(size: symbolSize, weight: .bold))
-                    .foregroundStyle(.white.opacity(0.09))
-                    .rotationEffect(.degrees(-14))
-                    .position(x: geo.size.width - symbolSize * 0.35,
-                              y: geo.size.height - symbolSize * 0.3)
+        if let name = tall ? theme.tallName : theme.artName {
+            Color.clear
+                .overlay(alignment: tall ? .center : theme.artAlignment) {
+                    Image(name)
+                        .resizable()
+                        .scaledToFill()
+                }
+                .clipped()
+                .overlay {
+                    if scrim > 0 { theme.scrim(for: scheme, strength: scrim) }
+                }
+        } else {
+            ZStack {
+                theme.gradient(for: topic)
+                RadialGradient(colors: [.white.opacity(0.28), .clear],
+                               center: .topTrailing, startRadius: 0, endRadius: symbolSize * 2.6)
+                GeometryReader { geo in
+                    Image(systemName: topic.symbol)
+                        .font(.system(size: symbolSize, weight: .bold))
+                        .foregroundStyle(.white.opacity(0.09))
+                        .rotationEffect(.degrees(-14))
+                        .position(x: geo.size.width - symbolSize * 0.35,
+                                  y: geo.size.height - symbolSize * 0.3)
+                }
             }
         }
     }

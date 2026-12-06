@@ -14,6 +14,8 @@ struct EngApp: App {
                 .environmentObject(model)
                 .environmentObject(premium)
                 .tint(Theme.accent)
+                // Ayarlar → Görünüm: Otomatik (telefonu izle), Gündüz ya da Gece.
+                .preferredColorScheme(model.settings.appearance.colorScheme)
         }
         .onChange(of: scenePhase) { _, phase in
             // Uygulamaya her dönüşte widget'ı tazele.
