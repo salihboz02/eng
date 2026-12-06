@@ -136,6 +136,7 @@ python3 tools/build_words.py --scriptable daily travel
 - [x] "Seviyemi bul": 12 soruluk uyarlanır seviye testi (açılışta ve Ayarlar'da)
 - [x] Dersler sekmesi: her gün 5 kelimelik ders (kartlar ve mini test), haftalık ders takvimi
 - [x] Widget'larda emoji çıkartmaları ve "Sonraki" düğmesi, widget ekleme rehberi
+- [x] Kelime avı: asıl nesneye odaklı tarama, kesinliğe göre ağırlık, makro, "buldum" işareti
 - [ ] Çok dilli sözlüğe Seyahat, Aşk ve Duygular, İş, Sağlık kavramları
 - [ ] Arayüz çevirileri (8 dil)
 - [ ] Kelime arama ve favoriler

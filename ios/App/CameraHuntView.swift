@@ -4,10 +4,14 @@ import CoreImage
 import Vision
 import Translation
 
-/// Kamerayı açar, görüntüdeki nesneleri telefonun içinde (Vision) tanır.
-/// Daha güvenilir tarama için: vizörün çevresi ve tüm kare birlikte sınıflandırılır, sonuçlar
-/// kareler arasında yumuşatılır (titremez, bir anlık bulanıklıkta kaybolmaz), odak ve pozlama
-/// ortaya ya da dokunulan yere ayarlanır, karanlıkta fener açılabilir.
+/// Kamerayı açar, görüntüdeki nesneleri telefonun içinde (Vision) tanır. Daha iyi tarama için:
+/// - Görüntüdeki asıl nesne (saliency) bulunur, o bölge ayrıca sınıflandırılır; vizörün çevresi ve
+///   tüm kare de taranır: biri kaçırırsa öbürü yakalar.
+/// - Etiketler Apple'ın kesinlik eğrisine göre ağırlıklanır; emin olunmayan tahmin geride kalır.
+/// - Sözlükte karşılığı olan etiketler (çevirisi hazır) biraz öne alınır.
+/// - Sonuçlar kareler arasında yumuşatılır; aynı nesne birkaç tarama üst üste en öndeyse "buldum".
+/// - Destekleyen iPhone'larda çok yakındaki nesne için makro lense kendiliğinden geçilir; odak ve
+///   pozlama ortaya ya da dokunulan yere ayarlanır, karanlıkta fener açılabilir.
 final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSampleBufferDelegate {
     struct Guess: Identifiable, Equatable {
         let label: String
@@ -21,6 +25,8 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
     @Published private(set) var struggling = false
     @Published private(set) var hasTorch = false
     @Published private(set) var torchOn = false
+    /// Birkaç tarama üst üste en önde kalan etiket: "buldum".
+    @Published private(set) var steady: String?
 
     let session = AVCaptureSession()
     private let queue = DispatchQueue(label: "polyglow.camera")
@@ -36,6 +42,22 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
     private var lastFound = Date()
     /// Etiket → kareler arası yumuşatılmış güven.
     private var scores: [String: Float] = [:]
+    /// En öndeki etiket ve kaç taramadır önde.
+    private var leader: String?
+    private var leaderRuns = 0
+    /// Etiketin sözlükte karşılığı var mı; kamera kuyruğunda önbelleklenir.
+    private var matcher: ((String) -> Bool)?
+    private var known: [String: Bool] = [:]
+
+    // Vision istekleri bir kez kurulur, her karede yeniden kullanılır.
+    private lazy var saliency = VNGenerateObjectnessBasedSaliencyImageRequest()
+    private lazy var focused = VNClassifyImageRequest()
+    private lazy var center: VNClassifyImageRequest = {
+        let request = VNClassifyImageRequest()
+        request.regionOfInterest = CGRect(x: 0.18, y: 0.18, width: 0.64, height: 0.64)
+        return request
+    }()
+    private lazy var whole = VNClassifyImageRequest()
 
     func start() {
         switch AVCaptureDevice.authorizationStatus(for: .video) {
@@ -59,6 +81,14 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
             if self.torchActive { self.setTorch(false) }
             if self.session.isRunning { self.session.stopRunning() }
             self.latestFrame = nil
+        }
+    }
+
+    /// Sözlükte karşılığı olan etiketler öne alınır. Kamera kuyruğunda çağrılır (WordStore kilitli).
+    func setMatcher(_ matcher: @escaping (String) -> Bool) {
+        queue.async {
+            self.matcher = matcher
+            self.known.removeAll()
         }
     }
 
@@ -111,10 +141,13 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
 
     private func forget() {
         scores.removeAll()
+        leader = nil
+        leaderRuns = 0
         lastFound = Date()
         DispatchQueue.main.async {
             self.guesses = []
             self.struggling = false
+            self.steady = nil
         }
     }
 
@@ -131,18 +164,23 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
         if !configured {
             session.beginConfiguration()
             session.sessionPreset = .high
-            if let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back),
-               let input = try? AVCaptureDeviceInput(device: device),
+            // Üçlü ya da çift geniş açılı sanal kamera: nesne çok yakınsa iPhone makroya geçebilir.
+            let camera = AVCaptureDevice.default(.builtInTripleCamera, for: .video, position: .back)
+                ?? AVCaptureDevice.default(.builtInDualWideCamera, for: .video, position: .back)
+                ?? AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back)
+            if let camera,
+               let input = try? AVCaptureDeviceInput(device: camera),
                session.canAddInput(input) {
                 session.addInput(input)
-                self.device = device
-                configure(device)
+                self.device = camera
             }
             let output = AVCaptureVideoDataOutput()
             output.alwaysDiscardsLateVideoFrames = true
             output.setSampleBufferDelegate(self, queue: queue)
             if session.canAddOutput(output) { session.addOutput(output) }
             session.commitConfiguration()
+            // Biçim oturumla belirlendikten sonra: yakınlaştırma ve odak ayarları kalıcı olsun.
+            if let device { configure(device) }
             configured = true
             let torch = device?.hasTorch ?? false
             DispatchQueue.main.async { self.hasTorch = torch }
@@ -152,9 +190,13 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
     }
 
     /// Yakındaki nesneler net çıksın: sürekli odak ve pozlama ortada, hızlı (yumuşatılmamış)
-    /// odak, destekleniyorsa düşük ışıkta otomatik güçlendirme.
+    /// odak, destekleniyorsa düşük ışıkta otomatik güçlendirme. Sanal kamerada 1.0 ultra geniş
+    /// açıdır: normal görüş için geniş açılı lensin başladığı yakınlaştırmaya geçilir.
     private func configure(_ device: AVCaptureDevice) {
         do { try device.lockForConfiguration() } catch { return }
+        if let wide = device.virtualDeviceSwitchOverVideoZoomFactors.first?.doubleValue, wide > 1 {
+            device.videoZoomFactor = min(CGFloat(wide), device.activeFormat.videoMaxZoomFactor)
+        }
         let center = CGPoint(x: 0.5, y: 0.5)
         if device.isFocusPointOfInterestSupported { device.focusPointOfInterest = center }
         if device.isFocusModeSupported(.continuousAutoFocus) { device.focusMode = .continuousAutoFocus }
@@ -169,22 +211,41 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
                        from connection: AVCaptureConnection) {
         guard !paused, let buffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
         latestFrame = buffer
-        guard Date().timeIntervalSince(lastRun) > 0.4 else { return }
+        guard Date().timeIntervalSince(lastRun) > 0.3 else { return }
         lastRun = Date()
 
-        // Vizörün çevresi (ortadaki nesne) ve tüm kare birlikte: biri kaçırırsa öbürü yakalar.
-        let center = VNClassifyImageRequest()
-        center.regionOfInterest = CGRect(x: 0.18, y: 0.18, width: 0.64, height: 0.64)
-        let whole = VNClassifyImageRequest()
         let handler = VNImageRequestHandler(cvPixelBuffer: buffer, orientation: .right)
-        try? handler.perform([center, whole])
+        // 1) Asıl nesne nerede? Bulunursa o bölge ayrıca ve en yüksek ağırlıkla taranır.
+        var passes: [(request: VNClassifyImageRequest, weight: Float)] = [
+            (request: center, weight: 1), (request: whole, weight: 0.7),
+        ]
+        try? handler.perform([saliency])
+        if let box = Self.mainObject(in: saliency.results?.first) {
+            focused.regionOfInterest = box
+            passes.insert((request: focused, weight: 1.15), at: 0)
+        }
+        // 2) Sınıflandır.
+        try? handler.perform(passes.map(\.request))
 
         var frame: [String: Float] = [:]
-        let centerResults: [VNClassificationObservation] = center.results ?? []
-        let wholeResults: [VNClassificationObservation] = whole.results ?? []
-        for (observations, weight) in [(centerResults, Float(1)), (wholeResults, Float(0.8))] {
+        for pass in passes {
+            let observations: [VNClassificationObservation] = pass.request.results ?? []
             for o in observations where o.confidence > 0.02 && !Self.generic.contains(o.identifier) {
-                frame[o.identifier] = max(frame[o.identifier] ?? 0, o.confidence * weight)
+                let value = o.confidence * pass.weight * Self.quality(o)
+                frame[o.identifier] = max(frame[o.identifier] ?? 0, value)
+            }
+        }
+        // Sözlükte karşılığı olan etiket (çevirisi hazır) biraz öne.
+        if let matcher {
+            for key in Array(frame.keys) {
+                let hit: Bool
+                if let cached = known[key] {
+                    hit = cached
+                } else {
+                    hit = matcher(key.replacingOccurrences(of: "_", with: " "))
+                    known[key] = hit
+                }
+                if hit, let value = frame[key] { frame[key] = value * 1.15 }
             }
         }
         // Üstel ortalama: yeni kare %45, geçmiş %55. Artık görünmeyen etiket yavaşça söner.
@@ -192,25 +253,63 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
             let value = (scores[key] ?? 0) * 0.55 + (frame[key] ?? 0) * 0.45
             scores[key] = value > 0.015 ? value : nil
         }
-        let found = scores
+        let ranked = scores
             .filter { $0.value > 0.07 }
             .sorted { $0.value > $1.value }
+        let found = ranked
             .prefix(3)
             .map { Guess(label: $0.key.replacingOccurrences(of: "_", with: " "), confidence: $0.value) }
+        // Aynı etiket üç tarama (~1 sn) üst üste en önde ve yeterince güçlüyse: buldum.
+        let top = ranked.first
+        if let top, top.key == leader {
+            leaderRuns += 1
+        } else {
+            leader = top?.key
+            leaderRuns = top == nil ? 0 : 1
+        }
+        var steadyLabel: String?
+        if let top, leaderRuns >= 3, top.value >= 0.2 {
+            steadyLabel = top.key.replacingOccurrences(of: "_", with: " ")
+        }
         if !found.isEmpty { lastFound = Date() }
         let struggling = found.isEmpty && Date().timeIntervalSince(lastFound) > 4
         DispatchQueue.main.async {
             guard !self.paused else { return }
             self.guesses = Array(found)
             self.struggling = struggling
+            if self.steady != steadyLabel { self.steady = steadyLabel }
         }
     }
 
-    /// Çok genel, öğretici olmayan etiketler.
+    /// En belirgin nesnenin kutusu (Vision koordinatları, 0…1), kenarlarından biraz genişletilmiş.
+    /// Çok küçük ya da neredeyse bütün kareyi kaplayan kutu işe yaramaz.
+    private static func mainObject(in observation: VNSaliencyImageObservation?) -> CGRect? {
+        guard let objects = observation?.salientObjects,
+              let best = objects.max(by: { $0.confidence < $1.confidence })
+        else { return nil }
+        let box = best.boundingBox
+        let area = box.width * box.height
+        guard area > 0.02, area < 0.85 else { return nil }
+        let grown = box.insetBy(dx: -box.width * 0.12, dy: -box.height * 0.12)
+        let clipped = grown.intersection(CGRect(x: 0, y: 0, width: 1, height: 1))
+        return clipped.isNull || clipped.isEmpty ? nil : clipped
+    }
+
+    /// Apple'ın kesinlik–duyarlılık eğrisine göre ağırlık: çok emin 1.2, makul 1, zayıf 0.5.
+    private static func quality(_ o: VNClassificationObservation) -> Float {
+        guard o.hasPrecisionRecallCurve else { return 1 }
+        if o.hasMinimumRecall(0.01, forPrecision: 0.85) { return 1.2 }
+        if o.hasMinimumRecall(0.01, forPrecision: 0.6) { return 1 }
+        return 0.5
+    }
+
+    /// Çok genel, öğretici olmayan etiketler (sınıflandırma ağacının üst basamakları).
     private static let generic: Set<String> = [
         "structure", "material", "textile", "indoor", "outdoor", "people", "adult",
         "interior_room", "consumer_electronics", "housewares", "container", "wood_processed",
         "liquid", "machine", "conveyance", "land", "vegetation", "art", "document",
+        "mammal", "canine", "feline", "carnivore", "ungulate", "rodent", "primate",
+        "invertebrate", "arthropod", "raw_glass", "wood_natural",
     ]
 }
 
@@ -284,7 +383,7 @@ struct CameraHuntView: View {
                         }
                     }
                     .ignoresSafeArea()
-                    Viewfinder()
+                    Viewfinder(found: camera.steady != nil)
                         .frame(width: 240, height: 240)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .allowsHitTesting(false)
@@ -318,8 +417,15 @@ struct CameraHuntView: View {
                 }
             }
             .overlay(alignment: .top) { ToastOverlay() }
-            .onAppear { camera.start() }
+            .onAppear {
+                // Sözlükte karşılığı olan etiketler öne alınsın (çevirisi hazır olanlar).
+                let store = model.store, pair = huntPair
+                camera.setMatcher { label in store.hunt(label, pair: pair) != nil }
+                camera.start()
+            }
             .onDisappear { camera.stop() }
+            // Nesne kararlı biçimde tanınınca hafif bir titreşim: "buldum".
+            .sensoryFeedback(.success, trigger: camera.steady) { _, found in found != nil }
             .sheet(isPresented: $showPaywall) {
                 PaywallView(highlight: "Bugünkü \(DailyUsage.freeLimit) ücretsiz kelime avı hakkın doldu")
                     .environmentObject(premium)
@@ -335,7 +441,8 @@ struct CameraHuntView: View {
     private var huntPair: LanguagePair { model.store.effectivePair(model.settings) }
 
     private var panelTitle: String {
-        let base = camera.guesses.isEmpty ? "Kamerayı bir nesneye tut" : "Ne görüyorum? Birine dokun"
+        let base = camera.steady != nil ? "Buldum! Kelimeye dokun"
+            : camera.guesses.isEmpty ? "Kamerayı bir nesneye tut" : "Ne görüyorum? Birine dokun"
         if premium.isActive { return base }
         let left = model.remainingUses(.hunt)
         return left > 0
@@ -382,7 +489,13 @@ struct CameraHuntView: View {
                         }
                     } label: {
                         let found = model.store.hunt(guess.label, pair: huntPair)
+                        let sure = guess.label == camera.steady
                         HStack {
+                            if sure {
+                                Image(systemName: "checkmark.seal.fill")
+                                    .foregroundStyle(.green)
+                                    .accessibilityLabel("Tanındı")
+                            }
                             Text(found?.text ?? guess.label)
                                 .font(.system(.title3, design: .serif).weight(.bold))
                             Spacer()
@@ -399,12 +512,17 @@ struct CameraHuntView: View {
                         .padding(.horizontal, 16)
                         .padding(.vertical, 12)
                         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .strokeBorder(Color.green, lineWidth: sure ? 2 : 0)
+                        }
                     }
                     .buttonStyle(.plain)
                 }
             }
             .animation(.easeInOut(duration: 0.25), value: camera.guesses)
             .animation(.easeInOut(duration: 0.25), value: camera.struggling)
+            .animation(.easeInOut(duration: 0.25), value: camera.steady)
         }
     }
 
@@ -428,8 +546,8 @@ struct CameraHuntView: View {
                 .font(.subheadline.weight(.semibold))
             VStack(alignment: .leading, spacing: 4) {
                 Text("• Nesneyi vizörün ortasına al; tek bir nesne olsun.")
-                Text("• Biraz uzaklaş: çok yakında görüntü bulanıklaşır.")
-                Text("• Ekrana dokunup odakla; ışık azsa feneri aç.")
+                Text("• Görüntü bulanıksa biraz uzaklaş ya da ekrana dokunup odakla.")
+                Text("• Arka plan sade olsun; ışık azsa feneri aç.")
             }
             .font(.footnote)
             .foregroundStyle(.secondary)
@@ -624,6 +742,9 @@ private struct TranslatedText: View {
 
 /// Vizör köşeleri.
 private struct Viewfinder: View {
+    /// Nesne kararlı biçimde tanındı: köşeler yeşile döner ve hafifçe büyür.
+    var found = false
+
     var body: some View {
         GeometryReader { geo in
             let w = geo.size.width, h = geo.size.height, l: CGFloat = 34
@@ -633,8 +754,11 @@ private struct Viewfinder: View {
                 p.move(to: CGPoint(x: w, y: h - l)); p.addLine(to: CGPoint(x: w, y: h)); p.addLine(to: CGPoint(x: w - l, y: h))
                 p.move(to: CGPoint(x: l, y: h)); p.addLine(to: CGPoint(x: 0, y: h)); p.addLine(to: CGPoint(x: 0, y: h - l))
             }
-            .stroke(.white.opacity(0.85), style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
+            .stroke(found ? Color.green : Color.white.opacity(0.85),
+                    style: StrokeStyle(lineWidth: found ? 5 : 4, lineCap: .round, lineJoin: .round))
         }
+        .scaleEffect(found ? 1.04 : 1)
+        .animation(.spring(response: 0.35, dampingFraction: 0.7), value: found)
     }
 }
 
