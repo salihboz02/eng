@@ -782,7 +782,8 @@ def verify_build(derived: pathlib.Path, keys: dict, table: dict, gh: bool) -> in
     extracted = collect_stringsdata(derived)
     if not extracted:
         notes.append("Derleyicinin çıkardığı metin bulunamadı (*.stringsdata yok; SWIFT_EMIT_LOC_STRINGS?)")
-    missing = sorted(k for k in extracted if k not in table)
+    # Harfsiz anahtarlar ("%lld/%lld", "“%@”", "") çevrilmez: tabloda yoksa iOS anahtarın kendisini gösterir.
+    missing = sorted(k for k in extracted if k not in table and has_letter(FORMAT_RE.sub("", k)))
     for key in missing:
         notes.append(f"derleyici bu metni buldu ama çevirisi yok: {key!r} ({', '.join(sorted(set(extracted[key])))})")
     print(f"Derleyicinin bulduğu metin: {len(extracted)}, çevirisi olmayan: {len(missing)}, "

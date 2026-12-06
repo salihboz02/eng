@@ -64,8 +64,15 @@ Sonra:
    **New repository secret** (varsa `FIREBASE_PLIST_B64`'ün yanındaki kalemle güncelle).
 2. Name: `FIREBASE_PLIST_B64`, Secret: kopyaladığın metin.
 
-CI kopyalarken araya giren boşlukları ve `%` işaretini kendisi temizler. Değer bozuksa derleme
-"Firebase ayarını yaz" adımında, ne yapılacağını söyleyen bir hatayla durur.
+Linux'ta dosyanın tamamını tek komutla panoya alıp secret alanına yapıştırabilirsin (ekrana yazmaz):
+
+```bash
+xclip -selection clipboard < ~/İndirilenler/GoogleService-Info.plist
+```
+
+CI kopyalarken araya giren boşlukları ve `%` işaretini kendisi temizler. Değer bozuksa deneme
+derlemesi girişsiz sürer ve "Firebase ayarını yaz" adımı sarı bir uyarıyla değerin neye benzediğini
+(JSON, web ayarı, tek anahtar…) söyler; TestFlight derlemesi aynı durumda durur.
 
 Sonraki push'ta CI logunda "Firebase ayarı yazıldı (giriş açık)" görünür.
 
