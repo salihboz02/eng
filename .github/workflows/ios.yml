@@ -68,9 +68,29 @@ jobs:
             echo "FIREBASE_PLIST_B64 yok: giriş kapalı derleniyor."
             exit 0
           fi
-          printf '%s' "$FIREBASE_PLIST_B64" | base64 --decode > App/GoogleService-Info.plist
-          if ! plutil -lint App/GoogleService-Info.plist >/dev/null; then
-            echo "::error::FIREBASE_PLIST_B64 geçerli bir plist değil (değer yazdırılmadı)."
+          # Değer base64 de olabilir, dosyanın kendisi (XML) de. Kopyalarken araya giren boşluk,
+          # satır sonu ya da zsh'in satır sonu işareti (%) atılır. Değer hiçbir yerde yazdırılmaz.
+          if ! python3 - <<'PY'
+          import base64, binascii, os, re, sys
+          value = os.environ["FIREBASE_PLIST_B64"].strip()
+          if "<plist" in value:
+              data = value.encode()
+          else:
+              cleaned = re.sub(r"[^A-Za-z0-9+/=]", "", value).rstrip("=")
+              try:
+                  data = base64.b64decode(cleaned + "=" * (-len(cleaned) % 4))
+              except (binascii.Error, ValueError):
+                  sys.exit(1)
+          with open("App/GoogleService-Info.plist", "wb") as handle:
+              handle.write(data)
+          PY
+          then
+            echo "::error::FIREBASE_PLIST_B64 çözülemedi: metin eksik ya da bozuk kopyalanmış (docs/GIRIS.md, 5. adım). Değer yazdırılmadı."
+            exit 1
+          fi
+          if ! plutil -lint App/GoogleService-Info.plist >/dev/null 2>&1; then
+            rm -f App/GoogleService-Info.plist
+            echo "::error::FIREBASE_PLIST_B64 geçerli bir GoogleService-Info.plist değil; secret'ı yeniden ekle (docs/GIRIS.md, 5. adım). Değer yazdırılmadı."
             exit 1
           fi
           for key in API_KEY PROJECT_ID; do
@@ -194,9 +214,29 @@ jobs:
             echo "FIREBASE_PLIST_B64 yok: giriş kapalı derleniyor."
             exit 0
           fi
-          printf '%s' "$FIREBASE_PLIST_B64" | base64 --decode > App/GoogleService-Info.plist
-          if ! plutil -lint App/GoogleService-Info.plist >/dev/null; then
-            echo "::error::FIREBASE_PLIST_B64 geçerli bir plist değil (değer yazdırılmadı)."
+          # Değer base64 de olabilir, dosyanın kendisi (XML) de. Kopyalarken araya giren boşluk,
+          # satır sonu ya da zsh'in satır sonu işareti (%) atılır. Değer hiçbir yerde yazdırılmaz.
+          if ! python3 - <<'PY'
+          import base64, binascii, os, re, sys
+          value = os.environ["FIREBASE_PLIST_B64"].strip()
+          if "<plist" in value:
+              data = value.encode()
+          else:
+              cleaned = re.sub(r"[^A-Za-z0-9+/=]", "", value).rstrip("=")
+              try:
+                  data = base64.b64decode(cleaned + "=" * (-len(cleaned) % 4))
+              except (binascii.Error, ValueError):
+                  sys.exit(1)
+          with open("App/GoogleService-Info.plist", "wb") as handle:
+              handle.write(data)
+          PY
+          then
+            echo "::error::FIREBASE_PLIST_B64 çözülemedi: metin eksik ya da bozuk kopyalanmış (docs/GIRIS.md, 5. adım). Değer yazdırılmadı."
+            exit 1
+          fi
+          if ! plutil -lint App/GoogleService-Info.plist >/dev/null 2>&1; then
+            rm -f App/GoogleService-Info.plist
+            echo "::error::FIREBASE_PLIST_B64 geçerli bir GoogleService-Info.plist değil; secret'ı yeniden ekle (docs/GIRIS.md, 5. adım). Değer yazdırılmadı."
             exit 1
           fi
           for key in API_KEY PROJECT_ID; do

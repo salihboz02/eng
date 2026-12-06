@@ -50,16 +50,22 @@ Bu kurallarla herkes yalnızca kendi yedeğini okur ve yazar.
 
 ## 5. GitHub secret'ı
 
-Dosyayı repoya koyma. CI onu secret'tan yazar:
+Dosyayı repoya koyma. CI onu secret'tan yazar. Secret'ın değeri iki türlü olabilir:
+
+- **En kolayı:** `GoogleService-Info.plist`'i bir metin düzenleyicide aç, içeriğin tamamını kopyala.
+- **Ya da** base64 hali (sondaki `echo`, zsh'in satır sonuna `%` koymasını önler):
 
 ```bash
-base64 -w0 ~/İndirilenler/GoogleService-Info.plist
+base64 -w0 ~/İndirilenler/GoogleService-Info.plist; echo
 ```
 
-Çıktının tamamını kopyala, sonra:
+Sonra:
 1. github.com/salihboz02/eng → **Settings** → **Secrets and variables** → **Actions** →
-   **New repository secret**.
+   **New repository secret** (varsa `FIREBASE_PLIST_B64`'ün yanındaki kalemle güncelle).
 2. Name: `FIREBASE_PLIST_B64`, Secret: kopyaladığın metin.
+
+CI kopyalarken araya giren boşlukları ve `%` işaretini kendisi temizler. Değer bozuksa derleme
+"Firebase ayarını yaz" adımında, ne yapılacağını söyleyen bir hatayla durur.
 
 Sonraki push'ta CI logunda "Firebase ayarı yazıldı (giriş açık)" görünür.
 

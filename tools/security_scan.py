@@ -74,7 +74,9 @@ RULES = [(n, s, re.compile(p), g) for n, s, p, g in RULES]
 EMAIL = re.compile(r"(?<![\w.+-])[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.([A-Za-z]{2,})\b")
 NOT_TLD = {"png", "jpg", "jpeg", "gif", "svg", "pdf", "webp", "heic", "swift", "json", "txt", "js"}
 SAFE_EMAIL = re.compile(r"(?i)(?:@users\.noreply\.github\.com|^noreply@github\.com|^noreply@anthropic\.com|"
-                        r"@example\.(?:com|org|net)|^git@github\.com)$")
+                        r"@example\.(?:com|org|net)|^git@github\.com|"
+                        # Uygulamanın herkese açık geri bildirim adresi (Brand.feedbackEmail): bilerek yayında.
+                        r"^eng\.feedback@gmail\.com)$")
 PUBLIC_MAIL = {"gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "live.com", "icloud.com",
                "me.com", "yahoo.com", "yandex.com", "yandex.com.tr", "proton.me", "protonmail.com"}
 PHONE = re.compile(r"(?<![\w+.])(?:(?:\+|00)\d{1,3}[\s.-]?)?\(?0?5\d{2}\)?[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}(?![\w.])"
