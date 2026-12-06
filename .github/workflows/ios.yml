@@ -57,49 +57,14 @@ jobs:
 
       # Sabit sürüm + SHA-256 doğrulaması (brew her seferinde en yenisini kurardı).
       # Güncellerken: sürümü ve releases sayfasındaki xcodegen.zip'in sha256'sını değiştir.
-      # İsteğe bağlı hesap (Apple/Google ile giriş) için Firebase ayarı. Secret yoksa giriş
-      # kapalı derlenir, uygulamanın geri kalanı aynen çalışır. Dosya commit edilmez (docs/GIRIS.md).
+      # İsteğe bağlı hesap (Apple/Google ile giriş) için Firebase ayarı (docs/GIRIS.md). Secret yoksa
+      # ya da bozuksa giriş kapalı derlenir (uyarı); TestFlight'ta bozuk secret derlemeyi durdurur.
+      # Dosya commit edilmez; secret'ın değeri loga yazılmaz.
       - name: Firebase ayarını yaz (varsa)
         env:
           FIREBASE_PLIST_B64: ${{ secrets.FIREBASE_PLIST_B64 }}
-        run: |
-          set -euo pipefail
-          if [ -z "${FIREBASE_PLIST_B64:-}" ]; then
-            echo "FIREBASE_PLIST_B64 yok: giriş kapalı derleniyor."
-            exit 0
-          fi
-          # Değer base64 de olabilir, dosyanın kendisi (XML) de. Kopyalarken araya giren boşluk,
-          # satır sonu ya da zsh'in satır sonu işareti (%) atılır. Değer hiçbir yerde yazdırılmaz.
-          if ! python3 - <<'PY'
-          import base64, binascii, os, re, sys
-          value = os.environ["FIREBASE_PLIST_B64"].strip()
-          if "<plist" in value:
-              data = value.encode()
-          else:
-              cleaned = re.sub(r"[^A-Za-z0-9+/=]", "", value).rstrip("=")
-              try:
-                  data = base64.b64decode(cleaned + "=" * (-len(cleaned) % 4))
-              except (binascii.Error, ValueError):
-                  sys.exit(1)
-          with open("App/GoogleService-Info.plist", "wb") as handle:
-              handle.write(data)
-          PY
-          then
-            echo "::error::FIREBASE_PLIST_B64 çözülemedi: metin eksik ya da bozuk kopyalanmış (docs/GIRIS.md, 5. adım). Değer yazdırılmadı."
-            exit 1
-          fi
-          if ! plutil -lint App/GoogleService-Info.plist >/dev/null 2>&1; then
-            rm -f App/GoogleService-Info.plist
-            echo "::error::FIREBASE_PLIST_B64 geçerli bir GoogleService-Info.plist değil; secret'ı yeniden ekle (docs/GIRIS.md, 5. adım). Değer yazdırılmadı."
-            exit 1
-          fi
-          for key in API_KEY PROJECT_ID; do
-            if ! /usr/libexec/PlistBuddy -c "Print :$key" App/GoogleService-Info.plist >/dev/null 2>&1; then
-              echo "::error::GoogleService-Info.plist içinde $key yok."
-              exit 1
-            fi
-          done
-          echo "Firebase ayarı yazıldı (giriş açık)."
+          FIREBASE_STRICT: "0"
+        run: python3 ../tools/firebase_plist.py App/GoogleService-Info.plist
 
       - name: XcodeGen
         env:
@@ -203,49 +168,14 @@ jobs:
         working-directory: .
         run: python3 tools/build_words.py
 
-      # İsteğe bağlı hesap (Apple/Google ile giriş) için Firebase ayarı. Secret yoksa giriş
-      # kapalı derlenir, uygulamanın geri kalanı aynen çalışır. Dosya commit edilmez (docs/GIRIS.md).
+      # İsteğe bağlı hesap (Apple/Google ile giriş) için Firebase ayarı (docs/GIRIS.md). Secret yoksa
+      # ya da bozuksa giriş kapalı derlenir (uyarı); TestFlight'ta bozuk secret derlemeyi durdurur.
+      # Dosya commit edilmez; secret'ın değeri loga yazılmaz.
       - name: Firebase ayarını yaz (varsa)
         env:
           FIREBASE_PLIST_B64: ${{ secrets.FIREBASE_PLIST_B64 }}
-        run: |
-          set -euo pipefail
-          if [ -z "${FIREBASE_PLIST_B64:-}" ]; then
-            echo "FIREBASE_PLIST_B64 yok: giriş kapalı derleniyor."
-            exit 0
-          fi
-          # Değer base64 de olabilir, dosyanın kendisi (XML) de. Kopyalarken araya giren boşluk,
-          # satır sonu ya da zsh'in satır sonu işareti (%) atılır. Değer hiçbir yerde yazdırılmaz.
-          if ! python3 - <<'PY'
-          import base64, binascii, os, re, sys
-          value = os.environ["FIREBASE_PLIST_B64"].strip()
-          if "<plist" in value:
-              data = value.encode()
-          else:
-              cleaned = re.sub(r"[^A-Za-z0-9+/=]", "", value).rstrip("=")
-              try:
-                  data = base64.b64decode(cleaned + "=" * (-len(cleaned) % 4))
-              except (binascii.Error, ValueError):
-                  sys.exit(1)
-          with open("App/GoogleService-Info.plist", "wb") as handle:
-              handle.write(data)
-          PY
-          then
-            echo "::error::FIREBASE_PLIST_B64 çözülemedi: metin eksik ya da bozuk kopyalanmış (docs/GIRIS.md, 5. adım). Değer yazdırılmadı."
-            exit 1
-          fi
-          if ! plutil -lint App/GoogleService-Info.plist >/dev/null 2>&1; then
-            rm -f App/GoogleService-Info.plist
-            echo "::error::FIREBASE_PLIST_B64 geçerli bir GoogleService-Info.plist değil; secret'ı yeniden ekle (docs/GIRIS.md, 5. adım). Değer yazdırılmadı."
-            exit 1
-          fi
-          for key in API_KEY PROJECT_ID; do
-            if ! /usr/libexec/PlistBuddy -c "Print :$key" App/GoogleService-Info.plist >/dev/null 2>&1; then
-              echo "::error::GoogleService-Info.plist içinde $key yok."
-              exit 1
-            fi
-          done
-          echo "Firebase ayarı yazıldı (giriş açık)."
+          FIREBASE_STRICT: "1"
+        run: python3 ../tools/firebase_plist.py App/GoogleService-Info.plist
 
       - name: XcodeGen
         env:
