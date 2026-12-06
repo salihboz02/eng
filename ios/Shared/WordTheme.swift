@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Tema aileleri; Ayarlar'daki galeri bu sırayla gösterilir.
 enum ThemeFamily: String, CaseIterable, Identifiable {
@@ -244,6 +245,70 @@ enum WordTheme: String, CaseIterable, Identifiable {
         }
     }
 
+    // MARK: - Düğme rengi
+
+    /// Düğmelerin, seçili sekmenin ve vurguların rengi; tema değişince bütün düğmeler değişir.
+    /// Gece hali biraz daha açık. "Kategoriye göre" temada kelimenin kategorisinden gelir.
+    func accent(for topic: Topic = .daily) -> Color {
+        let theme = resolved(for: topic)
+        if theme == .mono {
+            // Siyah beyaz: gündüz siyah, gece beyaz düğme (yazısı koyu, bkz. accentInk).
+            return Self.dynamic(light: (0.16, 0.16, 0.18), dark: (0.90, 0.90, 0.92))
+        }
+        let (r, g, b) = theme.accentRGB
+        let lift = 0.14
+        return Self.dynamic(light: (r, g, b),
+                            dark: (r + (1 - r) * lift, g + (1 - g) * lift, b + (1 - b) * lift))
+    }
+
+    /// Tema rengiyle dolu düğmenin üstündeki yazı ve simge rengi.
+    func accentInk(for topic: Topic = .daily) -> Color {
+        resolved(for: topic) == .mono ? Self.dynamic(light: (1, 1, 1), dark: (0.08, 0.08, 0.09)) : .white
+    }
+
+    /// Beyaz yazıyla en az 3:1 karşıtlık verecek, temanın en canlı tonu.
+    private var accentRGB: (Double, Double, Double) {
+        switch self {
+        case .auto, .violet: return (0.40, 0.30, 0.86)
+        case .midnight: return (0.25, 0.35, 0.78)
+        case .sunset: return (0.88, 0.30, 0.38)
+        case .ocean: return (0.03, 0.46, 0.72)
+        case .forest: return (0.17, 0.48, 0.32)
+        case .rose: return (0.78, 0.25, 0.40)
+        case .aurora: return (0.05, 0.53, 0.51)
+        case .lake: return (0.16, 0.45, 0.82)
+        case .seaside: return (0.00, 0.50, 0.60)
+        case .cappadocia: return (0.80, 0.36, 0.26)
+        case .bosphorus: return (0.76, 0.31, 0.25)
+        case .northern: return (0.03, 0.52, 0.43)
+        case .desert: return (0.74, 0.42, 0.12)
+        case .sakura: return (0.84, 0.31, 0.54)
+        case .blossom: return (0.88, 0.33, 0.50)
+        case .kitten: return (0.86, 0.35, 0.58)
+        case .teddy: return (0.62, 0.38, 0.20)
+        case .bunny: return (0.36, 0.44, 0.88)
+        case .candy: return (0.91, 0.28, 0.53)
+        case .neon: return (0.82, 0.16, 0.60)
+        case .carbon: return (0.80, 0.07, 0.09)
+        case .galaxy: return (0.48, 0.33, 0.90)
+        case .nightdrive: return (0.88, 0.31, 0.28)
+        case .storm: return (0.30, 0.40, 0.68)
+        case .paper: return (0.42, 0.35, 0.26)
+        case .marble: return (0.60, 0.46, 0.16)
+        case .mono: return (0.16, 0.16, 0.18)
+        case .sand: return (0.60, 0.45, 0.27)
+        case .sage: return (0.32, 0.48, 0.36)
+        }
+    }
+
+    /// Gündüz ve gece için ayrı renk; telefonun (ya da Ayarlar → Görünüm'ün) moduna göre seçilir.
+    private static func dynamic(light: (Double, Double, Double), dark: (Double, Double, Double)) -> Color {
+        Color(uiColor: UIColor { traits in
+            let c = traits.userInterfaceStyle == .dark ? dark : light
+            return UIColor(red: CGFloat(c.0), green: CGFloat(c.1), blue: CGFloat(c.2), alpha: 1)
+        })
+    }
+
     func gradient(for topic: Topic) -> LinearGradient {
         LinearGradient(colors: colors(for: topic), startPoint: .bottomLeading, endPoint: .topTrailing)
     }
@@ -327,5 +392,27 @@ struct ThemedBackground: View {
                 }
             }
         }
+    }
+}
+
+// MARK: - Temadan gelen düğme rengi
+
+private struct AccentInkKey: EnvironmentKey {
+    static let defaultValue: Color = .white
+}
+
+extension EnvironmentValues {
+    /// Tema rengiyle dolu düğmelerin yazı rengi (çoğu temada beyaz).
+    var accentInk: Color {
+        get { self[AccentInkKey.self] }
+        set { self[AccentInkKey.self] = newValue }
+    }
+}
+
+extension View {
+    /// Düğmelerin rengini temaya bağlar: `.tint` ile çizilen her şey ve `accentInk`.
+    func themeAccent(_ theme: WordTheme, topic: Topic = .daily) -> some View {
+        tint(theme.accent(for: topic))
+            .environment(\.accentInk, theme.accentInk(for: topic))
     }
 }

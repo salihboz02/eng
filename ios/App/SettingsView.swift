@@ -367,7 +367,7 @@ struct SettingsView: View {
             }
         } icon: {
             Image(systemName: topic.symbol)
-                .foregroundStyle(Theme.accent)
+                .foregroundStyle(.tint)
         }
     }
 
@@ -401,6 +401,7 @@ private struct ThemeTile: View {
     let selected: Bool
     let locked: Bool
     let action: () -> Void
+    @Environment(\.accentInk) private var accentInk
 
     private let side: CGFloat = 92
     private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: 18, style: .continuous) }
@@ -414,7 +415,7 @@ private struct ThemeTile: View {
                     .clipShape(shape)
                     .overlay(alignment: .topTrailing) { badge }
                     .overlay {
-                        shape.strokeBorder(selected ? Theme.accent : Color.primary.opacity(0.1),
+                        shape.strokeBorder(selected ? AnyShapeStyle(.tint) : AnyShapeStyle(Color.primary.opacity(0.1)),
                                            lineWidth: selected ? 3 : 1)
                     }
                 Text(theme.title)
@@ -462,9 +463,9 @@ private struct ThemeTile: View {
         } else if selected {
             Image(systemName: "checkmark")
                 .font(.caption2.weight(.heavy))
-                .foregroundStyle(.white)
+                .foregroundStyle(accentInk)
                 .padding(6)
-                .background(Theme.accent, in: Circle())
+                .background(.tint, in: Circle())
                 .padding(6)
         }
     }
@@ -473,14 +474,15 @@ private struct ThemeTile: View {
 private struct HelpRow: View {
     let number: Int
     let text: LocalizedStringKey
+    @Environment(\.accentInk) private var accentInk
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             Text("\(number)")
                 .font(.caption.weight(.bold))
-                .foregroundStyle(.white)
+                .foregroundStyle(accentInk)
                 .frame(width: 22, height: 22)
-                .background(Theme.accent, in: Circle())
+                .background(.tint, in: Circle())
             Text(text)
                 .font(.subheadline)
         }

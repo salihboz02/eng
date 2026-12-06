@@ -298,10 +298,8 @@ private struct ChoiceGame: View {
                     Text(index + 1 < questions.count ? "Devam" : "Sonuçları gör")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 6)
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
+                .buttonStyle(.accent)
             }
         }
         .padding(20)
@@ -487,7 +485,6 @@ private struct RoundHeader: View {
     var body: some View {
         HStack(spacing: 12) {
             ProgressView(value: Double(index), total: Double(max(total, 1)))
-                .tint(Theme.accent)
             Text("\(min(index + 1, total))/\(total)")
                 .font(.subheadline.weight(.semibold))
                 .monospacedDigit()
@@ -510,10 +507,10 @@ private struct SpeakButton: View {
             Image(systemName: "speaker.wave.2.fill")
                 .font(.body.weight(.semibold))
                 .frame(width: 44, height: 44)
-                .background(Theme.accentSoft, in: Circle())
+                .background(.tint.opacity(0.12), in: Circle())
         }
         .buttonStyle(.plain)
-        .foregroundStyle(Theme.accent)
+        .foregroundStyle(.tint)
         .accessibilityLabel("Okunuşu dinle")
     }
 }
@@ -620,20 +617,20 @@ private struct LetterGame: View {
             } else {
                 Button(action: advance) {
                     Text(index + 1 < puzzles.count ? "Devam" : "Sonuçları gör")
-                        .font(.headline)
                         .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.accent)
             }
         }
         .controlSize(.large)
     }
 
-    private func slotFill(_ i: Int) -> Color {
+    private func slotFill(_ i: Int) -> AnyShapeStyle {
         switch phase {
-        case .solved: return Color(red: 0.18, green: 0.68, blue: 0.40)
-        case .revealed: return Color(red: 0.95, green: 0.55, blue: 0.20)
-        case .playing: return i < chosen.count ? Theme.accent.opacity(0.18) : Color(.tertiarySystemFill)
+        case .solved: return AnyShapeStyle(Color(red: 0.18, green: 0.68, blue: 0.40))
+        case .revealed: return AnyShapeStyle(Color(red: 0.95, green: 0.55, blue: 0.20))
+        case .playing:
+            return i < chosen.count ? AnyShapeStyle(.tint.opacity(0.18)) : AnyShapeStyle(Color(.tertiarySystemFill))
         }
     }
 
@@ -795,7 +792,7 @@ private struct MatchGame: View {
                             in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 .overlay {
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .strokeBorder(picked ? Theme.accent : Color.clear, lineWidth: 2)
+                        .strokeBorder(picked ? AnyShapeStyle(.tint) : AnyShapeStyle(Color.clear), lineWidth: 2)
                 }
         }
         .buttonStyle(.plain)
@@ -805,11 +802,11 @@ private struct MatchGame: View {
 
     private func key(_ id: String, _ side: Side) -> String { (side == .left ? "L|" : "R|") + id }
 
-    private func fill(done: Bool, picked: Bool, wrong: Bool) -> Color {
-        if wrong { return Color(red: 0.90, green: 0.30, blue: 0.30) }
-        if done { return Color(red: 0.18, green: 0.68, blue: 0.40).opacity(0.45) }
-        if picked { return Theme.accent.opacity(0.15) }
-        return Color(.secondarySystemGroupedBackground)
+    private func fill(done: Bool, picked: Bool, wrong: Bool) -> AnyShapeStyle {
+        if wrong { return AnyShapeStyle(Color(red: 0.90, green: 0.30, blue: 0.30)) }
+        if done { return AnyShapeStyle(Color(red: 0.18, green: 0.68, blue: 0.40).opacity(0.45)) }
+        if picked { return AnyShapeStyle(.tint.opacity(0.15)) }
+        return AnyShapeStyle(Color(.secondarySystemGroupedBackground))
     }
 
     private func tap(_ id: String, side: Side) {
@@ -909,10 +906,9 @@ private struct PracticeResultView: View {
                 VStack(spacing: 10) {
                     Button(action: onAgain) {
                         Text("Yeniden oyna")
-                            .font(.headline)
                             .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.accent)
                     Button(action: onDone) {
                         Text("Bitti")
                             .font(.headline)

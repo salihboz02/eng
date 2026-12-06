@@ -14,7 +14,8 @@ struct EngApp: App {
             RootView()
                 .environmentObject(model)
                 .environmentObject(premium)
-                .tint(Theme.accent)
+                // Düğmeler ve seçili sekme temanın renginde (Ayarlar → Tema).
+                .themeAccent(model.settings.activeTheme)
                 // Ayarlar → Görünüm: Otomatik (telefonu izle), Gündüz ya da Gece.
                 .preferredColorScheme(model.settings.appearance.colorScheme)
         }
@@ -295,7 +296,26 @@ final class AppModel: ObservableObject {
     }
 }
 
-enum Theme {
-    static let accent = Color(red: 0.33, green: 0.30, blue: 0.86)
-    static let accentSoft = Color(red: 0.33, green: 0.30, blue: 0.86).opacity(0.12)
+/// Tema rengiyle dolu büyük düğme (.borderedProminent yerine). Yazı rengi temadan gelir:
+/// Siyah beyaz temanın gece halinde düğme beyaz, yazısı koyu olur.
+struct AccentButtonStyle: ButtonStyle {
+    @Environment(\.accentInk) private var ink
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.headline)
+            .foregroundStyle(ink)
+            .padding(.horizontal, 18)
+            .padding(.vertical, 14)
+            .background(.tint, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .opacity(isEnabled ? (configuration.isPressed ? 0.85 : 1) : 0.45)
+            .scaleEffect(configuration.isPressed ? 0.98 : 1)
+            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+    }
+}
+
+extension ButtonStyle where Self == AccentButtonStyle {
+    /// Tema rengiyle dolu düğme.
+    static var accent: AccentButtonStyle { AccentButtonStyle() }
 }

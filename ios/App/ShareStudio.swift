@@ -106,6 +106,8 @@ struct ShareStudioView: View {
             }
         }
         .environment(\.colorScheme, .dark)
+        // Paylaş düğmesi seçili kart temasının renginde.
+        .themeAccent(currentKind.usesTheme ? currentTheme : model.settings.activeTheme)
         .overlay(alignment: .top) { ToastOverlay(allowsShare: false) }
         .sheet(isPresented: $showPaywall) {
             PaywallView()
@@ -239,16 +241,7 @@ struct ShareStudioView: View {
     }
 
     private var shareButton: some View {
-        Button(action: share) {
-            Label("Paylaş", systemImage: "square.and.arrow.up")
-                .font(.headline)
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 15)
-                .background(Glow.gradient, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        }
-        .buttonStyle(.plain)
-        .accessibilityHint("Kartı görsel olarak paylaşır ya da fotoğraflarına kaydeder")
+        StudioShareButton(action: share)
     }
 
     // MARK: - İşler
@@ -431,5 +424,24 @@ final class ShareImageItem: NSObject, UIActivityItemSource {
         metadata.imageProvider = provider
         metadata.iconProvider = provider
         return metadata
+    }
+}
+
+/// Stüdyonun Paylaş düğmesi: seçili kart temasının renginde (`themeAccent` stüdyoda ayarlanır).
+private struct StudioShareButton: View {
+    let action: () -> Void
+    @Environment(\.accentInk) private var accentInk
+
+    var body: some View {
+        Button(action: action) {
+            Label("Paylaş", systemImage: "square.and.arrow.up")
+                .font(.headline)
+                .foregroundStyle(accentInk)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 15)
+                .background(.tint, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Kartı görsel olarak paylaşır ya da fotoğraflarına kaydeder")
     }
 }

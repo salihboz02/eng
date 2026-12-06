@@ -73,6 +73,8 @@ struct HomeView: View {
         .padding(.horizontal, 20)
         .padding(.top, 8)
         .padding(.bottom, 16)
+        // "Kategoriye göre" temada düğmeler de kelimenin kategorisinin renginde.
+        .themeAccent(theme, topic: word?.topic ?? .daily)
         .background {
             // Tam ekran manzara; yazıların hepsi cam yüzeylerde olduğu için karartma gerekmiyor.
             ThemedBackground(theme: theme, topic: word?.topic ?? .daily, symbolSize: 260, tall: true, scrim: 0)
@@ -151,10 +153,8 @@ struct WordCard: View {
                     .font(.caption.weight(.medium))
                     .foregroundStyle(ink.opacity(0.7))
                 Spacer()
-                CircleButton(symbol: "mic.fill", label: "Telaffuzunu dene", ink: ink, fill: chip,
-                             action: onPractice)
-                CircleButton(symbol: "speaker.wave.2.fill", label: "Okunuşu dinle", ink: ink, fill: chip,
-                             action: onSpeak)
+                CircleButton(symbol: "mic.fill", label: "Telaffuzunu dene", action: onPractice)
+                CircleButton(symbol: "speaker.wave.2.fill", label: "Okunuşu dinle", action: onSpeak)
             }
 
             VStack(alignment: .leading, spacing: 6) {
@@ -259,49 +259,56 @@ private struct GlassIcon: View {
     var body: some View {
         Image(systemName: symbol)
             .font(.system(size: 17, weight: .semibold))
-            .foregroundStyle(.primary)
+            .foregroundStyle(.tint)
             .frame(width: 40, height: 40)
             .background(Material.ultraThinMaterial, in: Circle())
     }
 }
 
+/// Kartın üstündeki yuvarlak düğme: temanın renginde.
 private struct CircleButton: View {
     let symbol: String
     let label: String
-    let ink: Color
-    let fill: Color
     let action: () -> Void
+    @Environment(\.accentInk) private var accentInk
 
     var body: some View {
         Button(action: action) {
             Image(systemName: symbol)
-                .font(.body)
-                .foregroundStyle(ink)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(accentInk)
                 .frame(width: 40, height: 40)
-                .background(fill, in: Circle())
+                .background(.tint, in: Circle())
+                .shadow(color: .black.opacity(0.15), radius: 4, y: 2)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)
     }
 }
 
-/// Ana ekrandaki büyük düğme. Dolu olan mor; diğeri manzaranın üstünde cam görünümlü
-/// (yazı rengi çevredeki renk düzenine uyar).
+/// Ana ekrandaki büyük düğme. Dolu olan temanın renginde; diğeri manzaranın üstünde cam
+/// görünümlü, simgesi temanın renginde (yazı rengi çevredeki renk düzenine uyar).
 struct ActionButton: View {
     let title: String
     let symbol: String
     let filled: Bool
     let action: () -> Void
+    @Environment(\.accentInk) private var accentInk
 
     var body: some View {
         Button(action: action) {
-            Label(title, systemImage: symbol)
-                .font(.headline)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 15)
-                .foregroundStyle(filled ? Color.white : Color.primary)
-                .background(filled ? AnyShapeStyle(Theme.accent) : AnyShapeStyle(Material.ultraThinMaterial),
-                            in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            Label {
+                Text(title)
+            } icon: {
+                Image(systemName: symbol)
+                    .foregroundStyle(filled ? AnyShapeStyle(accentInk) : AnyShapeStyle(.tint))
+            }
+            .font(.headline)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 15)
+            .foregroundStyle(filled ? accentInk : Color.primary)
+            .background(filled ? AnyShapeStyle(.tint) : AnyShapeStyle(Material.ultraThinMaterial),
+                        in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
         .buttonStyle(.plain)
     }

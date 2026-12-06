@@ -503,7 +503,7 @@ private struct HuntResultCard: View {
                     Button { onShare(shareWord) } label: {
                         Image(systemName: "square.and.arrow.up")
                             .frame(width: 40, height: 40)
-                            .background(Theme.accentSoft, in: Circle())
+                            .background(.tint.opacity(0.14), in: Circle())
                     }
                     .accessibilityLabel("Avı paylaş")
                     .accessibilityHint("Fotoğraf ve kelimeyle bir paylaşım kartı hazırlar")
@@ -511,7 +511,7 @@ private struct HuntResultCard: View {
                 Button { model.speak(word, language: wordLanguage) } label: {
                     Image(systemName: "speaker.wave.2.fill")
                         .frame(width: 40, height: 40)
-                        .background(Theme.accentSoft, in: Circle())
+                        .background(.tint.opacity(0.14), in: Circle())
                 }
                 .accessibilityLabel("Okunuşu dinle")
             }
@@ -559,7 +559,7 @@ private struct HuntResultCard: View {
                           systemImage: added ? "checkmark" : "plus")
                         .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.accent)
                 .disabled(added)
             }
             .controlSize(.large)
