@@ -794,3 +794,223 @@ l0132|brouillé|||Brouillé avec son frère, il ne lui parle plus depuis des ann
 l0133|l'indifférence|||Le contraire de l'amour, ce n'est pas la haine, mais l'indifférence.
 l0134|la complicité|||Le nouvel entraîneur a vite créé une complicité avec les joueurs.
 l0135|la conversation à cœur ouvert|||Hier soir, on a eu une longue conversation à cœur ouvert.
+b0001|le bureau|||Je travaille dans un bureau lumineux en ville.
+b0002|l'entreprise|entreprise, société||Cette entreprise a des employés partout dans le monde.
+b0003|le patron|patron, chef||Mon patron a félicité notre travail ce matin.
+b0004|le collègue|||Mon collègue m'a aidé à finir le rapport.
+b0005|la réunion|||Nous avons une réunion importante à dix heures.
+b0006|l'e-mail|e-mail, courriel||As-tu lu mon e-mail d'hier ?
+b0007|l'ordinateur|||Elle a allumé son ordinateur et vérifié ses messages.
+b0008|le salaire|||Il reçoit son salaire à la fin du mois.
+b0009|le client|||Le client a demandé le délai de livraison.
+b0010|le prix|||Le prix inclut les taxes et la livraison gratuite.
+b0011|le produit|||Notre nouveau produit sort lundi prochain.
+b0012|l'équipe|||Notre équipe a terminé la tâche en avance.
+b0013|le directeur|directeur, responsable||Veuillez parler au directeur du magasin aujourd'hui.
+b0014|l'entretien|||J'ai un entretien d'embauche demain matin.
+b0015|le contrat|||Lisez le contrat attentivement avant de le signer.
+b0016|le rapport|||Elle a écrit un rapport mensuel de ventes clair.
+b0017|l'emploi du temps|emploi du temps, planning||Laisse-moi vérifier mon emploi du temps pour vendredi.
+b0018|la date limite|date limite, échéance||La date limite du projet est jeudi prochain soir.
+b0019|le projet|||Nous avons commencé un nouveau projet de design aujourd'hui.
+b0020|le commerce|commerce, activité||Elle a ouvert un petit commerce de café l'an dernier.
+b0021|la banque|||Je dois passer à la banque avant midi.
+b0022|embaucher|embaucher, recruter||Ils prévoient d'embaucher trois nouveaux ingénieurs.
+b0023|vendre|||Cette boutique vend du pain frais chaque matin.
+b0024|gagner|||Elle gagne assez pour épargner chaque mois.
+b0025|signer|||Veuillez signer sur la ligne du bas ici.
+b0026|imprimer|||Pourriez-vous imprimer deux exemplaires de ceci ?
+b0027|gérer|gérer, diriger||Il gère une petite équipe à Berlin.
+b0028|postuler|postuler, candidater||Elle a décidé de postuler pour le poste.
+b0029|la pause-café|||Prenons une petite pause-café maintenant.
+b0030|l'usine|||L'usine construit des voitures électriques près de Lyon.
+b0031|le coût|||Nous devons réduire le coût mensuel d'énergie.
+b0032|la présentation|présentation, exposé||Sa présentation a impressionné chaque client dans la salle.
+b0033|le document|||Enregistrez ce document important à deux endroits.
+b0034|le fichier|||Je t'ai envoyé le fichier de budget mis à jour.
+b0035|l'employé|employé, salarié||Chaque employé reçoit des jours de congés payés par an.
+b0036|le propriétaire|||Le propriétaire du café salue les habitués par leur nom.
+b0037|l'avocat|||Notre avocat a examiné le bail hier.
+b0038|la carte de visite|||Voici ma carte de visite avec mon numéro.
+b0039|la vente|vente, soldes, promotion||La vente d'hiver commence demain à neuf heures.
+b0040|livrer|||Nous livrons des produits frais directement à domicile.
+b0041|le succès|succès, réussite||De petits pas quotidiens bâtissent un succès durable.
+b0042|démissionner|démissionner, quitter||Il a démissionné pour voyager à l'étranger.
+b0043|le message|||J'ai laissé un message vocal sur son téléphone.
+b0044|à l'heure|||Le train du matin arrive toujours à l'heure.
+b0045|l'ordinateur portable|||Elle portait son ordinateur portable dans un sac.
+b0046|travailleur|travailleur, bosseur||Un stagiaire travailleur a gagné le respect de tous.
+b0047|le bénéfice|bénéfice, profit||La librairie a réalisé un bénéfice régulier cette année.
+b0048|le travail d'équipe|||Le vrai travail d'équipe transforme les défis en joie.
+b0049|la promotion|||Elle a fêté sa promotion bien méritée entre amis.
+b0050|prendre sa retraite|||Mon oncle prévoit de prendre sa retraite au printemps.
+b0051|licencier|licencier, renvoyer||L'entreprise a dû licencier deux employés en retard.
+b0052|au chômage|au chômage, sans emploi||Il est resté au chômage seulement trois semaines.
+b0053|les heures supplémentaires|||Nous avons fait des heures supplémentaires pour finir la commande.
+b0054|la carrière|||Elle a bâti une belle carrière dans les soins.
+b0055|le comptable|||Notre comptable vérifie chaque reçu avant les impôts.
+b0056|l'employeur|||Un bon employeur écoute les préoccupations du personnel.
+b0057|le siège social|siège social, siège||L'entreprise a déplacé son siège social à Munich.
+b0058|la succursale|succursale, agence||Ils ont ouvert une nouvelle succursale bancaire en ville.
+b0059|le service|service, département||Elle dirige le service marketing avec énergie.
+b0060|le CV|CV, curriculum vitae||Mets à jour ton CV avant de postuler.
+b0061|la compétence|||Écrire clairement est une compétence précieuse au travail.
+b0062|la formation|||Le nouveau personnel suit une formation chaque lundi.
+b0063|la conférence|conférence, congrès||Des centaines de designers ont assisté à la conférence.
+b0064|la facture|||Veuillez régler cette facture sous trente jours.
+b0065|le budget|||Nous sommes restés bien sous notre budget voyage.
+b0066|le prêt|prêt, emprunt||Ils ont pris un prêt bancaire pour l'équipement.
+b0067|la dette|||Il a enfin remboursé sa dette étudiante.
+b0068|investir|||Nous devrions investir davantage dans l'énergie propre.
+b0069|l'économie|||Le tourisme local soutient toute l'économie de l'île.
+b0070|la stratégie|||Notre stratégie de croissance vise les lecteurs fidèles.
+b0071|négocier|||Les deux parties se sont réunies pour négocier.
+b0072|la perte|||La tempête d'hiver a causé une lourde perte.
+b0073|la taxe|taxe, impôt||La taxe de vente est ajoutée en caisse.
+b0074|la marque|||La confiance rend une marque mémorable pendant des années.
+b0075|la publicité|publicité, pub||Cette publicité drôle est devenue virale hier soir.
+b0076|la concurrence|||Une saine concurrence pousse chaque entreprise à s'améliorer.
+b0077|la croissance|||Une croissance régulière crée des emplois pour les jeunes.
+b0078|l'accord|||Les deux partenaires ont signé l'accord final ravi.
+b0079|l'ordre du jour|||Quel est le premier point à l'ordre du jour ?
+b0080|le fournisseur|||Notre fournisseur de papier livre chaque mardi.
+b0081|le retour|retour, commentaires||Un retour honnête aide notre service à s'améliorer.
+b0082|l'ambition|||Une ambition sereine porte les rêves plus loin.
+b0083|le leadership|leadership, direction||Un leadership bienveillant révèle le meilleur des équipes.
+b0084|la motivation|||Un but réveille la motivation même les matins difficiles.
+b0085|la startup|startup, jeune pousse||Trois camarades ont fondé une startup éducative.
+b0086|l'entrepreneur|||Le jeune entrepreneur a vite ouvert trois boulangeries.
+b0087|le télétravail|télétravail, travail à distance||Le télétravail économise des heures de trajet quotidien.
+b0088|le tableur|tableur, feuille de calcul||J'ai suivi toutes les dépenses dans un tableur.
+b0089|l'entrepôt|||Les cartons sont stockés dans l'entrepôt nord.
+b0090|efficace|||Les panneaux solaires offrent une source d'énergie efficace.
+b0091|le consommateur|||Chaque consommateur mérite des étiquettes claires et honnêtes.
+b0092|le chiffre d'affaires|chiffre d'affaires, revenu||Le chiffre d'affaires annuel a augmenté de quinze pour cent.
+b0093|l'actionnaire|||Chaque actionnaire a voté lors de l'assemblée annuelle.
+b0094|l'inflation|||Une forte inflation a fait grimper les prix alimentaires.
+b0095|la récession|||Les petits commerces ont souffert pendant la récession mondiale.
+b0096|en faillite|||L'ancienne compagnie aérienne a fait faillite l'hiver dernier.
+b0097|la fusion|||La fusion a créé le plus grand réseau ferroviaire.
+b0098|le compromis|||Nous avons trouvé un juste compromis après écoute.
+b0099|le jalon|jalon, étape clé||Chaque jalon mérite gratitude et un moment de fête.
+b0100|la percée|percée, avancée||La curiosité patiente a enfin déclenché une belle percée.
+b0101|la bourse|bourse, marché boursier||La bourse a clôturé en hausse vendredi.
+b0102|l'actif|actif, atout||Des mentors expérimentés sont le plus grand actif.
+b0103|externaliser|externaliser, sous-traiter||Ils externalisent la paie auprès de spécialistes.
+b0104|déléguer|||Les bons leaders délèguent les tâches avec confiance.
+b0105|prioriser|||Priorisez toujours les demandes urgentes avant le déjeuner.
+b0106|faisable|faisable, réalisable||Lancer le mois prochain semble tout à fait faisable.
+b0107|lucratif|lucratif, rentable||Les ateliers du week-end sont devenus très lucratifs.
+b0108|le monopole|||Les régulateurs ont vite brisé le monopole télécom.
+b0109|la demande|||La chaleur estivale a augmenté la demande de boissons.
+b0110|la prévision|||Notre prévision de ventes annonce un bel automne.
+b0111|l'audit|audit, contrôle||L'audit externe a confirmé des comptes sains.
+b0112|la vision|||Une vision pleine d'espoir unit pour un vrai changement.
+b0113|l'intégrité|intégrité, probité||La vraie intégrité bâtit la confiance même sans témoin.
+b0114|la logistique|||Une bonne logistique livre vite les médicaments aux villages.
+b0115|brainstormer|brainstormer, faire un remue-méninges||Brainstormons de nouvelles idées devant le tableau blanc.
+h0001|le médecin|médecin, docteur||Le médecin a pris ma température et m'a écouté.
+h0002|l'infirmière|infirmière, infirmier||La gentille infirmière a apporté du thé chaud après l'opération.
+h0003|l'hôpital|||Le nouvel hôpital de la ville ouvre lundi matin.
+h0004|le médicament|||Prenez ce médicament avec de l'eau après chaque repas.
+h0005|la pharmacie|||Y a-t-il une pharmacie ouverte près de cette gare ?
+h0006|malade|||Il est resté chez lui car il était malade.
+h0007|la douleur|||Elle a ressenti une douleur vive à la cheville.
+h0008|le mal de tête|||Bois de l'eau si ton mal de tête empire.
+h0009|la fièvre|||L'enfant a une légère fièvre ce soir.
+h0010|le rhume|||Le thé chaud au citron calme un rhume d'hiver.
+h0011|la toux|||Le miel a calmé sa toux sèche avant dormir.
+h0012|la grippe|||Beaucoup d'élèves ont attrapé la grippe en janvier.
+h0013|le corps|||Un sommeil régulier aide le corps à se réparer.
+h0014|la tête|||Pose une serviette froide sur ta tête.
+h0015|l'œil|||Repose chaque œil des écrans toutes les heures.
+h0016|l'oreille|||De l'eau est entrée dans mon oreille gauche.
+h0017|le nez|||L'air froid d'hiver a rougi son nez.
+h0018|la bouche|||Ouvre grand la bouche pour le dentiste maintenant.
+h0019|la dent|||Brosse chaque dent doucement pendant deux minutes complètes.
+h0020|la main|||Lave bien chaque main avec du savon et l'eau.
+h0021|le bras|||Elle a posé son bras fatigué sur l'oreiller.
+h0022|la jambe|||Monter les escaliers renforce chaque jambe naturellement.
+h0023|le pied|||De bonnes chaussures protègent chaque pied en randonnée.
+h0024|le dos|||De bonnes chaises soutiennent votre dos au travail.
+h0025|l'estomac|||Le thé chaud au gingembre calme vite l'estomac.
+h0026|le sang|||La clinique a pris un petit échantillon de sang.
+h0027|sain|sain, en bonne santé||Les légumes frais gardent votre cœur sain et actif.
+h0028|la santé|||Marcher dehors chaque jour améliore humeur et santé.
+h0029|l'exercice|||Vingt minutes d'exercice quotidien augmentent votre énergie.
+h0030|se reposer|||Tu devrais te reposer calmement tout l'après-midi.
+h0031|le dentiste|||Je vais chez le dentiste deux fois par an.
+h0032|l'ambulance|||L'ambulance est arrivée cinq minutes après l'appel.
+h0033|le patient|||Chaque patient reçoit des consignes claires avant de partir.
+h0034|le comprimé|comprimé, pilule||Avale ce petit comprimé blanc avant le petit-déjeuner.
+h0035|l'urgence|||Appelez vite ce numéro en cas d'urgence médicale.
+h0036|la vitamine|||Les oranges regorgent de vitamine C naturelle.
+h0037|le poids|||Soulever un poids léger garde vos os solides.
+h0038|fort|fort, robuste||Elle s'est sentie assez forte pour courir encore.
+h0039|faible|||Ses jambes semblaient faibles après avoir sauté le déjeuner.
+h0040|le mal de gorge|||Se gargariser à l'eau salée calme le mal de gorge.
+h0041|respirer|||Sors dehors et respire l'air frais du matin.
+h0042|la blessure|||L'échauffement aide à prévenir toute blessure sportive.
+h0043|le pansement|pansement, bandage||Enroule doucement un pansement propre sur la coupure.
+h0044|le symptôme|||Note chaque symptôme avant ta visite à la clinique.
+h0045|l'ordonnance|||Apportez votre ordonnance à la pharmacie la plus proche.
+h0046|l'allergie|||Le pollen de printemps déclenche son allergie saisonnière.
+h0047|le bilan de santé|bilan de santé, contrôle||Un bilan de santé annuel évite bien des soucis.
+h0048|l'opération|opération, chirurgie||Son opération du genou s'est bien passée sans souci.
+h0049|l'infection|||Des pansements propres protègent les plaies de toute infection.
+h0050|le vaccin|||Les parents ont amené leurs enfants pour le vaccin.
+h0051|la tension artérielle|tension artérielle, pression artérielle||L'infirmière a pris ma tension artérielle avant déjeuner.
+h0052|le stress|||Les promenades du soir libèrent doucement le stress quotidien.
+h0053|la dépression|||Parler ouvertement aide les personnes face à la dépression.
+h0054|l'insomnie|||Éteindre les écrans tôt a calmé son insomnie.
+h0055|la santé mentale|||Une vraie amitié soutient la santé mentale toute l'année.
+h0056|se rétablir|se rétablir, récupérer||Elle a besoin de deux semaines pour se rétablir.
+h0057|guérir|||Le temps, la patience et la douceur font guérir.
+h0058|éternuer|||Couvre-toi le nez quand tu éternues en public.
+h0059|avaler|||Prends de petites gorgées pour avaler confortablement.
+h0060|étourdi|étourdi, pris de vertige||Se lever trop vite l'a rendue étourdie.
+h0061|nauséeux|||La traversée agitée a rendu les passagers nauséeux.
+h0062|enceinte|||Ma sœur est enceinte de cinq mois de jumeaux.
+h0063|l'os|||Le calcium et le soleil gardent chaque os solide.
+h0064|la peau|||Utilise une crème solaire pour protéger ta peau dehors.
+h0065|le muscle|||Un bon repos aide chaque muscle fatigué à récupérer.
+h0066|le cerveau|||Le sommeil profond repose votre cerveau bien occupé.
+h0067|le poumon|||L'air pur des montagnes fait du bien aux poumons.
+h0068|la gorge|||Le thé tiède a vite apaisé sa gorge sèche.
+h0069|l'épaule|||Étire ton épaule gauche doucement après être resté assis.
+h0070|le genou|||Il a glacé son genou enflé après le football.
+h0071|la plaie|||La petite plaie a guéri proprement en cinq jours.
+h0072|la radiographie|radiographie, radio||La radiographie n'a montré aucun os cassé.
+h0073|le fauteuil roulant|||De larges rampes rendent le musée accessible en fauteuil roulant.
+h0074|la clinique|||Notre clinique de quartier reste ouverte le samedi matin.
+h0075|le traitement|||Un traitement précoce accélère la guérison des patients.
+h0076|la maladie|||L'eau potable prévient bien des maladies graves.
+h0077|transpirer|transpirer, suer||Nous transpirons plus en courant par temps humide.
+h0078|s'étirer|||Pense à t'étirer doucement chaque matin au réveil.
+h0079|le yoga|||Le yoga du matin apaise les articulations raides.
+h0080|la méditation|||Dix minutes de méditation apportent calme et clarté.
+h0081|le soin de soi|||Prendre soin de soi renouvelle notre force intérieure.
+h0082|la protéine|||Les lentilles et les œufs sont riches en protéines.
+h0083|fumer|||Les patients ne doivent pas fumer près de l'entrée.
+h0084|l'alcool|||Évitez l'alcool pendant la prise d'antidouleurs prescrits.
+h0085|les premiers secours|||Chaque enseignant apprend les gestes de premiers secours.
+h0086|le diagnostic|||Un diagnostic précoce lui a apporté grande sérénité.
+h0087|chronique|||Nager doucement soulage les douleurs lombaires chroniques.
+h0088|le système immunitaire|||Des repas équilibrés renforcent naturellement votre système immunitaire.
+h0089|l'effet secondaire|||La somnolence est un effet secondaire léger fréquent.
+h0090|l'épuisement|épuisement, burn-out||Des limites saines protègent du soudain épuisement professionnel.
+h0091|la résilience|||Une douce résilience fait refleurir les cœurs éprouvés.
+h0092|le bien-être|||La bienveillance et le soleil nourrissent le bien-être.
+h0093|l'inflammation|||Les poches de glace calment l'inflammation locale.
+h0094|la fracture|||Le plâtre a protégé sa fracture pendant des semaines.
+h0095|contagieux|||Reste chez toi tant que ta toux reste contagieuse.
+h0096|l'anesthésie|||L'anesthésie locale a endormi sa dent avant le soin.
+h0097|la thérapie|||La thérapie hebdomadaire a rendu la mobilité à l'épaule.
+h0098|la rééducation|rééducation, réhabilitation||La rééducation demande un effort régulier et du soutien.
+h0099|la posture|||Une bonne posture soulage le cou au bureau.
+h0100|le métabolisme|||La musculation soutient naturellement un métabolisme sain.
+h0101|sédentaire|||Des pauses d'étirement équilibrent un travail sédentaire.
+h0102|l'hygiène|||Une bonne hygiène des mains prévient les infections.
+h0103|la déshydratation|||Bois de l'eau souvent dehors pour éviter la déshydratation.
+h0104|la paix intérieure|||Respirer lentement invite doucement la paix intérieure.
+h0105|le pouls|||Son pouls calme a ralenti après la respiration.

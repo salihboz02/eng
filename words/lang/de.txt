@@ -794,3 +794,223 @@ l0132|entfremdet|||Mit seinem entfremdeten Bruder spricht er seit Jahren nicht.
 l0133|die Gleichgültigkeit|||Das Gegenteil von Liebe ist nicht Hass, sondern Gleichgültigkeit.
 l0134|der gute Draht|guter Draht, Vertrauensverhältnis||Der neue Trainer hatte schnell einen guten Draht zu den Spielern.
 l0135|das offene Gespräch|offenes Gespräch, Aussprache||Gestern Abend hatten wir ein langes, offenes Gespräch.
+b0001|das Büro|||Ich arbeite in einem hellen Büro im Zentrum.
+b0002|das Unternehmen|Unternehmen, Firma||Dieses Unternehmen hat Mitarbeiter auf der ganzen Welt.
+b0003|der Chef|Chef, Vorgesetzte||Mein Chef hat heute Morgen unsere Arbeit gelobt.
+b0004|der Kollege|Kollege, Mitarbeiter||Mein Kollege hat mir beim Bericht geholfen.
+b0005|die Besprechung|Besprechung, Meeting, Sitzung||Wir haben um zehn Uhr eine wichtige Besprechung.
+b0006|die E-Mail|||Hast du meine E-Mail von gestern gelesen?
+b0007|der Computer|Computer, Rechner||Sie schaltete ihren Computer ein und las Nachrichten.
+b0008|das Gehalt|Gehalt, Lohn||Er bekommt sein Gehalt am Monatsende.
+b0009|der Kunde|||Der Kunde fragte nach der Lieferzeit.
+b0010|der Preis|||Der Preis enthält Steuern und kostenlosen Versand.
+b0011|das Produkt|Produkt, Artikel||Unser neues Produkt erscheint am nächsten Montag.
+b0012|das Team|Team, Mannschaft||Unser Team hat die Aufgabe früher beendet.
+b0013|der Manager|Manager, Leiter||Bitte sprechen Sie heute mit dem Filialleiter.
+b0014|das Vorstellungsgespräch|Vorstellungsgespräch, Bewerbungsgespräch||Ich habe morgen früh ein Vorstellungsgespräch.
+b0015|der Vertrag|||Lesen Sie den Vertrag vor der Unterschrift genau.
+b0016|der Bericht|||Sie schrieb einen klaren monatlichen Verkaufsbericht.
+b0017|der Zeitplan|Zeitplan, Terminplan||Ich schaue kurz in meinen Zeitplan für Freitag.
+b0018|die Frist|Frist, Abgabetermin||Die Frist für das Projekt ist nächsten Donnerstagabend.
+b0019|das Projekt|||Wir haben heute ein neues Designprojekt gestartet.
+b0020|das Geschäft|||Sie eröffnete letztes Jahr ein kleines Kaffeegeschäft.
+b0021|die Bank|||Ich muss vor Mittag zur Bank gehen.
+b0022|einstellen|||Sie planen, drei neue Ingenieure einzustellen.
+b0023|verkaufen|||Dieser Laden verkauft jeden Morgen frisches Brot.
+b0024|verdienen|||Sie verdient genug, um jeden Monat zu sparen.
+b0025|unterschreiben|unterschreiben, signieren||Bitte unterschreiben Sie hier auf der unteren Linie.
+b0026|drucken|drucken, ausdrucken||Könnten Sie zwei Exemplare davon drucken?
+b0027|leiten|leiten, verwalten||Er leitet ein kleines Team in Berlin.
+b0028|sich bewerben|||Sie beschloss, sich auf die Stelle zu bewerben.
+b0029|die Kaffeepause|||Machen wir jetzt eine kurze Kaffeepause.
+b0030|die Fabrik|Fabrik, Werk||Die Fabrik baut Elektroautos in der Nähe von Lyon.
+b0031|die Kosten|Kosten, Aufwand||Wir müssen die monatlichen Energiekosten senken.
+b0032|die Präsentation|Präsentation, Vortrag||Ihre Präsentation beeindruckte jeden Kunden im Raum.
+b0033|das Dokument|Dokument, Unterlage||Speichern Sie dieses wichtige Dokument an zwei Orten.
+b0034|die Datei|||Ich habe dir die aktualisierte Budgetdatei geschickt.
+b0035|der Mitarbeiter|Mitarbeiter, Angestellte||Jeder Mitarbeiter erhält jährlich bezahlte Urlaubstage.
+b0036|der Inhaber|Inhaber, Eigentümer, Besitzer||Der Café-Inhaber begrüßt Stammgäste beim Namen.
+b0037|der Anwalt|Anwalt, Rechtsanwalt||Unser Anwalt hat gestern den Mietvertrag geprüft.
+b0038|die Visitenkarte|||Hier ist meine Visitenkarte mit der Telefonnummer.
+b0039|der Ausverkauf|Ausverkauf, Angebot, Verkauf||Der Winterausverkauf beginnt morgen um neun Uhr.
+b0040|liefern|liefern, ausliefern||Wir liefern frische Lebensmittel direkt nach Hause.
+b0041|der Erfolg|||Kleine tägliche Schritte schaffen stillen, bleibenden Erfolg.
+b0042|kündigen|kündigen, aufhören||Er kündigte seinen Job, um ins Ausland zu reisen.
+b0043|die Nachricht|Nachricht, Mitteilung||Ich habe eine Sprachnachricht auf seinem Handy hinterlassen.
+b0044|pünktlich|pünktlich, rechtzeitig||Der Morgenzug kommt immer pünktlich an.
+b0045|der Laptop|Laptop, Notebook||Sie trug ihren Laptop in einem Rucksack.
+b0046|fleißig|||Ein fleißiger Praktikant verdiente sich großen Respekt.
+b0047|der Gewinn|Gewinn, Profit||Die Buchhandlung machte dieses Jahr einen stetigen Gewinn.
+b0048|die Teamarbeit|Teamarbeit, Zusammenarbeit||Echte Teamarbeit verwandelt schwere Aufgaben in gemeinsame Freude.
+b0049|die Beförderung|||Sie feierte ihre verdiente Beförderung mit Freunden.
+b0050|in Rente gehen|in Rente gehen, sich zur Ruhe setzen||Mein Onkel möchte nächsten Frühling in Rente gehen.
+b0051|entlassen|entlassen, feuern, kündigen||Die Firma musste zwei unpünktliche Arbeiter entlassen.
+b0052|arbeitslos|||Er war nur drei Wochen lang arbeitslos.
+b0053|die Überstunden|Überstunden, Mehrarbeit||Wir haben Überstunden gemacht, um den Auftrag abzuschließen.
+b0054|die Karriere|Karriere, Laufbahn||Sie baute eine erfolgreiche Karriere in der Pflege auf.
+b0055|der Buchhalter|||Unser Buchhalter prüft jeden Beleg vor der Steuererklärung.
+b0056|der Arbeitgeber|||Ein guter Arbeitgeber hört auf die Sorgen der Mitarbeiter.
+b0057|der Hauptsitz|Hauptsitz, Zentrale||Das Unternehmen verlegte seinen Hauptsitz nach München.
+b0058|die Filiale|Filiale, Zweigstelle||Sie eröffneten eine neue Bankfiliale in der Innenstadt.
+b0059|die Abteilung|||Sie leitet die Marketingabteilung mit viel Energie.
+b0060|der Lebenslauf|||Aktualisiere deinen Lebenslauf vor den Bewerbungen.
+b0061|die Fähigkeit|Fähigkeit, Fertigkeit||Klares Schreiben ist eine wertvolle Fähigkeit im Beruf.
+b0062|die Schulung|Schulung, Weiterbildung, Training||Neue Mitarbeiter besuchen jeden Montag eine Sicherheitsschulung.
+b0063|die Konferenz|Konferenz, Tagung||Hunderte Designer besuchten die jährliche Konferenz.
+b0064|die Rechnung|||Bitte bezahlen Sie diese Rechnung innerhalb von dreißig Tagen.
+b0065|das Budget|Budget, Etat||Wir blieben deutlich unter unserem Reisebudget.
+b0066|der Kredit|Kredit, Darlehen||Sie nahmen einen Bankkredit für neue Geräte auf.
+b0067|die Schulden|Schulden, Schuld||Er hat endlich seine Studienschulden abbezahlt.
+b0068|investieren|||Wir sollten mehr in saubere Energie investieren.
+b0069|die Wirtschaft|Wirtschaft, Ökonomie||Der lokale Tourismus stützt die gesamte Wirtschaft der Insel.
+b0070|die Strategie|||Unsere Wachstumsstrategie konzentriert sich auf treue Leser.
+b0071|verhandeln|||Beide Seiten trafen sich, um faire Bedingungen zu verhandeln.
+b0072|der Verlust|||Der Wintersturm verursachte einen schweren Verlust.
+b0073|die Steuer|||Die Verkaufssteuer wird an der Kasse berechnet.
+b0074|die Marke|||Vertrauen macht eine Marke über Jahre unvergesslich.
+b0075|die Werbung|Werbung, Anzeige||Diese lustige Werbung ging gestern Abend viral.
+b0076|der Wettbewerb|Wettbewerb, Konkurrenz||Gesunder Wettbewerb treibt jedes Unternehmen zur Verbesserung an.
+b0077|das Wachstum|||Stetiges Wachstum schafft Chancen für junge Absolventen.
+b0078|die Vereinbarung|Vereinbarung, Abkommen||Beide Partner unterschrieben glücklich die endgültige Vereinbarung.
+b0079|die Tagesordnung|Tagesordnung, Agenda||Was ist der erste Punkt auf der Tagesordnung?
+b0080|der Lieferant|Lieferant, Zulieferer||Unser Papierlieferant liefert jeden Dienstag neue Ware.
+b0081|das Feedback|Feedback, Rückmeldung||Ehrliches Feedback hilft, unseren Service zu verbessern.
+b0082|der Ehrgeiz|Ehrgeiz, Ambition||Stiller Ehrgeiz trägt Träume weiter als jede Angst.
+b0083|die Führung|Führung, Leadership||Freundliche Führung bringt die beste Arbeit hervor.
+b0084|die Motivation|Motivation, Antrieb||Ein klares Ziel weckt Motivation an schweren Morgen.
+b0085|das Startup|Startup, Jungunternehmen||Drei Klassenkameraden gründeten ein Startup für Bildungstechnologie.
+b0086|der Unternehmer|Unternehmer, Existenzgründer||Der junge Unternehmer eröffnete schnell drei Bäckereien.
+b0087|die Fernarbeit|Fernarbeit, Homeoffice||Fernarbeit spart täglich Stunden des Pendelns.
+b0088|die Tabelle|Tabelle, Tabellenkalkulation||Ich habe alle Ausgaben in einer Tabelle erfasst.
+b0089|das Lager|Lager, Lagerhaus||Die Kisten lagern im nördlichen Lager.
+b0090|effizient|effizient, wirksam||Solarmodule bieten eine effiziente Energiequelle.
+b0091|der Verbraucher|Verbraucher, Konsument||Jeder Verbraucher verdient klare, ehrliche Produktetiketten.
+b0092|der Umsatz|Umsatz, Einnahmen||Der Jahresumsatz stieg nach der Expansion um fünfzehn Prozent.
+b0093|der Aktionär|Aktionär, Anteilseigner||Jeder Aktionär stimmte auf der Hauptversammlung ab.
+b0094|die Inflation|Inflation, Teuerung||Hohe Inflation ließ die täglichen Lebensmittelpreise stark steigen.
+b0095|die Rezession|Rezession, Wirtschaftsabschwung||Kleine Läden kämpften während der weltweiten Rezession.
+b0096|bankrott|bankrott, insolvent||Die alte Fluggesellschaft ging letzten Winter bankrott.
+b0097|die Fusion|Fusion, Zusammenschluss||Die Fusion schuf Europas größtes Schienennetz.
+b0098|der Kompromiss|||Wir fanden nach dem Zuhören einen fairen Kompromiss.
+b0099|der Meilenstein|||Jeder Meilenstein verdient Dankbarkeit und eine kleine Feier.
+b0100|der Durchbruch|||Geduldige Neugier brachte endlich einen freudigen Durchbruch.
+b0101|die Börse|Börse, Aktienmarkt||Die Börse schloss am Freitag mit Gewinnen.
+b0102|der Vermögenswert|Vermögenswert, Pluspunkt, Kapital||Erfahrene Mentoren sind das größte Kapital eines Betriebs.
+b0103|auslagern|auslagern, outsourcen||Sie lagern die Lohnabrechnung an Spezialisten aus.
+b0104|delegieren|delegieren, übertragen||Gute Führungskräfte delegieren Routineaufgaben mit Vertrauen.
+b0105|priorisieren|priorisieren, vorziehen||Priorisieren Sie dringende Kundenanliegen immer vor dem Mittagessen.
+b0106|machbar|machbar, realisierbar||Ein Start nächsten Monat erscheint jetzt völlig machbar.
+b0107|lukrativ|lukrativ, einträglich||Wochenend-Workshops wurden ein lukratives Nebengeschäft.
+b0108|das Monopol|||Regulierer zerschlugen das Telekommunikationsmonopol sehr schnell.
+b0109|die Nachfrage|Nachfrage, Bedarf||Die Sommerhitze erhöhte die Nachfrage nach kalten Getränken.
+b0110|die Prognose|Prognose, Vorhersage||Unsere Verkaufsprognose sagt starkes Herbstwachstum voraus.
+b0111|die Prüfung|Prüfung, Audit, Revision||Die externe Prüfung bestätigte saubere Finanzunterlagen.
+b0112|die Vision|||Eine hoffnungsvolle Vision eint Menschen für echten Wandel.
+b0113|die Integrität|Integrität, Aufrichtigkeit||Wahre Integrität schafft Vertrauen, auch wenn niemand zusieht.
+b0114|die Logistik|||Reibungslose Logistik bringt Medikamente schnell in Dörfer.
+b0115|Brainstorming machen|Brainstorming machen, Ideen sammeln||Lasst uns an der Tafel frische Ideen sammeln.
+h0001|der Arzt|Arzt, Doktor||Der Arzt maß meine Temperatur und hörte aufmerksam zu.
+h0002|die Krankenschwester|Krankenschwester, Pflegekraft||Die freundliche Krankenschwester brachte nach der Operation warmen Tee.
+h0003|das Krankenhaus|Krankenhaus, Klinik||Das neue Stadtkrankenhaus öffnet nächsten Montagmorgen.
+h0004|das Medikament|Medikament, Arznei||Nehmen Sie dieses Medikament nach jeder Mahlzeit mit Wasser.
+h0005|die Apotheke|||Gibt es eine geöffnete Apotheke nahe diesem Bahnhof?
+h0006|krank|||Er blieb zu Hause, weil er sich krank fühlte.
+h0007|der Schmerz|||Sie spürte einen stechenden Schmerz im linken Knöchel.
+h0008|der Kopfschmerz|Kopfschmerz, Kopfschmerzen||Trink etwas Wasser, wenn deine Kopfschmerzen schlimmer werden.
+h0009|das Fieber|||Das Kind hat heute Abend ein leichtes Fieber.
+h0010|die Erkältung|||Heißer Zitronentee lindert eine Erkältung im Winter.
+h0011|der Husten|||Honig beruhigte seinen trockenen Husten vor dem Schlafen.
+h0012|die Grippe|||Viele Schüler bekamen im Januar die Grippe.
+h0013|der Körper|||Regelmäßiger Schlaf hilft dem Körper, sich nachts zu erholen.
+h0014|der Kopf|||Leg ein kaltes Tuch auf deinen Kopf.
+h0015|das Auge|||Gönne jedem Auge stündlich eine Pause vom Bildschirm.
+h0016|das Ohr|||Beim Schwimmen kam Wasser in mein linkes Ohr.
+h0017|die Nase|||Kalte Winterluft färbte seine Nase rot.
+h0018|der Mund|||Öffne jetzt deinen Mund weit für den Zahnarzt.
+h0019|der Zahn|||Putze jeden Zahn sanft zwei volle Minuten lang.
+h0020|die Hand|||Wasche jede Hand gründlich mit Seife und Wasser.
+h0021|der Arm|||Sie legte ihren müden Arm auf das Kissen.
+h0022|das Bein|||Treppensteigen stärkt jedes Bein auf natürliche Weise.
+h0023|der Fuß|||Bequeme Schuhe schützen jeden Fuß auf langen Wegen.
+h0024|der Rücken|||Gute Stühle stützen deinen Rücken während der Arbeitszeit.
+h0025|der Magen|||Warmer Ingwertee beruhigt einen gereizten Magen schnell.
+h0026|das Blut|||Die Klinik nahm heute eine kleine Blutprobe ab.
+h0027|gesund|||Frisches Gemüse hält dein Herz gesund und aktiv.
+h0028|die Gesundheit|||Tägliche Spaziergänge draußen fördern Stimmung und Gesundheit.
+h0029|die Bewegung|Bewegung, Sport, Training||Zwanzig Minuten tägliche Bewegung steigern deine Energie.
+h0030|sich ausruhen|sich ausruhen, ruhen||Du solltest dich den ganzen Nachmittag ruhig ausruhen.
+h0031|der Zahnarzt|||Ich gehe zweimal im Jahr zum Zahnarzt.
+h0032|der Krankenwagen|Krankenwagen, Rettungswagen||Der Krankenwagen traf fünf Minuten nach dem Anruf ein.
+h0033|der Patient|||Jeder Patient erhält vor der Heimkehr klare Hinweise.
+h0034|die Tablette|Tablette, Pille||Schlucke diese kleine weiße Tablette vor dem Frühstück.
+h0035|der Notfall|||Rufen Sie im medizinischen Notfall sofort diese Nummer an.
+h0036|das Vitamin|||Orangen sind voller natürlichem Vitamin C.
+h0037|das Gewicht|||Leichtes Gewicht zu heben hält die Knochen stark.
+h0038|stark|stark, kräftig||Sie fühlte sich stark genug zum erneuten Laufen.
+h0039|schwach|schwach, kraftlos||Seine Beine fühlten sich nach ausgelassenem Mittagessen schwach an.
+h0040|die Halsschmerzen|Halsschmerzen, Halsweh||Gurgeln mit warmem Salzwasser lindert Halsschmerzen.
+h0041|atmen|||Geh hinaus und atme die klare Morgenluft ein.
+h0042|die Verletzung|||Aufwärmen hilft, jede Sportverletzung zu vermeiden.
+h0043|der Verband|Verband, Pflaster||Wickle vorsichtig einen sauberen Verband um den Schnitt.
+h0044|das Symptom|Symptom, Anzeichen||Schreibe vor dem Arztbesuch jedes Symptom auf.
+h0045|das Rezept|||Bringen Sie Ihr Rezept zur nächsten Apotheke.
+h0046|die Allergie|||Frühlingspollen lösen seine saisonale Nasenallergie aus.
+h0047|der Check-up|Check-up, Vorsorgeuntersuchung||Ein jährlicher Check-up hält kleine Gesundheitsprobleme fern.
+h0048|die Operation|Operation, Chirurgie||Ihre Knieoperation verlief reibungslos ohne Komplikationen.
+h0049|die Infektion|Infektion, Ansteckung||Saubere Verbände schützen heilende Wunden vor einer Infektion.
+h0050|der Impfstoff|Impfstoff, Impfung||Eltern brachten ihre Kinder für den Winterimpfstoff.
+h0051|der Blutdruck|||Die Krankenschwester maß vor dem Mittagessen meinen Blutdruck.
+h0052|der Stress|||Abendspaziergänge bauen täglichen Arbeitsstress sanft ab.
+h0053|die Depression|||Offenes Reden hilft Menschen mit winterlicher Depression.
+h0054|die Schlaflosigkeit|Schlaflosigkeit, Schlafstörung||Frühes Ausschalten der Bildschirme linderte seine Schlaflosigkeit.
+h0055|die psychische Gesundheit|psychische Gesundheit, seelische Gesundheit||Echte Freundschaft stärkt die psychische Gesundheit zu jeder Zeit.
+h0056|sich erholen|sich erholen, genesen||Sie braucht zwei ruhige Wochen, um sich zu erholen.
+h0057|heilen|||Zeit, Geduld und Güte heilen sanft tiefe Wunden.
+h0058|niesen|||Halte dir beim Niesen in der Öffentlichkeit etwas vor.
+h0059|schlucken|||Nimm kleine Schlucke, damit du bequem schlucken kannst.
+h0060|schwindelig|||Zu schnelles Aufstehen machte ihr plötzlich schwindelig.
+h0061|übel|||Die raue Bootsfahrt machte vielen Passagieren übel.
+h0062|schwanger|||Meine Schwester ist im fünften Monat mit Zwillingen schwanger.
+h0063|der Knochen|||Kalzium und Sonnenlicht halten jeden Knochen stark.
+h0064|die Haut|||Nutze sanfte Sonnencreme, um deine Haut draußen zu schützen.
+h0065|der Muskel|||Gute Ruhe lässt jeden schmerzenden Muskel wieder aufbauen.
+h0066|das Gehirn|||Tiefer Schlaf ordnet dein beschäftigtes Gehirn über Nacht.
+h0067|die Lunge|||Frische Bergluft tut deiner Lunge richtig gut.
+h0068|der Hals|Hals, Kehle||Warmer Tee beruhigte seinen rauen Hals sehr schnell.
+h0069|die Schulter|||Dehne deine linke Schulter langsam nach langem Sitzen.
+h0070|das Knie|||Nach dem Fußball kühlte er sein geschwollenes Knie.
+h0071|die Wunde|||Die kleine Wunde heilte innerhalb von fünf Tagen sauber.
+h0072|das Röntgenbild|Röntgenbild, Röntgenaufnahme||Das Röntgenbild zeigte überhaupt keine gebrochenen Knochen.
+h0073|der Rollstuhl|||Breite Rampen machen Museen leicht mit dem Rollstuhl zugänglich.
+h0074|die Klinik|Klinik, Arztpraxis||Unsere Stadtteilklinik hat auch am Samstagvormittag geöffnet.
+h0075|die Behandlung|||Eine frühe Behandlung beschleunigt die Genesung vieler Patienten.
+h0076|die Krankheit|Krankheit, Erkrankung||Sauberes Trinkwasser verhindert manche gefährliche Krankheit.
+h0077|schwitzen|||Wir schwitzen beim Laufen im feuchten Wetter stärker.
+h0078|sich dehnen|sich dehnen, sich strecken||Denk daran, dich morgens nach dem Aufwachen zu dehnen.
+h0079|das Yoga|||Morgendliches Yoga bringt steifen Gelenken ruhige Balance.
+h0080|die Meditation|||Zehn Minuten Meditation schenken unruhigen Tagen tiefe Stille.
+h0081|die Selbstfürsorge|||Einfache Selbstfürsorge erneuert deine Kraft für jeden Tag.
+h0082|das Protein|Protein, Eiweiß||Linsen und Eier sind reiche Quellen für Protein.
+h0083|rauchen|||Patienten sollten nahe der Kliniktür nicht rauchen.
+h0084|der Alkohol|||Vermeide Alkohol, während du verschriebene Schmerzmittel nimmst.
+h0085|die Erste Hilfe|||Jede Lehrkraft lernt grundlegende Maßnahmen der Ersten Hilfe.
+h0086|die Diagnose|||Eine frühe Diagnose gab ihr große innere Ruhe.
+h0087|chronisch|||Sanftes Schwimmen lindert chronische Verspannungen im Rücken.
+h0088|das Immunsystem|||Ausgewogene Mahlzeiten stärken dein Immunsystem auf natürliche Weise.
+h0089|die Nebenwirkung|||Müdigkeit ist hier eine häufige, leichte Nebenwirkung.
+h0090|der Burnout|Burnout, Erschöpfung||Klare Grenzen schützen engagierte Menschen vor plötzlichem Burnout.
+h0091|die Resilienz|Resilienz, Widerstandskraft||Stille Resilienz lässt Herzen nach Stürmen neu erblühen.
+h0092|das Wohlbefinden|||Freundlichkeit und Sonnenlicht nähren unser tägliches Wohlbefinden.
+h0093|die Entzündung|||Kühlpacks lindern örtliche Schwellungen und Entzündungen.
+h0094|der Bruch|Bruch, Fraktur||Der Gips schützte seinen Handgelenksbruch wochenlang.
+h0095|ansteckend|||Bleib zu Hause, solange dein Husten ansteckend ist.
+h0096|die Narkose|Narkose, Betäubung, Anästhesie||Lokale Betäubung machte ihren Zahn vor dem Eingriff taub.
+h0097|die Therapie|||Wöchentliche Physiotherapie gab ihrer Schulter Beweglichkeit zurück.
+h0098|die Rehabilitation|Rehabilitation, Reha||Rehabilitation erfordert stetige Mühe und gute Begleitung.
+h0099|die Körperhaltung|Körperhaltung, Haltung||Aufrechte Körperhaltung entlastet den Nacken am Schreibtisch.
+h0100|der Stoffwechsel|Stoffwechsel, Metabolismus||Krafttraining unterstützt natürlich einen gesunden Ruhestoffwechsel.
+h0101|sitzend|sitzend, bewegungsarm||Stündliche Dehnpausen gleichen eine sitzende Tätigkeit aus.
+h0102|die Hygiene|||Einfache Handhygiene verhindert Infektionen in vollen Schulen.
+h0103|die Dehydrierung|Dehydrierung, Flüssigkeitsmangel||Trinke draußen regelmäßig Wasser gegen sommerliche Dehydrierung.
+h0104|der innere Frieden|||Langsames Atmen lädt leise bleibenden inneren Frieden ein.
+h0105|der Puls|||Ihr ruhiger Puls verlangsamte sich nach tiefem Atmen.

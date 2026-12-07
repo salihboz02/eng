@@ -794,3 +794,223 @@ l0132|küs|küs, araları açık||Küs olduğu kardeşiyle yıllardır konuşmuy
 l0133|umursamazlık|umursamazlık, kayıtsızlık||Aşkın zıttı nefret değil, umursamazlıktır.
 l0134|gönül bağı|gönül bağı, uyum||Yeni antrenör oyuncularla hemen bir gönül bağı kurdu.
 l0135|dertleşme|dertleşme, içini dökme||Dün gece uzun uzun dertleştik.
+b0001|ofis|ofis, büro||Şehir merkezinde aydınlık bir ofiste çalışıyorum.
+b0002|şirket|şirket, firma||Bu şirketin dünyanın her yerinde çalışanları var.
+b0003|patron|patron, amir||Patronum bu sabah çalışmamızı övdü.
+b0004|meslektaş|meslektaş, iş arkadaşı||Meslektaşım raporu bitirmeme yardım etti.
+b0005|toplantı|||Saat onda önemli bir toplantımız var.
+b0006|e-posta|e-posta, mail||Dün gönderdiğim e-postayı okudun mu?
+b0007|bilgisayar|||Bilgisayarını açtı ve mesajları kontrol etti.
+b0008|maaş|maaş, ücret||Maaşını ay sonunda alıyor.
+b0009|müşteri|||Müşteri teslimat süresini sordu.
+b0010|fiyat|fiyat, ücret||Fiyata vergi ve ücretsiz kargo dahildir.
+b0011|ürün|||Yeni ürünümüz gelecek Pazartesi piyasaya çıkıyor.
+b0012|ekip|ekip, takım||Ekibimiz görevi planlanandan önce bitirdi.
+b0013|yönetici|yönetici, müdür||Lütfen bugün mağaza yöneticisiyle görüşün.
+b0014|mülakat|mülakat, iş görüşmesi||Yarın sabah bir iş mülakatım var.
+b0015|sözleşme|sözleşme, kontrat||İmzalamadan önce sözleşmeyi dikkatlice okuyun.
+b0016|rapor|||Net bir aylık satış raporu yazdı.
+b0017|program|program, takvim||Cuma günkü programıma bir bakayım.
+b0018|son teslim tarihi|son teslim tarihi, mühlet||Projenin son teslim tarihi gelecek Perşembe akşamı.
+b0019|proje|||Bugün yeni bir tasarım projesine başladık.
+b0020|işletme|işletme, ticaret, iş||Geçen yıl küçük bir kahve işletmesi açtı.
+b0021|banka|||Öğleden önce bankaya uğramam gerekiyor.
+b0022|işe almak|||Üç yeni mühendis işe almayı planlıyorlar.
+b0023|satmak|||Bu dükkan her sabah taze ekmek satıyor.
+b0024|kazanmak|||Her ay birikim yapacak kadar kazanıyor.
+b0025|imzalamak|||Lütfen buradaki alt satırı imzalayın.
+b0026|yazdırmak|yazdırmak, basmak||Bundan iki kopya yazdırabilir misiniz?
+b0027|yönetmek|yönetmek, idare etmek||Berlin'de küçük bir ekibi yönetiyor.
+b0028|başvurmak|||Pozisyona başvurmaya karar verdi.
+b0029|kahve molası|||Şimdi kısa bir kahve molası verelim.
+b0030|fabrika|||Fabrika Lyon yakınlarında elektrikli arabalar üretiyor.
+b0031|maliyet|maliyet, masraf||Aylık enerji maliyetini düşürmeliyiz.
+b0032|sunum|||Sunumu odadaki her müşteriyi etkiledi.
+b0033|belge|belge, doküman||Bu önemli belgeyi iki yere kaydedin.
+b0034|dosya|||Sana güncellenmiş bütçe dosyasını gönderdim.
+b0035|çalışan|çalışan, personel||Her çalışan yıllık ücretli izin günleri alır.
+b0036|sahip|sahip, işletme sahibi||Kafenin sahibi müdavimleri isimleriyle selamlar.
+b0037|avukat|||Avukatımız kira sözleşmesini dün inceledi.
+b0038|kartvizit|||İşte telefon numaramın yazılı olduğu kartvizitim.
+b0039|indirim|indirim, satış||Kış indirimi yarın saat dokuzda başlıyor.
+b0040|teslim etmek|teslim etmek, ulaştırmak||Taze gıdaları doğrudan evlere teslim ediyoruz.
+b0041|başarı|||Küçük günlük adımlar sessizce kalıcı başarı inşa eder.
+b0042|istifa etmek|istifa etmek, bırakmak||Yurt dışına seyahat etmek için işinden istifa etti.
+b0043|mesaj|mesaj, ileti||Telefonuna sesli bir mesaj bıraktım.
+b0044|zamanında|zamanında, vaktinde||Sabah treni her zaman zamanında gelir.
+b0045|dizüstü bilgisayar|dizüstü bilgisayar, laptop||Dizüstü bilgisayarını sırt çantasının içinde taşıdı.
+b0046|çalışkan|||Çalışkan bir stajyer herkesin derin saygısını kazandı.
+b0047|kâr|kâr, kazanç||Kitapçı bu yıl istikrarlı bir kâr elde etti.
+b0048|ekip çalışması|ekip çalışması, takım çalışması||Gerçek ekip çalışması zorlu engelleri ortak sevince dönüştürür.
+b0049|terfi|terfi, yükselme||Hak ettiği terfisini arkadaşlarıyla kutladı.
+b0050|emekli olmak|||Amcam gelecek bahar emekli olmayı planlıyor.
+b0051|işten çıkarmak|işten çıkarmak, kovmak||Şirket geç kalan iki çalışanı işten çıkarmak zorunda kaldı.
+b0052|işsiz|||Sadece üç hafta işsiz kaldı.
+b0053|fazla mesai|fazla mesai, ek mesai||Siparişi tamamlamak için fazla mesai yaptık.
+b0054|kariyer|kariyer, meslek hayatı||Hemşirelikte başarılı bir kariyer inşa etti.
+b0055|muhasebeci|||Muhasebecimiz vergi beyanından önce her fişi kontrol eder.
+b0056|işveren|||İyi bir işveren çalışanların endişelerini dinler.
+b0057|genel merkez|genel merkez, merkez ofis||Şirket genel merkezini Münih'e taşıdı.
+b0058|şube|||Şehir merkezinde yeni bir banka şubesi açtılar.
+b0059|departman|departman, bölüm||Pazarlama departmanını büyük bir enerjiyle yönetiyor.
+b0060|özgeçmiş|özgeçmiş, CV||İş başvuruları göndermeden önce özgeçmişini güncelle.
+b0061|beceri|beceri, yetenek||Net yazı yazmak iş yerinde değerli bir beceridir.
+b0062|eğitim|eğitim, staj||Yeni personel her Pazartesi güvenlik eğitimine katılır.
+b0063|konferans|||Yüzlerce tasarımcı yıllık konferansa katıldı.
+b0064|fatura|||Lütfen bu faturayı otuz gün içinde ödeyin.
+b0065|bütçe|||Seyahat bütçemizin oldukça altında kaldık.
+b0066|kredi|kredi, borç||Ekipman almak için banka kredisi çektiler.
+b0067|borç|||Sonunda öğrenim borcunu tamamen ödedi.
+b0068|yatırım yapmak|||Temiz enerjiye daha fazla yatırım yapmalıyız.
+b0069|ekonomi|||Yerel turizm adanın tüm ekonomisini destekliyor.
+b0070|strateji|||Büyüme stratejimiz sadık okuyuculara odaklanıyor.
+b0071|müzakere etmek|müzakere etmek, pazarlık yapmak||Her iki taraf adil şartları müzakere etmek için buluştu.
+b0072|kayıp|kayıp, zarar||Kış fırtınası ağır bir kayba yol açtı.
+b0073|vergi|||Satış vergisi kasada eklenir.
+b0074|marka|||Güven bir markayı yıllarca akılda kalıcı kılar.
+b0075|reklam|reklam, ilan||O komik reklam dün gece çok paylaşıldı.
+b0076|rekabet|rekabet, yarış||Sağlıklı rekabet her şirketi gelişmeye teşvik eder.
+b0077|büyüme|büyüme, gelişme||İstikrarlı büyüme genç mezunlar için fırsatlar yaratır.
+b0078|anlaşma|anlaşma, mutabakat||İki ortak da nihai anlaşmayı mutlulukla imzaladı.
+b0079|gündem|||Gündemdeki ilk madde nedir?
+b0080|tedarikçi|||Kağıt tedarikçimiz her Salı yeni stok getirir.
+b0081|geri bildirim|geri bildirim, dönüt||Dürüst geri bildirim hizmetimizin daha iyi olmasını sağlar.
+b0082|hırs|hırs, tutku||Sessiz bir tutku hayalleri korkudan daha ileri taşır.
+b0083|liderlik|||Nazik liderlik insanların en iyi işini ortaya çıkarır.
+b0084|motivasyon|motivasyon, istek||Amaç duygusu zor sabahlarda bile motivasyonu ateşler.
+b0085|girişim|girişim, startup||Üç sınıf arkadaşı bir eğitim teknolojisi girişimi kurdu.
+b0086|girişimci|||Genç girişimci kısa sürede üç fırın açtı.
+b0087|uzaktan çalışma|||Uzaktan çalışma günlük işe gidiş gelişten saatler kazandırır.
+b0088|elektronik tablo|elektronik tablo, hesap tablosu||Tüm harcamaları tek bir elektronik tabloda takip ettim.
+b0089|depo|depo, antrepo||Kutular kuzeydeki depoda saklanıyor.
+b0090|verimli|verimli, etkili||Güneş panelleri verimli bir enerji kaynağı sağlar.
+b0091|tüketici|||Her tüketici açık ve dürüst ürün etiketlerini hak eder.
+b0092|hasılat|hasılat, gelir, ciro||Genişlemeden sonra yıllık hasılat yüzde on beş arttı.
+b0093|hissedar|hissedar, pay sahibi||Her hissedar yıllık toplantıda oy kullandı.
+b0094|enflasyon|||Yüksek enflasyon günlük market fiyatlarını keskin şekilde artırdı.
+b0095|durgunluk|durgunluk, ekonomik kriz||Küçük dükkanlar küresel durgunluk sırasında zorlandı.
+b0096|iflas etmiş|iflas etmiş, müflis||Eski havayolu şirketi geçen kış iflas etti.
+b0097|birleşme|birleşme, şirket birleşmesi||Birleşme Avrupa'nın en büyük demiryolu ağını oluşturdu.
+b0098|uzlaşma|uzlaşma, taviz||Dinledikten sonra adil bir uzlaşmaya vardık.
+b0099|dönüm noktası|||Her dönüm noktası durup şükretmeyi ve kutlamayı hak eder.
+b0100|atılım|atılım, büyük buluş||Sabırlı merak sonunda sevindirici bir atılımı tetikledi.
+b0101|borsa|borsa, menkul kıymetler borsası||Borsa Cuma günü daha yüksek bir seviyede kapandı.
+b0102|varlık|varlık, değer||Deneyimli mentorlar bir şirketin en büyük varlığıdır.
+b0103|dış kaynak kullanmak|||Maaş bordrosu işlemlerinde uzmanlara dış kaynak kullanıyorlar.
+b0104|devretmek|devretmek, yetki vermek||Harika liderler rutin görevleri güvenle devreder.
+b0105|önceliklendirmek|önceliklendirmek, öncelik vermek||Öğle yemeğinden önce her zaman acil müşteri sorunlarını önceliklendirin.
+b0106|uygulanabilir|uygulanabilir, mümkün||Gelecek ay başlamak artık tamamen uygulanabilir görünüyor.
+b0107|kazançlı|kazançlı, kârlı||Hafta sonu atölyeleri kazançlı bir ek girişime dönüştü.
+b0108|tekel|||Düzenleyiciler telekom tekelini hızla sonlandırdı.
+b0109|talep|talep, rağbet||Yaz sıcağı soğuk içeceklere olan talebi artırdı.
+b0110|tahmin|tahmin, öngörü||Satış tahminimiz sonbaharda güçlü bir büyüme öngörüyor.
+b0111|denetim|denetim, teftiş||Dış denetim mali kayıtların temiz olduğunu doğruladı.
+b0112|vizyon|vizyon, ufuk||Umut dolu bir vizyon insanları anlamlı değişim için birleştirir.
+b0113|dürüstlük|dürüstlük, doğruluk||Gerçek dürüstlük kimse izlemiyorken bile güven inşa eder.
+b0114|lojistik|||Sorunsuz lojistik ilaçların köylere hızla ulaşmasını sağlar.
+b0115|beyin fırtınası yapmak|||Beyaz tahtanın etrafında taze fikirler için beyin fırtınası yapalım.
+h0001|doktor|doktor, hekim||Doktor ateşimi ölçtü ve dikkatlice dinledi.
+h0002|hemşire|||Nazik hemşire ameliyattan sonra sıcak çay getirdi.
+h0003|hastane|||Yeni şehir hastanesi gelecek Pazartesi sabahı açılıyor.
+h0004|ilaç|||Bu ilacı her yemekten sonra suyla alın.
+h0005|eczane|||Bu istasyonun yakınında açık bir eczane var mı?
+h0006|hasta|hasta, rahatsız||Bugün kendini hasta hissettiği için evde kaldı.
+h0007|ağrı|ağrı, acı||Sol ayak bileğinde keskin bir ağrı hissetti.
+h0008|baş ağrısı|||Baş ağrın kötüleşirse biraz su iç.
+h0009|ateş|||Çocuğun bu akşam hafif bir ateşi var.
+h0010|soğuk algınlığı|soğuk algınlığı, nezle||Sıcak limonlu çay kışın soğuk algınlığını yatıştırmaya yardımcı olur.
+h0011|öksürük|||Bal, yatmadan önce kuru öksürüğünü yatıştırdı.
+h0012|grip|||Ocak ayında birçok öğrenci gribe yakalandı.
+h0013|vücut|vücut, beden||Düzenli uyku vücudun gece boyunca kendini onarmasına yardımcı olur.
+h0014|baş|baş, kafa||Alnına ve başına soğuk bir havlu koy.
+h0015|göz|||Her saat başı gözlerini parlak ekranlardan dinlendir.
+h0016|kulak|||Yüzerken sol kulağıma su kaçtı.
+h0017|burun|||Soğuk kış havası burnunun kızarmasına neden oldu.
+h0018|ağız|||Şimdi diş hekimi için ağzını iyice aç.
+h0019|diş|||Her dişi iki tam dakika boyunca nazikçe fırçalayın.
+h0020|el|||Ellerini sabun ve suyla iyice yıka.
+h0021|kol|||Yorgun kolunu yastığın üzerine koydu.
+h0022|bacak|||Merdiven çıkmak bacakları doğal olarak güçlendirir.
+h0023|ayak|||Rahat ayakkabılar uzun yürüyüşlerde ayakları korur.
+h0024|sırt|sırt, bel||İyi sandalyeler çalışma saatlerinde sırtını destekler.
+h0025|mide|mide, karın||Sıcak zencefil çayı bozuk mideyi hızla yatıştırır.
+h0026|kan|||Klinik bugün küçük bir kan örneği aldı.
+h0027|sağlıklı|||Taze sebzeler kalbini sağlıklı ve dinç tutar.
+h0028|sağlık|||Dışarıda günlük yürüyüşler hem ruh halini hem sağlığı iyileştirir.
+h0029|egzersiz|egzersiz, spor||Günlük yirmi dakikalık egzersiz enerjini artırır.
+h0030|istirahat etmek|istirahat etmek, dinlenmek||Tüm öğleden sonra sessizce istirahat etmelisin.
+h0031|diş hekimi|diş hekimi, dişçi||Yılda iki kez diş hekimine giderim.
+h0032|ambulans|ambulans, cankurtaran||Ambulans aradıktan sonraki beş dakika içinde geldi.
+h0033|hasta|||Her hasta eve gitmeden önce açık talimatlar alır.
+h0034|hap|||Kahvaltıdan önce bu küçük beyaz hapı yutun.
+h0035|acil durum|||Herhangi bir tıbbi acil durumda hemen bu numarayı arayın.
+h0036|vitamin|||Portakallar doğal C vitaminiyle doludur.
+h0037|ağırlık|ağırlık, kilo||Hafif ağırlık kaldırmak kemiklerini güçlü tutar.
+h0038|güçlü|güçlü, kuvvetli||Tekrar koşabilecek kadar güçlü hissetti.
+h0039|güçsüz|güçsüz, zayıf, halsiz||Öğle yemeğini atladıktan sonra bacakları güçsüz hissetti.
+h0040|boğaz ağrısı|||Ilık tuzlu suyla gargara boğaz ağrısını hafifletir.
+h0041|nefes almak|nefes almak, soluk almak||Dışarı çık ve serin sabah havasını içine çekerek nefes al.
+h0042|yaralanma|yaralanma, sakatlık||Isınma rutini her türlü spor yaralanmasını önlemeye yardımcı olur.
+h0043|bandaj|bandaj, sargı||Kesik yerin etrafına temiz bir bandajı nazikçe sarın.
+h0044|belirti|belirti, semptom||Kliniğe gitmeden önce her belirtiyi not edin.
+h0045|reçete|||Kağıt reçeteni en yakın eczaneye götür.
+h0046|alerji|||Bahar poleni onun mevsimsel burun alerjisini tetikliyor.
+h0047|kontrol|kontrol, sağlık taraması||Yıllık kontrol küçük sağlık sorunlarını uzak tutar.
+h0048|ameliyat|ameliyat, cerrahi||Diz ameliyatı hiçbir komplikasyon olmadan sorunsuz geçti.
+h0049|enfeksiyon|enfeksiyon, iltihap kapma||Temiz bandajlar iyileşen kesikleri bakteriyel enfeksiyondan korur.
+h0050|aşı|||Ebeveynler çocuklarını kış aşısı için getirdi.
+h0051|tansiyon|tansiyon, kan basıncı||Hemşire öğle yemeğinden önce tansiyonumu ölçtü.
+h0052|stres|||Akşam yürüyüşleri günlük iş stresini nazikçe atmaya yardımcı olur.
+h0053|depresyon|depresyon, bunalım||Açıkça konuşmak kış depresyonuyla yüzleşen insanlara yardımcı olur.
+h0054|uykusuzluk|||Ekranları erken kapatmak inatçı uykusuzluğunu hafifletti.
+h0055|ruh sağlığı|ruh sağlığı, akıl sağlığı||Gerçek dostluk her mevsim ruh sağlığını destekler.
+h0056|toparlanmak|toparlanmak, sağlığına kavuşmak||Tamamen toparlanmak için iki sakin haftaya ihtiyacı var.
+h0057|iyileşmek|iyileşmek, şifa bulmak||Zaman, sabır ve şefkat derin yaraları nazikçe iyileştirir.
+h0058|hapşırmak|||Toplum içinde hapşırırken burnunu kapat.
+h0059|yutmak|||Rahatça yutmak için küçük yudumlar al.
+h0060|başı dönen|başı dönen, sersemlemiş||Çok hızlı ayağa kalkmak başının dönmesine neden oldu.
+h0061|midesi bulanan|||Dalgalı tekne yolculuğu yolcuların midesini bulandırdı.
+h0062|hamile|hamile, gebe||Kız kardeşim ikizlere beş aylık hamile.
+h0063|kemik|||Kalsiyum ve güneş ışığı kemikleri sağlam tutmaya yardımcı olur.
+h0064|cilt|cilt, deri||Dışarıda cildini korumak için nazik bir güneş kremi kullan.
+h0065|kas|||İyi dinlenme ağrıyan her kasın kendini onarmasını sağlar.
+h0066|beyin|||Derin uyku meşgul beynindeki karmaşayı temizler.
+h0067|akciğer|||Temiz dağ havası akciğerlerinde harika hissedilir.
+h0068|boğaz|||Ilık çay onun gıcıklanan kuru boğazını hızla rahatlattı.
+h0069|omuz|||Uzun süre oturduktan sonra sol omzunu yavaşça esnet.
+h0070|diz|||Futbol oynadıktan sonra şişmiş dizine buz koydu.
+h0071|yara|||Küçük yara beş gün içinde tertemiz iyileşti.
+h0072|röntgen|||Röntgen hiç kırık kemik olmadığını gösterdi.
+h0073|tekerlekli sandalye|||Geniş rampalar müzeleri tekerlekli sandalyeyle kolayca erişilebilir kılar.
+h0074|klinik|klinik, poliklinik||Mahalle kliniğimiz Cumartesi sabahları açık kalıyor.
+h0075|tedavi|||Erken tedavi çoğu hasta için iyileşmeyi hızlandırır.
+h0076|hastalık|hastalık, rahatsızlık||Temiz içme suyu birçok ciddi su kaynaklı hastalığı önler.
+h0077|terlemek|||Nemli havada koşarken daha çok terleriz.
+h0078|gerinmek|gerinmek, esnemek||Uyandıktan sonra her sabah nazikçe gerinmeyi unutma.
+h0079|yoga|||Sabah yogası tutulmuş eklemlere sakin bir denge getirir.
+h0080|meditasyon|||On dakikalık meditasyon yoğun günlere sükunet getirir.
+h0081|öz bakım|||Basit bir öz bakım her gün paylaştığın gücü yeniler.
+h0082|protein|||Mercimek ve yumurta zengin protein kaynaklarıdır.
+h0083|sigara içmek|||Hastalar klinik kapılarının yakınında sigara içmemelidir.
+h0084|alkol|||Reçeteli ağrı kesiciler alırken alkol tüketmekten kaçının.
+h0085|ilk yardım|||Her okul öğretmeni temel ilk yardım becerilerini öğrenir.
+h0086|teşhis|teşhis, tanı||Erken teşhis ona büyük bir iç huzuru verdi.
+h0087|kronik|kronik, süreğen||Hafif yüzme kronik bel tutulmasını hafifletmeye yardımcı olur.
+h0088|bağışıklık sistemi|||Dengeli öğünler bağışıklık sistemini doğal olarak güçlendirir.
+h0089|yan etki|||Uyku hali burada yaygın ve hafif bir yan etkidir.
+h0090|tükenmişlik|||Gerçek sınırlar özverili çalışanları ani tükenmişlikten korur.
+h0091|dayanıklılık|dayanıklılık, direnç||Sessiz dayanıklılık fırtınalardan sonra kalplerin yeniden açmasını sağlar.
+h0092|esenlik|esenlik, iyilik hali||Nezaket ve güneş ışığı günlük duygusal esenliği besler.
+h0093|iltihap|iltihap, enflamasyon||Buz torbaları bölgesel şişliği ve iltihabı yatıştırmaya yardımcı olur.
+h0094|kırık|||Alçı haftalarca bilek kırığını korudu.
+h0095|bulaşıcı|||Öksürüğün bulaşıcı olduğu sürece evde kal.
+h0096|anestezi|||İşlemden önce lokal anestezi dişini uyuşturdu.
+h0097|terapi|||Haftalık fizik tedavi omzundaki hareketi geri kazandırdı.
+h0098|rehabilitasyon|||Hasta rehabilitasyonu düzenli çaba ve destekleyici bakım gerektirir.
+h0099|duruş|||Dik duruş masadaki boyun gerginliğini hafifletir.
+h0100|metabolizma|||Kuvvet antrenmanı sağlıklı bir dinlenme metabolizmasını doğal olarak destekler.
+h0101|hareketsiz|hareketsiz, oturgan||Saatlik esneme molaları hareketsiz bir işi dengeler.
+h0102|hijyen|hijyen, temizlik||Basit el hijyeni kalabalık okullarda enfeksiyonları önler.
+h0103|dehidrasyon|dehidrasyon, su kaybı||Yazın su kaybını önlemek için dışarıda düzenli su için.
+h0104|iç huzur|||Yavaş nefes almak sessizce kalıcı iç huzuru davet eder.
+h0105|nabız|||Derin nefes aldıktan hemen sonra sakin nabzı yavaşladı.

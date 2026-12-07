@@ -794,3 +794,223 @@ l0132|estranged|||He hasn't spoken to his estranged brother in years.
 l0133|apathy|||The opposite of love is not hate, but apathy.
 l0134|rapport|||The new coach quickly built a rapport with the players.
 l0135|heart-to-heart|||We had a long heart-to-heart last night.
+b0001|office|||I work in a bright office downtown.
+b0002|company|||This company has employees around the world.
+b0003|boss|||My boss praised our work this morning.
+b0004|colleague|||My colleague helped me finish the report.
+b0005|meeting|||We have an important meeting at ten.
+b0006|email|||Did you read my email from yesterday?
+b0007|computer|||She turned on her computer and checked messages.
+b0008|salary|||He receives his salary at month end.
+b0009|customer|||The customer asked about the delivery time.
+b0010|price|||The price includes tax and free shipping.
+b0011|product|||Our new product launches next Monday.
+b0012|team|||Our team finished the task ahead of schedule.
+b0013|manager|||Please talk to the store manager today.
+b0014|interview|||I have a job interview tomorrow morning.
+b0015|contract|||Read the contract carefully before signing it.
+b0016|report|||She wrote a clear monthly sales report.
+b0017|schedule|||Let me check my schedule for Friday.
+b0018|deadline|||The project deadline is next Thursday evening.
+b0019|project|||We started a new design project today.
+b0020|business|||She opened a small coffee business last year.
+b0021|bank|||I need to visit the bank before noon.
+b0022|hire|||They plan to hire three new engineers.
+b0023|sell|||This shop sells fresh bread every morning.
+b0024|earn|||She earns enough to save every month.
+b0025|sign|||Please sign on the bottom line here.
+b0026|print|||Could you print two copies of this?
+b0027|manage|||He manages a small team in Berlin.
+b0028|apply|||She decided to apply for the position.
+b0029|coffee break|||Let's take a quick coffee break now.
+b0030|factory|||The factory builds electric cars near Lyon.
+b0031|cost|||We must reduce the monthly energy cost.
+b0032|presentation|||Her presentation impressed every client in room.
+b0033|document|||Save this important document in two places.
+b0034|file|||I sent you the updated budget file.
+b0035|employee|||Every employee receives paid vacation days yearly.
+b0036|owner|||The café owner greets regulars by name.
+b0037|lawyer|||Our lawyer reviewed the lease agreement yesterday.
+b0038|business card|||Here is my business card with phone number.
+b0039|sale|||The winter sale starts tomorrow at nine.
+b0040|deliver|||We deliver fresh groceries straight to homes.
+b0041|success|||Small daily steps quietly build lasting success.
+b0042|quit|||He quit his job to travel abroad.
+b0043|message|||I left a voice message on his phone.
+b0044|on time|||The morning train always arrives on time.
+b0045|laptop|||She carried her laptop inside a backpack.
+b0046|hardworking|||A hardworking intern earned everyone's deep respect.
+b0047|profit|||The bookstore made a steady profit this year.
+b0048|teamwork|||True teamwork turns hard challenges into shared joy.
+b0049|promotion|||She celebrated her well-deserved promotion with friends.
+b0050|retire|||My uncle plans to retire next spring.
+b0051|fire|||The company had to fire two late workers.
+b0052|unemployed|||He stayed unemployed for only three weeks.
+b0053|overtime|||We worked overtime to finish the order.
+b0054|career|||She built a successful career in nursing.
+b0055|accountant|||Our accountant checks every receipt before filing taxes.
+b0056|employer|||A good employer listens to staff concerns.
+b0057|headquarters|||The company moved its headquarters to Munich.
+b0058|branch|||They opened a new bank branch downtown.
+b0059|department|||She leads the marketing department with energy.
+b0060|resume|||Update your resume before sending job applications.
+b0061|skill|||Clear writing is a valuable workplace skill.
+b0062|training|||New staff attend safety training every Monday.
+b0063|conference|||Hundreds of designers attended the annual conference.
+b0064|invoice|||Please pay this invoice within thirty days.
+b0065|budget|||We stayed well under our travel budget.
+b0066|loan|||They took a bank loan to buy equipment.
+b0067|debt|||He finally paid off his student debt.
+b0068|invest|||We should invest more in clean energy.
+b0069|economy|||Local tourism supports the island's whole economy.
+b0070|strategy|||Our growth strategy focuses on loyal readers.
+b0071|negotiate|||Both sides met to negotiate fair terms.
+b0072|loss|||The winter storm caused a heavy loss.
+b0073|tax|||Sales tax is added at the register.
+b0074|brand|||Trust makes a brand memorable for years.
+b0075|advertisement|||That funny advertisement went viral last night.
+b0076|competition|||Healthy competition pushes every company to improve.
+b0077|growth|||Steady growth creates opportunities for young graduates.
+b0078|agreement|||Both partners signed the final agreement happily.
+b0079|agenda|||What is the first item on agenda?
+b0080|supplier|||Our paper supplier delivers fresh stock every Tuesday.
+b0081|feedback|||Honest feedback helps our service get better.
+b0082|ambition|||Quiet ambition carries dreams further than fear.
+b0083|leadership|||Kind leadership brings out people's best work.
+b0084|motivation|||Purpose sparks motivation even on difficult mornings.
+b0085|startup|||Three classmates founded an educational tech startup.
+b0086|entrepreneur|||The young entrepreneur opened three bakeries quickly.
+b0087|remote work|||Remote work saves hours of daily commuting.
+b0088|spreadsheet|||I tracked all expenses in one spreadsheet.
+b0089|warehouse|||Boxes are stored in the northern warehouse.
+b0090|efficient|||Solar panels provide an efficient power source.
+b0091|consumer|||Every consumer deserves clear, honest product labels.
+b0092|revenue|||Annual revenue grew fifteen percent after expansion.
+b0093|shareholder|||Each shareholder voted at the annual meeting.
+b0094|inflation|||High inflation raised everyday grocery prices sharply.
+b0095|recession|||Small shops struggled during the global recession.
+b0096|bankrupt|||The old airline went bankrupt last winter.
+b0097|merger|||The merger created Europe's largest rail network.
+b0098|compromise|||We reached a fair compromise after listening.
+b0099|milestone|||Every milestone deserves pause, gratitude, and celebration.
+b0100|breakthrough|||Patient curiosity finally sparked a joyful breakthrough.
+b0101|stock market|||The stock market closed higher on Friday.
+b0102|asset|||Experienced mentors are a company's greatest asset.
+b0103|outsource|||They outsource payroll processing to specialists.
+b0104|delegate|||Great leaders delegate routine tasks with trust.
+b0105|prioritize|||Always prioritize urgent customer issues before lunch.
+b0106|feasible|||Launching next month looks completely feasible now.
+b0107|lucrative|||Weekend workshops became a lucrative side venture.
+b0108|monopoly|||Regulators broke up the telecom monopoly quickly.
+b0109|demand|||Summer heat increased demand for cold drinks.
+b0110|forecast|||Our sales forecast predicts strong autumn growth.
+b0111|audit|||The external audit confirmed clean financial records.
+b0112|vision|||A hopeful vision unites people toward meaningful change.
+b0113|integrity|||True integrity builds trust when nobody watches.
+b0114|logistics|||Smooth logistics ensure medicines reach villages fast.
+b0115|brainstorm|||Let's brainstorm fresh ideas around the whiteboard.
+h0001|doctor|||The doctor checked my temperature and listened carefully.
+h0002|nurse|||The kind nurse brought warm tea after surgery.
+h0003|hospital|||The new city hospital opens next Monday morning.
+h0004|medicine|||Take this medicine with water after every meal.
+h0005|pharmacy|||Is there an open pharmacy near this station?
+h0006|sick|||He stayed home because he felt sick today.
+h0007|pain|||She felt sharp pain in her left ankle.
+h0008|headache|||Drink some water if your headache gets worse.
+h0009|fever|||The child has a mild fever this evening.
+h0010|cold|||Hot lemon tea helps soothe a winter cold.
+h0011|cough|||Honey calmed his dry cough before bedtime.
+h0012|flu|||Many students caught the flu in January.
+h0013|body|||Regular sleep helps the body repair itself overnight.
+h0014|head|||Put a cold towel on your forehead and head.
+h0015|eye|||Rest each eye from bright screens every hour.
+h0016|ear|||Water got inside my left ear while swimming.
+h0017|nose|||Cold winter air made his nose turn red.
+h0018|mouth|||Open your mouth wide for the dentist now.
+h0019|tooth|||Brush every tooth gently for two full minutes.
+h0020|hand|||Wash every hand thoroughly with soap and water.
+h0021|arm|||She rested her tired arm on the pillow.
+h0022|leg|||Walking up stairs strengthens each leg naturally.
+h0023|foot|||Comfortable shoes protect every foot on long walks.
+h0024|back|||Good chairs support your back during work hours.
+h0025|stomach|||Warm ginger tea settles an upset stomach quickly.
+h0026|blood|||The clinic took a small blood sample today.
+h0027|healthy|||Fresh vegetables keep your heart healthy and active.
+h0028|health|||Daily walks outside improve both mood and health.
+h0029|exercise|||Twenty minutes of daily exercise boosts your energy.
+h0030|rest|||You should rest quietly for the whole afternoon.
+h0031|dentist|||I visit the dentist twice every year.
+h0032|ambulance|||The ambulance arrived within five minutes of calling.
+h0033|patient|||Every patient receives clear instructions before going home.
+h0034|pill|||Swallow this small white pill before breakfast.
+h0035|emergency|||Call this number immediately in any medical emergency.
+h0036|vitamin|||Oranges are packed with natural vitamin C.
+h0037|weight|||Lifting light weight keeps your bones strong.
+h0038|strong|||She felt strong enough to run again.
+h0039|weak|||His legs felt weak after skipping lunch.
+h0040|sore throat|||Gargling warm salt water eases a sore throat.
+h0041|breathe|||Step outside and breathe the crisp morning air.
+h0042|injury|||A warm-up routine helps prevent any sports injury.
+h0043|bandage|||Wrap a clean bandage gently around the cut.
+h0044|symptom|||Write down every symptom before your clinic visit.
+h0045|prescription|||Bring your paper prescription to the nearest pharmacy.
+h0046|allergy|||Spring pollen triggers his seasonal nasal allergy.
+h0047|check-up|||An annual check-up keeps small health issues away.
+h0048|surgery|||Her knee surgery went smoothly without any complications.
+h0049|infection|||Clean bandages protect healing cuts from bacterial infection.
+h0050|vaccine|||Parents brought their children for the winter vaccine.
+h0051|blood pressure|||The nurse measured my blood pressure before lunch.
+h0052|stress|||Evening walks help release daily work stress gently.
+h0053|depression|||Talking openly helps people facing quiet winter depression.
+h0054|insomnia|||Turning off screens early eased his stubborn insomnia.
+h0055|mental health|||True friendship supports mental health through every season.
+h0056|recover|||She needs two quiet weeks to fully recover.
+h0057|heal|||Time, patience, and kindness gently heal deep hurts.
+h0058|sneeze|||Cover your nose when you sneeze in public.
+h0059|swallow|||Take small sips so you swallow comfortably.
+h0060|dizzy|||Standing up too fast made her feel dizzy.
+h0061|nauseous|||The rough boat ride left passengers feeling nauseous.
+h0062|pregnant|||My sister is five months pregnant with twins.
+h0063|bone|||Calcium and sunlight help keep every bone dense.
+h0064|skin|||Use gentle sunscreen to protect your skin outdoors.
+h0065|muscle|||Good rest allows every sore muscle to rebuild.
+h0066|brain|||Deep sleep clears clutter from your busy brain.
+h0067|lungs|||Fresh mountain air feels wonderful inside your lungs.
+h0068|throat|||Warm tea quickly soothed his scratchy dry throat.
+h0069|shoulder|||Stretch your left shoulder slowly after sitting long.
+h0070|knee|||He iced his swollen knee after playing soccer.
+h0071|wound|||The small wound healed cleanly within five days.
+h0072|x-ray|||The x-ray showed no broken bones at all.
+h0073|wheelchair|||Wide ramps make museums accessible by wheelchair easily.
+h0074|clinic|||Our neighborhood clinic stays open on Saturday mornings.
+h0075|treatment|||Early treatment speeds up recovery for most patients.
+h0076|disease|||Clean drinking water prevents many serious waterborne disease outbreaks.
+h0077|sweat|||We sweat more while running in humid weather.
+h0078|stretch|||Remember to stretch gently every morning after waking.
+h0079|yoga|||Morning yoga brings calm balance to stiff joints.
+h0080|meditation|||Ten minutes of meditation brings stillness to busy days.
+h0081|self-care|||Simple self-care renews the strength you share daily.
+h0082|protein|||Lentils and eggs are rich sources of protein.
+h0083|smoke|||Patients should not smoke anywhere near clinic doors.
+h0084|alcohol|||Avoid drinking alcohol while taking prescription painkillers.
+h0085|first aid|||Every school teacher learns basic first aid skills.
+h0086|diagnosis|||An early diagnosis gave her great peace of mind.
+h0087|chronic|||Gentle swimming helps relieve chronic lower back stiffness.
+h0088|immune system|||Balanced meals strengthen your immune system naturally.
+h0089|side effect|||Drowsiness is a common mild side effect here.
+h0090|burnout|||Real boundaries protect dedicated workers from sudden burnout.
+h0091|resilience|||Quiet resilience helps hearts bloom again after storms.
+h0092|well-being|||Kindness and sunlight nourish everyday emotional well-being.
+h0093|inflammation|||Ice packs help calm localized swelling and inflammation.
+h0094|fracture|||The cast protected his wrist fracture for weeks.
+h0095|contagious|||Stay home while your cough remains contagious.
+h0096|anesthesia|||Local anesthesia numbed her tooth before the procedure.
+h0097|therapy|||Weekly physical therapy restored movement in her shoulder.
+h0098|rehabilitation|||Patient rehabilitation takes steady effort and supportive care.
+h0099|posture|||Upright posture eases neck tension at your desk.
+h0100|metabolism|||Strength training naturally supports a healthy resting metabolism.
+h0101|sedentary|||Hourly stretching breaks balance out a sedentary job.
+h0102|hygiene|||Simple hand hygiene prevents infections across busy schools.
+h0103|dehydration|||Sip water regularly outdoors to prevent summer dehydration.
+h0104|inner peace|||Slow breathing quietly invites lasting inner peace inside.
+h0105|pulse|||Her calm pulse slowed right after deep breathing.

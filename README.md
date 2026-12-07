@@ -153,7 +153,7 @@ python3 tools/build_words.py --scriptable daily travel
 - [x] Renk temaları, büyük widget, telaffuz koçu, kamerayla kelime avı
 - [x] Polyglow Premium (StoreKit 2): ücretsiz/Premium ayrımı, ödeme ekranı
 - [x] Manzaralı temalar, gündüz/gece görünümü, widget başına tema
-- [x] 8 dil, ana dil ve öğrenilecek dil seçimi (çok dilli sözlük: Günlük 450 kavram)
+- [x] 8 dil, ana dil ve öğrenilecek dil seçimi (çok dilli sözlük: 1015 kavram)
 - [x] Görevler, seri, seviye, rozetler, gökyüzü, "Seri ve görevler" widget'ı, hatırlatma
 - [x] Pratik: aralıklı tekrar ve beş oyun
 - [x] Paylaşım stüdyosu, Polyglow adı ve logosu
@@ -164,6 +164,6 @@ python3 tools/build_words.py --scriptable daily travel
 - [x] Kelime avı: asıl nesneye odaklı tarama, kesinliğe göre ağırlık, makro, "buldum" işareti
 - [x] Her kategoride duygusal, paylaşılası kelimeler (159 İngilizce–Türkçe, 29 kavram × 8 dil)
 - [x] Arayüz çevirileri: 8 dil, telefonun diline göre (izin metinleri dahil)
-- [ ] Çok dilli sözlüğe Seyahat, Aşk ve Duygular, İş, Sağlık kavramları
+- [x] Çok dilli sözlüğe Seyahat (186), Aşk ve Duygular (135), İş (115), Sağlık (105) kavramları
 - [ ] Kelime arama ve favoriler
 - [ ] Sınav paketleri (YDS, YÖKDİL, YDT, LGS)
