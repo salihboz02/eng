@@ -1,0 +1,74 @@
+# YKS-YDT — Bilim, doğa ve toplum
+# biçim: kelime|tür|türkçe|örnek|eşanlamlılar (virgülle; boş olabilir)
+# seviye: @1 (A1–A2), @2 (B1–B2), @3 (C1–C2); dosyada yeni @ satırı seviyeyi değiştirir
+@2
+ecosystem|n|ekosistem|Healthy wetlands support a rich ecosystem of frogs and herons.|habitat, environment, biome
+species|n|tür (biyolojik)|Biologists discovered a rare frog species inside the cloud forest.|kind, type, breed
+habitat|n|yaşam alanı|Reforestation restores natural habitat for owls and wild deer.|home, environment, territory
+extinction|n|yok olma, soyu tükenme|Strict fishing quotas protect sea turtles from regional extinction.|disappearance, dying out, demise
+conservation|n|koruma, doğayı koruma|Student groups joined coastal conservation projects during summer break.|preservation, protection, care
+emission|n|salım, emisyon|Cleaner buses sharply lowered carbon emission levels along main streets.|discharge, release, output
+renewable|adj|yenilenebilir|Solar and wind power are clean renewable sources of electricity.|sustainable, inexhaustible, green
+sustainable|adj|sürdürülebilir|Bamboo furniture offers a sustainable alternative to slow-growing hardwoods.|eco-friendly, renewable, lasting
+endangered|adj|nesli tehlikede|Park rangers guard endangered mountain goats throughout the winter.|threatened, at risk, vulnerable
+recycle|v|geri dönüştürmek|Separate glass and paper carefully so towns can recycle cleanly.|reuse, reprocess, reclaim
+preserve|v|korumak, muhafaza etmek|National parks preserve ancient cedar groves for future visitors.|protect, conserve, safeguard
+atmosphere|n|atmosfer, hava tabakası|Greenhouse gases trap extra heat inside Earth's lower atmosphere.|air, sky, environment
+glacier|n|buzul|Warming summers have shrunk alpine glaciers across northern mountain ranges.|ice sheet, ice cap
+drought|n|kuraklık|Severe summer drought forced farmers to pump deeper well water.|dryness, dry spell, aridity
+flood|n|sel, taşkın|Stone walls protect riverside homes during heavy spring floods.|deluge, overflow, torrent
+planet|n|gezegen|Telescopes recently spotted a rocky planet orbiting a nearby star.|world, globe
+galaxy|n|gökada, galaksi|Billions of bright stars rotate slowly inside our spiral galaxy.|star system, cosmos
+gravity|n|yerçekimi|Earth's gravity keeps satellites moving smoothly along stable orbits.|pull, attraction, force
+orbit|n|yörünge|Weather satellites follow a steady orbit high above the equator.|path, trajectory, track
+telescope|n|teleskop|Amateur astronomers watched Saturn's rings through a backyard telescope.|spyglass, scope
+microscope|n|mikroskop|Students examined tiny leaf cells clearly under a laboratory microscope.|lens, magnifier
+molecule|n|molekül|Every water molecule consists of two hydrogen atoms and one oxygen.|particle, compound
+atom|n|atom|Physicists split a heavy atom inside the research reactor.|particle, element
+experiment|n|deney|Chemistry students performed a safe color-changing experiment in pairs.|test, trial, study
+laboratory|n|laboratuvar|Clean safety goggles are mandatory inside the high school laboratory.|lab, workshop
+theory|n|kuram, teori|Darwin's theory explains how species adapt over long periods.|concept, principle, hypothesis
+discovery|n|keşif, buluş|The discovery of penicillin saved millions of lives worldwide.|finding, breakthrough, revelation
+invent|v|icat etmek|Engineers invent quieter drones to deliver urgent medical supplies.|create, devise, design
+observe|v|gözlemlemek|Birdwatchers observe migrating storks resting near shallow lakes.|watch, monitor, note
+discover|v|keşfetmek, bulmak|Divers discovered an ancient sunken ship off the rocky coast.|find, uncover, detect
+analyze|v|analiz etmek, incelemek|Lab teams analyze soil samples to check mineral balance.|examine, study, evaluate
+software|n|yazılım|Open-source software helps teachers design interactive geometry quizzes.|program, application, code
+algorithm|n|algoritma|Search engines use a fast algorithm to sort relevant articles.|formula, procedure, rule
+database|n|veri tabanı|The museum built a public database of digitized historic maps.|archive, registry, catalog
+satellite|n|uydu|Communication satellites relay weather warnings to remote ocean vessels.|probe, relay, orbiter
+robotics|n|robotik, robot bilimi|High school robotics clubs build small cars for national contests.|automation, mechatronics
+automation|n|otomasyon|Factory automation handles repetitive heavy lifting on assembly lines.|mechanization, robotics
+virtual|adj|sanal|Virtual museum tours let rural students explore ancient sculptures online.|digital, simulated, online
+digital|adj|dijital, sayısal|Digital archives preserve fragile newspapers from fading over decades.|electronic, computerized
+wireless|adj|kablosuz|Wireless sensors monitor soil moisture across wide orchard fields.|cordless, radio
+network|n|ağ, şebeke|High-speed fiber networks connect rural schools to online libraries.|web, system, grid
+innovation|n|yenilik, icat|Medical innovation brings smaller sensors and gentler treatments.|breakthrough, invention, novelty
+civilization|n|uygarlık, medeniyet|Ancient river civilizations built stone canals for seasonal farming.|society, culture, empire
+heritage|n|miras, kültürel kalıt|Traditional folk music forms a vital part of national heritage.|legacy, tradition, inheritance
+monument|n|anıt, abide|Tourists photographed the marble monument standing in the central square.|memorial, statue, landmark
+artifact|n|tarihi eser, kalıntı|Curators cleaned every bronze artifact found inside the royal tomb.|relic, object, antique
+archaeology|n|arkeoloji, kazı bilimi|Modern archaeology uses ground radar before digging delicate sites.|excavation, prehistory
+excavate|v|kazı yapmak, ortaya çıkarmak|Researchers excavate buried Roman baths beside the modern harbor.|dig, unearth, uncover
+empire|n|imparatorluk|Trade roads linked distant provinces across the ancient Roman empire.|kingdom, realm, domain
+dynasty|n|hanedan|The Tang dynasty saw remarkable growth in poetry and ceramics.|regime, lineage, house
+century|n|yüzyıl, asır|Printing presses spread rapidly across Europe during the fifteenth century.|era, age, hundred years
+museum|n|müze|Local residents visit the maritime museum free on Sunday afternoons.|gallery, exhibition
+architecture|n|mimarlık, mimari|Stone domes showcase the region's distinctive medieval mosque architecture.|design, building, structure
+sculpture|n|heykel|Marble sculptures line the shaded courtyard of the art academy.|statue, carving, figure
+literature|n|edebiyat|World literature courses introduce teenagers to classic novels and poetry.|writing, fiction, letters
+festival|n|şenlik, festival|Autumn harvest festivals feature folk dancing and warm apple pastries.|celebration, fair, carnival
+ritual|n|tören, ritüel|Morning tea preparation became a peaceful daily ritual for hosts.|ceremony, custom, rite
+mythology|n|mitoloji|Greek mythology inspired countless European paintings and dramatic plays.|folklore, legend, lore
+legend|n|efsane|Local legends tell of hidden springs beneath the castle hill.|myth, tale, story
+custom|n|gelenek, görenek|Removing shoes indoors is a polite household custom in Japan.|tradition, habit, practice
+ancient|adj|eski, antik|Visitors walked through ancient stone amphitheaters overlooking the blue bay.|old, antique, prehistoric
+historic|adj|tarihi, önemli|Volunteers restored the historic wooden clock tower last autumn.|famous, landmark, notable
+cultural|adj|kültürel|Exchange programs foster deeper cultural understanding among high school students.|social, artistic, traditional
+scientific|adj|bilimsel|Every scientific claim requires clear evidence from repeatable experiments.|empirical, research, academic
+coastal|adj|kıyı, sahil|Coastal towns rely on sturdy seawalls during winter storm surges.|seaside, maritime, shore
+rural|adj|kırsal|Rural clinics now offer video consultations with city heart specialists.|country, rustic, agricultural
+urban|adj|kentsel, şehir|Urban trees cool paved streets and shelter songbirds in summer.|city, metropolitan, municipal
+diverse|adj|çeşitli, farklı|Coral reefs shelter diverse fish species in warm shallow waters.|varied, assorted, distinct
+massive|adj|devasa, büyük|A massive solar farm powers fifty thousand desert homes cleanly.|huge, giant, vast
+solar|adj|güneşle ilgili, güneş|Solar water heaters provide hot showers without burning natural gas.|sun, photovoltaic

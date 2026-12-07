@@ -127,6 +127,8 @@ struct Backup: Codable {
     var targetLanguage: String
     var reminderOn: Bool
     var reminderMinutes: Int
+    /// Seçilen sınav paketi; "" seçim yok demek. Eski yedeklerde alan yok (nil): seçim yerinde kalır.
+    var exam: String?
     var journey: Journey
 
     init(settings: AppSettings, journey: Journey) {
@@ -143,6 +145,7 @@ struct Backup: Codable {
         targetLanguage = settings.targetLanguage.rawValue
         reminderOn = settings.reminderOn
         reminderMinutes = settings.reminderMinutes
+        exam = settings.exam?.rawValue ?? ""
         self.journey = journey
     }
 
@@ -166,6 +169,13 @@ struct Backup: Codable {
         }
         s.reminderOn = reminderOn
         s.reminderMinutes = min(max(reminderMinutes, 0), 24 * 60 - 1)
+        if let exam {
+            if exam.isEmpty {
+                s.exam = nil
+            } else if let pack = ExamPack(rawValue: exam) {
+                s.exam = pack
+            }
+        }
     }
 
     var hasProgress: Bool { journey.xp > 0 || !known.isEmpty }

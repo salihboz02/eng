@@ -1,0 +1,104 @@
+# YDS / YÖKDİL — Akademik isimler
+# biçim: kelime|tür|türkçe|örnek|eşanlamlılar (virgülle; boş olabilir)
+# seviye: @1 (A1–A2), @2 (B1–B2), @3 (C1–C2); dosyada yeni @ satırı seviyeyi değiştirir
+@2
+evidence|n|kanıt, delil|Fossil records provide strong evidence of ancient climate shifts.|proof, indication, clue
+outcome|n|sonuç, netice|Early diagnosis greatly improves the treatment outcome for patients.|result, consequence, effect
+approach|n|yaklaşım, yöntem|The clinic adopted a preventive approach to seasonal respiratory illnesses.|method, strategy, technique
+decline|n|düşüş, gerileme, çöküş|Historians linked the empire's decline to prolonged drought and debt.|decrease, drop, downfall
+factor|n|etken, faktör, unsur|Sleep quality is a major factor in long-term cognitive performance.|element, cause, determinant
+impact|n|etki, darbe|Coastal wetlands soften the impact of severe tropical storm surges.|effect, influence, consequence
+issue|n|konu, mesele, sorun|Youth unemployment remains an urgent issue across several Mediterranean economies.|matter, topic, problem
+phenomenon|n|olgu, olay|Astronomers studied the rare atmospheric phenomenon above the Arctic circle.|occurrence, event, spectacle
+aspect|n|yön, taraf, boyut|Urban planners must consider every aspect of public transportation access.|feature, facet, dimension
+concept|n|kavram, düşünce|The concept of sustainable farming gained widespread attention last decade.|idea, notion, theory
+context|n|bağlam, ortam|Historical artifacts are best understood within their original social context.|background, setting, framework
+trend|n|eğilim, yönelim|Recent surveys show a clear upward trend in remote employment.|tendency, pattern, shift
+source|n|kaynak, köken|Sunlight serves as the primary energy source for forest ecosystems.|origin, root, supply
+resource|n|kaynak, olanak|Freshwater is a precious natural resource in arid coastal regions.|asset, supply, reserve
+benefit|n|yarar, fayda|Daily brisk walking offers clear health benefits for older adults.|advantage, gain, merit
+drawback|n|sakınca, dezavantaj, kusur|High installation costs remain the main drawback of geothermal heating.|disadvantage, flaw, shortcoming
+challenge|n|zorluk, meydan okuma|Rising sea levels pose a serious challenge to island nations.|difficulty, obstacle, hurdle
+crisis|n|kriz, bunalım|The sudden energy crisis forced factories to cut winter production.|emergency, disaster, predicament
+shortage|n|kıtlık, eksiklik, darlık|A severe shortage of nurses strained rural hospitals last winter.|scarcity, lack, deficit
+surplus|n|fazla, fazlalık|Strong wheat harvests created a record grain surplus this autumn.|excess, remainder, oversupply
+deficit|n|açık, eksiklik|The government raised taxes to narrow its annual budget deficit.|shortfall, gap, shortage
+inflation|n|enflasyon, fiyat artışı|Steady inflation reduced the purchasing power of fixed household incomes.|price rise, escalation, expansion
+recession|n|durgunluk, ekonomik gerileme|Many small manufacturers closed during the prolonged global recession.|downturn, slump, depression
+revenue|n|gelir, hasılat|Tourism revenue fell sharply after several major winter storms.|income, earnings, proceeds
+expenditure|n|harcama, gider|Public healthcare expenditure has risen steadily over two decades.|spending, expense, outlay
+investment|n|yatırım|Long-term investment in railways lowered regional freight transport costs.|funding, capital, outlay
+consumption|n|tüketim, harcama|Higher fuel prices led to lower residential electricity consumption.|usage, use, intake
+distribution|n|dağıtım, dağılım|Unequal wealth distribution widened the gap between urban neighborhoods.|allocation, spread, delivery
+innovation|n|yenilik, icat|Continuous medical innovation has extended average human life expectancy.|invention, breakthrough, novelty
+breakthrough|n|atılım, büyük buluş|Researchers celebrated a major breakthrough in battery storage capacity.|advance, discovery, leap
+hypothesis|n|varsayım, hipotez|Experiments quickly disproved the initial hypothesis about ocean currents.|theory, assumption, proposition
+theory|n|kuram, teori|Einstein's theory changed how physicists understand gravity and time.|doctrine, principle, framework
+principle|n|ilke, prensip, kural|Modern democratic courts operate on the principle of equal justice.|rule, standard, doctrine
+criterion|n|ölçüt, kriter|Cost was not the only criterion when selecting vaccine suppliers.|standard, measure, benchmark
+procedure|n|işlem, yöntem, prosedür|Surgeons followed a strict sterile procedure before entering the room.|process, protocol, routine
+mechanism|n|mekanizma, düzenek|Scientists uncovered the cellular mechanism behind seasonal plant flowering.|process, system, apparatus
+function|n|işlev, görev|Every organ performs a vital function inside the human body.|role, purpose, duty
+structure|n|yapı, kuruluş|Chemists mapped the complex atomic structure of the new crystal.|framework, formation, design
+pattern|n|örüntü, kalıp, düzen|Meteorologists detected an unusual rainfall pattern across southern plains.|design, sequence, trend
+ratio|n|oran|A healthy student-to-teacher ratio allows more personal feedback in class.|proportion, rate, fraction
+proportion|n|oran, orantı, pay|A large proportion of household waste can be safely composted.|share, percentage, fraction
+margin|n|pay, kenar, fark|The winning candidate secured victory by a narrow margin overall.|gap, edge, difference
+gap|n|boşluk, fark, uçurum|Targeted tutoring helped close the reading gap among younger pupils.|disparity, divide, breach
+shift|n|değişim, kayma|A major cultural shift occurred after the printing press spread.|change, transition, transformation
+transition|n|geçiş, değişim|The transition from coal to solar power requires grid upgrades.|shift, passage, conversion
+era|n|çağ, devir, dönem|The Bronze Age marked a transformative era in early metallurgy.|period, age, epoch
+origin|n|köken, başlangıç, kaynak|Linguists traced the origin of the alphabet to ancient trade.|source, root, beginning
+heritage|n|miras, kalıt|Stone bridges remain a proud architectural heritage of the region.|legacy, inheritance, tradition
+legacy|n|miras, kalıtım|Clean national parks are a lasting legacy for future generations.|heritage, inheritance, bequest
+civilization|n|uygarlık, medeniyet|Ancient river civilizations built complex canals for seasonal crop irrigation.|society, culture, empire
+settlement|n|yerleşim, anlaşma|Archaeologists uncovered a Neolithic settlement near the eastern river valley.|colony, community, agreement
+migration|n|göç|Seasonal bird migration depends heavily on intact coastal resting sites.|movement, relocation, shift
+population|n|nüfus, popülasyon|The coastal city's population doubled within thirty years of industrialization.|inhabitants, residents, citizenry
+diversity|n|çeşitlilik|Coral reefs support extraordinary biological diversity in warm shallow seas.|variety, multiplicity, range
+inequality|n|eşitsizlik|Economic inequality often limits access to quality higher education.|disparity, imbalance, unfairness
+poverty|n|yoksulluk, fakirlik|Clean water projects helped reduce extreme poverty in rural villages.|destitution, hardship, need
+welfare|n|refah, esenlik, sosyal yardım|Public parks contribute significantly to the mental welfare of residents.|well-being, prosperity, health
+stability|n|istikrar, denge|Price stability encourages families and businesses to plan ahead confidently.|steadiness, balance, security
+conflict|n|çatışma, anlaşmazlık|Border disputes sparked a prolonged regional conflict over river water.|dispute, clash, struggle
+treaty|n|antlaşma, sözleşme|Two neighboring kingdoms signed a peace treaty after long negotiations.|pact, agreement, accord
+policy|n|politika, ilke, yöntem|The city introduced a strict recycling policy for commercial buildings.|rule, guideline, strategy
+regulation|n|düzenleme, yönetmelik|Strict food regulation protects consumers from harmful chemical additives.|rule, law, statute
+authority|n|yetki, otorite|Health authorities issued warnings before the summer heatwave arrived.|power, command, official
+consent|n|rıza, onay, izin|Doctors must obtain written patient consent prior to any operation.|permission, approval, agreement
+ethics|n|etik, ahlak|Medical ethics requires researchers to protect every participant's privacy.|morals, principles, standards
+bias|n|önyargı, yanlılık|Blind testing prevents personal bias from distorting clinical study results.|prejudice, partiality, inclination
+perception|n|algı, kavrayış|Public perception of nuclear energy shifted after safety reforms.|view, impression, understanding
+awareness|n|farkındalık, bilinç|Campaigns raised public awareness about early signs of skin cancer.|consciousness, knowledge, recognition
+behavior|n|davranış, tutum|Biologists observed the social behavior of wolves across three winters.|conduct, action, manner
+trait|n|özellik, nitelik|Drought resistance is a valuable genetic trait in wheat crops.|characteristic, feature, quality
+capacity|n|kapasite, yetenek|Solar farms expanded the region's electricity generation capacity rapidly.|ability, volume, potential
+potential|n|potansiyel, olasılık|Deep geothermal wells hold huge potential for clean winter heating.|capability, possibility, promise
+efficiency|n|verimlilik, etkinlik|Insulating older apartments dramatically improves household energy efficiency.|productivity, effectiveness, performance
+accuracy|n|doğruluk, kesinlik|Atomic clocks measure time intervals with astonishing scientific accuracy.|precision, exactness, correctness
+validity|n|geçerlilik|Independent replication confirmed the validity of the laboratory findings.|soundness, legitimacy, truth
+scope|n|kapsam, alan|The committee narrowed the scope of its historical inquiry considerably.|range, extent, reach
+domain|n|alan, saha|Artificial intelligence is rapidly entering the domain of medical imaging.|field, sphere, realm
+discipline|n|bilim dalı, disiplin|Epidemiology is a vital discipline within modern public health science.|branch, field, subject
+symptom|n|belirti, semptom|Persistent fatigue can be an early symptom of iron deficiency.|sign, indication, clue
+diagnosis|n|teşhis, tanı|Prompt medical diagnosis prevented complications during the winter outbreak.|identification, assessment, verdict
+treatment|n|tedavi, muamele|Targeted physical therapy proved an effective treatment for shoulder injuries.|therapy, remedy, care
+remedy|n|çare, ilaç, çözüm|Herbal tea served as a traditional remedy for mild sore throats.|cure, treatment, solution
+immunity|n|bağışıklık, muafiyet|Childhood vaccines build lasting immunity against several dangerous viral diseases.|resistance, protection, exemption
+infection|n|enfeksiyon, bulaşma|Proper handwashing lowers the risk of post-surgical bacterial infection.|contamination, contagion, sepsis
+mortality|n|ölüm oranı, ölümlülük|Improved neonatal care sharply reduced infant mortality in rural clinics.|death rate, fatality, lethality
+nutrition|n|beslenme|Balanced nutrition during infancy supports healthy brain and bone development.|nourishment, diet, sustenance
+substance|n|madde, öz|Chemists tested the unknown white substance found in river sediment.|material, matter, compound
+emission|n|salım, emisyon|Cleaner public buses cut urban carbon emission levels noticeably.|discharge, release, output
+pollutant|n|kirletici madde|Industrial smoke releases toxic pollutants into nearby agricultural soil.|contaminant, toxin, impurity
+habitat|n|yaşam alanı, habitat|Deforestation destroys the natural habitat of countless tropical bird species.|environment, home, ecosystem
+extinction|n|yok olma, soyu tükenme|Habitat loss pushed several island amphibians to the brink of extinction.|annihilation, disappearance, demise
+erosion|n|erozyon, aşınma|Planting deep-rooted grasses slows coastal soil erosion during heavy rains.|wearing away, decay, degradation
+hazard|n|tehlike, risk|Slippery winter roads create a serious hazard for morning commuters.|danger, peril, risk
+obstacle|n|engel, mani|Limited funding proved the biggest obstacle to completing the bridge.|barrier, hurdle, hindrance
+limitation|n|sınırlama, kısıtlama|Every statistical model has a limitation when predicting human choices.|restriction, constraint, boundary
+incentive|n|teşvik, özendirme|Tax rebates provide a strong financial incentive to install heat pumps.|motivation, stimulus, encouragement
+prospect|n|olasılık, beklenti, umut|Graduates welcomed the prospect of steady jobs in green engineering.|outlook, possibility, expectation
+insight|n|içgörü, anlayış|Ancient diaries offered rare insight into daily medieval market life.|understanding, perspective, revelation
+consensus|n|uzlaşı, fikir birliği|Climate scientists reached broad consensus on rising ocean heat levels.|agreement, accord, harmony
+consequence|n|sonuç, netice|Soil degradation is a direct consequence of decades of overgrazing.|result, outcome, repercussion

@@ -1,0 +1,104 @@
+# YDS / YÖKDİL — İleri düzey kelimeler
+# biçim: kelime|tür|türkçe|örnek|eşanlamlılar (virgülle; boş olabilir)
+# seviye: @1 (A1–A2), @2 (B1–B2), @3 (C1–C2); dosyada yeni @ satırı seviyeyi değiştirir
+@3
+alleviate|v|hafifletmek, azaltmak|Warm compresses can alleviate mild joint stiffness after long mountain hikes.|ease, relieve, soothe
+deteriorate|v|kötüleşmek, bozulmak|Without regular maintenance, old stone bridges deteriorate rapidly in humid climates.|worsen, decay, degenerate
+hinder|v|engellemek, aksatmak|Thick volcanic ash clouds can hinder regional aviation for several days.|impede, obstruct, hamper
+scrutiny|n|yakın inceleme, denetim|Public health budgets came under intense scrutiny after the audit report.|inspection, examination, review
+adversity|n|sıkıntı, zorluk, talihsizlik|Coastal communities showed remarkable resilience in the face of severe adversity.|hardship, misfortune, difficulty
+mitigate|v|hafifletmek, azaltmak|Planting urban shade trees helps mitigate extreme summer heat inside cities.|alleviate, lessen, moderate
+exacerbate|v|kötüleştirmek, şiddetlendirmek|Unplanned hillside construction can exacerbate seasonal flooding along narrow valleys.|worsen, aggravate, intensify
+eradicate|v|kökünü kazımak, yok etmek|Clean water campaigns nearly eradicated parasitic disease in several rural districts.|eliminate, abolish, wipe out
+aggravate|v|ağırlaştırmak, kötüleştirmek|Dry winter winds often aggravate chronic skin irritation among outdoor workers.|worsen, exacerbate, intensify
+hamper|v|engellemek, zorlaştırmak|Dense forest smoke severely hampered emergency helicopter rescue flights.|hinder, impede, obstruct
+impede|v|engellemek, geciktirmek|Frozen river ice impeded barge deliveries throughout the cold northern winter.|obstruct, hinder, block
+thwart|v|boşa çıkarmak, engellemek|Automated fraud filters helped banks thwart thousands of suspicious transfers.|foil, frustrate, prevent
+curtail|v|kısaltmak, kısıtlamak|Water shortages forced farms to curtail summer irrigation by thirty percent.|reduce, restrict, cut back
+amplify|v|artırmak, büyütmek|Echoes inside narrow canyons amplify even quiet footsteps into loud sounds.|magnify, boost, heighten
+augment|v|artırmak, çoğaltmak|Rooftop solar arrays augment municipal grid capacity during peak noon hours.|increase, supplement, expand
+bolster|v|desteklemek, güçlendirmek|Fresh empirical data bolstered the researcher's argument on ocean warming.|strengthen, reinforce, support
+corroborate|v|doğrulamak, teyit etmek|Independent ice cores corroborate earlier findings about prehistoric carbon levels.|confirm, verify, substantiate
+substantiate|v|kanıtlamak, desteklemek|Witness logs failed to substantiate the manufacturer's claim of routine testing.|prove, verify, validate
+refute|v|çürütmek, yalanlamak|New radiocarbon dates refuted long-held assumptions about the tomb's age.|disprove, rebut, invalidate
+debunk|v|çürütmek, yalanını ortaya çıkarmak|Controlled nutrition studies debunked the myth about midnight carbohydrate digestion.|disprove, expose, refute
+reconcile|v|uzlaştırmak, bağdaştırmak|Economists struggled to reconcile rising employment figures with falling retail sales.|harmonize, resolve, align
+instigate|v|kışkırtmak, başlatmak|New border tariffs threatened to instigate a costly regional trade dispute.|provoke, spark, initiate
+precipitate|v|hızlandırmak, tetiklemek|Sudden bank failures can precipitate widespread panic across financial markets.|trigger, hasten, spark
+proliferate|v|hızla çoğalmak, yayılmak|Affordable sensors caused home air monitors to proliferate across major cities.|multiply, spread, mushroom
+dwindle|v|azalmak, küçülmek|Without winter snowpack, summer river flows gradually dwindle to tiny streams.|shrink, decline, diminish
+wane|v|azalmak, zayıflamak|Public interest in the fad began to wane after two months.|fade, diminish, subside
+subside|v|dinmek, azalmak, yatışmak|Floodwaters began to subside once the heavy coastal rains moved eastward.|abate, ease, recede
+relinquish|v|vazgeçmek, bırakmak|The aging founder agreed to relinquish daily control to younger directors.|surrender, yield, give up
+forfeit|v|kaybetmek, elden çıkarmak|Teams that miss the registration deadline forfeit their tournament entry slot.|lose, sacrifice, surrender
+jeopardize|v|tehlikeye atmak|Skipping routine bridge inspections could jeopardize thousands of daily commuters.|endanger, imperil, risk
+undermine|v|zayıflatmak, baltalamak|Misleading health claims seriously undermine public trust in medical science.|weaken, sabotage, erode
+circumvent|v|etrafından dolaşmak, aşmak|Some exporters tried to circumvent timber quotas by relabeling cargo crates.|bypass, evade, skirt
+disseminate|v|yaymak, dağıtmak|Open-access journals quickly disseminate clinical findings to rural doctors worldwide.|spread, distribute, circulate
+perpetuate|v|sürdürmek, devam ettirmek|Outdated textbooks can inadvertently perpetuate inaccurate myths about ancient trade.|maintain, preserve, prolong
+emulate|v|taklit etmek, örnek almak|Smaller towns sought to emulate Copenhagen's safe network of bicycle lanes.|imitate, model, mirror
+surpass|v|aşmak, geride bırakmak|Solar electricity output surpassed coal generation for three straight spring days.|exceed, outstrip, top
+oscillate|v|salınmak, gidip gelmek|Desert temperatures oscillate sharply between scorching afternoons and freezing nights.|fluctuate, swing, vary
+stagnate|v|durgunlaşmak, ilerlememek|Without fresh investment, regional manufacturing output began to stagnate.|stall, plateau, languish
+thrive|v|gelişmek, serpilmek|Wild orchids thrive in damp limestone meadows untouched by heavy machinery.|flourish, prosper, bloom
+scrutinize|v|titizlikle incelemek|Auditors will scrutinize every municipal contract signed during the past year.|examine, inspect, analyze
+contemplate|v|derin düşünmek, tasarlamak|City leaders contemplate converting the abandoned railway line into green parks.|consider, ponder, weigh
+speculate|v|tahminde bulunmak, spekülasyon yapmak|Geologists speculate that ancient lakes once covered this dry salt basin.|theorize, guess, conjecture
+extrapolate|v|genellemek, çıkarım yapmak|Analysts caution against extrapolating global trends from one brief summer heatwave.|infer, project, generalize
+reiterate|v|yinelemek, tekrar vurgulamak|Health officials reiterated the need for handwashing during winter flu season.|repeat, restate, emphasize
+exemplify|v|örneklendirmek, temsil etmek|Terraced mountain farms exemplify centuries of patient soil conservation.|illustrate, embody, represent
+culminate|v|sonuçlanmak, doruğa ulaşmak|Months of restoration culminated in the grand reopening of the observatory.|conclude, climax, end
+ameliorate|v|iyileştirmek, düzeltmek|Better ventilation systems helped ameliorate air quality inside crowded classrooms.|improve, enhance, ease
+rectify|v|düzeltmek, onarmak|Engineers worked overnight to rectify the software error in ticket kiosks.|correct, fix, remedy
+appease|v|yatıştırmak, sakinleştirmek|Lower transit fares helped appease commuters frustrated by months of delays.|pacify, calm, soothe
+deter|v|caydırmak, önlemek|Bright motion-activated lights help deter nocturnal predators from entering barns.|discourage, prevent, dissuade
+compel|v|zorlamak, mecbur bırakmak|Rising energy costs may compel older factories to upgrade aging boilers.|force, oblige, press
+squander|v|israf etmek, çarçur etmek|Careless irrigation methods squander precious groundwater on unlined open ditches.|waste, misuse, fritter
+exhaust|v|tüketmek, bitirmek; yormak|Continuous pumping could exhaust the shallow aquifer within five dry years.|deplete, drain, wear out
+scarcity|n|kıtlık, azlık|Prolonged drought created severe water scarcity across rural agricultural provinces.|shortage, dearth, lack
+abundance|n|bolluk, bereket|An abundance of spring sunshine produced unusually sweet orchard peaches.|plenty, wealth, profusion
+disparity|n|fark, eşitsizlik|Studies revealed a stark disparity in clinic access between urban and rural areas.|gap, inequality, imbalance
+discrepancy|n|tutarsızlık, uyuşmazlık|Auditors noticed a sharp discrepancy between reported fuel stocks and receipts.|inconsistency, mismatch, divergence
+anomaly|n|anomali, anormallik|Astronomers investigated an unexpected brightness anomaly near the distant comet.|irregularity, aberration, oddity
+paradox|n|çelişki, paradoks|Economists studied the paradox of rising productivity alongside stagnant wages.|contradiction, irony, puzzle
+dilemma|n|ikilem|Doctors faced a tough ethical dilemma regarding scarce experimental treatments.|predicament, quandary, conflict
+predicament|n|çıkmaz, zor durum|Sudden port strikes left perishable fruit exporters in a costly predicament.|dilemma, crisis, plight
+plight|n|kötü durum, çaresizlik|Documentaries highlighted the plight of migratory birds losing coastal marshes.|hardship, trouble, dilemma
+turmoil|n|kargaşa, çalkantı|Currency turmoil disrupted cross-border trade and delayed factory equipment imports.|chaos, upheaval, unrest
+upheaval|n|büyük değişim, çalkantı|Rapid industrialization triggered profound social upheaval in nineteenth-century towns.|disruption, turmoil, transformation
+strife|n|çatışma, çekişme|Water rights sparked decades of local strife between neighboring farming valleys.|conflict, discord, friction
+animosity|n|düşmanlık, husumet|Shared disaster relief gradually eased years of lingering regional animosity.|hostility, bitterness, resentment
+complacency|n|rehavet, kayıtsızlık|Early flood defenses bred dangerous complacency among lowland property developers.|self-satisfaction, carelessness, smugness
+resilience|n|dayanıklılık, çabuk toparlanma|Diverse seed varieties increase agricultural resilience during unpredictable heatwaves.|toughness, durability, adaptability
+tenacity|n|azim, sebat, kararlılık|The team's tenacity paid off after six years of failed enzyme tests.|persistence, determination, grit
+ingenuity|n|yaratıcılık, ustalık, hüner|Ancient engineers showed remarkable ingenuity when building mountain water channels.|creativity, inventiveness, cleverness
+precursor|n|öncü, haberci|Early mechanical calculators served as a direct precursor to modern computers.|forerunner, predecessor, antecedent
+remnant|n|kalıntı, artakalan|Stone pillars are the sole remnant of the medieval harbor fortress.|vestige, relic, trace
+vestige|n|iz, kalıntı|Dry riverbeds preserve the last vestige of an ancient desert oasis.|trace, remnant, relic
+catalyst|n|katalizör, hızlandırıcı|Affordable rail travel became a powerful catalyst for regional tourism growth.|spark, stimulus, trigger
+impetus|n|itici güç, ivme|Clean air laws gave fresh impetus to electric bus manufacturing.|momentum, drive, stimulus
+repercussion|n|yansıma, olumsuz sonuç|Sudden forest clearing carries severe ecological repercussions for downstream towns.|consequence, fallout, impact
+ramification|n|yan etki, doğurduğu sonuç|Lawmakers carefully debated every legal ramification of the new privacy bill.|consequence, implication, outcome
+aftermath|n|sonrası, artçı etki|Communities planted thousands of trees in the aftermath of summer wildfires.|wake, consequence, sequel
+culmination|n|doruk noktası, sonuç|The lunar landing marked the culmination of a decade of rocket engineering.|climax, peak, summit
+benchmark|n|ölçüt, kıyaslama noktası|Clean river biodiversity serves as a reliable benchmark for ecosystem recovery.|standard, criterion, reference
+paradigm|n|paradigma, örnek model|Remote sensing created a new paradigm in modern archaeological surveying.|model, framework, pattern
+doctrine|n|doktrin, öğreti|Maritime law evolved around the ancient doctrine of open sea navigation.|principle, tenet, belief
+prevalence|n|yaygınlık, görülme sıklığı|Better dental hygiene lowered the prevalence of tooth decay among teenagers.|frequency, commonness, ubiquity
+incidence|n|görülme sıklığı, vaka oranı|Regular screening significantly reduced the incidence of advanced cervical cancer.|rate, frequency, occurrence
+susceptibility|n|yatkınlık, duyarlılık|Malnutrition increases children's susceptibility to common winter respiratory infections.|vulnerability, sensitivity, proneness
+vulnerability|n|savunmasızlık, kırılganlık|Aging seawalls exposed coastal neighborhoods to heightened flood vulnerability.|weakness, exposure, susceptibility
+longevity|n|uzun ömürlülük|Balanced diets and social ties contribute strongly to human longevity.|lifespan, endurance, durability
+autonomy|n|özerklik, bağımsızlık|Local schools gained greater autonomy to design regional science electives.|independence, self-rule, freedom
+sovereignty|n|egemenlik, bağımsızlık|International treaties formally recognize each coastal state's maritime sovereignty.|supremacy, independence, authority
+unanimity|n|oybirliği|Committee members approved the new safety charter with rare unanimity.|agreement, consensus, accord
+cohesion|n|uyum, birlik, bütünlük|Neighborhood gardens foster social cohesion across diverse age groups.|unity, solidarity, bond
+ambiguity|n|belirsizlik, muğlaklık|Clear legal definitions remove dangerous ambiguity from environmental permits.|vagueness, uncertainty, obscurity
+redundancy|n|gereksiz tekrar; yedeklilik|Backup power lines add crucial redundancy inside modern hospital intensive units.|backup, surplus, repetition
+integrity|n|bütünlük, dürüstlük|Protecting data integrity ensures trustworthy medical research across institutions.|honesty, soundness, wholeness
+authenticity|n|özgünlük, gerçeklik|Chemical pigment tests confirmed the authenticity of the Renaissance sketch.|genuineness, validity, legitimacy
+dearth|n|kıtlık, eksiklik|A dearth of affordable housing pushed young teachers into distant suburbs.|scarcity, shortage, lack
+influx|n|akın, yoğun giriş|Summer festivals bring a welcome influx of visitors to mountain inns.|inflow, rush, surge
+inception|n|başlangıç, kuruluş|Since its inception in 1995, the clinic has treated fifty thousand patients.|beginning, origin, start
+premise|n|öncül, dayanak|The study rests on the simple premise that sleep restores attention.|assumption, basis, proposition
+proficiency|n|yeterlilik, ustalık|High reading proficiency helps students succeed across every academic subject.|skill, competence, mastery

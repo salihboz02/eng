@@ -1,0 +1,84 @@
+# YKS-YDT — Deyimsel fiiller
+# biçim: kelime|tür|türkçe|örnek|eşanlamlılar (virgülle; boş olabilir)
+# seviye: @1 (A1–A2), @2 (B1–B2), @3 (C1–C2); dosyada yeni @ satırı seviyeyi değiştirir
+@2
+look forward to|phr|dört gözle beklemek|Students look forward to visiting the science museum next Friday.|anticipate, await, expect
+give up|phr|vazgeçmek, bırakmak|Never give up learning new words even after difficult tests.|quit, abandon, stop
+run out of|phr|tüketmek, bitirmek|Always check fuel gauges so you never run out of gas.|exhaust, deplete, use up
+get along with|phr|iyi geçinmek|Kind roommates usually get along with each other very smoothly.|harmonize, bond with, connect
+make up one's mind|phr|karar vermek|She needs more time to make up her mind about majors.|decide, choose, determine
+carry out|phr|yürütmek, gerçekleştirmek|Biology students carry out safe water tests at the local pond.|conduct, perform, execute
+find out|phr|öğrenmek, keşfetmek|Read the bulletin board to find out tomorrow's lab room.|discover, learn, uncover
+figure out|phr|çözmek, anlamak|Can you figure out how this old espresso machine works?|solve, understand, work out
+come across|phr|tesadüfen karşılaşmak, rastlamak|While tidying the attic, we often come across old photos.|encounter, find, spot
+put off|phr|ertelemek|Please do not put off studying until the night before exams.|postpone, delay, defer
+turn down|phr|reddetmek; kısmak|She had to turn down the job offer due to classes.|reject, refuse, lower
+turn up|phr|ortaya çıkmak, çıkagelmek|Missing library books frequently turn up behind sofa cushions.|appear, arrive, show up
+turn into|phr|dönüşmek, çevirmek|Caterpillars slowly turn into colorful butterflies inside their cocoons.|become, transform into, change into
+turn out|phr|ortaya çıkmak, sonuçlanmak|Rainy picnics sometimes turn out to be the funniest family memories.|prove, end up, emerge
+take off|phr|havalanmak; çıkarmak|Planes cannot take off safely when thick ice coats the runway.|depart, remove, lift off
+take up|phr|başlamak; yer kaplamak|Many retirees take up watercolor painting or evening gardening classes.|start, adopt, occupy
+take care of|phr|ilgilenmek, bakmak|Neighbors take care of our cat whenever we visit grandparents.|look after, tend, mind
+look after|phr|bakmak, göz kulak olmak|Older sisters help look after younger siblings after school ends.|care for, tend, watch
+look into|phr|araştırmak, incelemek|The school principal promised to look into the cafeteria noise complaint.|investigate, examine, check
+look up|phr|aramak (sözlükte), bakmak|Use a reliable dictionary to look up unfamiliar academic idioms.|search, check, consult
+look up to|phr|saygı duymak, örnek almak|Young violinists look up to their patient orchestra teacher.|admire, respect, esteem
+get over|phr|atlatmak, iyileşmek|Warm rest helps teenagers get over seasonal colds within days.|recover from, overcome, heal
+get rid of|phr|kurtulmak, elden çıkarmak|Sorting closets helps families get rid of broken unused toys.|remove, discard, throw away
+get used to|phr|alışmak|Exchange students quickly get used to taking morning commuter trains.|adapt to, adjust to, accustom to
+break down|phr|bozulmak; yıkılmak|Old washing machines sometimes break down right before big holidays.|fail, stop working, collapse
+break into|phr|zorla girmek, hırsızlık için girmek|Thieves rarely break into apartments with bright motion sensor lights.|enter forcibly, rob, invade
+break out|phr|patlak vermek, başlamak|Forest fires often break out during dry, windy August afternoons.|erupt, start, begin
+bring up|phr|yetiştirmek; gündeme getirmek|Grandparents helped bring up three lively cousins in a quiet town.|raise, rear, mention
+call off|phr|iptal etmek|Coaches decided to call off soccer practice because of lightning.|cancel, scrub, drop
+calm down|phr|sakinleşmek, sakinleştirmek|Deep slow breaths help nervous speakers calm down before presentations.|relax, settle, soothe
+catch up with|phr|yetişmek, yakalamak|Study groups help absent classmates catch up with missed lessons.|reach, match, overtake
+check in|phr|giriş yapmak (otel/havaalanı)|Travelers should check in at airport counters two hours before departure.|register, sign in, arrive
+check out|phr|çıkış yapmak; incelemek|Guests must check out of hotel rooms before eleven o'clock.|leave, inspect, examine
+cheer up|phr|neşelenmek, neşelendirmek|Funny postcards always cheer up friends studying far from home.|brighten, encourage, lift
+clean up|phr|temizlemek, toplamak|Volunteers clean up litter along the riverbanks every Sunday morning.|tidy, clear, wash
+come up with|phr|bulmak, üretmek (fikir)|Students need to come up with creative topics for Friday's debate.|invent, devise, propose
+count on|phr|güvenmek, bel bağlamak|You can always count on honest friends during tough weeks.|rely on, depend on, trust
+cut down on|phr|azaltmak, kısmak|Athletes cut down on fried snacks before major track meets.|reduce, lessen, trim
+depend on|phr|bağlı olmak, güvenmek|Ticket prices depend on how early you book your seat.|rely on, hinge on, count on
+drop by|phr|uğramak|Feel free to drop by my office whenever you have questions.|visit, stop by, call in
+end up|phr|sonunda kendini bulmak|Without clear maps, hikers easily end up on the wrong trail.|finish up, wind up, land
+fall behind|phr|geride kalmak|Skipping math homework causes students to fall behind very quickly.|lag, trail, drop back
+fill out|phr|doldurmak (form)|Please fill out this short registration form using black ink.|complete, fill in, write
+get back|phr|geri dönmek; geri almak|Call me as soon as you get back from summer camp.|return, recover, retrieve
+get off|phr|inmek (araçtan)|Passengers should wait until trains stop before they get off.|exit, alight, leave
+get on|phr|binmek (araca)|Check the bus number carefully before you get on downtown.|board, enter, mount
+give away|phr|bağışlamak, bedava vermek; sırrı açığa vurmak|Graduating seniors often give away spare notebooks to younger friends.|donate, distribute, reveal
+give back|phr|geri vermek|Always give back borrowed umbrellas by the next sunny morning.|return, restore, repay
+go on|phr|devam etmek|Please go on reading the paragraph while I open windows.|continue, proceed, keep on
+grow up|phr|büyümek, yetişmek|Many children grow up dreaming of exploring distant ocean islands.|mature, develop, age
+hand in|phr|teslim etmek|Students must hand in science lab reports before Friday afternoon.|submit, turn in, deliver
+hand out|phr|dağıtmak|Teachers hand out practice worksheets at the start of class.|distribute, pass out, give out
+hang out|phr|takılmak, vakit geçirmek|Teenagers often hang out at the downtown bookstore on Saturdays.|socialize, spend time, relax
+hang up|phr|telefonu kapatmak; asmak|Remember to say goodbye politely before you hang up the phone.|disconnect, end call, suspend
+hold on|phr|beklemek; sıkı tutunmak|Could you hold on one minute while I find my pen?|wait, pause, grip
+keep on|phr|devam etmek|Keep on practicing pronunciation and your accent will sound clearer.|continue, persist, carry on
+keep up with|phr|ayak uydurmak, yetişmek|Daily podcasts help learners keep up with fast spoken English.|match, follow, stay abreast
+let down|phr|hayal kırıklığına uğratmak|Reliable teammates never let down friends during crucial final matches.|disappoint, fail, betray
+make up|phr|uydurmak; barışmak; oluşturmak|Close friends argue sometimes, yet they quickly make up afterward.|invent, reconcile, form
+pass away|phr|vefat etmek, ölmek|Her kind grandfather passed away peacefully surrounded by loving family.|die, depart, expire
+pass out|phr|bayılmak; dağıtmak|Runners can pass out if they skip water on hot days.|faint, collapse, distribute
+pay back|phr|geri ödemek|Borrowers must pay back library fines before taking new books.|repay, refund, return
+pick up|phr|almak, toplamak; öğrenmek|Please pick up spare papers around your desk after art class.|collect, lift, acquire
+point out|phr|belirtmek, işaret etmek|Guides always point out historic carvings above the museum doorway.|highlight, show, note
+put away|phr|yerine kaldırmak|Children put away wooden blocks neatly before dinner time.|tidy, store, pack
+put on|phr|giymek; kilo almak|Put on a warm scarf before stepping into snowy streets.|wear, dress, gain
+put out|phr|söndürmek|Campers pour water over embers to put out campfires safely.|extinguish, douse, quench
+put up with|phr|katlanmak, tahammül etmek|Library visitors should never put up with loud phone calls nearby.|tolerate, endure, bear
+rely on|phr|güvenmek, dayanmak|Sailors rely on accurate weather forecasts before leaving safe harbors.|depend on, count on, trust
+set off|phr|yola çıkmak|Our hiking club plans to set off at dawn tomorrow.|depart, leave, start
+set up|phr|kurmak, düzenlemek|Technicians set up microphones and speakers before the school play.|establish, arrange, install
+show off|phr|gösteriş yapmak|Skilled jugglers love to show off tricks during street festivals.|boast, brag, display
+show up|phr|gelmek, ortaya çıkmak|All thirty choir members showed up early for dress rehearsal.|arrive, appear, turn up
+slow down|phr|yavaşlamak, yavaşlatmak|Drivers must slow down near elementary schools during morning drop-off.|decelerate, brake, ease
+sort out|phr|çözmek, düzenlemek|Let us sort out travel schedules before booking hotel rooms.|resolve, organize, settle
+stand for|phr|anlamına gelmek, temsil etmek|What does the green recycling symbol stand for on bottles?|represent, mean, signify
+take after|phr|benzemek (aileye)|Many younger brothers take after their fathers in sense of humor.|resemble, look like, mirror
+throw away|phr|atmak, çöpe atmak|Rinse clean glass jars instead of throwing them away carelessly.|discard, dump, dispose of
+wake up|phr|uyanmak, uyandırmak|Roosters wake up early villagers long before city alarms ring.|awaken, rise, rouse
+work out|phr|çözmek; spor yapmak; işe yaramak|Friends work out tricky schedule conflicts together over hot tea.|solve, exercise, succeed

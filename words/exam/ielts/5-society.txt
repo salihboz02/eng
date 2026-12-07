@@ -1,0 +1,104 @@
+# IELTS — Toplum, ekonomi ve sağlık
+# biçim: kelime|tür|türkçe|örnek|eşanlamlılar (virgülle; boş olabilir)
+# seviye: @1 (A1–A2), @2 (B1–B2), @3 (C1–C2); dosyada yeni @ satırı seviyeyi değiştirir
+@2
+obesity|n|obezite, aşırı şişmanlık|Regular outdoor sports and balanced school lunches help prevent childhood obesity.|overweight, corpulence
+inequality|n|eşitsizlik|Affordable broadband access helps narrow educational inequality between urban and rural areas.|disparity, imbalance, unfairness
+inflation|n|enflasyon, fiyat artışı|Steady inflation reduced the real purchasing power of monthly household wages.|price rise, escalation, expansion
+experiment|n|deney|Physics students conducted a simple pendulum experiment inside the lab.|test, trial, investigation
+addiction|n|bağımlılık|Screen addiction among teenagers often disrupts deep nighttime sleep cycles.|dependency, habit, obsession
+allergy|n|alerji|Spring tree pollen triggers seasonal nasal allergies for many commuters.|sensitivity, reaction, intolerance
+antibiotic|n|antibiyotik|Doctors prescribe antibiotics only for confirmed bacterial infections, never viral colds.|medicine, drug, remedy
+anxiety|n|kaygı, endişe|Slow breathing exercises help calm mild anxiety before oral exams.|worry, stress, nervousness
+calorie|n|kalori|Reading nutrition labels helps shoppers track daily calorie intake easily.|energy unit, heat unit
+cardiovascular|adj|kalp ve damarla ilgili|Brisk morning walks strengthen cardiovascular endurance at any age.|heart, circulatory, vascular
+chronic|adj|kronik, süregelen|Gentle swimming relieves chronic joint stiffness without straining sore knees.|persistent, long-term, ongoing
+clinic|n|klinik, sağlık ocağı|Our neighborhood clinic offers free blood pressure checks every Tuesday.|medical center, dispensary, office
+depression|n|depresyon, ruhsal çöküntü|Social support groups play vital roles in treating seasonal depression.|melancholy, despair, sadness
+diabetes|n|diyabet, şeker hastalığı|Balanced meals rich in fiber help manage blood sugar in diabetes.|sugar disease, condition
+diagnosis|n|teşhis, tanı|Early medical diagnosis allows doctors to begin gentle effective treatments.|identification, detection, verdict
+epidemic|n|salgın|Clean drinking water systems halted the seasonal cholera epidemic quickly.|outbreak, plague, spread
+fatigue|n|yorgunluk, halsizlik|Persistent afternoon fatigue can signal iron deficiency or poor sleep.|tiredness, exhaustion, weariness
+hygiene|n|hijyen, temizlik|Simple hand hygiene prevents stomach infections across crowded primary schools.|cleanliness, sanitation
+immunity|n|bağışıklık|Childhood vaccines build strong lasting immunity against serious viral illnesses.|resistance, protection, defense
+infection|n|enfeksiyon, bulaşma|Clean bandages shield healing kitchen cuts from bacterial infection.|contamination, contagion, sepsis
+insomnia|n|uykusuzluk|Dimming bedroom lights early helps ease mild stress-related insomnia.|sleeplessness, wakefulness
+longevity|n|uzun ömürlülük|Daily walking and strong friendships support healthy human longevity.|lifespan, endurance, durability
+malnutrition|n|yetersiz beslenme|School breakfast programs help prevent childhood malnutrition in poor districts.|undernourishment, hunger, starvation
+nutrient|n|besin maddesi|Leafy green vegetables pack essential vitamins and mineral nutrients.|nourishment, food, vitamin
+preventive|adj|önleyici, koruyucu|Preventive dental checkups save patients from painful root procedures later.|protective, precautionary, proactive
+sedentary|adj|hareketsiz, oturgan|Hourly standing breaks counteract health risks from sedentary desk work.|inactive, seated, deskbound
+vaccine|n|aşı|Free winter flu vaccines protect elderly residents in care homes.|immunization, shot, inoculation
+aging|n|yaşlanma|Cities design wider benches and ramps for an aging population.|growing old, maturing
+civic|adj|sivil, kentsel, vatandaşlık|Civic volunteer groups clean public beaches before summer tourists arrive.|public, municipal, communal
+crime|n|suç|Bright street lighting helped lower nighttime theft and street crime.|offense, lawbreaking, delinquency
+cultural|adj|kültürel|Folk music festivals celebrate cultural diversity across historic port towns.|artistic, traditional, social
+demographics|n|nüfus yapısı, demografi|Shifting urban demographics increased demand for compact one-bedroom apartments.|population data, statistics
+elderly|adj|yaşlı, ileri yaşlı|Community buses provide easy step-free boarding for elderly passengers.|aged, senior, older
+emigration|n|göç (dışa göç)|Youth emigration left several remote mountain villages with fewer teachers.|departure, exodus, outflow
+equality|n|eşitlik|Equal pay policies promote fairness and workplace equality for everyone.|fairness, parity, equivalence
+gender|n|toplumsal cinsiyet|Universities encourage gender balance inside engineering and nursing faculties alike.|sex, identity
+heritage|n|miras, kültürel kalıt|Stone bridges represent an irreplaceable architectural heritage along old roads.|legacy, tradition, inheritance
+homelessness|n|evsizlik|Affordable housing grants help cities reduce winter homelessness effectively.|destitution, displacement
+integration|n|entegrasyon, uyum|Free language classes speed up social integration for newly arrived families.|inclusion, assimilation, unity
+legislation|n|mevzuat, yasa|Stricter workplace safety legislation lowered factory injuries nationwide last year.|law, regulation, statute
+migration|n|göç|Seasonal labor migration shapes harvest schedules across Mediterranean olive groves.|movement, relocation, shift
+minority|n|azınlık|Public radio broadcasts regional news in several local minority languages.|smaller group, subgroup
+mobility|n|hareketlilik, devingenlik|Reliable scholarships improve social mobility for talented low-income graduates.|movement, flexibility, advancement
+multicultural|adj|çok kültürlü|Multicultural neighborhoods offer diverse bakeries, bookshops, and street markets.|diverse, varied, cosmopolitan
+neighborhood|n|mahalle, semt|Quiet tree-lined neighborhoods make evening walks safe for young families.|district, quarter, locality
+poverty|n|yoksulluk, fakirlik|Vocational training centers help lift families out of chronic poverty.|destitution, hardship, need
+refugee|n|mülteci, sığınmacı|International volunteers deliver warm blankets and medicine to refugee camps.|displaced person, exile, asylum seeker
+rural|adj|kırsal|Fast rail links help rural farmers ship fresh milk rapidly.|country, rustic, agrarian
+urbanization|n|kentleşme|Rapid urbanization created pressing demand for clean public transit lines.|city growth, development
+volunteer|n|gönüllü|Weekend volunteers plant native oak saplings along eroded mountain trails.|helper, unpaid worker
+welfare|n|refah, esenlik, sosyal yardım|Public parks directly improve the daily mental welfare of residents.|well-being, prosperity, health
+bankruptcy|n|iflas|Rising fuel debts pushed two small regional airlines into bankruptcy.|insolvency, failure, ruin
+budget|n|bütçe|Careful household budgets leave room for emergency savings every month.|plan, allowance, spending limit
+capital|n|sermaye, anapara|Small startups seek patient venture capital to build clean batteries.|funds, wealth, assets
+commerce|n|ticaret|Ancient harbor warehouses thrived on bustling maritime spice commerce.|trade, business, exchange
+consumer|n|tüketici|Clear food labels help every consumer compare sugar content easily.|buyer, customer, shopper
+currency|n|para birimi|Travelers exchange local currency at fair rates inside airport banks.|money, cash, tender
+debt|n|borç|Affordable student grants prevent graduates from carrying crushing debt.|loan, liability, obligation
+demand|n|talep, istek|Summer heatwaves sharply increase afternoon demand for cold drinking water.|need, request, appetite
+dividend|n|kar payı, temettü|Profitable utility companies pay modest annual dividends to pension funds.|payout, share, return
+employment|n|istihdam, iş|Expanding green construction creates steady local employment for skilled welders.|work, jobs, occupation
+entrepreneur|n|girişimci|Young entrepreneurs opened three zero-waste grocery stores downtown this year.|founder, businessperson, innovator
+export|n|ihracat, dış satım|Olive oil exports rose twenty percent following better bottling standards.|shipment, foreign sale
+fiscal|adj|mali, bütçeye dair|Prudent fiscal planning kept city schools funded during economic slowdowns.|financial, budgetary, economic
+gross|adj|brüt, toplam|Economists measure gross domestic output across every productive national sector.|total, whole, aggregate
+import|n|ithalat, dış alım|High energy imports motivate island nations to build wind turbines.|foreign purchase, intake
+investment|n|yatırım|Early public investment in rail tracks lowered long-term freight pollution.|funding, capital, outlay
+labor|n|iş gücü, emek|Skilled technical labor remains vital for maintaining solar power grids.|workforce, workers, toil
+loan|n|kredi, borç|Low-interest bank loans helped local bakeries install electric stone ovens.|credit, advance, mortgage
+market|n|piyasa, pazar|Weekend farmers markets connect organic growers directly with urban cooks.|bazaar, trade, exchange
+monetary|adj|parasal, nakdi|Central banks adjust monetary interest rates to keep prices stable.|financial, currency, fiscal
+mortgage|n|konut kredisi|Steady fixed wages help young couples qualify for affordable mortgages.|home loan, housing credit
+recession|n|durgunluk, ekonomik gerileme|Small cafes struggled during the brief global recession last decade.|downturn, slump, depression
+tariff|n|gümrük vergisi|Lower steel tariffs reduced construction expenses for coastal railway bridges.|duty, tax, toll
+taxation|n|vergilendirme|Fair progressive taxation funds public hospitals, highways, and clean parks.|levy, assessment, duty
+astronomy|n|gökbilim, astronomi|Modern astronomy relies on space telescopes to image distant galaxies.|astrophysics, cosmology
+atom|n|atom|Every chemical element consists of atoms with distinct proton counts.|particle, unit
+bacteria|n|bakteri|Beneficial soil bacteria help plant roots absorb essential nitrogen cleanly.|microbes, germs
+biology|n|biyoloji, yaşam bilimi|High school biology labs study cell division using onion roots.|life science, zoology
+catalyst|n|katalizör|Platinum acts as an efficient catalyst inside clean exhaust filters.|accelerator, stimulus, agent
+chemistry|n|kimya|Organic chemistry explains how plants synthesize fragrant essential leaf oils.|science, reactions
+clone|n|klon, kopya|Botanists grew healthy orchard clones from a disease-resistant apple branch.|duplicate, copy, replica
+compound|n|bileşik|Water is a simple chemical compound essential for every living cell.|mixture, substance, blend
+discovery|n|keşif, buluş|The discovery of X-rays transformed hospital bone diagnostics overnight.|finding, breakthrough, revelation
+enzyme|n|enzim|Digestive enzymes break down complex food starches into simple sugars.|protein, catalyst
+gene|n|gen|Specific plant genes help highland barley survive freezing spring nights.|hereditary unit, allele
+genetics|n|genetik, kalıtım bilimi|Advances in genetics allow doctors to spot inherited heart risks early.|heredity, genomics
+gravity|n|yerçekimi|Earth's gravity holds our breathable atmosphere tightly around the planet.|attraction, pull, force
+laboratory|n|laboratuvar|Clean glass beakers line every shelf inside the chemistry laboratory.|lab, workshop
+microscope|n|mikroskop|Electron microscopes reveal tiny viral structures invisible to human eyes.|lens, magnifier
+molecule|n|molekül|Sunlight splits ozone molecules briefly high inside Earth's upper stratosphere.|particle, atom group
+observation|n|gözlem|Patient field observation uncovered clever tool use among wild crows.|watching, study, inspection
+organism|n|organizma, canlı|Deep-sea hydrothermal vents shelter strange organisms thriving without sunlight.|creature, being, life form
+particle|n|parçacık, zerre|Fine dust particles scatter golden sunlight during late summer sunsets.|speck, bit, fragment
+physics|n|fizik|Basic physics explains why curved airplane wings generate upward lift.|mechanics, science
+radiation|n|radyasyon, ışınım|Astronauts wear protective shielding against intense cosmic solar radiation outdoors.|emission, rays, waves
+reaction|n|tepkime, reaksiyon|Adding lemon juice triggers a fizzy chemical reaction with baking soda.|response, process, change
+specimen|n|örnek, numune|Botanists pressed dried alpine flower specimens carefully between paper sheets.|sample, example, model
+sample|n|numune, örnek|Technicians sealed each river water sample inside sterile glass bottles.|specimen, portion, test
+measurement|n|ölçüm|Precise laser measurement ensures bridge cables carry balanced steel tension.|calculation, gauge, reading

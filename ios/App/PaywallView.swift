@@ -345,10 +345,11 @@ struct PaywallView: View {
         var id: String { symbol }
     }
 
-    /// Premium'un açtıkları; hepsi uygulamada gerçekten olan özellikler (sınav paketleri "yakında").
+    /// Premium'un açtıkları; hepsi uygulamada gerçekten olan özellikler. Sınav paketleri satırı yalnızca
+    /// İngilizce–Türkçe çiftinde (sınav kelimeleri İngilizce–Türkçe); kelime sayısı paketlerden sayılır.
     private var featureList: [Feature] {
         let n: Int = AppSettings.freeFavoriteLimit
-        return [
+        var list: [Feature] = [
             Feature(symbol: "books.vertical.fill", tint: .pink,
                     title: isClassic ? String(localized: "7 kategori, 6.000+ kelime")
                                      : String(localized: "Bütün kategoriler"),
@@ -366,10 +367,14 @@ struct PaywallView: View {
             Feature(symbol: "heart.fill", tint: .red,
                     title: String(localized: "Sınırsız favori"),
                     detail: String(localized: "Ücretsiz sürümdeki \(n) favori sınırı kalkar")),
-            Feature(symbol: "graduationcap.fill", tint: .blue,
-                    title: String(localized: "Yakında: sınav paketleri"),
-                    detail: String(localized: "Sınava hazırlananlara özel kelime setleri")),
         ]
+        let count = ExamPack.allCases.reduce(0) { $0 + model.store.examWords($1).count }
+        if isClassic && count > 0 {
+            list.append(Feature(symbol: "graduationcap.fill", tint: .blue,
+                                title: String(localized: "YDS/YÖKDİL, YDT ve IELTS/TOEFL paketleri"),
+                                detail: String(localized: "\(count) sınav kelimesi; bütün bölümler, testler ve eş anlamlı testleri")))
+        }
+        return list
     }
 
     // MARK: - Fiyat hesapları

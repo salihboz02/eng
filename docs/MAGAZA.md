@@ -12,12 +12,18 @@ Karakter sınırları App Store Connect'inkiler; parantez içindeki sayılar met
 | Ürünler | `polyglow.premium.yearly`, `polyglow.premium.monthly` (iki abonelik, ömür boyu ürün yok) | Adımlar: [PREMIUM.md](PREMIUM.md) |
 | Bağlantı adresi | `polyglow://` (eski `eng://` da çalışır) | Widget'lar kullanır |
 | Kategori | Eğitim (birincil), Başvuru (ikincil) | |
-| Yaş derecesi | 4+ | Reklam, sohbet, kullanıcılar arası içerik yok |
+| Yaş derecesi | 4+ | Reklam, sohbet, kullanıcılar arası içerik yok. YDT seçimi lise öğrencisi kullanıcıları ima eder; uygulama 4+ kalır ve veri toplamaz (yedek isteğe bağlı) |
 | Fiyat | Ücretsiz, uygulama içi satın alma var | |
 | Uygulama gizliliği | Giriş açıksa e-posta, kullanıcı kimliği, ilerleme yedeği; takip yok | [Aşağıda](#uygulama-gizliliği-app-privacy) · [GIZLILIK.md](GIZLILIK.md) |
 
 **Ad müsait mi?** App Store'da aynı ad başka uygulamadaysa kayıt açılmaz. Kayıt açarken
 "Polyglow: Günün Kelimesi" dene; olmazsa "Polyglow – Kelime Widget'ı" ya da "Polyglow Words".
+
+**Sınav adları (marka):** YDS, YÖKDİL, YDT (ÖSYM), TOEFL (ETS), IELTS (British Council, IDP,
+Cambridge) başkalarının markasıdır. Bu adlar mağaza **adında, alt başlıkta ve anahtar kelimelerde
+kullanılmaz** (Apple 2.3.7: başkasının markası anahtar kelimede reddedilir). Yalnızca açıklamada,
+paketin içeriğini anlatmak için ve aşağıdaki bağımsızlık uyarısıyla birlikte geçer. Bu yüzden
+anahtar kelimelerdeki eski `yds` çıkarıldı, yerine `sınav` kondu.
 
 ## Bağlantılar
 
@@ -40,8 +46,8 @@ mağazayı açar.
 
 **Alt başlık** (27/30): Kilit ekranında 8 dil öğren
 
-**Anahtar kelimeler** (95/100):
-`ingilizce,kelime,widget,kilit ekranı,ispanyolca,almanca,fransızca,japonca,korece,yds,sözlük,dil`
+**Anahtar kelimeler** (97/100):
+`ingilizce,kelime,widget,kilit ekranı,ispanyolca,almanca,fransızca,japonca,korece,sınav,sözlük,dil`
 
 **Tanıtım metni** (147/170):
 Her gün yeni bir kelime: gündüz/gece manzaralı widget'lar, günlük görevler, oyunlar ve her
@@ -69,6 +75,12 @@ Her gün yeni bir kelime: gündüz/gece manzaralı widget'lar, günlük görevle
 > Hızlı test, dinle ve bul, boşluk doldur, harfleri diz, süreli eşleştirme. Aralıklı tekrar
 > kutuları unuttuğun kelimeleri tam zamanında geri getirir.
 >
+> SINAV PAKETLERİ
+> YDS/YÖKDİL, YDT ve IELTS/TOEFL için 1540 sınav kelimesi; ünitelere ve 20 kelimelik bölümlere
+> ayrılmış. Her bölümde kelime kartları, bölüm testi ve eş anlamlı testi var. Hedefini ilk açılışta
+> ya da Ayarlar'dan seç; paketler İngilizce–Türkçe çiftinde, Dersler sekmesindeki "Sınavım"
+> kartında. Her paketin ilk bölümü ve testleri ücretsiz.
+>
 > KAMERAYLA KELİME AVI
 > Kamerayı bir nesneye tut, öğrendiğin dildeki adını gör, koleksiyonuna ekle.
 >
@@ -85,10 +97,13 @@ Her gün yeni bir kelime: gündüz/gece manzaralı widget'lar, günlük görevle
 >
 > POLYGLOW PREMIUM
 > Bütün kategoriler (Aşk ve Duygular, İş, Seyahat, Sağlık, Mühendislik, Akademik/YDS), bütün
-> temalar, orta ve büyük Günün Kelimesi widget'ı, Seri ve görevler widget'ı, 5 farklı uygulama
-> simgesi; sınırsız ders, pratik, kelime avı, telaffuz koçu ve favori. Yıllık (1 hafta ücretsiz
-> deneme) ya da aylık. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse
-> kendiliğinden yenilenir; App Store hesap ayarlarından yönetilir.
+> temalar, sınav paketlerinin bütün bölümleri, orta ve büyük Günün Kelimesi widget'ı, Seri ve
+> görevler widget'ı, 5 farklı uygulama simgesi; sınırsız ders, pratik, kelime avı, telaffuz koçu
+> ve favori. Yıllık (1 hafta ücretsiz deneme) ya da aylık. Abonelik, dönem bitmeden en az 24 saat
+> önce iptal edilmezse kendiliğinden yenilenir; App Store hesap ayarlarından yönetilir.
+>
+> Sınav paketleri bağımsız olarak hazırlanmıştır; ÖSYM, ETS, British Council, IDP ve Cambridge ile
+> bağlantılı değildir. Sınav adları sahiplerinin markasıdır.
 >
 > Kullanım koşulları: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
@@ -127,6 +142,12 @@ sky where every word you learn becomes a star.
 > Quick quiz, listen and pick, fill the gap, spell it, timed matching. Spaced-repetition boxes
 > bring back the words you forget right on time.
 >
+> EXAM PACKS
+> 1,540 exam words for YDS/YÖKDİL, YDT and IELTS/TOEFL, grouped into units and 20-word sections.
+> Every section has word cards, a section test and a synonym test. Pick your goal when you first
+> open the app or in Settings; the packs are for English–Turkish and live in the "My exam" card on
+> the Lessons tab. The first section of every pack and its tests are free.
+>
 > CAMERA WORD HUNT
 > Point your camera at an object and see its name in the language you are learning.
 >
@@ -142,10 +163,14 @@ sky where every word you learn becomes a star.
 > Apple or Google to back it up.
 >
 > POLYGLOW PREMIUM
-> All categories, all themes, medium and large Word of the Day widgets, the Streak & quests
-> widget, 5 alternate app icons, and unlimited lessons, practice, word hunt, coach and favorites.
+> All categories, all themes, every section of the exam packs, medium and large Word of the Day
+> widgets, the Streak & quests widget, 5 alternate app icons, and unlimited lessons, practice,
+> word hunt, coach and favorites.
 > Yearly (1-week free trial) or monthly. Subscriptions renew automatically unless cancelled at
 > least 24 hours before the end of the period; manage them in your App Store account settings.
+>
+> The exam packs are prepared independently and are not affiliated with ÖSYM, ETS, the British
+> Council, IDP or Cambridge. Exam names are trademarks of their respective owners.
 >
 > Terms of use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 

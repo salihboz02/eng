@@ -26,6 +26,8 @@ struct SettingsView: View {
 
                 languageSection
 
+                examSection
+
                 Section {
                     Picker("Seviye", selection: $model.settings.level) {
                         ForEach(Level.allCases) { level in
@@ -439,6 +441,44 @@ struct SettingsView: View {
         } footer: {
             Text("Anlamlar ana dilinde gösterilir; her dilin kendi \"biliyorum\" listesi olur. Uygulamanın yazıları telefonunun dilini izler.")
         }
+    }
+
+    /// Sınav hedefi: Genel İngilizce ya da bir sınav paketi (Dersler → Sınavım). Sınav kelimeleri
+    /// İngilizce–Türkçe olduğu için başka dil çiftinde pasif (AppSettings.activeExam).
+    private var examSection: some View {
+        let classic = model.settings.pair.isClassic
+        return Section {
+            Picker(selection: examBinding) {
+                Text("Genel İngilizce").tag(ExamPack?.none)
+                // Kelimeleri bu sürümde olmayan paket listede çıkmaz.
+                ForEach(ExamPack.allCases.filter { model.store.hasExam($0) }) { pack in
+                    Text(pack.title).tag(ExamPack?.some(pack))
+                }
+            } label: {
+                Label("Sınav hedefi", systemImage: "graduationcap.fill")
+            }
+            .disabled(!classic)
+        } header: {
+            Text("Sınav")
+        } footer: {
+            if classic {
+                Text("Sınavına özel kelime paketi Dersler sekmesinde: ünite ünite bölümler, bölüm testleri ve eş anlamlı testleri.")
+            } else {
+                Text("Sınav paketleri İngilizce–Türkçe çiftinde.")
+            }
+        }
+    }
+
+    private var examBinding: Binding<ExamPack?> {
+        Binding(
+            get: {
+                // Listede olmayan (kelimesiz) paket seçiliyse "Genel İngilizce" görünür.
+                guard model.settings.pair.isClassic, let exam = model.settings.exam,
+                      model.store.hasExam(exam) else { return nil }
+                return exam
+            },
+            set: { model.settings.exam = $0 }
+        )
     }
 
     private var nativeBinding: Binding<Language> {

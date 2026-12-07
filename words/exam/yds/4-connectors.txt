@@ -1,0 +1,84 @@
+# YDS / YÖKDİL — Bağlaçlar ve geçiş sözcükleri
+# biçim: kelime|tür|türkçe|örnek|eşanlamlılar (virgülle; boş olabilir)
+# seviye: @1 (A1–A2), @2 (B1–B2), @3 (C1–C2); dosyada yeni @ satırı seviyeyi değiştirir
+@2
+whereas|conj|oysa, -iken, buna karşılık|Northern winters remain freezing, whereas southern coastal towns stay mild.|while, although, though
+although|conj|-e rağmen, -se bile|Although the budget was tight, the clinic hired three nurses.|though, even though, albeit
+even though|conj|-e rağmen, olsa da|Even though solar panels cost more initially, they save money later.|although, though, despite the fact that
+despite|prep|-e rağmen, karşın|Despite heavy autumn rain, the outdoor marathon started right on time.|in spite of, notwithstanding
+in spite of|phr|-e rağmen, karşın|In spite of initial delays, engineers completed the bridge before winter.|despite, regardless of
+nevertheless|adv|yine de, buna rağmen|The road was icy; nevertheless, emergency crews reached every village.|nonetheless, however, still
+nonetheless|adv|yine de, buna rağmen|Early prototypes failed; nonetheless, researchers continued refining the battery cell.|nevertheless, however, still
+however|adv|ancak, ne var ki, bununla birlikte|The medicine relieves pain quickly; however, it may cause mild drowsiness.|nevertheless, yet, nonetheless
+due to|phr|-den dolayı, yüzünden|Several coastal ferries were canceled due to thick morning fog.|because of, owing to, on account of
+owing to|phr|-den dolayı, sayesinde|Harvest yields rose sharply owing to improved drip irrigation systems.|due to, because of, thanks to
+because of|phr|-den dolayı, yüzünden|Flight schedules shifted because of severe turbulence over the mountains.|due to, owing to, on account of
+on account of|phr|-den dolayı, sebebiyle|The museum closed early on account of sudden electrical maintenance.|due to, because of, owing to
+thanks to|phr|sayesinde|Patients recovered faster thanks to gentler surgical tools and better care.|owing to, due to
+unless|conj|-medikçe, -mezse|Crops will wither unless regular spring rains arrive this month.|if not, except if
+provided that|conj|-mesi koşuluyla, şartıyla|Students may borrow rare books provided that they stay inside.|as long as, on condition that, assuming
+as long as|conj|-dığı sürece, şartıyla|The vaccine remains stable as long as clinics keep it refrigerated.|provided that, so long as, if
+even if|conj|-se bile, -se dahi|We must protect mountain forests even if construction promises quick profit.|even though, whether or not
+in case|conj|-mesi durumunda, ihtimaline karşı|Carry an extra wool sweater in case the evening turns chilly.|if, lest, should
+in case of|phr|durumunda, halinde|Use the marked side stairs immediately in case of fire alarms.|during, upon, in the event of
+so that|conj|-sın diye, amacıyla|Clinics extended evening hours so that working parents could visit.|in order that, so as to
+so as to|phr|-mek için, amacıyla|Workers wore insulated gloves so as to handle frozen pipes safely.|in order to, to
+in order to|phr|-mek için, amacıyla|Farmers rotated wheat and lentils in order to enrich poor soil.|so as to, to
+in order that|conj|-sın diye, amacıyla|Laws were clarified in order that small businesses understand tax rules.|so that
+regardless of|phr|-e bakılmaksızın, gözetmeksizin|Clean water must reach every citizen regardless of income or location.|irrespective of, despite, without regard to
+irrespective of|phr|-e bakılmaksızın, dikkate almaksızın|Emergency doctors treat every injured traveler irrespective of local residency.|regardless of, without regard to
+moreover|adv|ayrıca, üstelik, dahası|Walking reduces fuel expenses; moreover, it strengthens heart health daily.|furthermore, besides, additionally
+furthermore|adv|ayrıca, bunun yanı sıra|The solar pump is quiet; furthermore, it needs minimal maintenance.|moreover, besides, in addition
+in addition|phr|buna ek olarak, ayrıca|The town planted oaks; in addition, it restored two parks.|moreover, furthermore, besides
+in addition to|phr|-e ek olarak, yanı sıra|In addition to tuition support, scholars receive free library access.|besides, as well as, apart from
+besides|prep|-den başka, yanı sıra|Besides fresh fruits, whole grains supply essential daily dietary fiber.|in addition to, apart from, aside from
+as well as|phr|hem de, yanı sıra|The museum displays medieval coins as well as ancient pottery.|in addition to, along with, besides
+therefore|adv|bu nedenle, dolayısıyla|Rainfall dropped below normal; therefore, the valley restricted crop irrigation.|consequently, thus, hence
+consequently|adv|sonuç olarak, bundan dolayı|Factory filters broke down; consequently, river pollution rose last week.|therefore, thus, accordingly
+thus|adv|böylece, bu yüzden|The tunnel bypassed mountain curves, thus cutting travel time in half.|therefore, consequently, hence
+hence|adv|bu yüzden, dolayısıyla|Ice melted faster than expected; hence, sea levels rose steadily.|therefore, thus, consequently
+accordingly|adv|buna göre, dolayısıyla|Winter temperatures plunged; accordingly, heating demand soared across northern towns.|therefore, consequently, suitably
+as a result|phr|sonuç olarak, neticede|Public buses became free; as a result, downtown traffic eased quickly.|consequently, therefore, thus
+as a result of|phr|-nın sonucunda, yüzünden|Thousands of trees fell as a result of fierce winter gales.|because of, due to, owing to
+on the other hand|phr|öte yandan, diğer taraftan|Cities offer varied jobs; on the other hand, rents stay high.|conversely, however, in contrast
+in contrast|phr|aksine, tersine|Summer days feel endless; in contrast, December afternoons grow dark early.|conversely, on the contrary, however
+by contrast|phr|buna karşılık, aksine|Rural clinics lack specialists; by contrast, urban hospitals remain well staffed.|in contrast, conversely, on the other hand
+in contrast to|phr|-nın aksine, tersine|In contrast to last winter, this January remained mild and dry.|unlike, contrary to, as opposed to
+contrary to|phr|-nın aksine, zıddına|Contrary to popular belief, bats play vital roles in pollination.|against, opposite to, unlike
+on the contrary|phr|aksine, tam tersine|The test did not fail; on the contrary, it exceeded expectations.|conversely, quite the opposite, in contrast
+conversely|adv|tersine, aksine|Warm air rises smoothly; conversely, dense cold air sinks downward.|in contrast, oppositely, on the contrary
+unlike|prep|-den farklı olarak, aksine|Unlike amphibians, reptiles lay eggs with protective leathery shells outdoors.|different from, in contrast to, as opposed to
+as opposed to|phr|-den ziyade, aksine|Consumers chose reusable bottles as opposed to single-use plastic cups.|rather than, instead of, in contrast to
+instead|adv|bunun yerine|We skipped the crowded highway and took coastal roads instead.|rather, alternatively, in place of
+instead of|phr|-nın yerine|Students used solar lamps instead of kerosene lanterns during blackouts.|rather than, in place of
+rather than|phr|-den ziyade, yerine|Planners repaired old railways rather than building another wide highway.|instead of, as opposed to
+meanwhile|adv|bu arada, o sırada|Doctors treated injured hikers; meanwhile, volunteers cleared fallen branches outside.|at the same time, simultaneously
+otherwise|adv|aksi takdirde, yoksa|Store fresh milk cold; otherwise, bacteria will multiply within hours.|or else, if not
+likewise|adv|benzer şekilde, aynı biçimde|Exercise lowers stress; likewise, adequate sleep restores daily mental focus.|similarly, in the same way
+similarly|adv|benzer şekilde|Wheat thrives in sunny plains; similarly, barley prefers dry open fields.|likewise, in like manner
+since|conj|-den beri; -dığı için|Since coastal storms damaged the pier, ferries now use another harbor.|because, as, seeing that
+while|conj|-iken, sırasında; oysa|While urban populations grew rapidly, rural villages gradually lost young workers.|whereas, although, during
+once|conj|-dikten sonra, -ir -mez|Once the concrete hardens completely, trucks can cross the bridge.|as soon as, after, when
+until|conj|-e kadar, -inceye dek|Keep stirring the mixture slowly until every sugar crystal dissolves.|till, up to the time that
+as soon as|conj|-ir -mez, hemen sonra|Emergency teams departed as soon as the mountain pass reopened.|once, immediately when
+now that|conj|madem ki, artık -dığına göre|Now that solar batteries cost less, remote cabins stay lit reliably.|since, because, seeing that
+given that|conj|-dığı göz önüne alındığında, madem ki|Given that winters are warming, ski resorts face shorter seasons.|considering that, since, seeing that
+lest|conj|-mesin diye, korkusuyla|Inspectors checked every valve daily lest toxic gas escape unnoticed.|for fear that, in case, so that not
+as though|conj|sanki, -mış gibi|The old clock ran smoothly as though someone had oiled it.|as if
+prior to|phr|-den önce, öncesinde|Passengers must check baggage prior to passing through security gates.|before, ahead of, previous to
+subsequent to|phr|-den sonra, akabinde|Subsequent to the merger, the firm opened three regional offices.|after, following
+amid|prep|arasında, ortasında|Relief workers delivered clean water amid widespread coastal power outages.|among, during, surrounded by
+throughout|prep|boyunca, her yerinde|Museums hosted free concerts throughout the long summer festival season.|during, all through, across
+beyond|prep|ötesinde, dışında|Repairing the ancient aqueduct proved beyond the small town's budget.|past, outside, further than
+within|prep|içinde, dahilinde|Results arrived within twenty-four hours of the laboratory blood draw.|inside, in less than
+apart from|phr|-den başka, dışında|Apart from two minor delays, the overnight train ran smoothly.|besides, except for, aside from
+except for|phr|dışında, hariç|All coastal roads stayed open except for one flooded bridge.|apart from, save for, excluding
+by means of|phr|vasıtasıyla, yoluyla, aracılığıyla|Engineers lifted heavy stone blocks by means of hydraulic cranes.|through, via, using
+via|prep|üzerinden, yoluyla, aracılığıyla|Fresh produce reached mountain towns via the newly paved tunnel.|through, by way of, by means of
+in terms of|phr|bakımından, açısından|The new electric ferry excels in terms of quiet cabin comfort.|regarding, concerning, with respect to
+with regard to|phr|ile ilgili olarak, konusunda|Officials issued clear advice with regard to safe river swimming.|regarding, concerning, in terms of
+according to|phr|-e göre|According to recent census figures, city suburbs grew fastest overall.|as stated by, based on
+in favor of|phr|lehine, tarafında|Local residents voted overwhelmingly in favor of expanding bike lanes.|for, supporting, on the side of
+for the sake of|phr|hatırına, uğruna, amacıyla|Hikers carried out all wrappers for the sake of clean trails.|in the interest of, for
+on behalf of|phr|adına, namına|The director accepted the science prize on behalf of her team.|representing, in place of
+for instance|phr|örneğin, sözgelimi|Many spices preserve food naturally; for instance, cloves slow spoilage.|for example, such as

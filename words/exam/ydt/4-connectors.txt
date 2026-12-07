@@ -1,0 +1,34 @@
+# YKS-YDT — Bağlaçlar ve geçiş sözcükleri
+# biçim: kelime|tür|türkçe|örnek|eşanlamlılar (virgülle; boş olabilir)
+# seviye: @1 (A1–A2), @2 (B1–B2), @3 (C1–C2); dosyada yeni @ satırı seviyeyi değiştirir
+@2
+although|conj|-e rağmen, -se bile|Although the museum was crowded, visitors moved quietly through galleries.|though, even though, albeit
+though|conj|-e rağmen, gerçi|Though winter nights are cold, the mountain cabin stays cozy.|although, even though, yet
+whereas|conj|oysa, -iken|Lakes freeze easily in winter, whereas deep oceans stay liquid.|while, although
+while|conj|-iken, sırasında; oysa|While some birds migrate south, hardy sparrows stay all winter.|whereas, although, during
+unless|conj|-medikçe, -mezse|Seeds will not sprout unless the spring soil stays moist.|if not, except if
+until|conj|-e kadar, -inceye dek|Wait calmly at the platform until the express train stops.|till, before
+since|conj|-den beri; -dığı için|Since solar panels became cheaper, many schools installed roof arrays.|because, as, from the time
+because|conj|çünkü, -dığı için|Parks look greener this spring because April brought steady rain.|since, as, for
+once|conj|-dikten sonra, -ir -mez|Once the paint dries completely, we can hang framed maps.|as soon as, after, when
+whenever|conj|ne zaman -se, her zaman|Take notes whenever the biology teacher mentions unfamiliar Greek terms.|every time, when
+whether|conj|-ıp -madığı, olup olmadığı|Scientists tested whether cooler water slows coral bleaching on reefs.|if
+therefore|adv|bu nedenle, dolayısıyla|Snow blocked the mountain pass; therefore, buses used the tunnel.|consequently, thus, hence
+however|adv|ancak, ne var ki|Electric cars reduce exhaust; however, charging stations need wider coverage.|nevertheless, yet, nonetheless
+nevertheless|adv|yine de, buna rağmen|The trail was steep; nevertheless, every hiker reached the summit.|nonetheless, however, still
+moreover|adv|ayrıca, üstelik|Reading builds vocabulary; moreover, it improves focus before sleep.|furthermore, besides, additionally
+furthermore|adv|ayrıca, dahası|Cycling is affordable; furthermore, it keeps daily commutes stress-free.|moreover, besides, additionally
+consequently|adv|sonuç olarak|Summer rainfall dropped sharply; consequently, local reservoirs fell below half.|therefore, thus, accordingly
+meanwhile|adv|bu arada, o sırada|Cooks prepared hot soup; meanwhile, guides pitched warm camp tents.|simultaneously, at the same time
+otherwise|adv|aksi takdirde, yoksa|Label every glass jar clearly; otherwise, cooks might mix spices.|or else, if not
+instead|adv|bunun yerine|We avoided the busy highway and took quiet country roads instead.|rather, alternatively
+thus|adv|böylece, bu yüzden|New streetlamps focus downward, thus keeping night skies dark overhead.|therefore, hence, consequently
+likewise|adv|benzer şekilde|Good posture eases back strain; likewise, bright lamps protect eyesight.|similarly, in the same way
+despite|prep|-e rağmen, karşın|Despite strong coastal winds, the afternoon ferry docked smoothly.|in spite of, notwithstanding
+during|prep|sırasında, boyunca|Museums host free workshops during the winter school holiday week.|throughout, amid, in
+without|prep|-sız, olmadan|Hikers should never enter canyon trails without carrying extra water.|lacking, minus, free from
+unlike|prep|-den farklı olarak|Unlike penguins, most seabirds glide effortlessly over tall ocean waves.|different from, contrary to
+besides|prep|-den başka, yanı sıra|Besides fresh vegetables, farmers sell local olive oil at markets.|in addition to, apart from
+beyond|prep|ötesinde, dışında|Deep ocean trenches lie beyond the reach of ordinary divers.|past, outside, further than
+throughout|prep|boyunca, her yerinde|Stone fountains provide fresh water throughout the historic town center.|during, across, all through
+amid|prep|arasında, ortasında|Medical volunteers delivered blankets amid heavy autumn coastal rains.|among, during, surrounded by

@@ -12,7 +12,7 @@ Bu metnin tanıtım sayfasındaki kopyası: `site/gizlilik.html`. İkisi birlikt
 ## Telefonunda saklananlar
 
 Şunlar yalnızca telefonunda saklanır:
-- seçtiğin diller, seviye, kategoriler, tema ve hatırlatma saati;
+- seçtiğin diller, seviye, kategoriler, sınav hedefi, tema ve hatırlatma saati;
 - "biliyorum" dediğin kelimeler ve kelime avı koleksiyonun;
 - ilerlemen: deneyim puanı (XP), seviye, gün serisi, son 120 günün etkinliği, günlük görevler,
   rozetler, gökyüzündeki yıldızlar ve tekrar kutuları;
@@ -85,21 +85,20 @@ Soru, istek ve geri bildirim için: <eng.feedback@gmail.com>
 ## Privacy Policy (English summary)
 
 Polyglow (formerly eng) can be used without an account; if you don't sign in, it does not collect any
-personal data. There are no ads, analytics or tracking. Your settings and progress (XP, streak,
-quests, badges, stars, review boxes) stay on your device and are shared only with the app's own
-widgets. Reminders (a daily one and, unless you turn them off in Settings, short ones during the
-day) are local notifications scheduled on your iPhone. Camera frames are processed
-on-device with Apple's Vision framework and are never stored or sent; if you share a hunt, that
-frame is used on-device only to draw the share card. Share cards are drawn on your iPhone and
-contain only what you see; saving one asks for add-only access to Photos. Speech for the
-pronunciation coach is transcribed with Apple's Speech framework, on your iPhone first when
-supported. If that can't be done on the device (not supported, or recognition fails), the audio may
-be sent to Apple's speech recognition service (Apple's privacy policy applies). Polyglow does not
-record or store audio.
-Translations use Apple's Translation framework. Purchases are processed entirely by Apple.
-Optional account: if you sign in with Apple or Google, sign-in is handled by Google Firebase
-Authentication (a user ID and your email address, or Apple's private relay address), and your progress
-is backed up to Google Cloud Firestore under your account so it can be restored on another device. It
-is never used for ads, analytics or tracking, never sold or shared, and you can delete the account and
-all cloud data in Settings → Account → Delete account.
+personal data. There are no ads, analytics or tracking. Your settings (including your exam goal)
+and progress (XP, streak, quests, badges, stars, review boxes) stay on your device and are
+shared only with the app's own widgets. Reminders (a daily one and, unless you turn them off
+in Settings, short ones during the day) are local notifications scheduled on your iPhone.
+Camera frames are processed on-device with Apple's Vision framework and are never stored or sent;
+if you share a hunt, that frame is used on-device only to draw the share card. Share cards are
+drawn on your iPhone and contain only what you see; saving one asks for add-only access to Photos.
+Speech for the pronunciation coach is transcribed with Apple's Speech framework, on your iPhone
+first when supported. If that can't be done on the device (not supported, or recognition fails),
+the audio may be sent to Apple's speech recognition service (Apple's privacy policy applies).
+Polyglow does not record or store audio. Translations use Apple's Translation framework. Purchases
+are processed entirely by Apple. Optional account: if you sign in with Apple or Google, sign-in is
+handled by Google Firebase Authentication (a user ID and your email address, or Apple's private
+relay address), and your progress is backed up to Google Cloud Firestore under your account so it
+can be restored on another device. It is never used for ads, analytics or tracking, never sold or
+shared, and you can delete the account and all cloud data in Settings → Account → Delete account.
 Contact: <eng.feedback@gmail.com>

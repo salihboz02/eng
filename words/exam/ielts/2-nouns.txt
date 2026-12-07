@@ -1,0 +1,104 @@
+# IELTS — Akademik isimler
+# biçim: kelime|tür|türkçe|örnek|eşanlamlılar (virgülle; boş olabilir)
+# seviye: @1 (A1–A2), @2 (B1–B2), @3 (C1–C2); dosyada yeni @ satırı seviyeyi değiştirir
+@2
+hypothesis|n|varsayım, hipotez|Controlled field trials quickly tested the biologist's new soil hypothesis.|theory, assumption, proposition
+framework|n|çerçeve, yapı|International treaties provide a legal framework for protecting ocean fisheries.|structure, system, foundation
+phenomenon|n|olgu, olay|Auroras remain a breathtaking natural phenomenon visible near polar skies.|occurrence, event, spectacle
+consequence|n|sonuç, netice|Rapid glacier melt has serious consequences for low-lying coastal towns.|result, outcome, effect
+access|n|erişim, ulaşım|Public buses improve healthcare access for elderly rural residents.|entry, availability, reach
+accuracy|n|doğruluk, kesinlik|Modern weather satellites predict storm tracks with remarkable scientific accuracy.|precision, exactness, correctness
+advantage|n|avantaj, üstünlük|Bilingual speakers enjoy a clear advantage in international trade careers.|benefit, edge, merit
+alternative|n|alternatif, seçenek|Cycling offers a healthy alternative to driving short city distances.|option, choice, substitute
+ambiguity|n|belirsizlik, muğlaklık|Clear contract terms eliminate legal ambiguity for small business owners.|vagueness, uncertainty, obscurity
+analogy|n|benzetme, analoji|Teachers used a simple water pipe analogy to explain electricity.|comparison, parallel, similarity
+anomaly|n|anomali, anormallik|Meteorologists studied the sudden winter temperature anomaly across northern Europe.|irregularity, oddity, aberration
+approach|n|yaklaşım, yöntem|Preventive medicine takes a proactive approach to everyday heart health.|method, strategy, technique
+area|n|alan, bölge|Coastal marshes form a vital breeding area for migrating birds.|region, zone, field
+aspect|n|yön, taraf, boyut|Time management is a crucial aspect of successful exam preparation.|feature, facet, dimension
+assessment|n|değerlendirme|Continuous assessment reduces pressure compared with single final exams.|evaluation, appraisal, review
+assumption|n|varsayım, kabul|Fresh archaeological evidence challenged every earlier assumption about early trade.|presumption, hypothesis, belief
+authority|n|yetki, otorite|Municipal authorities inspected every public bridge before winter arrived.|power, command, official
+availability|n|mevcudiyet, erişilebilirlik|Wide availability of clean tap water drastically reduced summer illness.|accessibility, supply, presence
+benefit|n|yarar, fayda|Regular outdoor walking brings clear benefits to sleep and mood.|advantage, gain, merit
+bias|n|önyargı, yanlılık|Blind peer review helps remove personal bias from journal evaluations.|prejudice, partiality, inclination
+capacity|n|kapasite, yetenek|New solar batteries doubled the village's overnight power storage capacity.|ability, volume, capability
+category|n|kategori, sınıf|Librarians sorted archival maps by historical period and geographic category.|class, group, division
+challenge|n|zorluk, meydan okuma|Affordable urban housing remains a pressing challenge for growing cities.|difficulty, obstacle, hurdle
+circumstance|n|durum, koşul|Under normal circumstances, ferries depart every hour from this pier.|condition, situation, context
+cohesion|n|uyum, birlik, bütünlük|Neighborhood libraries strengthen social cohesion among diverse age groups.|unity, solidarity, bond
+commission|n|komisyon, kurul|An independent commission reviewed safety procedures across regional railways.|board, committee, panel
+commodity|n|mal, emtia|Freshwater has become an increasingly scarce commodity in arid valleys.|good, product, resource
+community|n|topluluk, toplum|Local volunteers built a vibrant community garden beside the school.|society, group, neighborhood
+compensation|n|tazminat, telafi|Delayed passengers received fair compensation for canceled winter train tickets.|reimbursement, payment, repayment
+component|n|bileşen, parça|Silicon chips form an essential component inside modern medical scanners.|part, element, piece
+concept|n|kavram, düşünce|The concept of circular design reduces manufacturing waste dramatically.|idea, notion, principle
+conflict|n|çatışma, anlaşmazlık|Water shortages can trigger local conflict between upstream and downstream farms.|dispute, clash, struggle
+consensus|n|uzlaşı, fikir birliği|Marine scientists reached broad consensus on protecting deep coral reefs.|agreement, accord, harmony
+consent|n|rıza, onay, izin|Patients sign a clear consent form before joining clinical trials.|permission, approval, agreement
+consistency|n|tutarlılık, istikrar|Daily study consistency matters more than last-minute weekend cramming sessions.|steadiness, uniformity, reliability
+constraint|n|kısıtlama, sınırlama|Strict budget constraints delayed renovations at the downtown science museum.|limitation, restriction, boundary
+context|n|bağlam, ortam|Historical speeches make clearer sense within their original economic context.|setting, background, framework
+contrast|n|zıtlık, karşıtlık|A sharp contrast appeared between irrigated orchards and dry hills.|difference, disparity, opposition
+controversy|n|tartışma, anlaşmazlık|New wind turbines sparked mild controversy over coastal scenic views.|dispute, debate, argument
+convention|n|gelenek, sözleşme|International aviation conventions standardize safety checks across global airports.|custom, treaty, agreement
+core|n|öz, çekirdek|Reading comprehension lies at the core of academic essay success.|center, heart, essence
+correlation|n|ilişki, korelasyon|Studies found a strong correlation between daily steps and heart health.|link, connection, relationship
+criterion|n|ölçüt, kriter|Clarity is a primary criterion when grading university entrance essays.|standard, benchmark, measure
+data|n|veri, bilgi|Satellite data helps farmers track soil moisture across wide valleys.|information, figures, statistics
+debate|n|tartışma, münazara|City councils held an open debate on banning noisy scooters.|discussion, argument, controversy
+decade|n|on yıl|Solar power costs fell steeply over the past decade worldwide.|ten years, period
+decline|n|düşüş, gerileme|Habitat protection reversed the steep decline of coastal osprey populations.|decrease, drop, reduction
+deficit|n|açık, eksiklik|Trade deficits narrowed after domestic factories boosted clean tech exports.|shortfall, shortage, gap
+definition|n|tanım, anlam|Students reviewed the exact definition before writing their biology summary.|meaning, explanation, description
+demonstration|n|gösterim, kanıtlama|A live chemistry demonstration showed how catalysts speed up reactions.|display, proof, illustration
+design|n|tasarım, plan|Smart window design cuts summer cooling demand in modern offices.|plan, layout, structure
+dimension|n|boyut, ölçü|Cultural history adds a rich human dimension to museum exhibits.|aspect, size, extent
+discrepancy|n|tutarsızlık, uyuşmazlık|Auditors spotted a minor discrepancy between inventory logs and receipts.|inconsistency, mismatch, difference
+discrimination|n|ayrımcılık, ayrım|Fair workplace laws prohibit discrimination based on age or background.|bias, prejudice, unfairness
+distribution|n|dağıtım, dağılım|Equal distribution of medical clinics improves outcomes across rural provinces.|allocation, spread, delivery
+diversity|n|çeşitlilik|Healthy forests sustain remarkable insect diversity throughout warm summer months.|variety, multiplicity, range
+domain|n|alan, saha|Machine translation has transformed the domain of multilingual technical manuals.|field, sphere, realm
+duration|n|süre, müddet|Volunteers remained on standby for the entire duration of the storm.|length, span, period
+dynamics|n|dinamikler, işleyiş|Group dynamics strongly influence how smoothly engineering teams solve problems.|interactions, forces, mechanics
+element|n|unsur, öge|Trust is an essential element in effective doctor-patient communication.|component, factor, part
+emphasis|n|vurgu, önem|Modern curricula place strong emphasis on critical reading and writing.|focus, stress, priority
+entity|n|varlık, kuruluş|Each municipal water utility operates as an independent public entity.|organization, body, unit
+equilibrium|n|denge|Predators help maintain natural equilibrium within forest wildlife populations.|balance, stability, poise
+era|n|çağ, devir, dönem|Fiber-optic cables ushered in an era of instant global research.|period, age, epoch
+error|n|hata, yanlışlık|Automated checks catch minor spelling errors before journals go online.|mistake, fault, flaw
+establishment|n|kuruluş, tesis|The establishment of neighborhood clinics shortened travel times for patients.|creation, founding, formation
+estimation|n|tahmin, kestirim|Early population estimation relied heavily on handwritten tax parish records.|estimate, calculation, projection
+ethic|n|ahlak ilkesi, etik|A strong work ethic helped apprentices master traditional stone carving.|morality, principle, standard
+evaluation|n|değerlendirme|Honest teacher evaluation helps universities refine introductory lab courses.|assessment, appraisal, review
+evidence|n|kanıt, delil|Ice bubbles hold direct evidence of Earth's ancient atmospheric gases.|proof, indication, clue
+evolution|n|evrim, gelişim|Linguists trace the gradual evolution of everyday words across centuries.|development, progression, growth
+exception|n|istisna|With one minor exception, every train arrived right on schedule.|anomaly, exclusion, deviation
+factor|n|etken, faktör|Proper lighting is an important factor in reducing classroom eye strain.|element, cause, determinant
+feature|n|özellik, nitelik|Waterproof soles are a key feature of reliable hiking boots.|characteristic, trait, attribute
+fluctuation|n|dalgalanma, iniş çıkış|Mild seasonal fluctuation in river levels supports diverse marsh plants.|variation, shift, swing
+focus|n|odak, ilgi merkezi|Public health campaigns shifted focus toward preventive dental care early.|emphasis, center, priority
+format|n|biçim, format|The exam kept the same essay format as previous years.|structure, layout, arrangement
+formula|n|formül, yöntem|No single magic formula guarantees overnight success in language learning.|equation, recipe, method
+foundation|n|temel, vakıf|Strong reading skills form the foundation for lifelong academic learning.|basis, groundwork, base
+function|n|işlev, görev|Every valve serves a critical mechanical function inside water pumps.|role, purpose, duty
+gap|n|boşluk, fark|Summer reading programs help narrow the vocabulary gap among pupils.|disparity, divide, breach
+goal|n|hedef, amaç|Our primary goal is cutting municipal landfill waste by half.|aim, objective, target
+grade|n|derece, not|Consistent lab attendance counts toward your final biology course grade.|score, mark, level
+guideline|n|kılavuz, ilke|Updated dietary guidelines recommend limiting added sugars in school lunches.|rule, standard, instruction
+hierarchy|n|hiyerarşi, aşama sırası|Flat team structures reduce rigid hierarchy inside modern research labs.|ranking, order, chain
+impact|n|etki, darbe|Urban tree planting has a cooling impact on paved streets.|effect, influence, consequence
+implication|n|çıkarım, ima, olası sonuç|Researchers discussed every ethical implication of automated medical screening.|consequence, effect, suggestion
+incentive|n|teşvik, özendirme|Lower transit fares offer commuters a clear financial incentive daily.|motivation, stimulus, encouragement
+incidence|n|görülme sıklığı, vaka oranı|Fluoride programs lowered the incidence of cavities among school children.|rate, frequency, occurrence
+income|n|gelir, kazanç|Seasonal tourism provides steady household income for many island families.|earnings, revenue, wages
+index|n|dizin, endeks|Economists track the consumer price index closely every single month.|indicator, measure, guide
+indication|n|belirti, işaret|Dark clouds gave an early indication of approaching coastal storms.|sign, clue, hint
+individual|n|birey, kişi|Every individual can lower household waste through simple daily habits.|person, citizen, human
+infrastructure|n|altyapı|Reliable rail infrastructure connects rural towns cleanly to major cities.|framework, network, facilities
+initiative|n|girişim, inisiyatif|A local youth initiative planted five hundred shade trees downtown.|project, effort, campaign
+input|n|girdi, katkı|Teacher input improved the clarity of updated science workbooks.|contribution, feedback, data
+insight|n|içgörü, anlayış|Long-term diaries gave historians valuable insight into daily farm life.|understanding, perspective, wisdom
+instance|n|örnek, durum|For instance, insulated roofs cut winter heating demand dramatically.|example, case, occurrence
+institution|n|kurum, kuruluş|Public universities serve as vital institutions for regional scientific research.|organization, establishment, academy
+integrity|n|bütünlük, dürüstlük|Strict peer review protects the scientific integrity of published findings.|honesty, soundness, trustworthiness

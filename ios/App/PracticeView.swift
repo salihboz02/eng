@@ -434,6 +434,25 @@ private struct ChoiceGame: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }
+        case .synonym:
+            // Sınav paketleri: kelime gösterilir, şıklar İngilizce eş anlamlılar.
+            VStack(spacing: 8) {
+                Text("Eş anlamlısı hangisi?")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Text(word.text)
+                    .font(.system(size: 40, weight: .bold, design: .serif))
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.5)
+                if picked != nil {
+                    Text(word.shortMeaning)
+                        .font(.title3)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+                SpeakButton(word: word)
+            }
         }
     }
 

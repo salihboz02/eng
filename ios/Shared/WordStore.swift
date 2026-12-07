@@ -16,6 +16,8 @@ final class WordStore {
     private var englishIndex: [String: String]?
     private var index: [String: Word]?
     private var searchCache: [LanguagePair: [SearchEntry]] = [:]
+    private var examUnitsCache: [ExamPack: [ExamUnit]] = [:]
+    private var examWordsCache: [ExamPack: [Word]] = [:]
     private let lock = NSRecursiveLock()
 
     // MARK: - Diller
@@ -140,6 +142,9 @@ final class WordStore {
         if let topic = Topic(rawValue: head) {
             return words(in: topic).first { $0.text == tail }
         }
+        if let pack = ExamPack(rawValue: head) {
+            return examWords(pack).first { $0.text == tail }
+        }
         guard let language = Language(rawValue: head), language != native else { return nil }
         return words(for: LanguagePair(native: native, target: language)).first { $0.conceptID == tail }
     }
@@ -172,6 +177,7 @@ final class WordStore {
 
     /// Kelimeyle aynı listedeki kelimeler (oyunlarda yanlış şıklar için).
     func siblings(of word: Word, native: Language) -> [Word] {
+        if let pack = word.exam { return examWords(pack) }
         guard word.conceptID != nil, word.language != native else { return words(in: word.topic) }
         return words(for: LanguagePair(native: native, target: word.language))
     }
@@ -186,6 +192,31 @@ final class WordStore {
         let order = Array(pool.indices).shuffled(using: &rng)
         return pool[order[n % pool.count]]
     }
+
+    // MARK: - Sınav paketleri
+
+    /// Paketin üniteleri, sırayla. Dosya yoksa boş.
+    func examUnits(_ pack: ExamPack) -> [ExamUnit] {
+        lock.lock()
+        defer { lock.unlock() }
+        if let cached = examUnitsCache[pack] { return cached }
+        let loaded = Self.loadExam(pack)
+        examUnitsCache[pack] = loaded
+        return loaded
+    }
+
+    /// Paketin bütün kelimeleri, ünite sırasıyla.
+    func examWords(_ pack: ExamPack) -> [Word] {
+        lock.lock()
+        defer { lock.unlock() }
+        if let cached = examWordsCache[pack] { return cached }
+        let all = examUnits(pack).flatMap(\.words)
+        examWordsCache[pack] = all
+        return all
+    }
+
+    /// Paketin kelimeleri pakette var mı?
+    func hasExam(_ pack: ExamPack) -> Bool { !examUnits(pack).isEmpty }
 
     // MARK: - Yükleme
 
@@ -297,6 +328,50 @@ final class WordStore {
                         feel: r.f == 1)
         }
     }
+}
+
+extension WordStore {
+    /// `exam-<paket>.json`: kayıtlar "n" (ünite sırası) ile gruplanır; aynı paket içinde tekrar
+    /// eden kelime (büyük-küçük harf duyarsız) yalnızca ilk geçtiği yerde kalır, kimlik tek olsun.
+    fileprivate static func loadExam(_ pack: ExamPack) -> [ExamUnit] {
+        guard let url = Bundle.main.url(forResource: "exam-\(pack.rawValue)", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let records = try? JSONDecoder().decode([ExamRecord].self, from: data)
+        else { return [] }
+        var groups: [Int: (kind: String, words: [Word])] = [:]
+        var seen = Set<String>()
+        for r in records {
+            let text = r.w.trimmingCharacters(in: .whitespaces)
+            guard !text.isEmpty, let level = Level(rawValue: r.l),
+                  seen.insert(text.lowercased()).inserted else { continue }
+            let synonyms = (r.s ?? []).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+            let word = Word(text: text, level: level, pos: r.p, meaning: r.t, example: r.e ?? "", topic: .academic,
+                            language: .en, exam: pack, synonyms: synonyms)
+            groups[r.n, default: (kind: r.u, words: [])].words.append(word)
+        }
+        let ordered = groups.keys.sorted().compactMap { groups[$0] }
+        return ordered.enumerated().map { position, group -> ExamUnit in
+            // "u" ünitenin türü ("verbs"); "1-verbs" gibi bir ad gelirse içindeki tür alınır.
+            let key = group.kind.lowercased()
+            let kind = ExamUnitKind(rawValue: key)
+                ?? ExamUnitKind.allCases.first { key.contains($0.rawValue) }
+                ?? .essentials
+            return ExamUnit(pack: pack, index: position, kind: kind, words: group.words)
+        }
+    }
+}
+
+/// `exam-<paket>.json` kaydı: {"n": 1, "u": "verbs", "w": ..., "l": 2, "p": "v", "t": ..., "e": ...,
+/// "s": ["evaluate", ...]}.
+struct ExamRecord: Decodable {
+    let n: Int
+    let u: String
+    let w: String
+    let l: Int
+    let p: String
+    let t: String
+    let e: String?
+    let s: [String]?
 }
 
 /// Aramada kullanılan, normalleştirilmiş alanlarıyla bir kelime.

@@ -118,10 +118,17 @@ struct Word: Hashable, Identifiable {
     /// Duygusal, paylaşılası kelime (words/<kategori>/feel.txt, concepts.txt'te "feel"):
     /// widget'ta kalp çıkartmasıyla görünür.
     var feel: Bool = false
+    /// Sınav paketinin kelimesi (Resources/words/exam-<paket>.json); diğer listelerde nil.
+    /// Sınav kelimesinde topic .academic, language .en, meaning Türkçe.
+    var exam: ExamPack? = nil
+    /// Eş anlamlılar (yalnızca sınav kelimelerinde var).
+    var synonyms: [String] = []
 
     /// "Biliyorum" listesinde tutulan kimlik. İngilizce–Türkçe listede eski biçim korunur
-    /// ("daily:resilient"); diğer çiftlerde "es:d0001" gibi dil + kavram.
+    /// ("daily:resilient"); diğer çiftlerde "es:d0001" gibi dil + kavram; sınav paketinde
+    /// "yds:assess" gibi paket + kelime.
     var id: String {
+        if let exam { return "\(exam.rawValue):\(text)" }
         if let conceptID { return "\(language.rawValue):\(conceptID)" }
         return "\(topic.rawValue):\(text)"
     }

@@ -1,0 +1,104 @@
+# IELTS — Sıfatlar ve zarflar
+# biçim: kelime|tür|türkçe|örnek|eşanlamlılar (virgülle; boş olabilir)
+# seviye: @1 (A1–A2), @2 (B1–B2), @3 (C1–C2); dosyada yeni @ satırı seviyeyi değiştirir
+@3
+substantial|adj|önemli, büyük, kayda değer|Modern trains achieved substantial reductions in per-passenger fuel use.|considerable, significant, sizable
+controversial|adj|tartışmalı|Congestion charges remain a controversial topic among suburban commuters.|debatable, disputed, contentious
+arguably|adv|denebilir ki, muhtemelen|Public libraries are arguably the most welcoming spaces in modern cities.|possibly, plausibly, debatably
+consequently|adv|sonuç olarak, bundan dolayı|Winter snowfall stayed light; consequently, summer river levels dropped sharply.|therefore, thus, accordingly
+abundant|adj|bol, verimli|Sunshine is abundant along southern Mediterranean valleys for solar farming.|plentiful, ample, copious
+adequate|adj|yeterli, elverişli|Students need adequate quiet sleep to consolidate new vocabulary overnight.|sufficient, enough, satisfactory
+adverse|adj|olumsuz, ters, zararlı|Severe frost had an adverse impact on early apricot blossoms.|unfavorable, harmful, negative
+ambiguous|adj|belirsiz, muğlak|Vague and ambiguous essay prompts often confuse candidates during exams.|unclear, vague, equivocal
+arbitrary|adj|keyfi, rastgele|Reviewers criticized the arbitrary cutoff dates for scholarship applications.|random, capricious, unreasonable
+beneficial|adj|yararlı, faydalı|Daily cycling is highly beneficial for cardiovascular fitness and mood.|advantageous, helpful, favorable
+coherent|adj|tutarlı, mantıklı|High-scoring essays present a coherent argument from start to finish.|logical, consistent, unified
+compelling|adj|ikna edici, çarpıcı|Fossil records offer compelling proof of gradual continental drift.|persuasive, convincing, powerful
+comprehensive|adj|kapsamlı, ayrıntılı|The ministry published a comprehensive report on urban air quality.|thorough, complete, extensive
+concise|adj|özlü, kısa ve net|Writers should aim for concise sentences rather than repetitive filler.|brief, succinct, compact
+conducive|adj|elverişli, katkı sağlayan|Quiet sunlit rooms are conducive to focused afternoon exam study.|favorable, helpful, supportive
+considerable|adj|önemli, hatırı sayılır|Restoring historic stone bridges takes considerable public funding and time.|substantial, significant, sizable
+consistent|adj|tutarlı, istikrarlı|Repeated water tests showed consistent mineral levels across four seasons.|steady, uniform, reliable
+counterproductive|adj|ters tepen, verimsiz|Excessive homework can become counterproductive by exhausting young students.|harmful, unhelpful, ineffective
+crucial|adj|çok önemli, hayati|Clear topic sentences play a crucial role in academic essays.|vital, essential, critical
+detrimental|adj|zararlı, yıkıcı|Chronic noise near highways is detrimental to deep nighttime rest.|harmful, damaging, injurious
+disproportionate|adj|orantısız|Small towns often bear a disproportionate share of flood repair costs.|unequal, excessive, unbalanced
+drastic|adj|köklü, sert, radikal|Water scarcity forced towns to adopt drastic lawn irrigation limits.|extreme, radical, severe
+dubious|adj|şüpheli, kuşkulu|Nutritionists remain dubious about pills promising instant effortless weight loss.|doubtful, skeptical, questionable
+elaborate|adj|ayrıntılı, özenli|Museum visitors admired elaborate wooden carvings above the palace gate.|intricate, detailed, complex
+empirical|adj|deneysel, gözleme dayalı|Medical advice should rely on empirical clinical evidence rather than rumors.|experimental, observed, factual
+feasible|adj|uygulanabilir, mümkün|Expanding regional rail lines looks economically feasible within five years.|viable, practicable, achievable
+finite|adj|sınırlı, sonlu|Groundwater aquifers are finite resources requiring careful long-term management.|limited, restricted, bounded
+flawed|adj|kusurlu, hatalı|Conclusions built on tiny samples remain fundamentally flawed.|defective, faulty, imperfect
+formidable|adj|zorlu, çetin|Reducing global plastic packaging poses a formidable logistical challenge.|daunting, tough, intimidating
+fragile|adj|kırılgan, hassas|High alpine meadows remain fragile under heavier summer foot traffic.|delicate, brittle, vulnerable
+fundamental|adj|temel, esas|Clean drinking water is a fundamental human necessity in every city.|basic, essential, primary
+hazardous|adj|tehlikeli, zararlı|Old batteries contain hazardous heavy metals that must never enter soil.|dangerous, risky, toxic
+imperative|adj|zorunlu, elzem|It is imperative to verify medical sources before sharing health tips.|vital, urgent, essential
+inadequate|adj|yetersiz, eksik|Aging drainage pipes proved inadequate during autumn coastal downpours.|insufficient, deficient, lacking
+inconsistent|adj|tutarsız, çelişkili|Inconsistent traffic enforcement confuses drivers entering pedestrian zones.|contradictory, erratic, irregular
+indispensable|adj|vazgeçilmez, olmazsa olmaz|Reliable cold storage is indispensable for preserving rural clinic vaccines.|essential, vital, irreplaceable
+inevitable|adj|kaçınılmaz, önlenemez|Without grid upgrades, summer power outages become increasingly inevitable.|unavoidable, certain, inescapable
+inherent|adj|doğasında olan, ayrılmaz|Every financial investment carries some inherent degree of market risk.|intrinsic, innate, built-in
+innovative|adj|yenilikçi|Architects designed innovative rooftop gardens to cool crowded apartment blocks.|creative, original, inventive
+insufficient|adj|yetersiz, kıt|Thin winter snowpack left insufficient meltwater for summer orchards.|inadequate, scarce, deficient
+intricate|adj|karmaşık, girift|Biologists traced intricate food webs beneath coastal mangrove roots.|complex, elaborate, tangled
+intrinsic|adj|içsel, asli|Old-growth forests possess intrinsic ecological value beyond timber prices.|inherent, innate, essential
+irrelevant|adj|ilgisiz, alakasız|Skip irrelevant personal stories when answering concise academic essay prompts.|unrelated, beside the point, extraneous
+irreversible|adj|geri döndürülemez|Unchecked species loss causes irreversible damage to delicate island habitats.|permanent, unchangeable, final
+lucrative|adj|kazançlı, kârlı|Solar maintenance has become a lucrative career for trained technicians.|profitable, rewarding, gainful
+marginal|adj|marjinal, önemsiz, az|Expensive packaging changes brought only marginal gains in freshness.|minimal, slight, minor
+meticulous|adj|titiz, özenli|Lab assistants kept meticulous notes on every chemical reaction temperature.|thorough, careful, precise
+negligible|adj|ihmal edilebilir, önemsiz|Trace mineral variations had a negligible effect on drinking water taste.|insignificant, minimal, trivial
+noteworthy|adj|dikkate değer, kayda değer|A noteworthy shift toward cycling occurred after protected lanes opened.|remarkable, notable, significant
+obsolete|adj|modası geçmiş, kullanılmayan|Floppy disks quickly became obsolete once portable flash drives arrived.|outdated, archaic, defunct
+paramount|adj|en önemli, başat|Passenger safety remains paramount when designing alpine railway tunnels.|supreme, foremost, primary
+pervasive|adj|yaygın, her yere sinmiş|Smartphone notifications have become a pervasive distraction in lecture halls.|widespread, prevalent, ubiquitous
+plausible|adj|makul, akla yatkın|Historians offered a plausible theory explaining the abandoned desert canal.|credible, believable, reasonable
+pragmatic|adj|pragmatik, gerçekçi|City planners took a pragmatic approach by upgrading existing bus stops.|practical, realistic, sensible
+precarious|adj|riskli, güvensiz|Steep mud slopes put hillside homes in a precarious position.|unstable, risky, uncertain
+prevalent|adj|yaygın, sık görülen|Allergies have become increasingly prevalent among urban school children.|widespread, common, frequent
+profound|adj|derin, büyük, kapsamlı|Access to clean libraries has a profound impact on youth literacy.|deep, intense, far-reaching
+prominent|adj|önde gelen, belirgin|Several prominent climate researchers addressed the international energy forum.|leading, notable, distinguished
+redundant|adj|gereksiz, fazla|Automated sensors rendered manual hourly river checks largely redundant.|unnecessary, superfluous, surplus
+resilient|adj|dayanıklı, çabuk toparlanan|Native grasses build resilient root networks against dry summer winds.|tough, sturdy, adaptable
+rigorous|adj|titiz, sıkı, katı|Medical journals apply rigorous peer review before publishing clinical trials.|strict, thorough, stringent
+scarce|adj|kıt, nadir|Freshwater remains scarce across remote island villages during dry summers.|rare, limited, insufficient
+skeptical|adj|şüpheci, kuşkucu|Scientists stay skeptical of bold claims lacking repeatable laboratory proof.|doubtful, dubious, questioning
+stringent|adj|sıkı, katı|Cities introduced stringent emission standards for heavy diesel trucks.|strict, rigid, severe
+unprecedented|adj|eşi görülmemiş|Warming oceans produced unprecedented coral bleaching across shallow reefs.|unmatched, unparalleled, novel
+viable|adj|uygulanabilir, yaşayabilir|Geothermal energy offers a viable heating solution for cold northern towns.|feasible, workable, practical
+vulnerable|adj|savunmasız, kırılgan|Coastal wetlands remain vulnerable to rising tides and chemical runoff.|susceptible, exposed, defenseless
+widespread|adj|yaygın, geniş çaplı|Widespread vaccination virtually eliminated several dangerous childhood diseases.|prevalent, extensive, common
+accordingly|adv|buna göre, dolayısıyla|Winter temperatures plunged; accordingly, municipal shelters opened extra warm rooms.|therefore, consequently, suitably
+adversely|adv|olumsuz şekilde|Heavy smoke adversely affected outdoor air quality for three days.|negatively, harmfully, unfavorably
+apparently|adv|görünüşe göre, belli ki|The medieval harbor was apparently abandoned after sand blocked ships.|seemingly, evidently, ostensibly
+comparatively|adv|nispeten, kıyasla|Compact apartments stay comparatively warm during mild coastal winters.|relatively, fairly, moderately
+considerably|adv|önemli ölçüde, epeyce|Double-glazed windows lowered winter heating expenses considerably across older homes.|significantly, substantially, noticeably
+conversely|adv|tersine, aksine|Cities grow vertically; conversely, rural villages often spread along quiet roads.|in contrast, oppositely, contrarily
+deliberately|adv|kasten, bilerek|Designers deliberately chose matte paper to reduce harsh reading glare.|intentionally, purposely, knowingly
+dramatically|adv|önemli ölçüde, çarpıcı biçimde|Protected bike paths dramatically reduced commuter injuries in downtown areas.|sharply, strikingly, drastically
+essentially|adv|temelde, özünde|Solar collectors essentially capture sunlight to heat household water cleanly.|fundamentally, basically, primarily
+eventually|adv|sonunda, nihayet|Steady daily reading eventually turns unfamiliar academic idioms into second nature.|ultimately, finally, in time
+exclusively|adv|yalnızca, münhasıran|This botanical reserve is managed exclusively for native mountain wildflowers.|solely, only, strictly
+extensively|adv|geniş çapta, kapsamlı olarak|Marine biologists extensively mapped sea caves along the rocky peninsula.|widely, thoroughly, broadly
+fundamentally|adv|temelden, esasen|Online libraries fundamentally changed how rural students access rare manuscripts.|basically, essentially, radically
+furthermore|adv|ayrıca, dahası|Electric trains run quietly; furthermore, they emit zero street exhaust.|moreover, additionally, besides
+gradually|adv|yavaş yavaş, giderek|Wetlands gradually filter sediment from muddy spring river water.|steadily, progressively, slowly
+inadvertently|adv|yanlışlıkla, istemeden|Tourists inadvertently disturb nesting seabirds by walking past marked dunes.|unintentionally, accidentally, unwittingly
+increasingly|adv|giderek artan şekilde|Employers increasingly value clear writing alongside technical coding ability.|progressively, steadily, more and more
+inevitably|adv|kaçınılmaz olarak|Unregulated pumping inevitably lowers underground water tables during dry years.|unavoidably, necessarily, certainly
+initially|adv|başlangıçta, ilk başta|The new recycling bin system initially puzzled a few neighborhood residents.|originally, at first, primarily
+largely|adv|büyük ölçüde, çoğunlukla|Summer tourism depends largely on clean beaches and reliable ferry schedules.|mostly, mainly, predominantly
+moreover|adv|ayrıca, üstelik|Green roofs cool buildings; moreover, they absorb heavy summer rain.|furthermore, besides, additionally
+nevertheless|adv|yine de, buna rağmen|Funding was modest; nevertheless, volunteers restored the community library hall.|nonetheless, however, still
+predominantly|adv|çoğunlukla, ağırlıklı olarak|Ancient Mediterranean diets relied predominantly on grains, olives, and legumes.|mainly, primarily, largely
+presumably|adv|muhtemelen, büyük ihtimalle|Early mariners presumably followed coastal landmarks before magnetic compasses spread.|probably, likely, supposedly
+primarily|adv|başlıca, esasen|Public parks exist primarily to give urban families accessible green space.|mainly, chiefly, mostly
+profoundly|adv|derinden, büyük ölçüde|Clean sanitation profoundly improved urban life expectancy over two centuries.|deeply, greatly, intensely
+remarkably|adv|dikkat çekici biçimde|Despite harsh frost, highland olive trees remained remarkably productive.|notably, surprisingly, unusually
+significantly|adv|önemli ölçüde, belirgin biçimde|Daily walking significantly reduces blood pressure among sedentary office staff.|considerably, notably, markedly
+simultaneously|adv|eş zamanlı olarak|Two observatories simultaneously recorded bright flashes from the distant supernova.|concurrently, together, at once
+subsequently|adv|sonrasında, daha sonra|The factory closed in 1990 and subsequently became an art center.|later, afterward, thereafter
+ultimately|adv|nihayetinde, sonunda|Strict forest rules ultimately allowed native eagles to return safely.|eventually, finally, in the end
+virtually|adv|neredeyse, adeta|Paper timetables have virtually vanished from modern international rail hubs.|nearly, practically, almost

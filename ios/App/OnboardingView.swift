@@ -7,8 +7,9 @@ let onboardingGradient = LinearGradient(
     startPoint: .leading, endPoint: .trailing)
 
 /// İlk açılış: gece manzaraları üstünde kısa sorular. Önce ana dil, sonra öğrenilecek dil sorulur.
-/// Merhaba → ana dil → öğrenilecek dil → seviye → amaç (kategoriler) → hız → manzara →
-/// hatırlatma → ilk kelime → tanıtım turu (FeatureTourView) → ödeme ekranı → ana ekran.
+/// Merhaba → ana dil → öğrenilecek dil → hedef (sınav; yalnızca İngilizce–Türkçe çiftinde) → seviye →
+/// amaç (kategoriler) → hız → manzara → hatırlatma → ilk kelime → tanıtım turu (FeatureTourView) →
+/// ödeme ekranı → ana ekran.
 /// Her adımda arkadaki gece manzarası değişir; başlıklar harf harf yazılır (dokununca tamamlanır).
 /// Ödeme ekranı yalnızca turun sonunda, Premium değilse her zaman açılır; kapatınca ya da satın
 /// alınca seçimler kaydedilir ve ana ekrana geçilir.
@@ -20,6 +21,8 @@ struct OnboardingView: View {
     @State private var native: Language = .tr
     @State private var target: Language = .en
     @State private var level: Level = .intermediate
+    /// Sınav hedefi; nil: Genel İngilizce.
+    @State private var exam: ExamPack?
     @State private var topics: Set<Topic> = []
     @State private var interval = 30
     @State private var theme: WordTheme = .fallback
@@ -34,7 +37,12 @@ struct OnboardingView: View {
     @State private var showPlacement = false
 
     private enum Step: Int, CaseIterable {
-        case welcome, native, target, level, topics, pace, scenery, reminder, ready
+        case welcome, native, target, exam, level, topics, pace, scenery, reminder, ready
+    }
+
+    /// Sınav adımı yalnızca İngilizce–Türkçe çiftinde (sınav kelimeleri İngilizce–Türkçe).
+    private var visibleSteps: [Step] {
+        Step.allCases.filter { $0 != .exam || pair.isClassic }
     }
 
     private static let paces: [Pace] = [
@@ -56,6 +64,7 @@ struct OnboardingView: View {
         case .welcome: return .northern
         case .native: return .lake
         case .target: return .bosphorus
+        case .exam: return .desert
         case .level: return .cappadocia
         case .topics: return .sakura
         case .pace: return .seaside
@@ -78,6 +87,7 @@ struct OnboardingView: View {
                             case .welcome: WelcomeIntro()
                             case .native: nativeStep
                             case .target: targetStep
+                            case .exam: examStep
                             case .level: levelStep
                             case .topics: topicStep
                             case .pace: paceStep
@@ -138,7 +148,7 @@ struct OnboardingView: View {
             }
             Spacer()
             HStack(spacing: 6) {
-                ForEach(Step.allCases, id: \.self) { item in
+                ForEach(visibleSteps, id: \.self) { item in
                     Capsule()
                         .fill(item.rawValue <= step.rawValue ? Color.white : Color.white.opacity(0.25))
                         .frame(width: item == step ? 20 : 7, height: 7)
@@ -184,6 +194,62 @@ struct OnboardingView: View {
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 20)
+        }
+    }
+
+    /// "Hedefin ne?": Genel İngilizce ya da bir sınav paketi.
+    private var examStep: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                title(String(localized: "Hedefin ne?"), String(localized: "Sınava hazırlanıyorsan sana özel kelime paketini açalım. Sonradan Ayarlar'dan değiştirebilirsin."))
+                SelectCard(selected: exam == nil) {
+                    exam = nil
+                } content: {
+                    goalRow(symbol: "globe.europe.africa.fill", gradient: onboardingGradient,
+                            title: String(localized: "Genel İngilizce"),
+                            detail: String(localized: "Günlük hayat, iş, seyahat: seçtiğin kategorilerden"))
+                }
+                ForEach(ExamPack.allCases) { pack in
+                    let available = store.hasExam(pack)
+                    SelectCard(selected: exam == pack) {
+                        exam = pack
+                    } content: {
+                        goalRow(symbol: pack.symbol, gradient: ExamStyle(pack: pack).gradient,
+                                title: pack.title,
+                                detail: available ? pack.subtitle : String(localized: "\(pack.title) · yakında"))
+                    }
+                    .disabled(!available)
+                    .opacity(available ? 1 : 0.45)
+                }
+                if exam != nil && !premium.isActive {
+                    Label("Her paketin ilk bölümü ücretsiz; paketin tamamı Premium'la açılır.", systemImage: "crown.fill")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                ExamTrademarkNote()
+                    .padding(.top, 8)
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 20)
+        }
+    }
+
+    private func goalRow(symbol: String, gradient: LinearGradient, title: String, detail: String) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: symbol)
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(.white)
+                .frame(width: 44, height: 44)
+                .background(gradient, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.headline)
+                Text(detail)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 
@@ -495,8 +561,13 @@ struct OnboardingView: View {
         return store.word(at: s.wordIndex(forSlot: s.slot()), settings: s)
     }
 
+    /// Bir adım ileri ya da geri; görünmeyen adım (sınav, İngilizce–Türkçe dışında) atlanır.
     private func go(_ delta: Int) {
-        step = Step(rawValue: step.rawValue + delta) ?? step
+        var next = Step(rawValue: step.rawValue + delta) ?? step
+        while !visibleSteps.contains(next), let skipped = Step(rawValue: next.rawValue + delta) {
+            next = skipped
+        }
+        step = next
     }
 
     /// Telefonun dili destekleniyorsa ana dil o olur; öğrenilecek dil İngilizce (ana dil
@@ -511,6 +582,7 @@ struct OnboardingView: View {
         let minutes = model.settings.intervalMinutes
         interval = Self.paces.contains(where: { $0.minutes == minutes }) ? minutes : 30
         theme = Self.freeScenes.contains(model.settings.theme) ? model.settings.theme : .fallback
+        exam = model.settings.exam
     }
 
     private func advance() {
@@ -538,10 +610,16 @@ struct OnboardingView: View {
         }
     }
 
-    /// Ödeme ekranındaki not: Premium bir kategori seçildiyse onu hatırlatır.
+    /// Ödeme ekranındaki not: Premium bir kategori ya da sınav paketi seçildiyse onu hatırlatır.
     private var paywallNote: String? {
-        guard !premium.isActive, topics.contains(where: { !$0.isFree }) else { return nil }
-        return String(localized: "Seçtiğin kategorilerin bazıları Premium'a özel")
+        guard !premium.isActive else { return nil }
+        if topics.contains(where: { !$0.isFree }) {
+            return String(localized: "Seçtiğin kategorilerin bazıları Premium'a özel")
+        }
+        if let exam, pair.isClassic {
+            return String(localized: "\(exam.title) paketinin tamamı Premium'a özel")
+        }
+        return nil
     }
 
     private func finish() {
@@ -550,6 +628,7 @@ struct OnboardingView: View {
         s.targetLanguage = target
         s.level = level
         s.topics = chosenTopics
+        s.exam = pair.isClassic ? exam : nil
         s.intervalMinutes = interval
         s.theme = theme
         s.reminderOn = reminderOn

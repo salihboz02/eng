@@ -1,0 +1,84 @@
+# IELTS — Kalıplar ve eşdizimler
+# biçim: kelime|tür|türkçe|örnek|eşanlamlılar (virgülle; boş olabilir)
+# seviye: @1 (A1–A2), @2 (B1–B2), @3 (C1–C2); dosyada yeni @ satırı seviyeyi değiştirir
+@3
+play a crucial role|phr|hayati bir rol oynamak|Early childhood reading plays a crucial role in long-term academic fluency.|be vital, matter greatly, be central
+a growing number of|phr|giderek artan sayıda|A growing number of cities now replace diesel buses with electric fleets.|more and more, increasingly many
+on the other hand|phr|öte yandan, diğer taraftan|Urban life offers varied jobs; on the other hand, housing costs rise.|conversely, by contrast, however
+take into account|phr|hesaba katmak, göz önünde bulundurmak|Planners must take into account seasonal rainfall before building coastal roads.|consider, factor in, bear in mind
+pose a threat|phr|tehdit oluşturmak|Untreated factory runoff poses a threat to delicate freshwater fish stocks.|endanger, threaten, jeopardize
+in terms of|phr|bakımından, açısından|Electric trains perform remarkably well in terms of passenger comfort.|regarding, concerning, with respect to
+due to the fact that|phr|-dığı için, nedeniyle|Outdoor races moved indoors due to the fact that storms arrived early.|because, since, as
+as a result of|phr|-nın sonucunda, yüzünden|Coastal towns flooded as a result of unusually high autumn tides.|because of, due to, owing to
+in spite of|phr|-e rağmen, karşın|In spite of limited funding, teachers built a lively science lab.|despite, regardless of
+on the contrary|phr|aksine, tam tersine|Reading did not tire her; on the contrary, it relaxed her mind.|conversely, quite the opposite
+in addition to|phr|-e ek olarak, yanı sıra|In addition to solar panels, the school installed rain barrels.|besides, as well as, apart from
+with regard to|phr|ile ilgili olarak, konusunda|Officials issued clear rules with regard to safe mountain trail camping.|regarding, concerning, about
+for the sake of|phr|hatırına, uğruna, amacıyla|Residents separated household glass for the sake of cleaner local parks.|in the interest of, for
+prior to|phr|-den önce, öncesinde|Reviewers inspect every device prior to issuing clinical safety approval.|before, ahead of
+regardless of|phr|-e bakılmaksızın, gözetmeksizin|Clean libraries welcome every reader regardless of age or income.|irrespective of, despite
+to a large extent|phr|büyük ölçüde|Crop yields depend to a large extent on timely spring rainfall.|largely, mainly, mostly
+to some extent|phr|bir ölçüde, kısmen|Insulation lowers noise to some extent inside busy downtown apartments.|partly, partially, somewhat
+in the long run|phr|uzun vadede|Investing in bicycle paths saves money in the long run.|eventually, ultimately, over time
+in the short term|phr|kısa vadede|Emergency shelters ease winter hardship in the short term.|temporarily, for now, briefly
+from my perspective|phr|benim bakış açıma göre|From my perspective, public libraries remain essential for equal education.|in my view, personally
+it is widely believed that|phr|yaygın olarak inanılır ki|It is widely believed that regular sleep strengthens immune recovery.|many think, commonly held
+there is no doubt that|phr|hiç şüphe yok ki|There is no doubt that clean water improves child health.|undoubtedly, certainly, clearly
+it is worth noting that|phr|belirtmekte fayda var ki|It is worth noting that early vaccines prevented major winter outbreaks.|notably, importantly
+as far as i am concerned|phr|bana göre, bana kalırsa|As far as I am concerned, practical workshops reinforce theory best.|in my opinion, for my part
+by and large|phr|genel olarak, çoğunlukla|By and large, commuters welcomed the quieter electric subway cars.|generally, on the whole, mostly
+on the whole|phr|genel olarak, bütünüyle|On the whole, student essay scores improved after weekly feedback.|generally, overall, by and large
+first and foremost|phr|her şeyden önce, ilk olarak|First and foremost, hospital rooms must maintain strict daily hygiene.|primarily, above all, chiefly
+last but not least|phr|son olarak ama aynı derecede önemli|Last but not least, rural clinics need reliable backup power.|finally, equally important
+in other words|phr|başka bir deyişle, yani|Attendance fell sharply; in other words, fewer pupils joined clubs.|that is to say, namely
+that is to say|phr|yani, başka bir deyişle|The alloy is inert; that is to say, it resists rust.|in other words, namely
+for instance|phr|örneğin, sözgelimi|Many spices preserve food; for instance, rosemary slows natural spoilage.|for example, such as
+such as|phr|gibi, örneğin|Citrus fruits such as oranges supply abundant natural vitamin C.|like, for example, including
+apart from|phr|-den başka, dışında|Apart from minor fog delays, coastal ferries ran smoothly today.|besides, except for
+rather than|phr|-den ziyade, yerine|Planners restored stone bridges rather than building noisy concrete highways.|instead of, as opposed to
+as opposed to|phr|-den ziyade, aksine|Shoppers preferred glass jars as opposed to single-use plastic tubs.|rather than, instead of
+in contrast to|phr|-nın aksine, tersine|In contrast to dry August afternoons, November brings steady coastal rain.|unlike, contrary to
+bridge the gap|phr|aradaki boşluğu kapatmak|Free tutoring helps bridge the gap between rural and city schools.|narrow the divide, connect
+pave the way for|phr|yolunu açmak, zemin hazırlamak|Early battery breakthroughs pave the way for affordable electric aviation.|enable, prepare for, facilitate
+shed light on|phr|ışık tutmak, aydınlatmak|Ancient shipwrecks shed light on early Mediterranean olive oil trade.|clarify, explain, illuminate
+draw attention to|phr|dikkat çekmek|Documentaries draw attention to vanishing wetlands along migratory bird routes.|highlight, point out, emphasize
+bring about|phr|neden olmak, yol açmak|Clean cookstoves bring about major drops in indoor smoke exposure.|cause, produce, trigger
+give rise to|phr|yol açmak, doğurmak|Unplanned coastal building can give rise to severe winter flooding.|cause, lead to, spark
+result in|phr|ile sonuçlanmak|Overfishing can result in empty nets for coastal fishing towns.|lead to, cause, produce
+stem from|phr|-den kaynaklanmak|Many adult sleep issues stem from late evening screen exposure.|arise from, originate in, result from
+account for|phr|açıklamak; oluşturmak|Solar panels now account for thirty percent of daytime electricity.|explain, constitute, represent
+carry out|phr|yürütmek, gerçekleştirmek|Botanists carry out annual wildflower counts across protected mountain meadows.|conduct, perform, execute
+come up with|phr|bulmak, ileri sürmek (fikir)|Students try to come up with low-cost filters for rainwater.|devise, invent, propose
+cope with|phr|başa çıkmak, üstesinden gelmek|Desert trees grow deep roots to cope with dry summers.|handle, manage, deal with
+cut down on|phr|azaltmak, kısmak|Families cut down on plastic packaging by buying bulk grains.|reduce, decrease, lessen
+depend on|phr|bağlı olmak, güvenmek|Successful orchard harvests depend on mild frost-free spring weather.|rely on, count on, hinge on
+put forward|phr|ileri sürmek, önermek|Researchers put forward a practical plan for cooling city streets.|propose, suggest, present
+point out|phr|belirtmek, işaret etmek|Auditors point out three simple ways hospitals can save electricity.|highlight, note, indicate
+rule out|phr|olasılık dışı bırakmak, elemek|Negative lab cultures help doctors rule out serious bacterial infections.|exclude, dismiss, eliminate
+bear in mind|phr|akılda tutmak, unutmamak|Travelers must bear in mind winter sunset times on mountain trails.|remember, consider, keep in mind
+make use of|phr|yararlanmak, kullanmak|Libraries make use of solar skylights to brighten reading tables.|utilize, employ, use
+make ends meet|phr|geçimini sağlamak, kıt kanaat geçinmek|Rising rent prices make it harder for interns to make ends meet.|get by, survive, manage
+keep pace with|phr|ayak uydurmak|Rural schools work hard to keep pace with fast software updates.|keep up with, match, follow
+fall short of|phr|beklentiyi karşılayamamak, yetersiz kalmak|Summer rainfall totals fell short of normal seasonal farming needs.|fail to meet, lack, miss
+be prone to|phr|eğilimli olmak, yatkın olmak|Coastal lowlands are prone to flooding during fierce autumn storms.|be susceptible to, tend to
+be attributed to|phr|-e atfedilmek, bağlanmak|Faster recovery times can be attributed to gentler surgical tools.|be caused by, stem from
+be derived from|phr|-den türetilmek, elde edilmek|Many soothing herbal teas are derived from dried mountain blossoms.|come from, originate in
+be exposed to|phr|maruz kalmak|Factory welders must wear shields when they are exposed to sparks.|face, encounter, undergo
+be composed of|phr|-den oluşmak|Granite cliffs are composed of quartz, feldspar, and dark mica.|consist of, comprise, be made of
+be associated with|phr|ile ilişkilendirilmek|Daily brisk walking is associated with lower resting blood pressure.|be linked to, connect with
+be aware of|phr|farkında olmak|Drivers must be aware of sudden deer crossings near forest roads.|know about, recognize, notice
+be capable of|phr|-ebilmek, muktedir olmak|Modern wind turbines are capable of powering thousands of rural homes.|be able to, can
+be likely to|phr|olası olmak, muhtemel olmak|Well-insulated homes are likely to stay warm during power cuts.|tend to, probably will
+be reluctant to|phr|isteksiz olmak|Older drivers were reluctant to try unfamiliar electric charging kiosks.|be unwilling to, hesitate to
+a wide range of|phr|çok çeşitli|Botanical gardens protect a wide range of native drought-hardy shrubs.|many kinds of, various, diverse
+a sharp increase in|phr|-da keskin artış|Clinics reported a sharp increase in seasonal pollen allergies yesterday.|a surge in, a jump in
+a steady decline in|phr|-da istikrarlı düşüş|Towns recorded a steady decline in plastic litter after bottle deposits.|a drop in, a fall in
+the vast majority of|phr|-nın büyük çoğunluğu|The vast majority of commuters preferred clean electric morning trains.|most of, nearly all
+on the verge of|phr|eşiğinde, üzere|Wetland restoration saved several rare frogs on the verge of extinction.|about to, close to, near
+at the expense of|phr|pahasına, zararına|Factories must never cut costs at the expense of worker safety.|to the detriment of, sacrificing
+in the wake of|phr|ardından, akabinde|Towns upgraded drainage pipes in the wake of autumn flash floods.|following, after, as a result of
+by means of|phr|vasıtasıyla, aracılığıyla|Engineers lift heavy bridge beams by means of hydraulic cranes.|through, via, using
+in accordance with|phr|-e uygun olarak, uyarınca|Labs dispose of chemical waste in accordance with strict safety rules.|following, according to, per
+in light of|phr|ışığında, göz önüne alındığında|Officials revised flood maps in light of recent coastal measurements.|considering, given, due to
+by no means|phr|hiçbir şekilde, asla|Learning a new language fluently is by no means an overnight task.|not at all, definitely not
+more often than not|phr|çoğunlukla, ekseriyetle|More often than not, honest feedback improves draft essays dramatically.|usually, mostly, frequently

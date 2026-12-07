@@ -1,0 +1,104 @@
+# IELTS — Akademik fiiller
+# biçim: kelime|tür|türkçe|örnek|eşanlamlılar (virgülle; boş olabilir)
+# seviye: @1 (A1–A2), @2 (B1–B2), @3 (C1–C2); dosyada yeni @ satırı seviyeyi değiştirir
+@2
+acquire|v|edinmek, kazanmak|Graduates acquire practical communication skills during summer laboratory internships.|obtain, gain, attain
+allocate|v|ayırmak, tahsis etmek|City planners allocate public funds toward expanding reliable electric buses.|assign, distribute, allot
+contribute|v|katkıda bulunmak, yol açmak|Balanced meals and brisk walking contribute to lasting cardiovascular health.|aid, assist, donate
+interpret|v|yorumlamak, açıklamak|Economists interpret recent employment figures differently across regional markets.|explain, analyze, decode
+achieve|v|başarmak, ulaşmak|Students achieve steady academic progress through consistent daily reading habits.|accomplish, attain, reach
+adapt|v|uyum sağlamak, uyarlamak|Alpine plants quickly adapt to short summers and thin mountain soil.|adjust, modify, conform
+adjust|v|ayarlamak, uyum sağlamak|Drivers should adjust speed carefully when winter fog limits road visibility.|modify, adapt, regulate
+administer|v|yönetmek, uygulamak|Trained nurses administer childhood vaccines safely at neighborhood clinics.|manage, deliver, direct
+advocate|v|savunmak, desteklemek|Marine biologists advocate stricter fishing limits to protect coral reefs.|support, promote, champion
+affect|v|etkilemek|Prolonged dry spells severely affect wheat harvests across central plains.|influence, impact, alter
+alter|v|değiştirmek, farklılaştırmak|Warming ocean currents can alter seasonal migration routes of seabirds.|change, modify, adjust
+analyze|v|incelemek, analiz etmek|Chemists analyze river water samples weekly to track mineral levels.|examine, study, inspect
+anticipate|v|beklemek, öngörmek|Meteorologists anticipate heavy coastal rainfall before the autumn storm arrives.|expect, foresee, predict
+appreciate|v|takdir etmek, değerini bilmek|Tourists deeply appreciate clear bilingual signage inside historic museums.|value, recognize, admire
+assess|v|değerlendirmek, ölçmek|Inspectors assess bridge safety thoroughly after every strong earthquake.|evaluate, appraise, gauge
+assign|v|atamak, görevlendirmek|Professors assign collaborative research projects at the start of semester.|allocate, designate, appoint
+assist|v|yardım etmek, desteklemek|Automated translation tools assist travelers reading unfamiliar train schedules.|help, aid, support
+assume|v|varsaymak; üstlenmek|Researchers should never assume a link without controlled experimental data.|presume, suppose, undertake
+attain|v|ulaşmak, elde etmek|Few athletes attain peak endurance without disciplined daily recovery.|achieve, reach, obtain
+attribute|v|atfetmek, dayandırmak|Historians attribute rapid urban growth to newly built railway lines.|ascribe, credit, assign
+automate|v|otomatikleştirmek|Factories automate repetitive lifting tasks to reduce worker back injuries.|mechanize, computerize, streamline
+cease|v|durmak, sona ermek|Noisy construction work must cease before nine o'clock every evening.|stop, halt, end
+clarify|v|açıklığa kavuşturmak, netleştirmek|Clear diagrams clarify how solar panels convert sunlight into electricity.|explain, elucidate, illuminate
+coincide|v|rastlamak, örtüşmek|Peak summer tourism often coincides with high seasonal hotel rates.|align, correspond, concur
+collaborate|v|iş birliği yapmak|Engineers from four universities collaborate on cleaner battery recycling methods.|cooperate, team up, partner
+collapse|v|çökmek, yıkılmak|Overfished coastal stocks can collapse if breeding grounds lose protection.|fail, crumble, fall
+compile|v|derlemek, toplamak|Librarians compile annual reading lists for incoming university freshmen.|collect, gather, assemble
+complement|v|tamamlamak|Practical workshops nicely complement theoretical lectures in engineering degrees.|supplement, complete, enhance
+comprise|v|oluşmak, kapsamak|The botanical garden comprises over four thousand native plant species.|include, consist of, contain
+conceive|v|tasarlamak, düşünmek|Early architects conceived shaded courtyards to cool desert homes naturally.|design, imagine, devise
+conclude|v|sonuçlandırmak; sonucuna varmak|After testing every sample, biologists conclude that the stream is clean.|finish, deduce, infer
+conduct|v|yürütmek, yapmak|Sociologists conduct annual surveys to track changing household commuting habits.|carry out, perform, execute
+confine|v|sınırlandırmak, kısıtlamak|Park rangers confine campfires strictly to paved stone picnic rings.|restrict, limit, contain
+confirm|v|onaylamak, doğrulamak|Repeated laboratory blood tests confirm the initial clinical diagnosis.|verify, validate, prove
+conform|v|uymak, uygun davranmak|All imported electrical chargers must conform to strict fire safety rules.|comply, obey, follow
+conserve|v|korumak, tasarruf etmek|Low-flow showerheads help apartment residents conserve fresh municipal water.|preserve, save, protect
+constitute|v|oluşturmak, teşkil etmek|Small family shops constitute a vital pillar of neighborhood life.|form, make up, comprise
+constrain|v|kısıtlamak, sınırlamak|Tight public budgets often constrain repairs on rural mountain roads.|restrict, limit, hinder
+consume|v|tüketmek, harcamak|Modern LED streetlamps consume far less electricity than older bulbs.|use, expend, devour
+contradict|v|çelişmek, yalanlamak|Recent fossil discoveries contradict earlier timelines of early human migration.|oppose, refute, conflict
+convert|v|dönüştürmek, çevirmek|Solar cells convert bright afternoon sunlight directly into usable power.|transform, change, turn
+convince|v|ikna etmek|Clear safety records help convince commuters to try electric buses.|persuade, assure, sway
+cooperate|v|iş birliği yapmak|Neighboring towns cooperate closely to manage shared river reservoirs.|collaborate, unite, work together
+coordinate|v|koordine etmek, düzenlemek|Emergency teams coordinate rescue boats smoothly during coastal flood drills.|organize, synchronize, align
+correspond|v|karşılık gelmek, uymak|Each shaded band on the chart corresponds to average rainfall.|match, align, parallel
+create|v|yaratmak, oluşturmak|Community gardens create cool green spaces inside dense apartment districts.|produce, generate, build
+deduce|v|çıkarım yapmak, sonuç çıkarmak|Detectives deduce entry times accurately from electronic door logs.|infer, conclude, derive
+define|v|tanımlamak, belirlemek|Medical dictionaries clearly define technical terms for undergraduate nursing students.|explain, specify, determine
+demonstrate|v|kanıtlamak, göstermek|Clinical trials clearly demonstrate the lasting effectiveness of early vaccination.|prove, show, illustrate
+denote|v|anlamına gelmek, göstermek|Red triangles on trail maps denote steep rocky mountain climbs.|indicate, signify, represent
+deny|v|inkar etmek, reddetmek|Factory spokespersons deny claims of untreated chemical river discharge.|reject, refuse, dispute
+depress|v|düşürmek, durgunlaştırmak|Sudden tariff hikes can depress export volumes across regional ports.|lower, weaken, slow
+derive|v|türetmek, elde etmek|Many English academic terms derive directly from Latin and Greek.|obtain, extract, stem
+detect|v|tespit etmek, algılamak|Sensitive air sensors detect faint gas leaks inside underground tunnels.|spot, discover, identify
+deviate|v|sapmak, ayrılmak|Pilots rarely deviate from approved flight paths without weather warnings.|diverge, stray, drift
+devote|v|adamak, ayırmak|Volunteers devote weekend mornings to planting saplings along eroded hills.|dedicate, commit, allocate
+differentiate|v|ayırt etmek|Trained botanists easily differentiate edible mushrooms from toxic lookalikes.|distinguish, separate, tell apart
+diminish|v|azaltmak, azalmak|Evening screen brightness can diminish natural melatonin levels before sleep.|reduce, lessen, decrease
+displace|v|yerinden etmek, yerini almak|Rising coastal tides gradually displace families living in low marshes.|replace, uproot, relocate
+display|v|sergilemek, göstermek|City galleries display rare ceramic bowls excavated from ancient harbors.|show, exhibit, present
+dispose|v|elden çıkarmak, düzenlemek|Clinics dispose of used glass vials inside sealed safety bins.|discard, throw away, remove
+distort|v|çarpıtmak, bozmak|Tiny sample sizes can distort average income figures in surveys.|twist, skew, misrepresent
+distribute|v|dağıtmak, yaymak|Relief trucks distribute clean drinking water after severe summer earthquakes.|deliver, spread, allocate
+diversify|v|çeşitlendirmek|Farms diversify crops to survive unpredictable droughts and shifting market prices.|vary, expand, broaden
+dominate|v|egemen olmak, baskın çıkmak|A few large search platforms currently dominate global digital advertising.|control, rule, prevail
+eliminate|v|ortadan kaldırmak, elemek|Widespread handwashing helps eliminate many common school stomach infections.|remove, eradicate, abolish
+emerge|v|ortaya çıkmak, belirmek|New career paths continue to emerge around clean battery engineering.|appear, arise, surface
+emphasize|v|vurgulamak, altını çizmek|Nutrition guides emphasize eating varied fresh vegetables every single day.|stress, highlight, underline
+enable|v|olanak sağlamak, mümkün kılmak|Fast fiber internet enables rural clinics to consult city specialists.|allow, permit, empower
+encounter|v|karşılaşmak, rastlamak|Winter hikers sometimes encounter sudden fog near high mountain passes.|face, meet, experience
+enforce|v|uygulamak, yürürlüğe koymak|Park wardens enforce strict campfire bans during dry summer months.|implement, impose, uphold
+enhance|v|artırmak, geliştirmek|Adequate sleep enhances concentration and problem-solving speed during exams.|improve, boost, strengthen
+ensure|v|sağlamak, garanti altına almak|Double-checking every dosage helps ensure patient safety in busy wards.|guarantee, secure, verify
+equate|v|eşitlemek, bir tutmak|Readers should not equate higher spending with better educational outcomes.|liken, compare, match
+erode|v|aşındırmak, yıpratmak|Heavy winter waves gradually erode soft sandstone cliffs along bays.|wear away, corrode, undermine
+establish|v|kurmak, oluşturmak|Scholars establish clear grading rules before essay competitions begin.|found, set up, create
+estimate|v|tahmin etmek, hesaplamak|Astronomers estimate that billions of stars orbit inside our galaxy.|calculate, gauge, approximate
+evaluate|v|değerlendirmek, ölçmek|Reviewers evaluate research manuscripts carefully before recommending journal publication.|assess, appraise, judge
+evolve|v|evrimleşmek, gelişmek|Language habits evolve naturally as new technologies enter everyday speech.|develop, progress, adapt
+exceed|v|aşmak, geçmek|Summer electricity demand often exceeds normal capacity during August heatwaves.|surpass, top, outstrip
+exclude|v|dışlamak, hariç tutmak|Analysts exclude incomplete questionnaires to keep survey results completely accurate.|omit, leave out, bar
+exhibit|v|sergilemek, göstermek|Healthy coral colonies exhibit vivid colors beneath clear tropical water.|show, display, demonstrate
+expand|v|genişletmek, büyümek|Universities expand online libraries so distant learners access journals easily.|extend, enlarge, grow
+exploit|v|yararlanmak; sömürmek|Coastal turbines exploit steady ocean breezes to produce clean power.|utilize, harness, abuse
+expose|v|maruz bırakmak; açığa çıkarmak|Melting glaciers expose dark rocks that absorb even more sunlight.|uncover, reveal, subject
+extract|v|çıkarmak, elde etmek|Pharmacists extract soothing compounds from dried chamomile blossoms.|obtain, draw out, derive
+facilitate|v|kolaylaştırmak, olanak sağlamak|Clear maps facilitate faster transfers inside crowded international train stations.|ease, assist, enable
+fluctuate|v|dalgalanmak, değişmek|Seasonal grain prices fluctuate depending on rainfall and export demand.|vary, shift, swing
+formulate|v|formüle etmek, geliştirmek|Chemists formulate gentler soaps suitable for sensitive infant skin.|devise, develop, create
+foster|v|teşvik etmek, geliştirmek|Group science fairs foster curiosity and teamwork among young learners.|encourage, promote, nurture
+generate|v|üretmek, oluşturmak|Wind farms generate affordable electricity for thousands of coastal homes.|produce, create, yield
+guarantee|v|garanti etmek, güvence vermek|Sturdy packaging helps guarantee safe delivery of fragile glass lenses.|ensure, promise, assure
+highlight|v|vurgulamak, öne çıkarmak|The report highlights practical ways schools cut daily food waste.|emphasize, underline, spotlight
+implement|v|uygulamak, hayata geçirmek|Towns implement bike-sharing programs to ease downtown morning traffic.|execute, apply, enforce
+imply|v|ima etmek, anlamına gelmek|Rising sea temperatures imply faster melting along polar ice shelves.|suggest, hint, signify
+impose|v|dayatmak, uygulamak|Cities impose daytime delivery rules to keep historic streets quiet.|enforce, levy, mandate
+incorporate|v|dahil etmek, katmak|Architects incorporate wide windows to maximize natural winter daylight indoors.|include, integrate, combine
+indicate|v|göstermek, işaret etmek|Recent ice cores indicate rapid warming over the past century.|show, reveal, signify
+induce|v|neden olmak, tetiklemek|Bright blue screens late at night can induce poor sleep.|cause, trigger, prompt
+infer|v|çıkarım yapmak, anlamak|Geologists infer past sea levels from fossil shells on cliffs.|deduce, conclude, gather

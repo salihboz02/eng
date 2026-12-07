@@ -10,6 +10,7 @@ kurulumu bitmiş olmalı.
 |---|---|---|
 | Diller | 8 dilin hepsi, her yönde | aynı |
 | Kategoriler | Günlük Konuşma | hepsi (Aşk & Duygular, İş, Mühendislik, Akademik/YDS, Seyahat, Sağlık) |
+| Sınav paketleri (YDS/YÖKDİL, YDT, IELTS/TOEFL; İngilizce–Türkçe) | Her paketin ilk bölümü ve testleri | hepsi |
 | Temalar | Dağ gölü, Çiçek bahçesi, Galaksi, Kağıt, Kategoriye göre, Mor, Gece | yaklaşık 30 temanın hepsi |
 | Günün Kelimesi widget'ı | Küçük boy ve kilit ekranı aksesuarları | + orta ve büyük boy |
 | "Seri ve görevler" widget'ı | Kilitli önizleme | Ana ekran ve kilit ekranı |
@@ -25,9 +26,9 @@ kurulumu bitmiş olmalı.
 
 Ödeme ekranı şuralarda açılır: ilk açılış turunun sonunda Premium olmayan herkese (kapatılabilir),
 ana ekrandaki davet kartında, Ayarlar'daki kilitli kategori/temalarda ve Ayarlar → Uygulama
-simgesi'ndeki kilitli simgelerde, paylaşım stüdyosundaki kilitli temalarda, günlük hak
-(ders, pratik, av, koç) bitince, favori sınırı dolunca ve kilitli orta/büyük Günün Kelimesi ya da
-"Seri ve görevler" widget'ına dokununca.
+simgesi'ndeki kilitli simgelerde, paylaşım stüdyosundaki kilitli temalarda, sınav ekranındaki
+kilitli bölümlerde, günlük hak (ders, pratik, av, koç) bitince, favori
+sınırı dolunca ve kilitli orta/büyük Günün Kelimesi ya da "Seri ve görevler" widget'ına dokununca.
 
 ## 1. Sözleşme, banka, vergi
 

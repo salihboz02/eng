@@ -1,0 +1,104 @@
+# IELTS — Bilim, çevre ve teknoloji
+# biçim: kelime|tür|türkçe|örnek|eşanlamlılar (virgülle; boş olabilir)
+# seviye: @1 (A1–A2), @2 (B1–B2), @3 (C1–C2); dosyada yeni @ satırı seviyeyi değiştirir
+@2
+emission|n|salım, emisyon|Electric city buses cut carbon emission levels along busy downtown avenues.|discharge, release, output
+renewable|adj|yenilenebilir|Wind and geothermal power provide clean renewable energy throughout winter.|sustainable, green, inexhaustible
+automation|n|otomasyon|Factory automation reduces repetitive strain injuries on modern assembly lines.|mechanization, robotics
+curriculum|n|müfredat|Updated school curricula now include basic digital literacy and coding.|syllabus, program, coursework
+biodiversity|n|biyoçeşitlilik|Protected coastal marshes preserve rich marine biodiversity for future generations.|variety, wildlife, richness
+carbon|n|karbon|Planting native forests helps capture excess carbon from the atmosphere.|soot, graphite
+climate|n|iklim|Shifting ocean currents alter regional climate patterns across northern continents.|weather, atmosphere
+conservation|n|koruma, doğayı koruma|Community conservation programs saved endangered sea turtle nests along beaches.|preservation, protection, care
+contaminate|v|kirletmek, bulaştırmak|Leaking storage tanks can contaminate nearby rural groundwater supplies.|pollute, taint, poison
+deforestation|n|ormansızlaşma|Rapid deforestation weakens hillside soil and worsens seasonal river floods.|logging, clearing
+degradation|n|bozulma, aşınma|Overgrazing leads to severe soil degradation across dry agricultural plains.|erosion, decay, decline
+desertification|n|çölleşme|Planting drought-tolerant shrubs slows desertification along arid southern borders.|aridification, erosion
+drought|n|kuraklık|Prolonged summer drought forced farmers to adopt drip irrigation pipes.|dryness, dry spell, aridity
+ecological|adj|ekolojik, çevresel|Removing river dams restored natural ecological balance for migrating salmon.|environmental, green, biological
+ecosystem|n|ekosistem|Healthy coral reefs anchor a complex ocean ecosystem teeming with fish.|habitat, biome, environment
+endangered|adj|nesli tehlikede|National parks shelter endangered snow leopards across remote alpine peaks.|threatened, at risk, vulnerable
+extinct|adj|soyu tükenmiş|Several flightless island birds became extinct following habitat loss.|vanished, gone, wiped out
+fertilizer|n|gübre|Excessive synthetic fertilizer washes into lakes and triggers algae blooms.|compost, manure, nutrient
+fossil|n|fosil|Replacing fossil fuels with solar power slows global atmospheric warming.|relic, remnant
+glacier|n|buzul|Satellite photos track shrinking mountain glaciers across high northern ranges.|ice sheet, ice cap
+greenhouse|n|sera|Rising greenhouse gases trap extra warmth inside Earth's lower atmosphere.|conservatory, hothouse
+habitat|n|yaşam alanı, habitat|Urban parks offer safe nesting habitat for migratory songbirds.|home, territory, environment
+landfill|n|çöp depolama alanı|Composting kitchen scraps keeps organic waste out of municipal landfills.|dump, waste site
+marine|adj|denizle ilgili, deniz|Plastic microfibers pose serious threats to delicate marine food chains.|oceanic, sea, aquatic
+mitigate|v|hafifletmek, azaltmak|Shaded city plazas help mitigate severe summer heat inside neighborhoods.|alleviate, lessen, ease
+ozone|n|ozon|International bans on harmful sprays helped repair Earth's upper ozone layer.|gas, atmosphere
+pesticide|n|tarım ilacı, böcek ilacı|Organic orchards avoid harsh chemical pesticide sprays near honeybee hives.|insecticide, poison, chemical
+pollutant|n|kirletici madde|Factory chimney filters capture toxic pollutants before smoke enters clouds.|contaminant, toxin, impurity
+preservation|n|koruma, muhafaza|Wetland preservation protects coastal towns against destructive autumn storm surges.|conservation, protection, safeguarding
+recycle|v|geri dönüştürmek|Households rinse glass bottles cleanly so municipalities can recycle them.|reuse, reprocess, reclaim
+reforestation|n|yeniden ağaçlandırma|Volunteer reforestation teams planted twenty thousand pine saplings after wildfires.|replanting, afforestation
+reservoir|n|su deposu, baraj gölü|Spring snowmelt refills mountain reservoirs supplying drinking water to towns.|lake, basin, tank
+soil|n|toprak|Crop rotation restores natural nitrogen balance in tired agricultural soil.|earth, dirt, ground
+solar|adj|güneşle ilgili, güneş|Rooftop solar panels lower monthly electricity bills for sunny schools.|sun, photovoltaic
+sustainable|adj|sürdürülebilir|Certified timber farms follow sustainable harvesting rules for healthy woodlands.|eco-friendly, renewable, lasting
+wildfire|n|orman yangını|Dry autumn winds spread the mountain wildfire across three valleys.|forest fire, blaze
+algorithm|n|algoritma|Recommendation algorithms sort library articles by topic and recent citations.|formula, procedure, rule
+artificial|adj|yapay|Artificial intelligence tools help radiologists spot tiny fractures on scans.|synthetic, simulated, man-made
+bandwidth|n|bant genişliği|High-definition video lectures require wider internet bandwidth in rural dormitories.|capacity, speed, throughput
+biometric|adj|biyometrik|Airports use biometric fingerprint scanners to speed up passport checks.|biological, physiological
+broadband|n|geniş bant|Affordable broadband internet enables remote mountain clinics to consult specialists.|high-speed, fiber, wireless
+cloud|n|bulut (bilişim)|Universities store shared research datasets safely on encrypted cloud servers.|online storage, server
+cybersecurity|n|siber güvenlik|Banks invest heavily in cybersecurity to guard customer account records.|data safety, protection
+database|n|veri tabanı|Historians built a searchable online database of medieval trade letters.|archive, catalog, registry
+device|n|cihaz, alet|Wearable fitness devices track heart rate and daily walking distance.|gadget, tool, instrument
+digital|adj|dijital, sayısal|Digital textbooks weigh nothing and allow instant keyword searches anywhere.|electronic, computerized, online
+encrypt|v|şifrelemek|Messaging apps encrypt private calls to keep personal conversations secure.|encode, scramble, protect
+firmware|n|donanım yazılımı|Regular firmware updates fix security flaws inside home wireless routers.|software, microcode
+gadget|n|küçük elektronik cihaz|Solar-powered camping gadgets recharge phones cleanly during multi-day hikes.|device, tool, appliance
+hardware|n|donanım|Old school computers need faster memory hardware to run design software.|equipment, machinery, gear
+interface|n|arayüz|A clean screen interface helps elderly patients book appointments easily.|display, layout, portal
+malfunction|n|arıza, bozukluk|A minor sensor malfunction delayed the morning train departure briefly.|failure, glitch, breakdown
+nanotechnology|n|nanoteknoloji|Medical nanotechnology delivers targeted doses directly to damaged tissue cells.|microengineering, nanoscience
+network|n|ağ, şebeke|Reliable fiber networks connect campus libraries across the entire country.|web, system, grid
+obsolescence|n|eskime, modası geçme|Planned obsolescence forces consumers to replace working electronics too soon.|outdating, aging, disuse
+privacy|n|gizlilik, mahremiyet|Strict data laws protect online privacy for underage school students.|confidentiality, secrecy
+quantum|adj|kuantum|Quantum computers could solve complex molecular simulations far faster someday.|atomic, subatomic
+robotics|n|robotik, robot bilimi|University robotics teams design automated carts for hospital supply corridors.|automation, mechatronics
+satellite|n|uydu|Weather satellites track approaching hurricanes days before coastal landfall.|orbiter, probe, relay
+semiconductor|n|yarı iletken|Modern electric cars depend on hundreds of tiny semiconductor chips.|microchip, silicon
+sensor|n|sensör, algılayıcı|Smart moisture sensors notify orchard growers when dry roots need water.|detector, gauge, probe
+simulation|n|simülasyon, benzetim|Flight simulations train new pilots safely during severe storm scenarios.|model, imitation, replica
+smartphone|n|akıllı telefon|Turn off smartphone alerts during evening study for sharper focus.|mobile phone, handset
+software|n|yazılım|Open-source software allows teachers to customize interactive math exercises freely.|program, application, code
+surveillance|n|gözetim, izleme|Street surveillance cameras raise important legal debates about public privacy.|monitoring, observation, watching
+telecommute|v|uzaktan çalışmak|Many editors telecommute three days weekly to avoid long commutes.|work remotely, telework
+upgrade|v|yükseltmek, güncellemek|Schools upgrade classroom projectors to display clearer scientific diagrams.|improve, update, modernize
+virtual|adj|sanal|Virtual chemistry labs let rural high schools practice safe experiments.|simulated, digital, online
+academic|adj|akademik|Consistent reading habits build strong academic writing skills over time.|scholarly, educational, college
+accreditation|n|akreditasyon, denklik|International accreditation ensures university nursing degrees meet global standards.|certification, approval, recognition
+assignment|n|ödev, görev|Students submit each weekly writing assignment before Thursday midnight.|homework, task, project
+bachelor|n|lisans derecesi|She completed a bachelor of science degree in marine biology.|undergraduate, degree
+campus|n|kampüs, yerleşke|Bicycles remain the fastest way to cross the sprawling campus.|university grounds, college
+certificate|n|sertifika, belge|Graduates receive an official language certificate after passing oral tests.|diploma, credential, award
+classroom|n|sınıf, derslik|Bright sunlit classrooms improve student alertness during early morning lectures.|schoolroom, lecture hall
+comprehension|n|anlama, kavrama|Daily reading improves listening and reading comprehension across academic texts.|understanding, grasp, mastery
+compulsory|adj|zorunlu|Swimming safety lessons became compulsory in primary schools last autumn.|mandatory, required, obligatory
+counseling|n|rehberlik, danışmanlık|Career counseling helps seniors choose university majors matching their strengths.|guidance, advising, support
+degree|n|derece, diploma|Earning an engineering degree requires four years of rigorous coursework.|diploma, qualification, title
+diploma|n|diploma|Frame your high school diploma proudly beside your study desk.|certificate, degree, credential
+discipline|n|bilim dalı, disiplin|Biochemistry bridges biology and chemistry as an interdisciplinary science discipline.|field, branch, subject
+dissertation|n|tez, doktora tezi|Doctoral candidates defend their dissertation before an external faculty panel.|thesis, paper, monograph
+distance|n|uzaklık, mesafe|Online distance learning brings university lectures to remote island communities.|remoteness, gap, span
+dropout|n|okul terk eden, bırakma|Mentoring programs sharply lowered high school dropout rates across cities.|withdrawal, quitter
+enroll|v|kayıt olmak|Hundreds of international students enroll in summer language courses yearly.|register, join, sign up
+examination|n|sınav, inceleme|Final written examinations take place in quiet halls next June.|test, exam, assessment
+extracurricular|adj|müfredat dışı, ders dışı|Extracurricular debate clubs help teenagers build confidence in public speaking.|outside, additional, after-school
+faculty|n|fakülte; öğretim kadrosu|Experienced faculty members mentor undergraduates on summer laboratory research.|staff, professors, department
+fellowship|n|araştırma bursu|A postdoctoral fellowship funded her two-year coral reef project abroad.|grant, scholarship, stipend
+graduate|v|mezun olmak|Over four hundred nursing students graduate from the college annually.|finish, complete, pass
+illiteracy|n|okuryazar olmama|Free evening classes helped eliminate adult illiteracy across rural villages.|uneducatedness, ignorance
+internship|n|staj|Paid summer internships give engineering students valuable hands-on office experience.|apprenticeship, placement, training
+lecture|n|ders, konferans|Guest astronomers deliver weekly evening lectures at the campus planetarium.|talk, speech, lesson
+literacy|n|okuryazarlık|Early childhood reading programs boost national literacy and school retention.|reading ability, education
+pedagogy|n|eğitim bilimi, pedagoji|Modern pedagogy favors active classroom discussion over silent memorization.|teaching, education, instruction
+plagiarism|n|intihal, aşırma|Universities use text tools to detect accidental plagiarism in essays.|copying, theft, piracy
+scholarship|n|burs|Merit scholarships cover tuition and housing costs for top applicants.|grant, fellowship, bursary
+semester|n|dönem, sömestr|Students select four core electives before the autumn semester begins.|term, half-year
+syllabus|n|ders izlencesi|Check the course syllabus carefully for midterm exam dates and readings.|curriculum, outline, schedule
+tuition|n|öğrenim ücreti|Public grants help lower annual tuition fees at state universities.|fees, instruction, schooling

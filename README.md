@@ -34,7 +34,8 @@ seçersin; kelimeler buna göre gelir. (Projenin eski adı **eng**; klasör ve h
   kartları; hikaye (9:16) ya da kare, gündüz/gece, tema seçimi. Kartlarda logo ve QR kod var.
 - **Hatırlatma:** seçilen saatte günün kelimesiyle yerel bildirim; ayrıca herkese gün içi
   hatırlatmalar (Ayarlar'dan kapanır).
-- **Polyglow Premium:** bütün kategoriler ve temalar, orta ve büyük Günün Kelimesi widget'ı,
+- **Polyglow Premium:** bütün kategoriler ve temalar, sınav paketlerinin bütün bölümleri (her paketin
+  ilk bölümü ve testleri ücretsiz), orta ve büyük Günün Kelimesi widget'ı,
   "Seri ve görevler" widget'ı (ana ekran ve kilit ekranı), 5 alternatif uygulama simgesi, sınırsız
   ders, pratik, av, koç ve favori (ücretsizde 20). Ücretsizde küçük Günün Kelimesi widget'ı ve kilit
   ekranı aksesuarları var. Yıllık (1 hafta ücretsiz deneme) ya da aylık abonelik; ödeme ekranı ilk
@@ -64,9 +65,12 @@ Linux'ta derlenemez; **GitHub Actions'taki macOS** derler.
 | Seyahat | `words/travel/` |
 | Sağlık & Tıp | `words/health/` |
 | Aşk & Duygular (~275 seçme, şiirsel kelime) | `words/love/` |
+| Sınav paketleri: YDS/YÖKDİL 580, YDT 380, IELTS/TOEFL 580 (1540 kelime; kategori değil, Dersler → Sınavım) | `words/exam/<yds\|ydt\|ielts>/` |
 
 Her satır: `kelime|tür|türkçe|örnek cümle`. Dosya adı (`1.txt`, `2.txt`, `3.txt`) seviyeyi
 belirler; `extra.txt` gibi dosyalarda `@1` / `@2` / `@3` satırları seviyeyi değiştirir.
+Sınav paketlerinde dosya adı `<sıra>-<ünite>.txt`, satır `kelime|tür|türkçe|örnek|eşanlamlılar`;
+yalnızca İngilizce–Türkçe çiftinde açılır.
 
 **2. Çok dilli sözlük** (`words/lang/`): diğer bütün dil çiftleri için.
 - `concepts.txt`: kavramlar, satır `kimlik|kategori|seviye|tür|İngilizce`;
@@ -174,4 +178,4 @@ python3 tools/build_words.py --scriptable daily travel
 - [x] Liquid Glass görünümü (Xcode 26), yeni ödeme ekranı (yıllık + aylık, yıllıkta 1 hafta deneme)
 - [x] İlk açılış turu, Premium widget'lar (orta/büyük Günün Kelimesi, "Seri ve görevler")
 - [x] 5 alternatif uygulama simgesi, gün içi hatırlatmalar, telaffuz koçu düzeltmesi
-- [ ] Sınav paketleri (YDS, YÖKDİL, YDT, LGS)
+- [x] Sınav paketleri: YDS/YÖKDİL, YDT, IELTS/TOEFL (1540 kelime)

@@ -1,0 +1,104 @@
+# YDS / YÖKDİL — Akademik fiiller
+# biçim: kelime|tür|türkçe|örnek|eşanlamlılar (virgülle; boş olabilir)
+# seviye: @1 (A1–A2), @2 (B1–B2), @3 (C1–C2); dosyada yeni @ satırı seviyeyi değiştirir
+@2
+assess|v|değerlendirmek, ölçmek|Researchers will assess the impact of urban noise on sleep quality.|evaluate, appraise, gauge
+emerge|v|ortaya çıkmak, belirmek|New antibiotic-resistant bacteria continue to emerge in crowded hospital wards.|appear, arise, surface
+enhance|v|artırmak, geliştirmek|Regular exercise can significantly enhance both memory and cardiovascular health.|improve, boost, strengthen
+derive|v|türetmek, elde etmek|Many modern English medical terms derive from ancient Greek roots.|obtain, extract, stem
+indicate|v|göstermek, işaret etmek|Recent fossils indicate that early humans migrated earlier than previously thought.|show, reveal, signify
+demonstrate|v|kanıtlamak, göstermek|Clinical trials clearly demonstrate the effectiveness of the new treatment.|prove, show, illustrate
+determine|v|belirlemek, saptamak|Genetic factors largely determine how individuals respond to certain medications.|establish, decide, ascertain
+establish|v|kurmak, oluşturmak; kanıtlamak|The committee aims to establish clear safety guidelines for laboratories.|found, set up, prove
+require|v|gerektirmek|Complex surgical procedures require years of intensive practical training.|need, demand, necessitate
+maintain|v|sürdürmek, korumak; ileri sürmek|Polar bears struggle to maintain body weight as sea ice melts.|preserve, sustain, assert
+reveal|v|ortaya çıkarmak, açığa vurmak|Satellite images revealed hidden ancient riverbeds beneath the desert sand.|uncover, disclose, expose
+obtain|v|elde etmek, edinmek|Scientists can now obtain accurate climate data from deep ice cores.|acquire, gain, attain
+identify|v|tanımlamak, tespit etmek|Doctors must quickly identify the virus before prescribing specific drugs.|recognize, pinpoint, detect
+contribute|v|katkıda bulunmak, yol açmak|Air pollution and smoking both contribute to chronic respiratory illnesses.|aid, assist, donate
+reduce|v|azaltmak, düşürmek|Installing solar panels helps households reduce their annual electricity bills.|decrease, lower, diminish
+involve|v|içermek, kapsamak; gerektirmek|Effective disaster planning involves close coordination between local emergency teams.|include, entail, comprise
+achieve|v|başarmak, ulaşmak|Consistent effort is essential to achieve fluency in a foreign language.|accomplish, attain, reach
+acquire|v|edinmek, kazanmak|Young children naturally acquire vocabulary through daily conversations with adults.|obtain, gain, learn
+address|v|ele almak, ilgilenmek|Governments must urgently address the growing shortage of clean drinking water.|tackle, handle, confront
+adopt|v|benimsemek, kabul etmek|Several European cities decided to adopt stricter rules on vehicle emissions.|accept, embrace, implement
+affect|v|etkilemek|Prolonged droughts severely affect crop yields across the entire region.|influence, impact, alter
+allocate|v|ayırmak, tahsis etmek|The university will allocate additional funds to renewable energy research.|assign, distribute, allot
+alter|v|değiştirmek, farklılaştırmak|Rising ocean temperatures can alter seasonal migration patterns of marine species.|change, modify, adjust
+analyze|v|incelemek, analiz etmek|Chemists analyzed water samples from twelve rivers after the industrial spill.|examine, study, inspect
+anticipate|v|beklemek, öngörmek|Economists anticipate a moderate recovery in global trade next quarter.|expect, foresee, predict
+apply|v|uygulamak; başvurmak|Engineers successfully applied aerospace materials to build lighter medical prosthetics.|use, implement, utilize
+argue|v|savunmak, ileri sürmek; tartışmak|Many historians argue that trade routes shaped early cultural exchange.|claim, contend, assert
+arise|v|ortaya çıkmak, doğmak|Unexpected technical problems often arise during the final testing phase.|emerge, occur, originate
+assert|v|ileri sürmek, iddia etmek|The report asserts that early childhood education yields lasting economic benefits.|claim, state, maintain
+assume|v|varsaymak; üstlenmek|Researchers should not assume a direct cause without controlled experimental evidence.|presume, suppose, undertake
+attain|v|ulaşmak, elde etmek|Few athletes attain peak physical performance without disciplined daily recovery.|achieve, reach, obtain
+attribute|v|atfetmek, dayandırmak|Historians attribute the rapid urban growth to newly built railway lines.|ascribe, credit, assign
+avoid|v|kaçınmak, önlemek|Patients with high blood pressure should avoid consuming overly salty foods.|evade, shun, prevent
+characterize|v|nitelendirmek, tanımlamak|Sudden temperature swings characterize the harsh climate of high mountain plateaus.|define, distinguish, mark
+clarify|v|açıklığa kavuşturmak, netleştirmek|The spokesperson held a briefing to clarify the new tax policy.|explain, illuminate, elucidate
+collaborate|v|iş birliği yapmak|Marine biologists from five countries collaborated on the coral reef survey.|cooperate, team up, partner
+compensate|v|telafi etmek, tazmin etmek|Higher daytime naps cannot fully compensate for chronic nighttime sleep loss.|make up for, offset, reimburse
+comply|v|uymak, riayet etmek|All chemical plants must strictly comply with international waste disposal regulations.|obey, conform, adhere
+comprise|v|oluşmak, kapsamak|The national museum collection comprises over fifty thousand historical artifacts.|consist of, include, contain
+conceal|v|gizlemek, saklamak|Thick morning fog concealed the coastal cliffs from passing cargo ships.|hide, obscure, cover
+conclude|v|sonuçlandırmak; sonucuna varmak|After reviewing every sample, the panel concluded that the water was safe.|finish, deduce, infer
+conduct|v|yürütmek, yapmak|Psychologists conducted a longitudinal study on adolescent screen habits.|carry out, perform, execute
+confirm|v|onaylamak, doğrulamak|Laboratory blood tests confirmed the presence of a rare vitamin deficiency.|verify, validate, corroborate
+conserve|v|korumak, tasarruf etmek|Drip irrigation systems help farmers conserve scarce groundwater during summer.|preserve, save, protect
+constitute|v|oluşturmak, teşkil etmek|Small and medium enterprises constitute nearly ninety percent of local employment.|form, make up, comprise
+constrain|v|kısıtlamak, sınırlamak|Tight public budgets often constrain investments in rural hospital infrastructure.|restrict, limit, hinder
+consume|v|tüketmek, harcamak|Modern electric trains consume far less energy per passenger than airplanes.|use, expend, devour
+contradict|v|çelişmek, yalanlamak|Witness statements contradicted the official timeline presented by the defense.|oppose, refute, conflict
+convert|v|dönüştürmek, çevirmek|Wind turbines convert kinetic energy from moving air into usable electricity.|transform, change, turn
+convey|v|iletmek, aktarmak|Carefully chosen diagrams can convey complex statistical trends within seconds.|communicate, express, transmit
+cope|v|başa çıkmak, üstesinden gelmek|Desert plants develop deep roots to cope with extreme summer heat.|manage, handle, deal with
+correspond|v|karşılık gelmek, uymak|Each color on the weather map corresponds to a temperature range.|match, align, parallel
+cultivate|v|yetiştirmek; geliştirmek|Ancient communities learned to cultivate wheat along fertile river valleys.|grow, farm, foster
+deduce|v|çıkarım yapmak, sonuç çıkarmak|Detectives deduced the entry time from the broken hallway clock.|infer, conclude, derive
+define|v|tanımlamak, belirlemek|International treaties clearly define the legal boundaries of national airspace.|explain, specify, determine
+deplete|v|tüketmek, azaltmak|Overfishing can quickly deplete vital marine populations beyond recovery levels.|exhaust, drain, diminish
+detect|v|tespit etmek, algılamak|Sensitive seismic instruments can detect minor underground tremors miles away.|spot, discover, identify
+devote|v|adamak, ayırmak|The biologist devoted three decades to studying endangered freshwater turtles.|dedicate, commit, allocate
+diminish|v|azaltmak, azalmak|Prolonged screen glare can gradually diminish melatonin production before sleep.|reduce, lessen, decrease
+discard|v|atmak, elden çıkarmak|Hospitals must safely discard used needles in sealed biohazard containers.|throw away, dispose of, reject
+disclose|v|açıklamak, ifşa etmek|The pharmaceutical firm agreed to disclose all raw clinical trial results.|reveal, divulge, expose
+dismiss|v|reddetmek, göz ardı etmek; işten çıkarmak|Critics should not dismiss novel ideas before testing them carefully.|reject, disregard, fire
+display|v|sergilemek, göstermek|Certain reef fish display bright warning colors to deter nearby predators.|show, exhibit, demonstrate
+disrupt|v|aksatmak, bozmak|Heavy snowstorms disrupted rail services and delayed flights across northern Europe.|interrupt, disturb, upset
+distinguish|v|ayırt etmek, ayırmak|Trained musicians can easily distinguish subtle differences in acoustic pitch.|differentiate, separate, tell apart
+distribute|v|dağıtmak, yaymak|Volunteers worked overnight to distribute food parcels to flood-affected families.|deliver, spread, allocate
+dominate|v|egemen olmak, baskın çıkmak|A few large technology firms currently dominate the global cloud market.|control, rule, prevail
+elaborate|v|ayrıntılandırmak, detaylandırmak|Could you elaborate on how your team measured soil moisture levels?|expand, explain, detail
+eliminate|v|ortadan kaldırmak, elemek|Widespread vaccination helped eliminate smallpox as a global health threat.|remove, eradicate, abolish
+emphasize|v|vurgulamak, altını çizmek|Nutritionists emphasize the importance of eating fiber-rich foods every day.|stress, highlight, underline
+enable|v|olanak sağlamak, mümkün kılmak|High-speed internet enables rural students to attend live university lectures.|allow, permit, empower
+encounter|v|karşılaşmak, rastlamak|Early polar explorers encountered freezing winds and treacherous shifting ice.|face, meet, experience
+endorse|v|onaylamak, desteklemek|Several medical associations publicly endorsed the updated childhood immunization schedule.|support, approve, back
+endure|v|dayanmak, katlanmak|Olive trees can endure long dry summers with remarkably little rainfall.|withstand, tolerate, survive
+enforce|v|uygulamak, yürürlüğe koymak|Park rangers enforce strict rules against feeding wild bears near campsites.|implement, impose, uphold
+ensure|v|sağlamak, garanti altına almak|Double-checking every dosage helps ensure patient safety in busy pharmacies.|guarantee, secure, verify
+entail|v|gerektirmek, yol açmak|Launching a new satellite mission entails substantial financial and technical risk.|involve, require, necessitate
+estimate|v|tahmin etmek, hesaplamak|Astronomers estimate that billions of galaxies exist within the observable universe.|calculate, gauge, approximate
+evaluate|v|değerlendirmek, ölçmek|Teachers evaluate student progress through both written exams and classroom projects.|assess, appraise, judge
+evolve|v|evrimleşmek, gelişmek|Over millions of years, whales evolved from land-dwelling mammalian ancestors.|develop, progress, adapt
+exceed|v|aşmak, geçmek|Summer temperatures in the valley frequently exceed forty degrees Celsius.|surpass, top, outstrip
+exclude|v|dışlamak, hariç tutmak|Researchers decided to exclude incomplete surveys from the final statistical analysis.|omit, leave out, bar
+exhibit|v|sergilemek, göstermek|Patients with mild dehydration often exhibit fatigue and dry skin.|show, display, demonstrate
+expand|v|genişletmek, büyümek|The railway company plans to expand high-speed service to eastern towns.|extend, enlarge, grow
+exploit|v|sömürmek; yararlanmak|Solar engineers seek to exploit desert sunlight for clean hydrogen production.|utilize, harness, abuse
+expose|v|maruz bırakmak; açığa çıkarmak|Melting glaciers expose dark rocks that absorb even more solar heat.|uncover, reveal, subject
+extract|v|çıkarmak, elde etmek|Chemists extract essential oils from lavender flowers using gentle steam.|obtain, draw out, derive
+facilitate|v|kolaylaştırmak, olanak sağlamak|Clear visual signage facilitates smooth passenger flow inside busy international airports.|ease, assist, enable
+fluctuate|v|dalgalanmak, değişmek|Fresh fruit prices fluctuate seasonally depending on harvest size and weather.|vary, shift, swing
+formulate|v|formüle etmek, geliştirmek|The panel met to formulate a practical plan for coastal protection.|devise, develop, create
+foster|v|teşvik etmek, geliştirmek|Open classroom discussions foster critical thinking and mutual respect among peers.|encourage, promote, nurture
+generate|v|üretmek, oluşturmak|Modern hydroelectric dams generate clean electricity for millions of rural homes.|produce, create, yield
+highlight|v|vurgulamak, öne çıkarmak|The documentary highlights how wetlands protect coastal towns from storm surges.|emphasize, underline, spotlight
+implement|v|uygulamak, hayata geçirmek|Schools began to implement stricter screen-free policies during lunch breaks.|execute, apply, enforce
+imply|v|ima etmek, anlamına gelmek|Lower infant mortality rates often imply stronger primary healthcare networks.|suggest, hint, signify
+impose|v|dayatmak, uygulamak|City officials may impose temporary water restrictions during severe droughts.|enforce, levy, mandate
+incorporate|v|dahil etmek, katmak|Architects chose to incorporate recycled timber throughout the new library.|include, integrate, combine
+induce|v|neden olmak, tetiklemek|Certain antihistamine tablets can induce mild drowsiness after morning doses.|cause, trigger, prompt
+infer|v|çıkarım yapmak, anlamak|Geologists can infer ancient ocean temperatures from deep coral layers.|deduce, conclude, gather
+initiate|v|başlatmak, önayak olmak|Regional clinics will initiate a free diabetes screening campaign soon.|launch, start, commence

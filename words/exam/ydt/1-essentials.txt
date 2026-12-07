@@ -1,0 +1,104 @@
+# YKS-YDT — Temel kelimeler
+# biçim: kelime|tür|türkçe|örnek|eşanlamlılar (virgülle; boş olabilir)
+# seviye: @1 (A1–A2), @2 (B1–B2), @3 (C1–C2); dosyada yeni @ satırı seviyeyi değiştirir
+@1
+achieve|v|başarmak, ulaşmak|Students achieve better exam results when they review notes daily.|accomplish, reach, attain
+advise|v|tavsiye etmek, öğüt vermek|School counselors advise freshmen on choosing useful elective courses.|recommend, suggest, guide
+agree|v|katılmak, anlaşmak|Both classmates agree that teamwork makes science projects much easier.|consent, concur, accept
+apologize|v|özür dilemek|He called his friend to apologize for arriving twenty minutes late.|say sorry, regret
+approve|v|onaylamak, uygun bulmak|The principal approved our plan to organize a spring book fair.|accept, endorse, permit
+arrange|v|düzenlemek, ayarlamak|We arranged a quiet study room for tomorrow's biology review.|organize, plan, schedule
+arrive|v|varmak, ulaşmak|Our train arrives at the central station around nine o'clock.|reach, come, land
+assist|v|yardım etmek|Senior students assist newcomers with finding their first classrooms.|help, aid, support
+attend|v|katılmak, devam etmek|Every sophomore must attend the afternoon chemistry lab session.|join, participate, visit
+avoid|v|kaçınmak, uzak durmak|Doctors advise teenagers to avoid drinking sugary sodas before sleep.|evade, escape, shun
+borrow|v|ödünç almak|You can borrow three history novels from the school library.|take, rent, use
+celebrate|v|kutlamak|Friends gathered at a small cafe to celebrate her graduation.|honor, commemorate, enjoy
+check|v|kontrol etmek, incelemek|Always check your passport expiration date before booking international flights.|inspect, verify, examine
+choose|v|seçmek, tercih etmek|Students choose two foreign languages during their first high school term.|select, pick, opt
+communicate|v|iletişim kurmak|Pen pals communicate online to practice writing in natural English.|connect, interact, correspond
+compare|v|karşılaştırmak|Travelers often compare train ticket prices before planning summer trips.|contrast, match, weigh
+complain|v|şikayet etmek|Passengers complained about loud music inside the quiet train car.|protest, grumble, object
+connect|v|bağlamak, bağlantı kurmak|High-speed trains connect coastal towns with the capital in two hours.|link, join, unite
+consider|v|düşünmek, göz önünde bulundurmak|Many seniors consider studying medicine or engineering at university.|regard, weigh, ponder
+contain|v|içermek, kapsamak|Fresh oranges contain plenty of natural vitamin C for winter health.|include, hold, comprise
+create|v|yaratmak, oluşturmak|Art students created colorful posters for the school recycling campaign.|make, produce, design
+decide|v|karar vermek|Our family decided to visit ancient ruins during the spring break.|choose, determine, resolve
+deliver|v|teslim etmek, ulaştırmak|Couriers deliver school textbooks directly to rural village homes.|bring, transport, hand over
+depend|v|bağlı olmak, güvenmek|Good outdoor camp weather depends largely on steady spring sunshine.|rely, hinge, count
+describe|v|tanımlamak, betimlemek|Witnesses described the lost puppy clearly to the park officer.|explain, depict, portray
+develop|v|geliştirmek, büyütmek|Daily reading habits help teenagers develop strong writing skills quickly.|grow, build, improve
+discuss|v|tartışmak, görüşmek|Classmates discussed their favorite travel memories during the speaking club.|debate, talk over, examine
+donate|v|bağışlamak|Graduates donated hundreds of gently used textbooks to younger students.|give, contribute, offer
+encourage|v|cesaretlendirmek, teşvik etmek|Good coaches encourage young athletes even after a tough loss.|inspire, motivate, support
+enjoy|v|keyif almak, sevmek|Most travelers enjoy tasting local street food in new cities.|like, appreciate, savor
+examine|v|incelemek, muayene etmek|The school doctor examined my sore ankle after soccer practice.|inspect, check, study
+expect|v|ummak, beklemek|Organizers expect over five hundred guests at the science fair.|anticipate, await, hope
+explain|v|açıklamak, anlatmak|Our physics teacher explained gravity using simple falling ball demonstrations.|clarify, describe, illustrate
+express|v|ifade etmek, dile getirmek|Letters allow distant friends to express gratitude in thoughtful ways.|convey, voice, state
+fail|v|başarısız olmak, kalmak|Without regular practice, learners often fail difficult listening comprehension quizzes.|flunk, miss, fall short
+forget|v|unutmak|Do not forget to pack a warm raincoat for mountain hiking.|neglect, overlook, omit
+forgive|v|affetmek, bağışlamak|True friends forgive honest mistakes and talk things through calmly.|pardon, excuse, absolve
+guess|v|tahmin etmek|Can you guess which coastal city hosts the summer festival?|estimate, suppose, predict
+happen|v|olmak, meydana gelmek|Unexpected flight delays often happen during heavy winter snowstorms.|occur, take place, arise
+hope|v|ummak, ümit etmek|Students hope to earn scholarships for studying abroad next autumn.|wish, expect, aspire
+imagine|v|hayal etmek, sanmak|Imagine traveling across Europe by night train with close friends.|picture, visualize, envision
+improve|v|iyileştirmek, geliştirmek|Stretching every morning improves flexibility and reduces back stiffness.|enhance, boost, better
+include|v|içermek, dahil etmek|The museum tour includes a guided walk through ancient gardens.|contain, cover, comprise
+inform|v|bilgilendirmek, haber vermek|Airlines inform passengers by text message whenever boarding gates change.|notify, tell, update
+invite|v|davet etmek|Neighbors invited our exchange student to join their weekend picnic.|ask, welcome, summon
+join|v|katılmak|Freshmen can join the robotics club or the school choir.|enter, attend, participate
+manage|v|yönetmek, başarmak|Careful planners manage study hours and sports practice without stress.|handle, direct, cope
+mention|v|bahsetmek, değinmek|The travel guide mentioned three quiet beaches near the old harbor.|note, cite, refer
+notice|v|fark etmek|Did you notice the new solar chargers outside the library?|observe, spot, detect
+offer|v|teklif etmek, sunmak|Local hostels offer free maps and breakfast for young backpackers.|provide, give, propose
+organize|v|düzenlemek, organize etmek|Volunteers organized a coastal cleanup walk last Saturday morning.|arrange, plan, coordinate
+participate|v|katılmak|Every class will participate in the annual tree planting day.|join, take part, engage
+prefer|v|tercih etmek|Many commuters prefer cycling to taking crowded morning buses.|favor, choose, select
+prepare|v|hazırlamak|We prepared sandwiches and fruit before boarding the early ferry.|ready, arrange, make
+prevent|v|önlemek, engellemek|Washing hands regularly prevents common colds from spreading in classrooms.|stop, avoid, block
+promise|v|söz vermek|Close friends always promise to keep personal secrets safe.|pledge, vow, assure
+protect|v|korumak|Sunscreen and wide hats protect your skin during summer hikes.|guard, shield, defend
+provide|v|sağlamak, sunmak|Public libraries provide free internet access and quiet study desks.|supply, give, offer
+realize|v|farkına varmak, anlamak|I realized my umbrella was still inside the subway train.|recognize, notice, grasp
+receive|v|almak, teslim almak|Top essay writers receive book vouchers at the spring ceremony.|get, obtain, accept
+recommend|v|tavsiye etmek, önermek|Locals recommend visiting the mountain village early in May.|suggest, advise, endorse
+reduce|v|azaltmak, düşürmek|Turning off unused lights reduces electricity bills in dormitories.|lower, cut, decrease
+refuse|v|reddetmek, geri çevirmek|The strict librarian refused to allow noisy snacks near computers.|decline, reject, deny
+remember|v|hatırlamak, anımsamak|Tourists always remember the warm hospitality of small island villages.|recall, recollect, retain
+remind|v|hatırlatmak|Calendar alerts remind students to submit lab reports on time.|prompt, nudge, cue
+repair|v|onarmak, tamir etmek|The neighborhood shop can repair cracked phone screens in one hour.|fix, mend, restore
+replace|v|değiştirmek, yenilemek|We should replace old plastic bottles with durable steel flasks.|substitute, renew, swap
+require|v|gerektirmek|Mountain trails require sturdy hiking boots and plenty of water.|need, demand, call for
+respect|v|saygı duymak|Good teammates respect different opinions during group project meetings.|honor, value, esteem
+share|v|paylaşmak|Roommates share kitchen chores fairly throughout the entire semester.|divide, split, distribute
+solve|v|çözmek|Working together helped students solve the tricky algebra puzzle.|resolve, fix, work out
+succeed|v|başarmak, başarılı olmak|Patient learners succeed by reviewing a few words every evening.|thrive, triumph, achieve
+suggest|v|önermek, tavsiye etmek|Dentists suggest brushing gently twice daily with fluoride paste.|propose, recommend, advise
+support|v|desteklemek|Parents and teachers support young musicians before their first concert.|back, help, encourage
+trust|v|güvenmek, inanmak|Best friends trust each other during both easy and hard days.|rely on, believe, count on
+assignment|n|ödev, görev|Our biology assignment asks us to observe local garden birds.|homework, task, project
+scholarship|n|burs|She earned a full university scholarship after years of steady work.|grant, fellowship, award
+friendship|n|arkadaşlık, dostluk|Childhood friendship often grows stronger across distance and time.|companionship, bond, closeness
+neighbor|n|komşu|Our kind neighbor watered our balcony plants during our vacation.|resident, local
+journey|n|yolculuk, seyahat|The scenic train journey across alpine valleys lasted five hours.|trip, voyage, travel
+destination|n|varış yeri, gidilecek yer|Kyoto remains a popular autumn destination for cultural travelers.|goal, stop, target
+luggage|n|bagaj, bavul|Passengers must tag every piece of luggage before check-in.|baggage, suitcase, bags
+ticket|n|bilet|Book your ferry ticket online early during summer holiday weekends.|pass, voucher, fare
+symptom|n|belirti, semptom|A scratchy throat is often the first symptom of a cold.|sign, clue, indication
+medicine|n|ilaç, tıp|Take this liquid medicine with water right after eating breakfast.|remedy, drug, treatment
+habit|n|alışkanlık|Drinking water right after waking is a healthy morning habit.|routine, custom, practice
+exercise|n|egzersiz, alıştırma|Daily stretching exercise keeps neck and shoulder muscles relaxed.|workout, training, activity
+device|n|cihaz, alet|Teachers collect mobile devices before written classroom exams begin.|gadget, tool, instrument
+screen|n|ekran|Lowering screen brightness before bedtime helps your eyes rest better.|display, monitor
+keyboard|n|klavye|A quiet wireless keyboard makes typing essays comfortable in libraries.|keypad
+battery|n|pil, batarya|Carry a small portable battery when using maps all day.|cell, power pack
+pollution|n|kirlilik, kirlenme|Electric buses help reduce noise and air pollution downtown.|contamination, smog, waste
+climate|n|iklim|Warm Mediterranean climate attracts hikers throughout spring and autumn.|weather, atmosphere
+forest|n|orman|Pine forests cover most of the northern mountain slopes.|woods, woodland, jungle
+ocean|n|okyanus|Plastic waste harms sea turtles swimming across the open ocean.|sea, waters, marine
+energy|n|enerji, güç|Wind turbines produce clean energy without burning fossil fuels.|power, electricity, force
+memory|n|hafıza, anı|Good sleep strengthens memory and helps students recall lessons clearly.|recollection, mind, remembrance
+experience|n|deneyim, tecrübe|Volunteering abroad gives students valuable life experience and confidence.|practice, background, knowledge
+advice|n|tavsiye, öğüt|Follow your coach's advice and rest well before the race.|guidance, tip, counsel
+opportunity|n|fırsat, olanak|Summer internships offer a great opportunity to practice office skills.|chance, opening, prospect

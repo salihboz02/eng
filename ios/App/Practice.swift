@@ -81,6 +81,8 @@ struct ChoiceQuestion: Identifiable {
         case audio
         /// Örnek cümle boşluklu gösterilir, eksik kelime seçilir.
         case sentence(String)
+        /// Kelime gösterilir, eş anlamlısı seçilir (sınav paketleri).
+        case synonym
     }
 
     let id = UUID()
@@ -230,9 +232,23 @@ enum PracticeBuilder {
                 if seen.insert(word.id).inserted { words.append(word) }
             }
         }
-        let questions = words.compactMap { word in
-            choice(word, prompt: .word, correct: word.shortMeaning,
-                   pool: store.siblings(of: word, native: native), value: { $0.shortMeaning })
+        // Sınav kelimesinin yanlış şıkları yalnızca izinli bölümlerden (kilitli bölüm görünmesin) ve
+        // anlamı kesişmeyen kelimelerden gelir (`ExamPlan.distractors`, iki doğru cevap çıkmasın).
+        var examPools: [ExamPack: [Word]] = [:]
+        var questions: [ChoiceQuestion] = []
+        for word in words {
+            let options: [Word]
+            if let pack = word.exam {
+                let packPool = examPools[pack] ?? ExamPlan.choicePool(pack, store: store, settings: settings)
+                examPools[pack] = packPool
+                options = ExamPlan.distractors(for: word, in: packPool)
+            } else {
+                options = store.siblings(of: word, native: native)
+            }
+            if let question = choice(word, prompt: .word, correct: word.shortMeaning,
+                                     pool: options, value: { $0.shortMeaning }) {
+                questions.append(question)
+            }
         }
         guard !questions.isEmpty else { return .empty(String(localized: "Tekrar edilecek kelime bulunamadı.")) }
         let note = due == 0 ? String(localized: "Bugün tekrar zamanı gelen kelime yok; öğrendiklerinden karışık sorular.") : nil
@@ -268,6 +284,54 @@ enum PracticeBuilder {
 
     private static func sameText(_ a: String, _ b: String) -> Bool {
         a.compare(b, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame
+    }
+
+    /// İki kelime aynı soruda biri doğru, öbürü yanlış şık olursa iki doğru cevap çıkabilir mi?
+    /// Aynı kelime; aynı metin; aynı kısa anlam; ortak bir anlam parçası (derive "türetmek, elde
+    /// etmek" ile obtain "elde etmek"); birinin adı ya da eş anlamlısı öbürünün eş anlamlı listesinde.
+    static func conflicts(_ a: Word, _ b: Word) -> Bool {
+        if a.id == b.id { return true }
+        if sameText(a.bareText, b.bareText) || sameText(a.shortMeaning, b.shortMeaning) { return true }
+        // Adlar ve eş anlamlılar birlikte: biri öbürünün listesinde ya da iki liste ortak bir kelimede.
+        let relatedA = [a.text, a.bareText] + a.synonyms
+        for value in [b.text, b.bareText] + b.synonyms where relatedA.contains(where: { sameText($0, value) }) {
+            return true
+        }
+        return !meaningParts(a).isDisjoint(with: meaningParts(b))
+    }
+
+    /// Eş anlamlı sorusu: doğru şık kelimenin eş anlamlılarından biri; yanlış şıklar havuzdaki
+    /// başka kelimelerin eş anlamlıları ya da kendileri. Kelimeyle akraba olan (`conflicts`)
+    /// kelimeler şık yapılmaz, iki doğru cevap çıkmasın.
+    static func synonymChoice(_ word: Word, pool: [Word]) -> ChoiceQuestion? {
+        let forbidden = [word.text, word.bareText] + word.synonyms
+        let clashes: (String) -> Bool = { option in forbidden.contains { Self.sameText($0, option) } }
+        let candidates = word.synonyms.filter { !sameText($0, word.text) && !sameText($0, word.bareText) }
+        guard let correct = candidates.randomElement() else { return nil }
+        let others = pool.filter { !conflicts(word, $0) }
+        let ordered = others.filter { $0.pos == word.pos }.shuffled() + others.filter { $0.pos != word.pos }.shuffled()
+        var options = [correct]
+        for candidate in ordered {
+            // Çoğunlukla başka bir kelimenin eş anlamlısı (sınav havuzuna benzer, akademik); yoksa kelimenin kendisi.
+            let values = (candidate.synonyms + [candidate.text]).shuffled()
+            guard let option = values.first(where: { value in
+                !value.isEmpty && !clashes(value) && !options.contains { sameText($0, value) }
+            }) else { continue }
+            options.append(option)
+            if options.count == 4 { break }
+        }
+        guard options.count >= 3 else { return nil }
+        options.shuffle()
+        guard let answer = options.firstIndex(of: correct) else { return nil }
+        return ChoiceQuestion(word: word, prompt: .synonym, options: options, answer: answer)
+    }
+
+    /// Anlamın virgül ve noktalı virgülle ayrılmış parçaları, küçük harfle ("göstermek, işaret etmek").
+    private static func meaningParts(_ word: Word) -> Set<String> {
+        Set(word.meaning.split(whereSeparator: { $0 == "," || $0 == ";" }).compactMap { part in
+            let trimmed = part.trimmingCharacters(in: .whitespaces).lowercased()
+            return trimmed.isEmpty ? nil : trimmed
+        })
     }
 
     /// Örnek cümlede kelimeyi bulup boşluk bırakır. Boşluklu dillerde kelime sınırına bakılır;

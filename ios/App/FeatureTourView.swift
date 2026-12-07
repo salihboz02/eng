@@ -6,8 +6,8 @@ import SwiftUI
 ///
 /// Sayfa başlıkları harf harf yazılır (dokununca hemen tamamlanır), özellikler başlık bitince sırayla
 /// belirir. Sayılar koddan gelir (günlük haklar, oyun, rozet, tema sayısı); uydurma istatistik ya da
-/// yorum yok. Simge satırı yalnızca pakette alternatif simge varsa, sınav satırı yalnızca seçilen dil
-/// çiftinde Akademik & Sınav kategorisi varsa çıkar.
+/// yorum yok. Simge satırı yalnızca pakette alternatif simge varsa, sınav paketleri satırı yalnızca
+/// İngilizce–Türkçe çiftinde (sınav kelimeleri İngilizce–Türkçe) ve paketlerde kelime varsa çıkar.
 struct FeatureTourView: View {
     /// Açılışta gösterilen ilk kelime; yoksa kutlama sayfası atlanır.
     let word: Word?
@@ -418,10 +418,10 @@ struct FeatureTourView: View {
             list.append(TourFeature.premium(symbol: "infinity",
                                             title: String(localized: "Günlük sınır yok"),
                                             detail: String(localized: "Dersler, oyunlar, kelime avı ve telaffuz koçu: hepsi sınırsız.")))
-            if locked.contains(.academic) {
+            if pair.isClassic && ExamPack.allCases.contains(where: { model.store.hasExam($0) }) {
                 list.append(TourFeature.premium(symbol: "graduationcap.fill",
-                                                title: String(localized: "Sınavlara hazırlan"),
-                                                detail: Topic.academic.subtitle))
+                                                title: String(localized: "Sınav paketlerinin tamamı"),
+                                                detail: String(localized: "YDS/YÖKDİL, YDT ve IELTS/TOEFL: ünite ünite kelimeler, bölüm testleri ve eş anlamlı testleri.")))
             }
             list.append(TourFeature.premium(symbol: "heart.fill",
                                             title: String(localized: "Favorilerin sınırsız"),

@@ -1,0 +1,104 @@
+# YDS / YÖKDİL — Deyimsel fiiller
+# biçim: kelime|tür|türkçe|örnek|eşanlamlılar (virgülle; boş olabilir)
+# seviye: @1 (A1–A2), @2 (B1–B2), @3 (C1–C2); dosyada yeni @ satırı seviyeyi değiştirir
+@3
+account for|phr|açıklamak; oluşturmak, payına düşmek|Renewable sources now account for nearly half of regional electricity.|explain, constitute, represent
+bring about|phr|neden olmak, yol açmak, meydana getirmek|New sanitation standards can bring about a steep drop in waterborne illness.|cause, trigger, produce
+carry out|phr|yürütmek, gerçekleştirmek|Botanists carried out field surveys across twelve alpine meadows.|conduct, perform, execute
+rule out|phr|göz ardı etmek, olasılık dışı bırakmak|Negative blood cultures helped doctors rule out a bacterial infection.|exclude, dismiss, eliminate
+set up|phr|kurmak, oluşturmak|Volunteers set up temporary medical tents near the flooded bridge.|establish, found, arrange
+take over|phr|devralmak, kontrolü ele geçirmek|A larger regional hospital will take over management of the clinic.|assume, inherit, acquire
+give rise to|phr|yol açmak, doğurmak|Warming ocean currents can give rise to stronger autumn cyclones.|cause, trigger, generate
+come across|phr|tesadüfen karşılaşmak, rastlamak|Archaeologists often come across Roman coins beneath old Mediterranean town squares.|encounter, find, stumble upon
+cope with|phr|başa çıkmak, üstesinden gelmek|Mountain goats have thick coats to cope with icy winter winds.|handle, manage, deal with
+cut down on|phr|azaltmak, kısmak|Reducing added sugar helps households cut down on daily calorie intake.|reduce, decrease, lessen
+depend on|phr|bağlı olmak, güvenmek|Successful olive harvests depend heavily on mild winter rainfall.|rely on, hinge on, count on
+derive from|phr|-den türemek, kaynaklanmak|Many modern chemistry terms derive from medieval Arabic manuscripts.|stem from, originate from, come from
+dispose of|phr|elden çıkarmak, imha etmek|Laboratories must safely dispose of expired reagents in sealed drums.|discard, get rid of, dump
+draw on|phr|yararlanmak, faydalanmak|Urban planners draw on historic maps when restoring old stone canals.|utilize, tap into, rely on
+end up|phr|sonunda kendini bulmak, sonuçlanmak|Without recycling bins, plastic bottles often end up in coastal waters.|finish up, wind up, land
+figure out|phr|çözmek, anlamak|Astronomers finally figured out why the distant star flickered regularly.|solve, determine, deduce
+find out|phr|öğrenmek, keşfetmek|Inspectors visited the factory to find out what caused the leak.|discover, learn, uncover
+get over|phr|atlatmak, iyileşmek|It took several quiet weeks for patients to get over influenza.|recover from, overcome, survive
+give in|phr|teslim olmak, boyun eğmek|Despite intense commercial pressure, the council refused to give in.|yield, surrender, concede
+give up|phr|vazgeçmek, bırakmak|Many commuters give up private cars once reliable metro lines open.|abandon, quit, renounce
+go through|phr|yaşamak, geçirmek; incelemek|Every new vaccine must go through three rigorous clinical trial phases.|undergo, experience, endure
+hold back|phr|engellemek, tutmak|Lack of affordable childcare often holds back qualified parents from working.|hinder, restrain, impede
+keep up with|phr|ayak uydurmak, yetişmek|Small clinics struggle to keep up with rising winter patient numbers.|match, stay abreast of, follow
+lay off|phr|işten çıkarmak|Falling export orders forced the shipyard to lay off forty welders.|dismiss, discharge, let go
+lead to|phr|yol açmak, neden olmak|Chronic sleep deprivation can lead to impaired concentration and high blood pressure.|cause, result in, trigger
+look after|phr|bakmak, ilgilenmek|Trained park rangers look after injured owls until they fly again.|care for, tend, supervise
+look into|phr|araştırmak, incelemek|Engineers will look into the strange vibration inside the subway tunnel.|investigate, examine, explore
+look up to|phr|saygı duymak, örnek almak|Young surgeons often look up to experienced mentors in emergency wards.|admire, respect, esteem
+make up|phr|oluşturmak; uydurmak|Nitrogen and oxygen make up nearly ninety-nine percent of dry air.|constitute, comprise, compose
+make up for|phr|telafi etmek|Extra study hours helped her make up for the missed seminar.|compensate for, offset, balance
+miss out on|phr|kaçırmak, mahrum kalmak|Students without laptops risk missing out on interactive coding lessons.|lose, forfeit, skip
+pass away|phr|vefat etmek, ölmek|The renowned botanist passed away peacefully at the age of ninety.|die, perish, expire
+pass on|phr|aktarmak, iletmek|Artisans pass on traditional weaving techniques to younger apprentices.|transfer, transmit, hand down
+pay off|phr|karşılığını vermek, işe yaramak|Years of careful soil restoration eventually pay off with healthier harvests.|succeed, yield results, work out
+point out|phr|belirtmek, işaret etmek|The geologist pointed out fresh cracks along the steep canyon wall.|highlight, indicate, note
+put forward|phr|ileri sürmek, önermek|Economists put forward a simpler tax plan for small shops.|propose, suggest, present
+put off|phr|ertelemek|Organizers had to put off the outdoor telescope night due to clouds.|postpone, delay, defer
+put out|phr|söndürmek; yayımlamak|Firefighters worked until dawn to put out the pine forest blaze.|extinguish, quench, publish
+put up with|phr|katlanmak, tahammül etmek|Residents near the port had to put up with nightly cargo noise.|tolerate, endure, bear
+refer to|phr|atıfta bulunmak, ifade etmek|The term "microclimate" refers to weather inside a very small area.|denote, mention, indicate
+rely on|phr|güvenmek, bel bağlamak|Island communities rely heavily on ferries for fresh winter supplies.|depend on, count on, trust
+result in|phr|ile sonuçlanmak, yol açmak|Deforestation along steep slopes often results in destructive autumn landslides.|cause, lead to, trigger
+result from|phr|-den kaynaklanmak|Many digestive complaints result from irregular meals and chronic stress.|stem from, arise from, originate in
+run into|phr|karşılaşmak, rastlamak|Bridge builders often run into unexpected underground springs during deep excavation.|encounter, meet, face
+run out of|phr|tüketmek, bitirmek|Mountain huts rarely run out of firewood before late spring melts.|exhaust, deplete, use up
+set off|phr|yola çıkmak; tetiklemek|Heavy snowfall can set off dangerous avalanches on steep alpine ridges.|trigger, spark, depart
+set out|phr|yola çıkmak; amaçlamak|The research vessel set out to map deep-sea thermal vents.|embark, begin, aim
+settle down|phr|yerleşmek, sakinleşmek|Nomadic herders gradually settled down near fertile river bends.|stabilize, calm down, reside
+show up|phr|ortaya çıkmak, gelmek|More than two hundred volunteers showed up for the beach cleanup.|appear, arrive, turn up
+sort out|phr|çözmek, düzenlemek|Accountants spent two days sorting out discrepancies in the annual ledger.|resolve, organize, settle
+stand for|phr|anlamına gelmek, temsil etmek|The medical abbreviation "MRI" stands for magnetic resonance imaging.|represent, signify, symbolize
+stand out|phr|öne çıkmak, göze çarpmak|Clear writing helps an academic essay stand out among strong entries.|excel, shine, distinguish
+stem from|phr|-den kaynaklanmak, doğmak|Many adult sleep disorders stem from irregular circadian light exposure.|originate in, arise from, result from
+stick to|phr|bağlı kalmak, sadık kalmak|Doctors advised patients to stick to their prescribed antibiotic schedule.|adhere to, follow, maintain
+take after|phr|benzemek, çekmek|Young saplings often take after parent trees in drought resistance.|resemble, mirror, look like
+take apart|phr|parçalara ayırmak, sökmek|Technicians take apart the faulty pump to replace its worn seal.|dismantle, disassemble, strip
+take in|phr|anlamak, özümsemek; içine almak|Plant leaves take in carbon dioxide through tiny microscopic surface pores.|absorb, comprehend, admit
+take off|phr|havalanmak; hızla artmak|Demand for electric bicycles continues to take off across European cities.|surge, soar, depart
+take on|phr|üstlenmek; işe almak|The coastal clinic plans to take on two extra pediatricians soon.|assume, undertake, hire
+take up|phr|başlamak; yer kaplamak|Retired teachers often take up gardening or local history research.|start, occupy, adopt
+think over|phr|iyice düşünmek|The committee asked for a week to think over the proposal.|consider, reflect on, ponder
+throw away|phr|atmak, çöpe atmak|Repair cafes encourage neighbors not to throw away broken small appliances.|discard, dispose of, dump
+turn down|phr|reddetmek; kısmak|The journal editors politely turned down the incomplete draft manuscript.|reject, refuse, decline
+turn into|phr|dönüşmek, çevirmek|Under high pressure, buried plant matter slowly turns into coal seams.|become, transform into, convert into
+turn out|phr|ortaya çıkmak, sonuçlanmak|The unknown mineral sample turned out to be rare natural quartz.|prove, emerge, result
+turn up|phr|ortaya çıkmak, çıkagelmek|Missing medieval records unexpectedly turned up inside a monastery attic.|appear, surface, arrive
+use up|phr|tüketmek, bitirmek|Prolonged dry winds quickly used up moisture in the topsoil.|exhaust, consume, deplete
+wear off|phr|etkisi geçmek, azalmak|Local dental anesthesia usually wears off within two or three hours.|fade, subside, diminish
+wear out|phr|yıpranmak, eskimek; yormak|Constant tidal waves gradually wear out wooden harbor pilings.|erode, exhaust, fatigue
+wipe out|phr|tamamen yok etmek, silip süpürmek|Sudden frost can wipe out an entire season of apricot blossoms.|eradicate, destroy, eliminate
+work out|phr|çözmek; işe yaramak; spor yapmak|Engineers worked out a quieter design for the underground ventilation fan.|solve, succeed, exercise
+break down|phr|bozulmak; parçalamak|Soil bacteria slowly break down fallen autumn leaves into rich humus.|decompose, fail, collapse
+break out|phr|patlak vermek, başlamak|Flu outbreaks frequently break out in crowded schools during late winter.|erupt, begin, flare up
+break through|phr|aşmak, çığır açmak|Plant roots can eventually break through narrow cracks in solid rock.|penetrate, overcome, advance
+bring up|phr|gündeme getirmek; yetiştirmek|Senators plan to bring up clean water funding at tomorrow's session.|raise, mention, rear
+call off|phr|iptal etmek|Airports had to call off morning departures due to icy runways.|cancel, abort, suspend
+catch up with|phr|yetişmek, yakalamak|Extra tutoring helped absent students catch up with their classmates quickly.|overtake, match, reach
+check out|phr|incelemek, kontrol etmek|Marine biologists dove to check out the newly formed coral colony.|inspect, examine, verify
+clear up|phr|açıklığa kavuşturmak; düzelmek|Extra diagrams helped clear up confusion about the cellular cycle.|clarify, resolve, improve
+come up with|phr|bulmak, ileri sürmek (fikir)|Chemists plan to come up with a biodegradable film from seaweed.|devise, invent, propose
+count on|phr|güvenmek, bel bağlamak|Coastal towns can count on early warning buoys during autumn storms.|rely on, depend on, trust
+do away with|phr|ortadan kaldırmak, kaldırmak|Many libraries chose to do away with late fees on children's books.|abolish, eliminate, remove
+drop out|phr|okuldan ayrılmak, bırakmak|Financial grants help prevent low-income students from dropping out early.|withdraw, quit, leave
+fall behind|phr|geride kalmak|Factories that ignore automation risk falling behind faster competitors.|lag, trail, drop back
+fall through|phr|suya düşmek, başarısız olmak|Bridge funding plans may fall through if local councils delay voting.|fail, collapse, miscarry
+fill in|phr|doldurmak|Participants must fill in a short health questionnaire before donating blood.|complete, supply, substitute
+get along with|phr|iyi geçinmek|New interns quickly learn to get along with veteran lab technicians.|harmonize, bond with, connect
+get rid of|phr|kurtulmak, elden çıkarmak|Regular gutter cleaning helps homeowners get rid of standing rainwater.|eliminate, remove, discard
+hand in|phr|teslim etmek|Graduate candidates must hand in their final theses before Friday noon.|submit, turn in, deliver
+hand out|phr|dağıtmak|Nurses handed out informational leaflets about seasonal flu prevention.|distribute, pass out, give out
+keep on|phr|devam etmek|Despite mild setbacks, botanical teams keep on mapping rare mountain orchids.|continue, persist, carry on
+let down|phr|hayal kırıklığına uğratmak|The flimsy roof membrane let down builders during the first downpour.|disappoint, fail, betray
+look down on|phr|küçümsemek, tepeden bakmak|Historians should never look down on ancient engineering achievements.|despise, scorn, disdain
+look forward to|phr|dört gözle beklemek|Researchers look forward to testing the telescope under clearer desert skies.|anticipate, await, expect
+make out|phr|seçmek, zorlukla anlamak|Through thick mist, sailors could barely make out the harbor lighthouse.|discern, distinguish, perceive
+pull through|phr|atlatmak, iyileşmek|With attentive care, the injured eagle managed to pull through winter.|survive, recover, overcome
+put aside|phr|bir kenara bırakmak, ayırmak|Towns should put aside emergency funds for unexpected flood repairs.|reserve, save, set aside
+shut down|phr|kapatmak, durdurmak|Authorities temporarily shut down the power plant for turbine inspection.|close, halt, suspend
+slow down|phr|yavaşlamak, yavaşlatmak|Tree belts along fields help slow down harsh winter topsoil winds.|decelerate, delay, reduce
+sum up|phr|özetlemek|The final paragraph neatly sums up three decades of glacial research.|summarize, recap, condense

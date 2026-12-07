@@ -1,0 +1,104 @@
+# YKS-YDT — Sıfatlar ve zarflar
+# biçim: kelime|tür|türkçe|örnek|eşanlamlılar (virgülle; boş olabilir)
+# seviye: @1 (A1–A2), @2 (B1–B2), @3 (C1–C2); dosyada yeni @ satırı seviyeyi değiştirir
+@2
+reliable|adj|güvenilir, sağlam|A reliable alarm clock ensures you never miss morning ferries.|dependable, trustworthy, steady
+crucial|adj|çok önemli, hayati|Reading instructions carefully is crucial during timed English exams.|vital, essential, critical
+available|adj|mevcut, uygun, müsait|Free study guides are available at the campus help desk.|accessible, ready, obtainable
+essential|adj|gerekli, temel, zorunlu|Clean drinking water is essential for hikers on sunny trails.|vital, necessary, crucial
+convenient|adj|uygun, elverişli, pratik|The station sits in a convenient spot near three dormitories.|handy, practical, accessible
+accurate|adj|doğru, kesin, hatasız|Weather apps provide accurate hourly forecasts for coastal cities.|exact, precise, correct
+appropriate|adj|uygun, yerinde|Wear appropriate hiking shoes when walking along wet rocky paths.|suitable, proper, fitting
+aware|adj|farkında, bilinçli|Young voters are increasingly aware of local recycling programs.|conscious, informed, mindful
+capable|adj|yetenekli, muktedir|Every student is capable of improving fluency with daily reading.|able, competent, skilled
+common|adj|yaygın, ortak, sıradan|Ear infections are quite common among swimmers during summer.|frequent, widespread, ordinary
+complex|adj|karmaşık, zor|Climate models track complex interactions between oceans and winds.|complicated, intricate, involved
+confident|adj|kendinden emin, güvenli|Practice speeches make shy students feel confident on stage.|assured, certain, self-assured
+constant|adj|sürekli, sabit|The refrigerator maintains a constant temperature for fresh milk.|steady, continuous, fixed
+creative|adj|yaratıcı|Art workshops inspire creative solutions using simple recycled cardboard.|imaginative, inventive, original
+curious|adj|meraklı|Curious toddlers ask endless questions about clouds and insects.|inquisitive, interested, eager
+dangerous|adj|tehlikeli|Cycling without lights at dusk is dangerous on narrow roads.|risky, hazardous, unsafe
+dependent|adj|bağımlı|Small mountain villages remain dependent on buses for winter supplies.|reliant, subject
+different|adj|farklı, çeşitli|Each region has different folk songs and harvest traditions.|diverse, distinct, varied
+difficult|adj|zor, güç|Translating poetry is difficult without understanding cultural idioms.|hard, tough, challenging
+efficient|adj|verimli, etkili|Modern induction stoves are much more efficient than old coils.|effective, productive, capable
+energetic|adj|enerjik, dinç|An energetic puppy bounded across the grassy neighborhood park.|lively, active, vigorous
+enormous|adj|devasa, çok büyük|Whales travel enormous distances across cold oceans every winter.|huge, immense, massive
+equal|adj|eşit, denk|All team members receive equal credit for the science poster.|identical, fair, even
+effective|adj|etkili, verimli|Visual flashcards are an effective way to memorize new verbs.|efficient, productive, useful
+exact|adj|tam, kesin|Please check the exact departure time printed on your ticket.|accurate, precise, specific
+excellent|adj|mükemmel, harika|Her pronunciation sounded excellent after months of daily listening.|outstanding, superb, great
+expensive|adj|pahalı|Imported winter berries are often expensive in small corner markets.|costly, pricey, dear
+familiar|adj|tanıdık, aşina|The cozy cafe felt familiar even on my first visit.|known, recognizable, accustomed
+famous|adj|ünlü, tanınmış|This historic stone bridge is famous across the whole country.|renowned, well-known, celebrated
+flexible|adj|esnek, uyumlu|Part-time jobs offer flexible hours for university students.|adaptable, adjustable, versatile
+foreign|adj|yabancı|Learning a foreign language opens doors to friendships worldwide.|overseas, external, alien
+fortunate|adj|şanslı, talihli|We were fortunate to catch the last ferry before sunset.|lucky, blessed, favored
+fragile|adj|kırılgan, hassas|Pack fragile glass jars carefully inside soft newspaper sheets.|delicate, breakable, brittle
+frequent|adj|sık, düzenli|Frequent water breaks keep runners cool during warm spring races.|regular, repeated, common
+generous|adj|cömert, eli açık|A generous donor funded thirty new microscopes for village schools.|giving, kind, charitable
+global|adj|küresel, dünya çapında|Global tourism recovered steadily after international flights resumed.|worldwide, universal, international
+harmful|adj|zararlı|Loud headphones can be harmful to young ears over time.|damaging, injurious, dangerous
+helpful|adj|yardımsever, yararlı|The hotel receptionist gave helpful directions to the subway station.|useful, supportive, obliging
+honest|adj|dürüst, samimi|Honest feedback from classmates improves every group presentation.|truthful, sincere, frank
+huge|adj|koca, devasa|A huge oak tree shades the quiet village square.|enormous, massive, gigantic
+immediate|adj|acil, anlık, derhal|Sudden chest pain requires immediate attention from trained medics.|instant, urgent, prompt
+independent|adj|bağımsız, özgür|College dorms help young adults become more independent cooks.|autonomous, self-reliant, free
+invisible|adj|görünmez|Tiny dust particles remain invisible under ordinary room lighting.|unseen, hidden, imperceptible
+local|adj|yerel, mahalli|Buy fresh honey from local beekeepers at Saturday morning markets.|regional, native, neighborhood
+lonely|adj|yalnız, ıssız|Winter nights can feel lonely in remote mountain lighthouses.|isolated, solitary, alone
+major|adj|büyük, önemli, ana|Traffic noise is a major concern for downtown apartment residents.|main, primary, significant
+minor|adj|küçük, önemsiz|The bicycle suffered only minor scratches after the gentle fall.|small, slight, trivial
+modern|adj|modern, çağdaş|Modern hospitals rely on quiet digital scanners for fast checks.|contemporary, current, recent
+natural|adj|doğal, tabii|Cotton and linen are natural fibers ideal for summer clothes.|organic, pure, unspoiled
+necessary|adj|gerekli, zorunlu|Warm gloves are necessary when climbing windy autumn ridges.|needed, required, essential
+negative|adj|olumsuz, negatif|Excessive social media scrolling can have a negative mood effect.|adverse, unfavorable, harmful
+nervous|adj|gergin, sinirli, endişeli|Many actors still feel nervous minutes before curtains rise.|anxious, tense, uneasy
+obvious|adj|açık, belli, bariz|The broken window made the cause of the draft obvious.|clear, evident, apparent
+ordinary|adj|sıradan, olağan|Even an ordinary Tuesday walk can spark fresh creative ideas.|common, normal, everyday
+patient|adj|sabırlı|A patient driving instructor keeps nervous learners calm and focused.|calm, tolerant, enduring
+peaceful|adj|huzurlu, sakin|Early mornings by the quiet lake feel wonderfully peaceful.|calm, tranquil, serene
+permanent|adj|kalıcı, sürekli|Avoid permanent markers when writing notes on borrowed plastic folders.|lasting, enduring, fixed
+pleasant|adj|hoş, güzel, keyifli|A pleasant sea breeze cooled the crowded harbor promenade.|enjoyable, nice, agreeable
+polite|adj|kibar, nazik|Polite travelers always greet shopkeepers before asking for prices.|courteous, respectful, kind
+popular|adj|popüler, sevilen, yaygın|Cycling to campus has become very popular among freshmen.|well-liked, favored, trendy
+positive|adj|olumlu, pozitif|Encouraging words create a positive atmosphere inside science labs.|optimistic, favorable, good
+possible|adj|mümkün, olası|Book early if possible to get window seats on trains.|feasible, achievable, likely
+powerful|adj|güçlü, etkili|A powerful telescope revealed crisp craters across the full moon.|strong, potent, mighty
+practical|adj|pratik, kullanışlı|Folding umbrellas are practical gifts for students living in rainy cities.|useful, handy, sensible
+precious|adj|değerli, kıymetli|Fresh mountain springs provide precious water during dry August weeks.|valuable, priceless, dear
+private|adj|özel, şahsi|Keep private passwords safely stored away from shared school tablets.|personal, confidential, secret
+probable|adj|olası, muhtemel|Rain looks probable tomorrow given the dark western clouds.|likely, plausible, expected
+proud|adj|gururlu|Parents felt deeply proud watching their daughter graduate with honors.|pleased, honored, satisfied
+public|adj|kamusal, halka açık|Clean public parks give apartment dwellers green space to relax.|communal, civic, open
+pure|adj|saf, temiz, katıksız|Glacial streams carry pure cold water down steep valleys.|clean, unmixed, clear
+quiet|adj|sessiz, sakin|Please keep voices low inside the quiet reading room.|silent, calm, peaceful
+rapid|adj|hızlı, çabuk|Rapid advances in battery storage help solar farms run overnight.|fast, swift, quick
+reasonable|adj|makul, mantıklı|The neighborhood bakery charges reasonable prices for fresh loaves.|fair, sensible, moderate
+recent|adj|son, yakın zamandaki|Recent studies link morning sunlight with steadier nighttime sleep.|latest, fresh, modern
+regular|adj|düzenli, olağan|Regular dental checkups prevent tiny cavities from turning painful.|steady, routine, frequent
+responsible|adj|sorumlu|Pet owners are responsible for keeping parks clean during walks.|accountable, reliable, liable
+safe|adj|güvenli, emniyetli|Bright bike lanes make evening rides safe for high schoolers.|secure, protected, harmless
+sensitive|adj|hassas, duyarlı|Use gentle soap if you have dry or sensitive skin.|delicate, tender, touchy
+serious|adj|ciddi, önemli|Lack of sleep is a serious issue before final exams.|grave, severe, important
+similar|adj|benzer|Both northern dialects share several similar words for winter birds.|alike, comparable, akin
+simple|adj|basit, sade|Cooking simple vegetable soup takes less than twenty minutes.|easy, plain, basic
+specific|adj|belirli, özel|Give specific examples to support your main essay point.|particular, exact, definite
+suitable|adj|uygun, elverişli|Soft wool socks are suitable for cold winter camping trips.|appropriate, fitting, proper
+temporary|adj|geçici|Students worked in temporary library tents during roof repairs.|brief, short-term, provisional
+traditional|adj|geleneksel|Tourists watched traditional potters shaping clay bowls by hand.|classic, customary, conventional
+typical|adj|tipik, özgü, olağan|Sunny afternoons are typical along this coast in July.|characteristic, normal, usual
+valuable|adj|değerli, kıymetli|Old family letters preserve valuable stories about local history.|precious, useful, worthy
+various|adj|çeşitli, farklı|The market sells various cheeses from small mountain farms.|diverse, several, assorted
+weak|adj|zayıf, güçsüz|Weak Wi-Fi signals slowed video calls inside the basement room.|faint, feeble, fragile
+wealthy|adj|zengin, varlıklı|Wealthy merchants funded public fountains across the historic quarter.|rich, affluent, prosperous
+eventually|adv|sonunda, nihayet|With daily practice, shy learners eventually speak with ease.|finally, ultimately, in time
+rarely|adv|nadiren, seyrek olarak|Desert tortoises rarely leave their cool burrows at midday.|seldom, infrequently, hardly
+gradually|adv|yavaş yavaş, giderek|Autumn leaves gradually turn bright gold along mountain roads.|slowly, steadily, bit by bit
+frequently|adv|sık sık, sıklıkla|Coastguard helicopters frequently patrol busy summer beaches for safety.|often, regularly, repeatedly
+fortunately|adv|neyse ki, şans eseri|Fortunately, our train waited three extra minutes for delayed passengers.|luckily, happily
+unfortunately|adv|maalesef, ne yazık ki|Unfortunately, heavy fog canceled the morning island boat tour.|sadly, regrettably
+suddenly|adv|aniden, birdenbire|Dark storm clouds suddenly covered the sunny afternoon beach.|abruptly, unexpectedly, quickly
+recently|adv|son zamanlarda, geçenlerde|The city recently opened two new bike paths beside the river.|lately, newly, freshly
+especially|adv|özellikle, bilhassa|Fresh soup tastes wonderful, especially after walking in cold rain.|particularly, notably, mainly
+properly|adv|düzgünce, doğru şekilde|Wash fresh berries properly under cold running water before serving.|correctly, well, suitably

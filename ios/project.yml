@@ -73,7 +73,11 @@ targets:
     sources:
       - path: Widget
       - path: Shared
+      # Sınav paketleri (exam-*.json) yalnızca uygulamada kullanılır; widget'ı büyütmesin.
+      # excludes kalıbı bu kaynak yoluna göredir.
       - path: Resources/words
+        excludes:
+          - "exam-*.json"
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_PREFIX).eng.widget

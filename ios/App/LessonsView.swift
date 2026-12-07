@@ -41,6 +41,10 @@ struct LessonsView: View {
     @State private var lesson: [Word] = []
     @State private var running: LessonRun?
     @State private var showPaywall = false
+    @State private var showExam = false
+    @State private var showExamPicker = false
+    /// Seçim penceresinde paket seçildi: pencere kapanınca sınav ekranı açılır.
+    @State private var openExamAfterPick = false
 
     private struct LessonRun: Identifiable {
         let id = UUID()
@@ -63,11 +67,18 @@ struct LessonsView: View {
             ScrollView {
                 VStack(spacing: 18) {
                     weekStrip
+                    if let exam = model.settings.activeExam, model.store.hasExam(exam) {
+                        examCard(exam)
+                    }
                     todayCard
                     if !model.journey.dueReviews().isEmpty {
                         reviewCard
                     }
                     steps
+                    // Sınav paketleri yalnızca İngilizce–Türkçe çiftinde (AppSettings.activeExam).
+                    if model.settings.activeExam == nil && model.settings.pair.isClassic {
+                        examInvite
+                    }
                 }
                 .padding(20)
             }
@@ -85,6 +96,113 @@ struct LessonsView: View {
             PaywallView(highlight: String(localized: "Günde bir ders ücretsiz; ek dersler Premium'a özel"))
                 .environmentObject(premium)
         }
+        .fullScreenCover(isPresented: $showExam) {
+            ExamView(pack: model.settings.activeExam)
+                .environmentObject(model)
+                .environmentObject(premium)
+        }
+        .sheet(isPresented: $showExamPicker, onDismiss: {
+            if openExamAfterPick {
+                openExamAfterPick = false
+                showExam = true
+            }
+        }) {
+            ExamPickerView { pack in
+                model.settings.exam = pack
+                openExamAfterPick = true
+            }
+            .environmentObject(model)
+        }
+    }
+
+    // MARK: Sınavım
+
+    /// Seçilen sınav paketi: adı, ilerlemesi ve "Devam et" (ExamView).
+    private func examCard(_ exam: ExamPack) -> some View {
+        let style = ExamStyle(pack: exam)
+        let progress = ExamPlan.progress(model.store.examWords(exam), journey: model.journey, settings: model.settings)
+        let done = progress.learned
+        let total = progress.total
+        return Button {
+            showExam = true
+        } label: {
+            HStack(spacing: 16) {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Sınavım")
+                        .font(.caption.weight(.bold))
+                        .textCase(.uppercase)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(Color.white.opacity(0.2), in: Capsule())
+                    Text(exam.title)
+                        .font(.title2.weight(.heavy))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                    Text("\(done) / \(total) kelime öğrenildi")
+                        .font(.subheadline)
+                        .foregroundStyle(Color.white.opacity(0.85))
+                    Label("Devam et", systemImage: "play.fill")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(style.tint)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .background(.white, in: Capsule())
+                }
+                Spacer(minLength: 0)
+                ZStack {
+                    ExamRing(fraction: progress.fraction, lineWidth: 9)
+                    Image(systemName: progress.fraction >= 1 ? "trophy.fill" : exam.symbol)
+                        .font(.title2.weight(.bold))
+                }
+                .frame(width: 86, height: 86)
+            }
+            .foregroundStyle(.white)
+            .padding(20)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background {
+                ZStack(alignment: .topTrailing) {
+                    style.gradient
+                    Image(systemName: exam.symbol)
+                        .font(.system(size: 130, weight: .bold))
+                        .foregroundStyle(Color.white.opacity(0.08))
+                        .rotationEffect(.degrees(-12))
+                        .offset(x: 30, y: -24)
+                }
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+            .shadow(color: style.tint.opacity(0.28), radius: 14, y: 6)
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint(Text("Sınav paketini açar"))
+    }
+
+    /// Sınav seçilmemişse (İngilizce–Türkçe çiftinde) küçük davet satırı.
+    private var examInvite: some View {
+        Button {
+            showExamPicker = true
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "graduationcap.fill")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.tint)
+                    .frame(width: 36, height: 36)
+                    .background(.tint.opacity(0.14), in: Circle())
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Sınava mı hazırlanıyorsun?")
+                        .font(.subheadline.weight(.semibold))
+                    Text("YDS/YÖKDİL, YDT ve IELTS/TOEFL kelime paketleri")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.footnote)
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(12)
+            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: Hafta
@@ -293,9 +411,20 @@ struct LessonsView: View {
 
 // MARK: - Ders akışı
 
-/// Bir ders: kartlar → mini test → sonuç.
+/// Bir ders: kartlar → mini test → sonuç. Sınav paketleri de kullanır: `.study` (kartlar → mini test,
+/// günlük ders sayılmaz) ve `.test` (doğrudan verilen sorular; doğrular öğrenilir, yanlışlar tekrar kutusuna).
 struct LessonSessionView: View {
+    enum Kind {
+        /// Dersler sekmesinin günlük dersi: ders günü (.lesson) yalnızca bunda işlenir.
+        case lesson
+        /// Sınav bölümünde çalışma: kartlar → mini test.
+        case study
+        /// Sınav bölümünde test: kartsız, doğrudan sorular.
+        case test
+    }
+
     let words: [Word]
+    let kind: Kind
 
     @EnvironmentObject private var model: AppModel
     @Environment(\.dismiss) private var dismiss
@@ -309,9 +438,38 @@ struct LessonSessionView: View {
     @State private var gained = 0
     @State private var tick = 0
     @State private var lastRight = false
+    /// Testte doğru bilinen kelimeler (gökyüzüne ve tekrar kutusuna girer).
+    @State private var right: [Word] = []
+    /// Oturumla gökyüzüne yeni giren kelimeler (oturumdan önce yıldızı olmayanlar).
+    @State private var newStars: Set<String> = []
 
     private enum Phase {
         case learn, quiz, done
+    }
+
+    /// - Parameters:
+    ///   - words: Kartlarda gösterilecek kelimeler (testte soruların kelimeleri).
+    ///   - kind: Ders, çalışma ya da test.
+    ///   - questions: Hazır sorular; verilmezse kelimelerden mini test kurulur. `.test` bunlarla başlar.
+    init(words: [Word], kind: Kind = .lesson, questions: [ChoiceQuestion]? = nil) {
+        self.words = words
+        self.kind = kind
+        _questions = State(initialValue: questions ?? [])
+        _phase = State(initialValue: kind == .test ? .quiz : .learn)
+    }
+
+    /// Eş anlamlı testi mi? (Başlık için.)
+    private var isSynonymTest: Bool {
+        guard !questions.isEmpty else { return false }
+        return questions.allSatisfy { question in
+            if case .synonym = question.prompt { return true }
+            return false
+        }
+    }
+
+    /// Sonuç listesindeki kelimeler: testte sorulanlar, derste kartlar.
+    private var resultWords: [Word] {
+        kind == .test ? questions.map(\.word) : words
     }
 
     var body: some View {
@@ -323,6 +481,9 @@ struct LessonSessionView: View {
                 case .quiz:
                     if questions.indices.contains(index) {
                         quizView(questions[index])
+                    } else {
+                        ContentUnavailableView("Soru hazırlanamadı", systemImage: "questionmark.circle",
+                                               description: Text("Bu bölümde test için yeterli kelime yok."))
                     }
                 case .done:
                     doneView
@@ -355,7 +516,9 @@ struct LessonSessionView: View {
         .themeAccent(model.settings.activeTheme)
         .sensoryFeedback(trigger: tick) { _, _ in lastRight ? .success : .error }
         .onAppear {
-            if questions.isEmpty {
+            // Mini test yalnızca günlük derste burada kurulur. Sınavdaki çalışma (.study) ve test soruları
+            // hazır gelir (ExamPlan, izinli bölümlerin şıkları); boş gelse de paketin tamamından kurulmaz.
+            if questions.isEmpty && kind == .lesson {
                 questions = LessonPlan.quiz(words, native: model.settings.nativeLanguage, store: model.store)
             }
         }
@@ -363,9 +526,17 @@ struct LessonSessionView: View {
 
     private var title: String {
         switch phase {
-        case .learn: return String(localized: "Öğren")
-        case .quiz: return String(localized: "Mini test")
-        case .done: return String(localized: "Ders tamam")
+        case .learn:
+            return String(localized: "Öğren")
+        case .quiz:
+            if kind != .test { return String(localized: "Mini test") }
+            return isSynonymTest ? String(localized: "Eş anlamlı testi") : String(localized: "Bölüm testi")
+        case .done:
+            switch kind {
+            case .lesson: return String(localized: "Ders tamam")
+            case .study: return String(localized: "Çalışma tamam")
+            case .test: return String(localized: "Test bitti")
+            }
         }
     }
 
@@ -483,6 +654,21 @@ struct LessonSessionView: View {
                         .multilineTextAlignment(.center)
                         .lineLimit(3)
                         .minimumScaleFactor(0.5)
+                case .synonym:
+                    Text("Eş anlamlısı hangisi?")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    Text(question.word.text)
+                        .font(.system(size: 40, weight: .bold, design: .serif))
+                        .multilineTextAlignment(.center)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.5)
+                    if picked != nil {
+                        Text(question.word.shortMeaning)
+                            .font(.title3)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                    }
                 default:
                     Text("Anlamı hangisi?")
                         .font(.subheadline)
@@ -532,6 +718,7 @@ struct LessonSessionView: View {
         tick += 1
         if lastRight {
             correct += 1
+            right.append(question.word)
             Task { @MainActor in
                 try? await Task.sleep(for: .milliseconds(600))
                 advance()
@@ -553,10 +740,14 @@ struct LessonSessionView: View {
         }
     }
 
-    /// Ders biter: kelimeler gökyüzüne ve tekrar kutusuna, test sonucu ve ders XP'si işlenir.
+    /// Oturum biter. Ders ve çalışmada kartlardaki kelimeler, testte yalnızca doğru bilinenler
+    /// gökyüzüne ve tekrar kutusuna girer; bilinemeyenler tekrar kutusunun başına (yarın) döner.
+    /// Ders günü (.lesson) yalnızca Dersler sekmesinin günlük dersinde işlenir.
     private func finish() {
         let before = model.journey.xp
-        for word in words {
+        let starred = Set(model.journey.stars)
+        newStars = kind == .test ? [] : Set(words.map(\.id)).subtracting(starred)
+        for word in kind == .test ? right : words {
             model.record(.learn(word.id))
         }
         if !questions.isEmpty {
@@ -565,8 +756,22 @@ struct LessonSessionView: View {
         for word in missed {
             model.missed(word)
         }
-        model.record(.lesson)
+        if kind == .lesson {
+            model.record(.lesson)
+        }
         gained = model.journey.xp - before
+    }
+
+    /// Sonuç ekranının büyük başlığı.
+    private var doneTitle: String {
+        switch kind {
+        case .lesson: return String(localized: "Ders tamam!")
+        case .study: return String(localized: "Harika çalıştın!")
+        case .test:
+            if correct == questions.count { return String(localized: "Kusursuz!") }
+            if correct * 10 >= questions.count * 7 { return String(localized: "Çok iyi!") }
+            return String(localized: "Güzel deneme!")
+        }
     }
 
     // MARK: Sonuç
@@ -580,17 +785,19 @@ struct LessonSessionView: View {
                     .frame(width: 120, height: 120)
                     .background(.tint.opacity(0.14), in: Circle())
                     .padding(.top, 12)
-                Text("Ders tamam!")
+                Text(doneTitle)
                     .font(.title.weight(.bold))
                 HStack(spacing: 12) {
                     if !questions.isEmpty {
                         stat("\(correct)/\(questions.count)", "doğru", "checkmark.circle.fill")
                     }
                     stat("+\(gained)", "XP", "sparkles")
-                    stat("\(words.count)", "\(words.count) yeni yıldız (birim)", "star.fill")
+                    if kind != .test && !newStars.isEmpty {
+                        stat("\(newStars.count)", "\(newStars.count) yeni yıldız (birim)", "star.fill")
+                    }
                 }
                 VStack(spacing: 0) {
-                    ForEach(words, id: \.id) { word in
+                    ForEach(resultWords, id: \.id) { word in
                         HStack(alignment: .firstTextBaseline) {
                             Text(word.text)
                                 .font(.body.weight(.semibold))
@@ -602,10 +809,14 @@ struct LessonSessionView: View {
                                 Image(systemName: "arrow.triangle.2.circlepath")
                                     .foregroundStyle(.orange)
                                     .accessibilityLabel("Tekrar kutusunda")
+                            } else if kind == .test {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .foregroundStyle(.green)
+                                    .accessibilityLabel("Doğru")
                             }
                         }
                         .padding(.vertical, 10)
-                        if word.id != words.last?.id {
+                        if word.id != resultWords.last?.id {
                             Divider()
                         }
                     }

@@ -1,0 +1,104 @@
+# YDS / YÖKDİL — Sıfatlar ve zarflar
+# biçim: kelime|tür|türkçe|örnek|eşanlamlılar (virgülle; boş olabilir)
+# seviye: @1 (A1–A2), @2 (B1–B2), @3 (C1–C2); dosyada yeni @ satırı seviyeyi değiştirir
+@3
+considerable|adj|önemli, hatırı sayılır, kayda değer|Restoring the historic theater required a considerable amount of funding.|substantial, significant, sizable
+inevitable|adj|kaçınılmaz, önlenemez|With rising temperatures, seasonal water shortages appear increasingly inevitable.|unavoidable, certain, inescapable
+merely|adv|sadece, yalnızca|The new tax rule does not merely affect large exporters.|only, simply, solely
+predominantly|adv|çoğunlukla, ağırlıklı olarak|Ancient coastal towns relied predominantly on maritime trade for survival.|mainly, primarily, largely
+abundant|adj|bol, verimli|Solar energy is abundant across sunny southern Mediterranean coastlines.|plentiful, ample, copious
+scarce|adj|kıt, nadir, az bulunur|Fresh drinking water remains scarce in many arid desert settlements.|rare, limited, insufficient
+crucial|adj|çok önemli, hayati|Early detection plays a crucial role in treating heart disease.|vital, essential, critical
+vital|adj|hayati, çok önemli|Clean groundwater is vital for both farming and urban life.|essential, indispensable, critical
+indispensable|adj|vazgeçilmez, olmazsa olmaz|Reliable cold storage is indispensable for transporting sensitive vaccines safely.|essential, vital, irreplaceable
+substantial|adj|önemli, büyük, kayda değer|The clinic made substantial improvements to patient waiting times.|considerable, significant, sizable
+marginal|adj|marjinal, önemsiz, az|The pricey software update brought only marginal gains in speed.|minimal, slight, minor
+trivial|adj|önemsiz, sıradan, ufak|The committee refused to waste hours debating trivial formatting details.|minor, insignificant, petty
+negligible|adj|ihmal edilebilir, önemsiz|The trace chemical posed a negligible risk to adult swimmers.|insignificant, minimal, trivial
+profound|adj|derin, büyük, kapsamlı|The printing press had a profound effect on European literacy.|deep, intense, far-reaching
+subtle|adj|ince, belli belirsiz, hafif|Trained tasters noticed subtle differences between the two olive oils.|slight, delicate, faint
+explicit|adj|açık, net, belirgin|The safety manual gives explicit instructions for shutting down boilers.|clear, direct, unambiguous
+implicit|adj|örtük, dolaylı, ima edilen|An implicit warning ran throughout the economist's cautious speech.|implied, unspoken, indirect
+ambiguous|adj|belirsiz, muğlak, iki anlamlı|Vague or ambiguous wording in contracts often leads to disputes.|unclear, vague, equivocal
+plausible|adj|makul, akla yatkın, olası|Archaeologists offered a plausible explanation for the abandoned stone walls.|credible, believable, reasonable
+viable|adj|uygulanabilir, yaşayabilir|Geothermal wells offer a viable heating alternative for northern towns.|feasible, workable, practical
+feasible|adj|uygulanabilir, mümkün|Building a coastal railway tunnel looks technically feasible within budget.|practicable, viable, achievable
+obsolete|adj|modası geçmiş, kullanılmayan|Digital archives quickly rendered paper card catalogs largely obsolete.|outdated, archaic, defunct
+prevalent|adj|yaygın, sık görülen|Vitamin D deficiency is surprisingly prevalent during long northern winters.|widespread, common, frequent
+widespread|adj|yaygın, geniş çaplı|Widespread vaccination dramatically reduced childhood measles cases across provinces.|prevalent, extensive, common
+unprecedented|adj|eşi görülmemiş, görülmemiş|Record summer heatwaves caused unprecedented strain on national power grids.|unmatched, unparalleled, novel
+arbitrary|adj|keyfi, rastgele|Critics argued that the sudden border closure seemed completely arbitrary.|random, capricious, unreasonable
+coherent|adj|tutarlı, uyumlu, mantıklı|The researcher presented a coherent argument backed by field data.|logical, consistent, unified
+consistent|adj|tutarlı, istikrarlı|Repeated experiments produced consistent results across three separate labs.|steady, uniform, reliable
+controversial|adj|tartışmalı|The proposed highway through the forest remains deeply controversial locally.|debatable, disputed, contentious
+detrimental|adj|zararlı, yıkıcı|Chronic sleep deprivation is detrimental to memory and immune function.|harmful, damaging, injurious
+adverse|adj|olumsuz, ters, zararlı|Heavy winter frost had an adverse effect on citrus harvests.|unfavorable, harmful, negative
+beneficial|adj|yararlı, faydalı|Short afternoon naps can be highly beneficial for alertness.|advantageous, helpful, favorable
+vulnerable|adj|savunmasız, kırılgan, hassas|Shallow coral reefs are especially vulnerable to sudden ocean warming.|susceptible, exposed, defenseless
+susceptible|adj|yatkın, duyarlı, hassas|Older adults are more susceptible to severe winter respiratory infections.|vulnerable, prone, sensitive
+immune|adj|bağışık, muaf|No regional economy is completely immune to global supply shocks.|resistant, exempt, protected
+compatible|adj|uyumlu, bağdaşır|The new hospital software is compatible with older laboratory devices.|harmonious, suitable, consistent
+prone|adj|eğilimli, yatkın|Low-lying delta villages remain prone to seasonal autumn flooding.|susceptible, inclined, liable
+reluctant|adj|isteksiz, gönülsüz|Many small farmers were reluctant to adopt unfamiliar synthetic fertilizers.|unwilling, hesitant, averse
+eager|adj|istekli, hevesli|Young doctors were eager to join the rural health program.|keen, enthusiastic, willing
+skeptical|adj|şüpheci, kuşkucu|Independent reviewers remained skeptical of the company's bold energy claims.|doubtful, dubious, cynical
+rigorous|adj|titiz, sıkı, katı|New medical devices undergo rigorous safety testing before hospital approval.|strict, thorough, stringent
+stringent|adj|sıkı, katı, sert|Airports enforced stringent baggage checks throughout the holiday season.|strict, rigid, severe
+thorough|adj|kapsamlı, titiz, eksiksiz|A thorough inspection revealed tiny cracks inside the steel bridge.|comprehensive, exhaustive, meticulous
+superficial|adj|yüzeysel, üstünkörü|The brief report offered only a superficial look at rural poverty.|shallow, cursory, surface
+intrinsic|adj|içsel, doğasında olan, asli|Clean air holds intrinsic value beyond simple industrial calculations.|inherent, innate, essential
+inherent|adj|doğasında olan, ayrılmaz|Every surgical procedure carries an inherent risk of mild infection.|intrinsic, innate, built-in
+permanent|adj|kalıcı, sürekli, daimi|Prolonged exposure to loud machinery can cause permanent hearing loss.|lasting, enduring, perpetual
+temporary|adj|geçici, süreli|The city opened temporary shelters during the severe winter freeze.|provisional, brief, transient
+transient|adj|geçici, kısa ömürlü|Tourism creates many transient summer jobs along coastal resorts.|temporary, fleeting, brief
+simultaneous|adj|eş zamanlı|Two satellites captured simultaneous images of the volcanic ash plume.|concurrent, synchronous, coinciding
+consecutive|adj|ardışık, peş peşe|The region suffered three consecutive years of below-average winter rainfall.|successive, sequential, continuous
+subsequent|adj|sonraki, müteakip|Initial trials failed, yet subsequent experiments yielded promising battery cells.|following, later, ensuing
+prior|adj|önceki, öncelikli|Applicants need no prior coding experience for this introductory course.|previous, earlier, preceding
+acute|adj|şiddetli, keskin, akut|The valley faced an acute water shortage after August's heatwave.|severe, intense, sharp
+chronic|adj|kronik, süregelen|Physical therapy helps patients manage chronic lower back discomfort.|persistent, long-term, enduring
+benign|adj|iyi huylu, zararsız|Biopsy results showed that the small skin growth was benign.|harmless, mild, noncancerous
+lethal|adj|ölümcül, öldürücü|Even small doses of the spider's venom can be lethal.|deadly, fatal, mortal
+authentic|adj|özgün, gerçek, sahici|Experts verified that the medieval map was completely authentic.|genuine, real, original
+meticulous|adj|titiz, özenli, ayrıntılı|Archivists kept meticulous records of every restored medieval manuscript.|thorough, careful, precise
+intricate|adj|karmaşık, girift|Biologists mapped the intricate food web inside the rainforest canopy.|complex, elaborate, tangled
+redundant|adj|gereksiz, fazla|Automated sensors made several manual meter checks completely redundant.|unnecessary, superfluous, surplus
+versatile|adj|çok yönlü|Bamboo is a versatile plant used for scaffolding and textiles.|adaptable, flexible, multipurpose
+resilient|adj|dayanıklı, esnek, çabuk toparlanan|Coastal mangroves create resilient barriers against fierce tropical storm waves.|tough, adaptable, sturdy
+fragile|adj|kırılgan, hassas|High mountain ecosystems remain remarkably fragile under warming climates.|delicate, brittle, vulnerable
+stark|adj|çarpıcı, keskin, belirgin|Satellite photos reveal a stark contrast between irrigated and arid fields.|sharp, striking, clear
+drastic|adj|köklü, sert, radikal|Rising debt forced the municipality to make drastic budget cuts.|extreme, radical, severe
+moderate|adj|ılımlı, orta dereceli|Physicians recommend moderate daily exercise for maintaining healthy blood pressure.|mild, temperate, reasonable
+excessive|adj|aşırı, haddinden fazla|Excessive nitrogen fertilizer washes into rivers and harms aquatic life.|extreme, undue, immoderate
+insufficient|adj|yetersiz, eksik|Public clinics closed early due to insufficient medical supplies.|inadequate, deficient, scarce
+gradually|adv|yavaş yavaş, giderek|Coastal wetlands gradually absorb excess floodwater after heavy autumn rains.|steadily, progressively, slowly
+rapidly|adv|hızla, çabucak|Solar power adoption grew rapidly as panel costs fell worldwide.|quickly, swiftly, briskly
+significantly|adv|önemli ölçüde, belirgin biçimde|Early childhood reading significantly improves vocabulary growth by age ten.|considerably, notably, markedly
+dramatically|adv|önemli ölçüde, çarpıcı biçimde|Electric bus fleets dramatically lowered diesel exhaust along main streets.|sharply, strikingly, drastically
+slightly|adv|hafifçe, biraz|Average winter temperatures rose slightly across the northern peninsula.|marginally, modestly, faintly
+virtually|adv|neredeyse, adeta|Paper train tickets have virtually disappeared from major urban stations.|nearly, practically, almost
+roughly|adv|yaklaşık olarak, kabaca|The ancient bridge dates back roughly two thousand years.|approximately, about, nearly
+solely|adv|yalnızca, sadece|Long-term wellness does not depend solely on genetic inheritance.|only, exclusively, purely
+exclusively|adv|yalnızca, münhasıran|This alpine sanctuary is reserved exclusively for endangered mountain goats.|solely, only, strictly
+primarily|adv|başlıca, esasen, çoğunlukla|Early windmills were built primarily to pump water from lowlands.|mainly, chiefly, mostly
+largely|adv|büyük ölçüde, çoğunlukla|Crop yields this season depended largely on timely spring rains.|mostly, mainly, predominantly
+increasingly|adv|giderek artan şekilde|Hospitals increasingly rely on digital imaging to spot tiny fractures.|progressively, more and more, steadily
+apparently|adv|görünüşe göre, belli ki|The medieval village was apparently abandoned after repeated river floods.|seemingly, evidently, ostensibly
+presumably|adv|muhtemelen, büyük ihtimalle|Early sailors presumably navigated open waters using bright winter stars.|probably, likely, supposedly
+inevitably|adv|kaçınılmaz olarak|Unchecked deforestation inevitably leads to severe hillside soil erosion.|unavoidably, necessarily, certainly
+simultaneously|adv|eş zamanlı olarak|Two research teams independently and simultaneously discovered the same enzyme.|concurrently, together, at once
+subsequently|adv|sonrasında, daha sonra|The port opened in 1920 and subsequently became a trade hub.|later, afterward, thereafter
+initially|adv|başlangıçta, ilk başta|The new bus route initially attracted only a few commuters.|originally, at first, primarily
+ultimately|adv|nihayetinde, sonunda|Strict forest protection ultimately allowed local wolf packs to recover.|eventually, finally, in the end
+eventually|adv|sonunda, nihayet|Consistent practice eventually turns difficult grammar rules into natural habits.|ultimately, finally, in time
+frequently|adv|sık sık, sıklıkla|Coastal ferries are frequently delayed by dense autumn sea fog.|often, regularly, repeatedly
+rarely|adv|nadiren, seyrek olarak|Deep ocean trenches are rarely explored directly by human divers.|seldom, infrequently, scarcely
+scarcely|adv|neredeyse hiç, güçlükle|Without streetlamps, pedestrians could scarcely see the narrow stone path.|hardly, barely, seldom
+deliberately|adv|kasten, bilerek|Investigators concluded that someone had deliberately altered the safety logbook.|intentionally, purposely, knowingly
+inadvertently|adv|yanlışlıkla, istemeden|Cleaning crews inadvertently damaged fragile wall frescoes with harsh soap.|unintentionally, accidentally, unwittingly
+considerably|adv|önemli ölçüde, epeyce|Insulated windows lowered winter heating bills considerably in older flats.|significantly, substantially, noticeably
+profoundly|adv|derinden, büyük ölçüde|Inexpensive vaccines profoundly transformed global child survival rates last century.|deeply, greatly, intensely
+severely|adv|şiddetli bir şekilde, ağır biçimde|Prolonged drought severely reduced reservoir levels throughout the southern valley.|critically, harshly, badly
+remarkably|adv|dikkat çekici biçimde, olağanüstü|Despite harsh winds, alpine wildflowers remained remarkably vibrant all summer.|notably, surprisingly, unusually
+precisely|adv|tam olarak, kesinlikle|Surgeons positioned the tiny optical sensor precisely along the nerve.|exactly, accurately, strictly
+utterly|adv|tamamen, büsbütün|Without rainfall, the seasonal creek bed looked utterly dry by August.|completely, totally, entirely

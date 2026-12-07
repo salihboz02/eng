@@ -30,6 +30,8 @@ struct AppSettings: Equatable {
     var dayNudges: Bool = true
     /// Favori kelimeler (Word.id), en yenisi başta. Yedeğe girmez, widget okumaz.
     var favorites: [String] = []
+    /// Seçilen sınav paketi (Dersler'deki sınav yolu); nil: sınav seçilmedi.
+    var exam: ExamPack? = nil
 
     static let intervalOptions = [5, 15, 30, 60, 120, 240]
     /// Premium değilken en çok bu kadar favori eklenebilir.
@@ -51,6 +53,13 @@ struct AppSettings: Equatable {
 
     /// Premium yoksa Premium temalar yerine ücretsiz varsayılan tema.
     func usable(_ theme: WordTheme) -> WordTheme { premium || theme.isFree ? theme : .fallback }
+
+    /// Gerçekte kullanılan sınav paketi: sınav kelimeleri İngilizce–Türkçe olduğu için yalnızca
+    /// Türkçe → İngilizce çiftinde.
+    var activeExam: ExamPack? { pair.isClassic ? exam : nil }
+
+    /// Sınav bölümü açık mı? Her paketin ilk bölümü ücretsiz, gerisi Premium.
+    func allows(_ set: ExamSet) -> Bool { premium || set.isFree }
 
     // MARK: - Kalıcılık
 
@@ -138,9 +147,10 @@ struct AppSettings: Equatable {
         static let reminderMinutes = "reminderMinutes"
         static let favorites = "favorites"
         static let dayNudges = "dayNudges"
+        static let exam = "exam"
         static let all = [onboarded, level, topics, interval, seed, known, shift, theme, hunted, premium,
                           appearance, themeMigrated, nativeLanguage, targetLanguage,
-                          reminderOn, reminderMinutes, favorites, dayNudges]
+                          reminderOn, reminderMinutes, favorites, dayNudges, exam]
     }
 
     static func load() -> AppSettings {
@@ -195,6 +205,7 @@ struct AppSettings: Equatable {
         s.favorites = d.stringArray(forKey: Key.favorites) ?? []
         // Anahtar hiç yazılmamışsa (yeni ya da eski kurulum) açık.
         s.dayNudges = d.object(forKey: Key.dayNudges) as? Bool ?? true
+        s.exam = d.string(forKey: Key.exam).flatMap(ExamPack.init(rawValue:))
         return s
     }
 
@@ -217,6 +228,11 @@ struct AppSettings: Equatable {
         d.set(reminderMinutes, forKey: Key.reminderMinutes)
         d.set(favorites, forKey: Key.favorites)
         d.set(dayNudges, forKey: Key.dayNudges)
+        if let exam {
+            d.set(exam.rawValue, forKey: Key.exam)
+        } else {
+            d.removeObject(forKey: Key.exam)
+        }
     }
 
     // MARK: - Zaman dilimi

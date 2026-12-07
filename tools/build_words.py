@@ -15,8 +15,14 @@ Satır:   kelime|tür|türkçe|örnek cümle      (# ile başlayan satırlar yor
                             aynı kimlikler, concepts.txt ile aynı sırada; okunuş yalnızca
                             ja ("ねこ · neko") ve ko ("goyangi") için, diğerlerinde boş.
 
+Sınav paketleri (YDS, YDT, IELTS):
+  words/exam/<paket>/<sıra>-<ünite>.txt     (words/exam/yds/1-verbs.txt)
+                            satır: kelime|tür|türkçe|örnek|eşanlamlılar (virgülle; boş olabilir)
+                            ilk veri satırı @1/@2/@3; sıra 1'den ardışık, ünite EXAM_UNITS'ten.
+
 Çıktılar:
   ios/Resources/words/<kategori>.json        iOS uygulaması + widget
+  ios/Resources/words/exam-<paket>.json      [{"u","n","w","l","p","t","e","s"}, …] (Scriptable'a girmez)
   ios/Resources/words/lang-concepts.json     [{"i","c","l","p"}, …]
   ios/Resources/words/lang-<dil>.json        {"d0001": [kelime, anlam, okunuş, örnek], …}
   scriptable/eng.js                          Scriptable sürümü (varsayılan: daily)
@@ -41,6 +47,16 @@ LANG_DIR = WORDS / "lang"
 LANGS = ["en", "tr", "es", "de", "fr", "it", "ja", "ko"]
 LANG_TOPICS = {"d": "daily", "t": "travel", "l": "love", "b": "business", "h": "health"}
 READING_LANGS = {"ja", "ko"}
+
+# Sınav paketleri; adlar Swift'teki paket/ünite enum'larıyla birebir aynı olmalı.
+EXAM_DIR = WORDS / "exam"
+EXAM_PACKS = ["yds", "ydt", "ielts"]
+EXAM_UNITS = ["essentials", "verbs", "nouns", "modifiers", "connectors", "phrasal",
+              "collocations", "advanced", "science", "society"]
+EXAM_POS = {"n", "v", "adj", "adv", "phr", "prep", "conj"}
+EXAM_FILE_RE = re.compile(r"^(\d+)-([a-z]+)\.txt$")
+assert not set(EXAM_PACKS) & (set(TOPICS) | set(LANGS)), "sınav paketi adı kategori/dil adıyla çakışıyor"
+assert len(set(EXAM_PACKS)) == len(EXAM_PACKS) and len(set(EXAM_UNITS)) == len(EXAM_UNITS)
 MAX_EXAMPLE_WORDS = 12          # boşlukla ayrılan dillerde örnek cümle sınırı (uyarı)
 ID_RE = re.compile(r"^([a-z])\d{4}$")
 KANA_RE = re.compile(r"^[ぁ-ゟ゠-ヿ ]+$")
@@ -249,6 +265,92 @@ def write_lang(out_dir, concepts, data):
         (out_dir / f"lang-{code}.json").write_text(dump(ordered), encoding="utf-8")
 
 
+def load_exam(pack):
+    """words/exam/<paket>/<sıra>-<ünite>.txt dosyalarını okur; (kelimeler, sorunlar) döner."""
+    entries, problems, seen = [], [], {}
+    folder = EXAM_DIR / pack
+    if not folder.is_dir():
+        return entries, [f"words/exam/{pack}/ yok"]
+    files, units = [], set()
+    for path in sorted(folder.iterdir()):
+        if path.name.startswith("."):  # .DS_Store gibi gizli dosyalar
+            continue
+        name = f"{path.relative_to(ROOT)}"
+        m = EXAM_FILE_RE.match(path.name)
+        if not m:
+            problems.append(f"{name}: dosya adı '<sıra>-<ünite>.txt' biçiminde değil")
+            continue
+        unit = m.group(2)
+        if unit not in EXAM_UNITS:
+            problems.append(f"{name}: bilinmeyen ünite '{unit}' (EXAM_UNITS)")
+            continue
+        if unit in units:
+            problems.append(f"{name}: '{unit}' ünitesi pakette iki kez var")
+            continue
+        units.add(unit)
+        files.append((int(m.group(1)), unit, path))
+    files.sort()
+    order = [n for n, _, _ in files]
+    if order != list(range(1, len(files) + 1)):
+        problems.append(f"words/exam/{pack}/: sıra numaraları 1'den ardışık değil ({order})")
+    if not files:
+        problems.append(f"words/exam/{pack}/ içinde ünite dosyası yok")
+    for n, unit, path in files:
+        level = None
+        for where, parts in read_rows(path):
+            if len(parts) == 1 and parts[0] in ("@1", "@2", "@3"):
+                level = int(parts[0][1])
+                continue
+            if level is None:
+                problems.append(f"{where}: ilk veri satırı @1/@2/@3 olmalı")
+                level = 0
+                continue
+            if len(parts) != 5:
+                problems.append(f"{where}: 5 alan bekleniyordu, {len(parts)} var")
+                continue
+            word, pos, tr, example, syn = parts
+            if not word or word != word.lower():
+                problems.append(f"{where}: kelime boş ya da küçük harf değil ('{word}')")
+            if pos not in EXAM_POS:
+                problems.append(f"{where}: bilinmeyen tür '{pos}' ({', '.join(sorted(EXAM_POS))})")
+            if not tr or not example:
+                problems.append(f"{where}: türkçe ya da örnek boş")
+            if word in seen:
+                problems.append(f"{where}: '{word}' pakette tekrar ediyor (ilki {seen[word]})")
+                continue
+            seen[word] = where
+            entries.append({"u": unit, "n": n, "w": word, "l": level, "p": pos, "t": tr,
+                            "e": example, "s": [x.strip() for x in syn.split(",") if x.strip()]})
+    return entries, problems
+
+
+def check_exams():
+    """Sınav paketlerini doğrular, tabloyu basar; (geçti mi, paket→kelimeler) döner."""
+    packs, ok = {}, True
+    print("\nSınav paketleri (words/exam)")
+    for pack in EXAM_PACKS:
+        entries, problems = load_exam(pack)
+        packs[pack] = entries
+        print(f"\n{pack}\n{'sıra':>4} {'ünite':<14} {'seviye':>6} {'kelime':>7}")
+        units = []
+        for e in entries:
+            if not units or units[-1][0] != (e["n"], e["u"]):
+                units.append([(e["n"], e["u"]), set(), 0])
+            units[-1][1].add(e["l"])
+            units[-1][2] += 1
+        for (n, u), levels, count in units:
+            lv = "/".join(str(l) for l in sorted(levels))
+            print(f"{n:>4} {u:<14} {lv:>6} {count:>7}")
+        print(f"{'':>4} {'TOPLAM':<14} {'':>6} {len(entries):>7}")
+        for p in problems:
+            print("  HATA:", p)
+            ok = False
+    total = sum(len(v) for v in packs.values())
+    print(f"\nSınav kelimeleri toplam: {total} ("
+          + ", ".join(f"{p} {len(packs[p])}" for p in EXAM_PACKS) + ")")
+    return ok, packs
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="sadece doğrula, dosya yazma")
@@ -270,7 +372,8 @@ def main():
     total = sum(len(v) for v in by_topic.values())
     print(f"{'TOPLAM':<12} {'':>6} {'':>6} {'':>6} {total:>7}")
     lang_ok, lang_ready, concepts, lang_data = check_lang()
-    if failed or not lang_ok:
+    exam_ok, exams = check_exams()
+    if failed or not lang_ok or not exam_ok:
         sys.exit(1)
     if args.check:
         return
@@ -280,6 +383,11 @@ def main():
     for t, entries in by_topic.items():
         (out_dir / f"{t}.json").write_text(
             json.dumps(entries, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    for pack, entries in exams.items():
+        (out_dir / f"exam-{pack}.json").write_text(
+            json.dumps(entries, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"ios/Resources/words/exam-*.json yazıldı: "
+          f"{sum(len(v) for v in exams.values())} sınav kelimesi ({', '.join(EXAM_PACKS)})")
     n = build_scriptable(by_topic, args.scriptable)
     print(f"\nios/Resources/words/*.json yazıldı; scriptable/eng.js: {n} kelime ({', '.join(args.scriptable)})")
     if lang_ready:
