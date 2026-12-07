@@ -111,14 +111,15 @@ Ayrıntılar ve gerekçeler §3'te.
   `ios/Shared/AppSettings.swift` (`activeTopics`, `activeTheme`).
 - **Uygulama tarafı doğru:** `PremiumStore.refreshEntitlements()` her açılışta StoreKit'e soruyor ve
   `RootView` sonucu App Group'taki bayrağa yazıyor. Uygulamada bayrak yalnızca önbellek.
-- **Sorun:** widget yalnızca bayrağı okuyor, bayrak da ancak uygulama açılınca güncelleniyor. 7 günlük
-  deneme başlatılıp hemen iptal edilir ve uygulama bir daha açılmazsa, büyük widget ve Premium
-  kategoriler/temalar widget'ta **süresiz** açık kalır. İadede de durum aynı.
+- **Sorun:** widget yalnızca bayrağı okuyor, bayrak da ancak uygulama açılınca güncelleniyor. 1 haftalık
+  deneme başlatılıp hemen iptal edilir ve uygulama bir daha açılmazsa, orta/büyük Günün Kelimesi ve
+  Seri widget'ı (ana ekran ve kilit ekranı) ile Premium kategoriler/temalar widget'ta **süresiz** açık
+  kalır. İadede de durum aynı.
 - **Düzeltme (birini seç):**
   1. Widget `getTimeline` içinde StoreKit 2 ile kendisi doğrulasın: `Transaction.currentEntitlements`
      widget uzantısında çalışır. Doğrulanamazsa Premium **kapalı** sayılsın.
   2. Uygulama bayrağın yanına bir bitiş tarihi yazsın (`premiumUntil` = aboneliğin
-     `expirationDate`'i; ömür boyu için `.distantFuture`). Widget Premium'u yalnızca
+     `expirationDate`'i; yalnızca yıllık ve aylık abonelik var, ömür boyu ürün yok). Widget Premium'u yalnızca
      `Date() < premiumUntil` iken açık saysın ve zaman çizelgesini o tarihte yenilesin
      (`policy: .after(premiumUntil)`).
 

@@ -127,10 +127,11 @@ struct HomeView: View {
                 .environmentObject(premium)
         }
         .sensoryFeedback(.success, trigger: favoriteTick)
-        // Uygulamaya her dönüşte: widget ana ekrana eklendiyse hatırlatma kalkar.
-        .task(id: scenePhase) {
+        // Uygulamaya her dönüşte ve Premium değişince: widget ana ekrana eklendiyse hatırlatma
+        // kalkar (ücretsizde kilitli orta/büyük ya da Seri widget'ı sayılmaz).
+        .task(id: "\(scenePhase)-\(model.isPremium)") {
             guard scenePhase == .active else { return }
-            widgetOnHome = await WidgetPresence.current().home
+            widgetOnHome = await WidgetPresence.current(premium: model.isPremium).home
         }
     }
 

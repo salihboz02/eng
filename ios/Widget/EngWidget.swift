@@ -18,7 +18,8 @@ struct WordWidget: Widget {
             WordWidgetView(entry: entry)
         }
         .configurationDisplayName("Günün Kelimesi")
-        .description("Öğrendiğin dilden, seçtiğin kategori ve seviyede yeni bir kelime. Temasını değiştirmek için widget'a basılı tut.")
+        // Küçük boy ve kilit ekranı ücretsiz; orta ve büyük boy Premium'da (ücretsizde kilitli önizleme).
+        .description("Seçtiğin kategori ve seviyede yeni bir kelime. Küçük boy ve kilit ekranı ücretsiz; orta ve büyük boy Premium.")
         .supportedFamilies([
             .accessoryRectangular,
             .accessoryInline,
@@ -123,13 +124,15 @@ struct WordEntry: TimelineEntry {
     var theme: WordTheme = .fallback
     /// Ayarlar → Görünüm: Otomatik (telefonu izle), Gündüz ya da Gece.
     var appearance: Appearance = .auto
-    /// Büyük widget Premium'a özel; ücretsiz sürümde tanıtım gösterir.
-    var premium: Bool = true
+    /// Orta ve büyük widget Premium'a özel; ücretsiz sürümde kilitli önizleme gösterir. Varsayılan
+    /// kapalı (unutulan bir yolda kilitli görünsün); gerçek kayıtlar `settings.premium` verir,
+    /// yalnızca örnek/yer tutucu kayıtlar açıkça `true`.
+    var premium: Bool = false
 }
 
 struct WordProvider: AppIntentTimelineProvider {
     func placeholder(in context: Context) -> WordEntry {
-        WordEntry(date: Date(), word: .sample)
+        WordEntry(date: Date(), word: .sample, premium: true)
     }
 
     func snapshot(for configuration: WordWidgetIntent, in context: Context) async -> WordEntry {
@@ -246,6 +249,9 @@ struct WordWidgetView: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+
+        case .systemMedium where !entry.premium:
+            lockedMedium
 
         case .systemMedium:
             HStack(alignment: .top, spacing: 10) {
@@ -416,25 +422,77 @@ struct WordWidgetView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
                 .blur(radius: 7)
+                .accessibilityHidden(true)
             Text(word.meaning)
                 .font(.system(size: 22, weight: .semibold))
                 .lineLimit(1)
                 .blur(radius: 6)
+                .accessibilityHidden(true)
             Spacer(minLength: 0)
             HStack(spacing: 10) {
                 Image(systemName: "crown.fill")
                     .font(.title3)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Büyük widget Premium'a özel")
+                    Text("Premium ile aç")
                         .font(.headline)
-                    Text("Açmak için dokun")
+                    Text("Büyük widget Premium'a özel")
                         .font(.caption)
                         .foregroundStyle(ink.opacity(0.75))
                 }
+                Spacer(minLength: 0)
+                Image(systemName: "lock.fill")
+                    .font(.system(size: 13, weight: .bold))
+                    .frame(width: 30, height: 30)
+                    .background(chip, in: Circle())
             }
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(chip, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .foregroundStyle(ink)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .widgetURL(URL(string: "polyglow://premium"))
+    }
+
+    /// Ücretsiz sürümde orta boy widget: büyük boydaki gibi kelime bulanık, "Sonraki"nin yerinde
+    /// kilit; dokununca ödeme ekranı açılır.
+    private var lockedMedium: some View {
+        HStack(alignment: .top, spacing: 10) {
+            VStack(alignment: .leading, spacing: 4) {
+                header
+                Spacer(minLength: 0)
+                Text(word.text)
+                    .font(.system(size: 28, weight: .heavy, design: .serif))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.55)
+                    .blur(radius: 6)
+                    .accessibilityHidden(true)
+                Text(word.meaning)
+                    .font(.system(size: 15, weight: .semibold))
+                    .lineLimit(1)
+                    .blur(radius: 5)
+                    .accessibilityHidden(true)
+                Spacer(minLength: 0)
+                HStack(spacing: 6) {
+                    Image(systemName: "crown.fill")
+                    Text("Premium ile aç")
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
+                .font(.system(size: 13, weight: .bold))
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+                .background(chip, in: Capsule())
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .trailing, spacing: 0) {
+                sticker(size: 46)
+                Spacer(minLength: 0)
+                Image(systemName: "lock.fill")
+                    .font(.system(size: 12, weight: .bold))
+                    .frame(width: 28, height: 28)
+                    .background(chip, in: Circle())
+            }
         }
         .foregroundStyle(ink)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
@@ -477,5 +535,5 @@ struct WordWidgetView: View {
 #Preview(as: .systemSmall) {
     WordWidget()
 } timeline: {
-    WordEntry(date: .now, word: .sample)
+    WordEntry(date: .now, word: .sample, premium: true)
 }

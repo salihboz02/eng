@@ -5,12 +5,17 @@ import WidgetKit
 // Bu yüzden: kurulu widget'ları WidgetCenter'dan öğrenip, yoksa Bugün ekranında küçük bir
 // hatırlatma ve adım adım, önizlemeli bir rehber gösteriyoruz.
 
-/// Polyglow widget'larının nerede kurulu olduğu.
+/// Polyglow widget'larının nerede kurulu olduğu. Yalnızca gerçekten çalışan widget'lar sayılır:
+/// ücretsizde kilitli önizleme gösteren widget'lar (Günün Kelimesi orta/büyük, Seri ve görevler)
+/// kurulu sayılmaz, yoksa Bugün'deki hatırlatma hiç çıkmazdı.
 struct WidgetPresence: Equatable {
     var home = false
     var lock = false
 
-    static func current() async -> WidgetPresence {
+    /// Ücretsiz sürümde kilitsiz çalışan tek widget türü (Günün Kelimesi).
+    private static let freeKind = "WordWidget"  // l10n-ignore
+
+    static func current(premium: Bool = AppSettings.load().premium) async -> WidgetPresence {
         await withCheckedContinuation { continuation in
             WidgetCenter.shared.getCurrentConfigurations { result in
                 var presence = WidgetPresence()
@@ -18,9 +23,11 @@ struct WidgetPresence: Equatable {
                     for info in widgets {
                         switch info.family {
                         case .accessoryCircular, .accessoryRectangular, .accessoryInline:
-                            presence.lock = true
+                            if premium || info.kind == Self.freeKind { presence.lock = true }
+                        case .systemSmall:
+                            if premium || info.kind == Self.freeKind { presence.home = true }
                         default:
-                            presence.home = true
+                            if premium { presence.home = true }
                         }
                     }
                 }
@@ -125,6 +132,10 @@ struct WidgetGuideView: View {
                     .background(Color(.secondarySystemGroupedBackground),
                                 in: RoundedRectangle(cornerRadius: 20, style: .continuous))
 
+                    if !model.isPremium {
+                        freePlan
+                    }
+
                     Text("iOS, uygulamaların widget'ı kendiliğinden eklemesine izin vermiyor; bu adımlar bir kez yeterli. Temasını değiştirmek için widget'a basılı tutup Widget'ı Düzenle'yi seç.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -142,7 +153,7 @@ struct WidgetGuideView: View {
             }
         }
         .themeAccent(model.settings.activeTheme)
-        .task { presence = await WidgetPresence.current() }
+        .task { presence = await WidgetPresence.current(premium: model.isPremium) }
     }
 
     // MARK: Adımlar
@@ -152,24 +163,61 @@ struct WidgetGuideView: View {
         let text: LocalizedStringKey
     }
 
+    /// Ücretsiz sürümde küçük boy ve kilit ekranındaki Günün Kelimesi açık; orta ve büyük boy ile
+    /// Seri ve görevler Premium'a özel (widget'lar ücretsizde kilitli görünür).
     private var steps: [Step] {
+        let premium = model.isPremium
         switch place {
         case .home:
             return [
                 Step(symbol: "hand.tap.fill", text: "Ana ekranda boş bir yere basılı tut; simgeler sallanmaya başlar."),
                 Step(symbol: "plus.circle.fill", text: "Sol üstteki **Düzenle**'ye, sonra **Widget Ekle**'ye dokun (iOS 17'de sol üstteki **+**)."),
                 Step(symbol: "magnifyingglass", text: "Listede **Polyglow**'u bul ya da arama kutusuna yaz."),
-                Step(symbol: "square.grid.2x2.fill", text: "Küçük, orta ya da büyük boyutu seç ve **Widget Ekle**'ye dokun."),
+                premium
+                    ? Step(symbol: "square.grid.2x2.fill", text: "Küçük, orta ya da büyük boyutu seç ve **Widget Ekle**'ye dokun.")
+                    : Step(symbol: "square.grid.2x2.fill", text: "**Küçük** boyutu seç ve **Widget Ekle**'ye dokun. Orta ve büyük boy Premium'a özel."),
                 Step(symbol: "arrow.forward.circle.fill", text: "Widget'taki **›** düğmesiyle uygulamayı açmadan sıradaki kelimeye geç."),
             ]
         case .lock:
             return [
                 Step(symbol: "hand.tap.fill", text: "Kilit ekranında basılı tut, **Özelleştir**'e dokun."),
                 Step(symbol: "lock.fill", text: "**Kilit Ekranı**'nı seç, saatin altındaki widget alanına dokun."),
-                Step(symbol: "plus.circle.fill", text: "Listeden **Polyglow**'u seç: Günün Kelimesi ya da Seri ve görevler."),
+                premium
+                    ? Step(symbol: "plus.circle.fill", text: "Listeden **Polyglow**'u seç: Günün Kelimesi ya da Seri ve görevler.")
+                    : Step(symbol: "plus.circle.fill", text: "Listeden **Polyglow**'u seç ve **Günün Kelimesi**'ni ekle. Seri ve görevler Premium'a özel."),
                 Step(symbol: "checkmark.circle.fill", text: "Sağ üstteki **Bitti**'ye dokun. Kelime her açışında karşında."),
             ]
         }
+    }
+
+    /// Ücretsiz sürümde hangi widget'ların açık olduğu.
+    private var freePlan: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 10) {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(.green)
+                Text("Günün Kelimesi: küçük boy ve kilit ekranı")
+                    .font(.subheadline)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                Text("Ücretsiz")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+            HStack(spacing: 10) {
+                Image(systemName: "crown.fill")
+                    .foregroundStyle(WordTheme.rose.gradient(for: .love))
+                Text("Orta ve büyük boy, Seri ve görevler")
+                    .font(.subheadline)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                PremiumBadge()
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .background(Color(.secondarySystemGroupedBackground),
+                    in: RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 
     private func stepRow(_ number: Int, _ symbol: String, _ text: LocalizedStringKey) -> some View {

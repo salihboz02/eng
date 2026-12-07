@@ -1,15 +1,16 @@
 import WidgetKit
 import SwiftUI
 
-/// "Seri ve görevler" widget'ı: gün serisi, seviye ve bugünün üç görevi.
-/// Dokununca uygulamanın İlerleme sekmesi açılır.
+/// "Seri ve görevler" widget'ı: gün serisi, seviye ve bugünün üç görevi. Premium'a özel:
+/// ücretsiz sürümde kilitli önizleme gösterir ve dokununca ödeme ekranını açar; Premium'da
+/// dokununca uygulamanın İlerleme sekmesi açılır.
 struct StreakWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: Journey.widgetKind, provider: StreakProvider()) { entry in
             StreakWidgetView(entry: entry)
         }
         .configurationDisplayName("Seri ve görevler")
-        .description("Gün serin, seviyen ve bugünkü görevlerin. Serini kilit ekranında da takip et.")
+        .description("Gün serin, seviyen ve bugünkü görevlerin; kilit ekranında da. Premium'a özel.")
         .supportedFamilies([.systemSmall, .accessoryCircular, .accessoryRectangular, .accessoryInline])
     }
 }
@@ -22,16 +23,19 @@ struct StreakEntry: TimelineEntry {
     var done: [Bool]
     var level: Int
     var levelProgress: Double
+    /// Seri widget'ı Premium'a özel; ücretsiz sürümde kilitli görünür. Varsayılan kapalı (unutulan
+    /// bir yolda kilitli görünsün); gerçek kayıtlar `settings.premium` verir, örnek açıkça `true`.
+    var premium: Bool = false
 
     var doneCount: Int { done.filter { $0 }.count }
 
     static let sample = StreakEntry(date: Date(), streak: 7, activeToday: true,
                                     quests: [.listen, .learn, .share], done: [true, true, false],
-                                    level: 4, levelProgress: 0.6)
+                                    level: 4, levelProgress: 0.6, premium: true)
 }
 
 extension StreakEntry {
-    init(date: Date, journey: Journey, seed: UInt64) {
+    init(date: Date, journey: Journey, seed: UInt64, premium: Bool) {
         let quests = Journey.quests(on: date, seed: seed)
         self.init(date: date,
                   streak: journey.currentStreak(now: date),
@@ -39,7 +43,8 @@ extension StreakEntry {
                   quests: quests,
                   done: quests.map { journey.isDone($0, on: date) },
                   level: journey.level,
-                  levelProgress: journey.levelProgress)
+                  levelProgress: journey.levelProgress,
+                  premium: premium)
     }
 }
 
@@ -47,23 +52,31 @@ struct StreakProvider: TimelineProvider {
     func placeholder(in context: Context) -> StreakEntry { .sample }
 
     func getSnapshot(in context: Context, completion: @escaping (StreakEntry) -> Void) {
+        let settings = AppSettings.load()
         // Widget galerisinde, henüz hiç çalışılmadıysa örnek göster.
         guard let journey = Journey.stored() else {
-            completion(context.isPreview ? .sample : StreakEntry(date: Date(), journey: Journey(), seed: 0))
+            var entry = context.isPreview ? StreakEntry.sample
+                                          : StreakEntry(date: Date(), journey: Journey(), seed: 0,
+                                                        premium: settings.premium)
+            entry.premium = settings.premium  // örnek de Premium durumuna göre (kilitli/açık) görünsün
+            completion(entry)
             return
         }
-        completion(StreakEntry(date: Date(), journey: journey, seed: AppSettings.load().seed))
+        completion(StreakEntry(date: Date(), journey: journey, seed: settings.seed, premium: settings.premium))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<StreakEntry>) -> Void) {
         let journey = Journey.load()
-        let seed = AppSettings.load().seed
+        let settings = AppSettings.load()
         let calendar = Calendar.current
         let now = Date()
         // Gece yarısı görevler yenilenir; ertesi gece de çalışılmadıysa seri sıfırlanır.
+        // Premium açılıp kapanınca uygulama widget'ları yeniler (AppModel.settings).
         let tomorrow = calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: now) ?? now)
         let dayAfter = calendar.date(byAdding: .day, value: 1, to: tomorrow) ?? tomorrow
-        let entries = [now, tomorrow, dayAfter].map { StreakEntry(date: $0, journey: journey, seed: seed) }
+        let entries = [now, tomorrow, dayAfter].map {
+            StreakEntry(date: $0, journey: journey, seed: settings.seed, premium: settings.premium)
+        }
         completion(Timeline(entries: entries, policy: .atEnd))
     }
 }
@@ -73,10 +86,114 @@ struct StreakWidgetView: View {
     let entry: StreakEntry
 
     var body: some View {
-        content
-            .containerBackground(for: .widget) { background }
-            .widgetURL(URL(string: "polyglow://journey"))
+        Group {
+            if entry.premium {
+                content
+            } else {
+                locked
+            }
+        }
+        .containerBackground(for: .widget) { background }
+        .widgetURL(URL(string: entry.premium ? "polyglow://journey" : "polyglow://premium"))
     }
+
+    // MARK: Ücretsiz sürüm (kilitli)
+
+    /// Ücretsiz sürümde kilitli önizleme: kilit ekranında kilit simgesi ve kısa metin, ana ekranda
+    /// bulanık seri ve "Premium ile aç".
+    @ViewBuilder
+    private var locked: some View {
+        switch family {
+        case .accessoryCircular:
+            VStack(spacing: 1) {
+                Image(systemName: "lock.fill")
+                    .font(.system(size: 14, weight: .bold))
+                    .widgetAccentable()
+                Text("Premium")
+                    .font(.system(size: 10, weight: .bold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+            }
+            .padding(4)
+
+        case .accessoryRectangular:
+            HStack(spacing: 8) {
+                Image(systemName: "lock.fill")
+                    .font(.system(size: 22, weight: .bold))
+                    .widgetAccentable()
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Seri ve görevler")
+                        .font(.headline)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .widgetAccentable()
+                    Text("Premium ile aç")
+                        .font(.subheadline)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+        case .accessoryInline:
+            Text("\(Image(systemName: "lock.fill")) Seri · Premium")
+
+        default:
+            lockedSmall
+        }
+    }
+
+    /// Ana ekran (küçük): seri bulanık, görevler soluk, altta "Premium ile aç".
+    private var lockedSmall: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .center, spacing: 4) {
+                Image(systemName: "flame.fill")
+                    .font(.system(size: 22, weight: .bold))
+                    .foregroundStyle(Glow.flame)
+                Text("\(entry.streak)")
+                    .font(.system(size: 34, weight: .heavy, design: .rounded))
+                    .minimumScaleFactor(0.6)
+                    .lineLimit(1)
+                    .blur(radius: 6)
+                    .accessibilityHidden(true)
+                Spacer(minLength: 0)
+                Image(systemName: "lock.fill")
+                    .font(.system(size: 11, weight: .bold))
+                    .frame(width: 26, height: 26)
+                    .background(Color.white.opacity(0.16), in: Circle())
+            }
+            Text("Seri ve görevler")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(Color.white.opacity(0.75))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            Spacer(minLength: 0)
+            HStack(spacing: 6) {
+                ForEach(Array(entry.quests.enumerated()), id: \.offset) { _, quest in
+                    Image(systemName: quest.symbol)
+                        .font(.system(size: 12, weight: .bold))
+                        .frame(width: 28, height: 28)
+                        .background(Color.white.opacity(0.14), in: Circle())
+                }
+            }
+            .opacity(0.5)
+            HStack(spacing: 4) {
+                Image(systemName: "crown.fill")
+                Text("Premium ile aç")
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+            .font(.system(size: 11, weight: .bold))
+            .padding(.horizontal, 9)
+            .padding(.vertical, 3)
+            .background(WordTheme.rose.gradient(for: .love), in: Capsule())
+            .padding(.top, 6)
+        }
+        .foregroundStyle(.white)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+    }
+
+    // MARK: Premium
 
     @ViewBuilder
     private var content: some View {

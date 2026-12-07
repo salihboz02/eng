@@ -78,6 +78,8 @@ struct SettingsView: View {
 
                 appearanceSection
 
+                appIconSection
+
                 Section {
                     Picker("Kelime değişimi", selection: $model.settings.intervalMinutes) {
                         ForEach(AppSettings.intervalOptions, id: \.self) { minutes in
@@ -245,7 +247,7 @@ struct SettingsView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Polyglow Premium açık")
                             .font(.headline)
-                        Text(premium.isLifetime ? "Ömür boyu" : "Tüm kategoriler ve temalar senin")
+                        Text("Tüm kategoriler ve temalar senin")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -323,7 +325,24 @@ struct SettingsView: View {
         }
     }
 
-    /// Günlük hatırlatma: açık/kapalı ve saat.
+    /// Ana ekrandaki uygulama simgesi; ücretsiz sürümde satırda Premium etiketi.
+    private var appIconSection: some View {
+        Section {
+            NavigationLink {
+                AppIconPickerView()
+            } label: {
+                HStack {
+                    Label("Uygulama simgesi", systemImage: "app.fill")
+                    Spacer()
+                    if !premium.isActive {
+                        PremiumBadge()
+                    }
+                }
+            }
+        }
+    }
+
+    /// Günlük hatırlatma: açık/kapalı, saat ve gün içi hatırlatmalar.
     private var reminderSection: some View {
         Section {
             Toggle(isOn: reminderBinding) {
@@ -331,6 +350,9 @@ struct SettingsView: View {
             }
             if model.settings.reminderOn {
                 DatePicker("Saat", selection: reminderTime, displayedComponents: .hourAndMinute)
+                Toggle(isOn: dayNudgesBinding) {
+                    Label("Gün içi hatırlatmalar", systemImage: "lightbulb.fill")
+                }
             }
             if notificationsDenied {
                 Button {
@@ -342,8 +364,24 @@ struct SettingsView: View {
         } header: {
             Text("Hatırlatma")
         } footer: {
-            Text("Seçtiğin saatte günün kelimesi bildirim olarak gelir. O gün zaten çalıştıysan gelmez.")
+            if model.settings.reminderOn {
+                Text("Seçtiğin saatte günün kelimesi gelir. Gün içi hatırlatmalar rastgele bir saatte, çoğu gün yalnızca bir kez, kelime ipucu ya da kısa bir test getirir. O gün zaten çalıştıysan gelmezler.")
+            } else {
+                Text("Seçtiğin saatte günün kelimesi bildirim olarak gelir. O gün zaten çalıştıysan gelmez.")
+            }
         }
+    }
+
+    /// Gün içi hatırlatmalar. AppModel yalnızca hatırlatma açılıp kapanınca ya da saat/dil değişince
+    /// yeniden kurar; bu anahtar değişince bildirimler burada hemen yeniden kurulur.
+    private var dayNudgesBinding: Binding<Bool> {
+        Binding(
+            get: { model.settings.dayNudges },
+            set: { on in
+                model.settings.dayNudges = on
+                model.refreshReminders()
+            }
+        )
     }
 
     private var reminderBinding: Binding<Bool> {

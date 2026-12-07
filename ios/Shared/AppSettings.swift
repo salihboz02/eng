@@ -25,6 +25,9 @@ struct AppSettings: Equatable {
     var reminderOn: Bool = false
     /// Hatırlatma saati, gece yarısından itibaren dakika (varsayılan 20.00).
     var reminderMinutes: Int = 20 * 60
+    /// Gün içi hatırlatmalar: günlük hatırlatma açıkken gün içinde rastgele bir saatte kısa bir
+    /// ipucu ya da test bildirimi (bkz. Reminders). Varsayılan açık; eski kurulumlarda da açık başlar.
+    var dayNudges: Bool = true
     /// Favori kelimeler (Word.id), en yenisi başta. Yedeğe girmez, widget okumaz.
     var favorites: [String] = []
 
@@ -134,9 +137,10 @@ struct AppSettings: Equatable {
         static let reminderOn = "reminderOn"
         static let reminderMinutes = "reminderMinutes"
         static let favorites = "favorites"
+        static let dayNudges = "dayNudges"
         static let all = [onboarded, level, topics, interval, seed, known, shift, theme, hunted, premium,
                           appearance, themeMigrated, nativeLanguage, targetLanguage,
-                          reminderOn, reminderMinutes, favorites]
+                          reminderOn, reminderMinutes, favorites, dayNudges]
     }
 
     static func load() -> AppSettings {
@@ -189,6 +193,8 @@ struct AppSettings: Equatable {
             s.reminderMinutes = min(max(d.integer(forKey: Key.reminderMinutes), 0), 24 * 60 - 1)
         }
         s.favorites = d.stringArray(forKey: Key.favorites) ?? []
+        // Anahtar hiç yazılmamışsa (yeni ya da eski kurulum) açık.
+        s.dayNudges = d.object(forKey: Key.dayNudges) as? Bool ?? true
         return s
     }
 
@@ -210,6 +216,7 @@ struct AppSettings: Equatable {
         d.set(reminderOn, forKey: Key.reminderOn)
         d.set(reminderMinutes, forKey: Key.reminderMinutes)
         d.set(favorites, forKey: Key.favorites)
+        d.set(dayNudges, forKey: Key.dayNudges)
     }
 
     // MARK: - Zaman dilimi

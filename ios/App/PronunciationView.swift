@@ -2,150 +2,360 @@ import SwiftUI
 import Speech
 import AVFoundation
 
-/// Kelimeyi dinler, telefonda (internetsiz) yazıya çevirir ve hedef kelimeye benzerliğini puanlar.
+/// Kelimeyi dinler, Apple'ın konuşma tanımasıyla yazıya çevirir ve hedef kelimeye benzerliğini puanlar.
+/// O dilin modeli telefondaysa tanıma telefonda (internetsiz) yapılır; model yoksa ya da çalışmazsa
+/// Apple'ın konuşma tanıma hizmetine düşülür (docs/GIZLILIK.md).
 final class SpeechCoach: ObservableObject {
     enum Phase: Equatable {
         case idle
+        /// İzinler soruluyor, mikrofon açılıyor.
+        case preparing
         case listening
+        /// Kayıt bitti; tanımanın son sonucu bekleniyor.
+        case processing
         case result(heard: String, score: Int)
         case failed(String)
+        /// Mikrofon ya da konuşma tanıma izni yok.
+        case denied
     }
 
     @Published private(set) var phase: Phase = .idle
+    /// Dinlerken o ana kadar duyulan.
     @Published private(set) var live = ""
+
+    /// Hiç konuşulmazsa dinleme en çok bu kadar sürer (saniye).
+    private static let maxListen: TimeInterval = 7
+    /// Duyulan metin bu kadar süre değişmezse konuşma bitmiş sayılır.
+    private static let silenceAfterSpeech: TimeInterval = 1.2
+    /// Kayıt bitince tanımanın son sonucu en çok bu kadar beklenir.
+    private static let finalWait: TimeInterval = 2.5
+
+    static let permissionMessage =
+        String(localized: "Mikrofon ve konuşma tanıma izni gerekli. Ayarlar → Polyglow'dan açabilirsin.")
+    private static let notHeardMessage =
+        String(localized: "Bir şey duyamadım. Telefonu biraz yaklaştırıp tekrar dene.")
+    private static let unavailableMessage =
+        String(localized: "Konuşma tanıma şu an kullanılamıyor. İnternet bağlantını kontrol edip tekrar dene.")
 
     private let language: Language
     private let recognizer: SFSpeechRecognizer?
-    private let engine = AVAudioEngine()
+    /// "Önce dinle" bu seslendiriciyle çalar: mikrofona geçerken susturulabilsin diye uygulamanınkinden ayrı.
+    private let synthesizer = AVSpeechSynthesizer()
+    /// Her denemede, ses oturumu kayda hazırlandıktan sonra yeniden kurulur. Seslendirmeden sonra
+    /// (.playback iken) kurulan motorun girişi kayıtsız ayarda kalır; mikrofondan hiç ses gelmez.
+    private var engine: AVAudioEngine?
+    private let sink = AudioSink()
     private var request: SFSpeechAudioBufferRecognitionRequest?
     private var task: SFSpeechRecognitionTask?
-    private var timer: DispatchWorkItem?
+    /// Şu anki tanıma telefonda mı yapılıyor?
+    private var onDevice = false
+    /// Deneme ve tanıma görevi sayaçları: önceki deneme ya da görevden geç gelen geri çağrılar yok sayılır.
+    private var attempt = 0
+    private var taskID = 0
+    /// Ses yolu değişince motorun yeniden başlatılma sayısı (sonsuz döngüye karşı).
+    private var restarts = 0
+    private var maxTimer: DispatchWorkItem?
+    private var silenceTimer: DispatchWorkItem?
+    private var finalTimer: DispatchWorkItem?
+    private var observers: [NSObjectProtocol] = []
+    /// Kayıttan önceki ses oturumu ayarı; kayıt bitince geri yüklenir.
+    private var savedSession: (category: AVAudioSession.Category, mode: AVAudioSession.Mode,
+                               options: AVAudioSession.CategoryOptions)?
     /// Kabul edilen söyleyişler: kelimenin kendisi, artikelsiz hali, Japoncada kana okunuşu.
     private var targets: [String] = []
     private var bestScore = 0
     private var bestHeard = ""
+    private var lastText = ""
 
     init(language: Language = .en) {
         self.language = language
         recognizer = SFSpeechRecognizer(locale: language.locale)
     }
 
+    deinit {
+        teardown()
+    }
+
     var isListening: Bool { phase == .listening }
+    /// Hazırlanıyor, dinliyor ya da sonucu bekliyor.
+    var isBusy: Bool { phase == .preparing || phase == .listening || phase == .processing }
+
+    // MARK: - Seslendirme
+
+    /// Kelimeyi seslendirir ("Önce dinle"); dinleme sürüyorsa durdurur.
+    func speak(_ word: Word) {
+        cancel()
+        // AppModel.speak() ile aynı ayarlar.
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+        let utterance = AVSpeechUtterance(string: word.text)
+        utterance.voice = AVSpeechSynthesisVoice(language: word.language.voiceCode)
+        utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.9
+        synthesizer.speak(utterance)
+    }
+
+    // MARK: - Dinleme
 
     func start(word: Word) {
+        guard !isBusy else { return }
+        cancel()  // seslendirme sürüyorsa susar: mikrofon onu duymasın
         targets = Self.accepted(for: word)
-        SFSpeechRecognizer.requestAuthorization { status in
-            guard status == .authorized else {
-                DispatchQueue.main.async { self.phase = .failed(Self.permissionMessage) }
-                return
-            }
-            AVAudioApplication.requestRecordPermission { granted in
-                DispatchQueue.main.async {
-                    guard granted else {
-                        self.phase = .failed(Self.permissionMessage)
-                        return
-                    }
-                    self.begin()
-                }
+        phase = .preparing
+        if SFSpeechRecognizer.authorizationStatus() == .authorized,
+           AVAudioApplication.shared.recordPermission == .granted {
+            begin()
+            return
+        }
+        let current = attempt
+        Self.requestPermissions { [weak self] granted in
+            guard let self, self.attempt == current, self.phase == .preparing else { return }
+            if granted {
+                self.begin()
+            } else {
+                self.phase = .denied
             }
         }
     }
 
-    /// Dinlemeyi bitir ve sonucu göster.
+    /// Dinlemeyi bitir: kayıt durur, tanımanın son sonucu kısa bir süre beklenir.
     func finish() {
         guard phase == .listening else { return }
-        stopAudio()
-        if bestHeard.isEmpty {
-            phase = .failed(String(localized: "Bir şey duyamadım. Telefonu biraz yaklaştırıp tekrar dene."))
-        } else {
-            phase = .result(heard: bestHeard, score: bestScore)
-        }
+        maxTimer?.cancel()
+        silenceTimer?.cancel()
+        stopEngine()
+        sink.request = nil
+        request?.endAudio()
+        restoreSession()
+        phase = .processing
+        let item = DispatchWorkItem { [weak self] in self?.complete() }
+        finalTimer = item
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.finalWait, execute: item)
     }
 
-    /// Sonucu göstermeden durdur.
+    /// Sonucu göstermeden durdur (seslendirme de susar).
     func cancel() {
-        stopAudio()
+        synthesizer.stopSpeaking(at: .immediate)
+        teardown()
         phase = .idle
     }
 
-    private static let permissionMessage =
-        String(localized: "Mikrofon ve konuşma tanıma izni gerekli. Ayarlar → Polyglow'dan açabilirsin.")
-
-    private func begin() {
-        guard let recognizer, recognizer.isAvailable else {
-            phase = .failed(String(localized: "Konuşma tanıma şu an kullanılamıyor."))
-            return
-        }
-        stopAudio()
-        bestScore = 0
-        bestHeard = ""
-        live = ""
-
-        do {
-            let session = AVAudioSession.sharedInstance()
-            try session.setCategory(.playAndRecord, mode: .measurement,
-                                    options: [.duckOthers, .defaultToSpeaker])
-            try session.setActive(true, options: .notifyOthersOnDeactivation)
-
-            let request = SFSpeechAudioBufferRecognitionRequest()
-            request.shouldReportPartialResults = true
-            request.contextualStrings = targets
-            if recognizer.supportsOnDeviceRecognition {
-                request.requiresOnDeviceRecognition = true
+    /// Konuşma tanıma ve mikrofon izinlerini sorar; sonuç ana iş parçacığında gelir.
+    private static func requestPermissions(_ done: @escaping (Bool) -> Void) {
+        SFSpeechRecognizer.requestAuthorization { status in
+            guard status == .authorized else {
+                DispatchQueue.main.async { done(false) }
+                return
             }
-            self.request = request
-
-            let input = engine.inputNode
-            let format = input.outputFormat(forBus: 0)
-            input.removeTap(onBus: 0)
-            input.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in
-                request.append(buffer)
+            AVAudioApplication.requestRecordPermission { granted in
+                DispatchQueue.main.async { done(granted) }
             }
-            engine.prepare()
-            try engine.start()
-
-            phase = .listening
-            task = recognizer.recognitionTask(with: request) { [weak self] result, error in
-                let texts = result?.transcriptions.map { $0.formattedString } ?? []
-                let isFinal = result?.isFinal ?? false
-                let failed = error != nil
-                DispatchQueue.main.async {
-                    self?.handle(texts: texts, isFinal: isFinal, failed: failed)
-                }
-            }
-
-            let item = DispatchWorkItem { [weak self] in self?.finish() }
-            timer = item
-            DispatchQueue.main.asyncAfter(deadline: .now() + 4, execute: item)
-        } catch {
-            stopAudio()
-            phase = .failed(String(localized: "Mikrofon başlatılamadı."))
         }
     }
 
-    private func handle(texts: [String], isFinal: Bool, failed: Bool) {
-        guard phase == .listening else { return }
-        if let first = texts.first { live = first }
-        for text in texts {
-            let score = targets.map { Self.score(heard: text, target: $0, substring: language == .ja) }.max() ?? 0
-            if score > bestScore {
+    private func begin() {
+        guard let recognizer, recognizer.isAvailable else {
+            phase = .failed(Self.unavailableMessage)
+            return
+        }
+        bestScore = 0
+        bestHeard = ""
+        lastText = ""
+        live = ""
+        restarts = 0
+        do {
+            try activateSession()
+            // Motor, oturum kayda hazırlandıktan sonra kurulur: girişin biçimi ancak o zaman doğru.
+            let engine = AVAudioEngine()
+            self.engine = engine
+            startRecognition(onDevice: recognizer.supportsOnDeviceRecognition)
+            try startInput(engine)
+            observe(engine)
+        } catch {
+            teardown()
+            phase = .failed(String(localized: "Mikrofon başlatılamadı."))
+            return
+        }
+        phase = .listening
+        let item = DispatchWorkItem { [weak self] in self?.finish() }
+        maxTimer = item
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.maxListen, execute: item)
+    }
+
+    /// Ses oturumunu kayda hazırlar. Seslendirme oturumu yalnızca çalmaya (.playback) ayarlı bırakır;
+    /// o haldeyken mikrofondan ses gelmez. Başka uygulamaların sesi kayıt boyunca susar (mikrofon
+    /// müziği duymasın); kayıt bitince devam edebilir.
+    private func activateSession() throws {
+        let session = AVAudioSession.sharedInstance()
+        if savedSession == nil {
+            savedSession = (category: session.category, mode: session.mode, options: session.categoryOptions)
+        }
+        do {
+            // Bluetooth kulaklık (A2DP) çalmaya devam eder; ses telefonun mikrofonundan alınır.
+            try session.setCategory(.playAndRecord, mode: .measurement,
+                                    options: [.defaultToSpeaker, .allowBluetoothA2DP])
+        } catch {
+            try session.setCategory(.playAndRecord, mode: .measurement, options: [.defaultToSpeaker])
+        }
+        try session.setActive(true)
+    }
+
+    /// Kayıttan önceki ses oturumu ayarını geri yükler.
+    private func restoreSession() {
+        guard let saved = savedSession else { return }
+        savedSession = nil
+        let session = AVAudioSession.sharedInstance()
+        try? session.setActive(false, options: .notifyOthersOnDeactivation)
+        try? session.setCategory(saved.category, mode: saved.mode, options: saved.options)
+    }
+
+    /// Yeni bir tanıma görevi başlatır: dinleme başlarken, telefondaki model çalışmayınca sunucuya
+    /// geçerken ya da mikrofon girişi değişince. O ana kadar duyulanlar korunur.
+    private func startRecognition(onDevice: Bool) {
+        guard let recognizer else { return }
+        taskID += 1
+        let id = taskID
+        task?.cancel()
+        let request = SFSpeechAudioBufferRecognitionRequest()
+        request.shouldReportPartialResults = true
+        request.taskHint = .search
+        // Tek kelime çok kısa: beklenen söyleyişleri tanımaya ipucu olarak ver.
+        request.contextualStrings = targets
+        request.requiresOnDeviceRecognition = onDevice
+        self.request = request
+        self.onDevice = onDevice
+        sink.request = request
+        task = recognizer.recognitionTask(with: request) { [weak self] result, error in
+            let heard = Heard(result: result, error: error)
+            DispatchQueue.main.async { self?.handle(heard, task: id) }
+        }
+    }
+
+    /// Mikrofon girişini tanıma isteğine bağlar ve motoru başlatır.
+    private func startInput(_ engine: AVAudioEngine) throws {
+        let input = engine.inputNode
+        input.removeTap(onBus: 0)
+        let format = input.outputFormat(forBus: 0)
+        // Geçersiz biçimle dokunuş kurmak uygulamayı çökertir: mikrofon hazır değilse hata ver.
+        guard format.sampleRate > 0, format.channelCount > 0 else { throw CoachError.noInput }
+        let sink = self.sink
+        input.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in
+            sink.append(buffer)
+        }
+        engine.prepare()
+        try engine.start()
+    }
+
+    private func stopEngine() {
+        for observer in observers { NotificationCenter.default.removeObserver(observer) }
+        observers = []
+        guard let engine else { return }
+        engine.stop()
+        engine.inputNode.removeTap(onBus: 0)
+        self.engine = nil
+    }
+
+    /// Telefon araması, Siri ya da ses yolu değişikliği (kulaklık, Bluetooth) dinlemeyi bölerse.
+    private func observe(_ engine: AVAudioEngine) {
+        let center = NotificationCenter.default
+        observers = [
+            center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil,
+                               queue: .main) { [weak self] note in
+                let kind = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
+                if kind == AVAudioSession.InterruptionType.began.rawValue { self?.finish() }
+            },
+            // Ses yolu değişince motor kendiliğinden durur: yeni girişle yeniden başlat.
+            center.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine,
+                               queue: .main) { [weak self] _ in
+                self?.restartInput()
+            },
+        ]
+    }
+
+    private func restartInput() {
+        guard phase == .listening, let engine else { return }
+        restarts += 1
+        do {
+            guard restarts <= 3 else { throw CoachError.noInput }
+            // Girişin biçimi değişmiş olabilir: tanıma da yeni biçimle baştan başlar.
+            startRecognition(onDevice: onDevice)
+            try startInput(engine)
+        } catch {
+            finish()
+        }
+    }
+
+    private func handle(_ heard: Heard, task id: Int) {
+        guard id == taskID, phase == .listening || phase == .processing else { return }
+        if phase == .listening, !heard.best.isEmpty {
+            live = heard.best
+            if heard.best != lastText {
+                // Konuşma sürüyor: duyulan metin bir süre değişmezse dinleme biter.
+                lastText = heard.best
+                silenceTimer?.cancel()
+                let item = DispatchWorkItem { [weak self] in self?.finish() }
+                silenceTimer = item
+                DispatchQueue.main.asyncAfter(deadline: .now() + Self.silenceAfterSpeech, execute: item)
+            }
+        }
+        // Bütün alternatifler denenir; en yakın olanı sayılır.
+        for text in heard.candidates {
+            let score = targets.map { Self.score(heard: text, target: $0, language: language) }.max() ?? 0
+            if bestHeard.isEmpty || score > bestScore {
                 bestScore = score
                 bestHeard = text
             }
         }
-        if bestScore >= 100 || isFinal || failed { finish() }
+        if bestScore >= 100 || heard.isFinal {
+            complete()
+        } else if let error = heard.error {
+            recognitionFailed(error)
+        }
     }
 
-    private func stopAudio() {
-        timer?.cancel()
-        timer = nil
-        if engine.isRunning { engine.stop() }
-        engine.inputNode.removeTap(onBus: 0)
-        request?.endAudio()
-        request = nil
+    private func recognitionFailed(_ error: NSError) {
+        if !bestHeard.isEmpty {
+            complete()
+            return
+        }
+        let noSpeech = Self.isNoSpeech(error)
+        if phase == .listening, onDevice, !noSpeech {
+            // Bu dilin telefondaki modeli çalışmadı: dinlemeyi kesmeden Apple'ın hizmetine geç.
+            startRecognition(onDevice: false)
+            return
+        }
+        let message = noSpeech || phase == .processing ? Self.notHeardMessage : Self.unavailableMessage
+        teardown()
+        phase = .failed(message)
+    }
+
+    /// "Konuşma algılanmadı" türünden tanıma hataları.
+    private static func isNoSpeech(_ error: NSError) -> Bool {
+        error.domain == "kAFAssistantErrorDomain" && [203, 1110].contains(error.code)
+    }
+
+    /// Sonucu gösterir.
+    private func complete() {
+        guard phase == .listening || phase == .processing else { return }
+        let heard = bestHeard, score = bestScore
+        teardown()
+        phase = heard.isEmpty ? .failed(Self.notHeardMessage) : .result(heard: heard, score: score)
+    }
+
+    /// Kaydı ve tanımayı tamamen durdurur, ses oturumunu eski haline getirir.
+    private func teardown() {
+        attempt += 1
+        maxTimer?.cancel()
+        silenceTimer?.cancel()
+        finalTimer?.cancel()
+        maxTimer = nil
+        silenceTimer = nil
+        finalTimer = nil
+        stopEngine()
+        sink.request = nil
+        taskID += 1
         task?.cancel()
         task = nil
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        request = nil
+        restoreSession()
     }
 
     // MARK: - Puanlama
@@ -165,16 +375,20 @@ final class SpeechCoach: ObservableObject {
     }
 
     /// 0–100: duyulan metnin hedef kelimeye (ya da kalıba) ne kadar benzediği.
-    /// substring: boşluksuz yazılan dillerde (Japonca) cümlenin içinde geçmesi yeter.
-    static func score(heard: String, target: String, substring: Bool = false) -> Int {
-        let h = normalize(heard)
-        let t = normalize(target)
+    static func score(heard: String, target: String, language: Language = .en) -> Int {
+        let h = normalize(heard, language: language)
+        let t = normalize(target, language: language)
         guard !h.isEmpty, !t.isEmpty else { return 0 }
-        let words = h.split(separator: " ").map(String.init)
-        if h == t || words.contains(t) || (t.contains(" ") && h.contains(t)) { return 100 }
-        if substring && h.replacingOccurrences(of: " ", with: "").contains(t) { return 100 }
+        // Aynısı ya da cümlenin içinde ayrı kelime(ler) olarak geçiyor.
+        if h == t || " \(h) ".contains(" \(t) ") { return 100 }
+        // Bitişik/ayrı yazım farkı ("well-being" / "wellbeing"); boşluksuz yazılan Japoncada
+        // cümlenin içinde geçmesi yeter.
+        let joinedH = h.replacingOccurrences(of: " ", with: "")
+        let joinedT = t.replacingOccurrences(of: " ", with: "")
+        if joinedH == joinedT || (language == .ja && joinedH.contains(joinedT)) { return 100 }
 
         // Duyulanın içinde hedef kadar kelimelik en benzer parçayı bul.
+        let words = h.split(separator: " ").map(String.init)
         let n = max(t.split(separator: " ").count, 1)
         var best = similarity(h, t)
         if words.count >= n {
@@ -185,9 +399,19 @@ final class SpeechCoach: ObservableObject {
         return Int((best * 100).rounded())
     }
 
-    static func normalize(_ text: String) -> String {
-        let lowered = text.lowercased()
-            .folding(options: .diacriticInsensitive, locale: nil)
+    /// Karşılaştırma için sadeleştirir: dilin kurallarıyla küçük harf (Türkçede I → ı), yalnızca harfler.
+    /// Latin alfabeli dillerde aksan farkı sayılmaz (é = e, ş = s). Japoncada katakana ile hiragana
+    /// aynı sayılır; ses işaretleri (か/が) ayrı sesler olduğu için korunur.
+    static func normalize(_ text: String, language: Language = .en) -> String {
+        var lowered = text.lowercased(with: language.locale)
+        switch language {
+        case .ja:
+            lowered = lowered.applyingTransform(.hiraganaToKatakana, reverse: true) ?? lowered
+        case .ko:
+            break
+        default:
+            lowered = lowered.folding(options: .diacriticInsensitive, locale: nil)
+        }
         let chars = lowered.unicodeScalars.map { scalar -> Character in
             CharacterSet.letters.contains(scalar) ? Character(scalar) : " "
         }
@@ -211,11 +435,63 @@ final class SpeechCoach: ObservableObject {
     }
 }
 
+private enum CoachError: Error {
+    case noInput
+}
+
+/// Mikrofon dokunuşundan (ses iş parçacığı) o anki tanıma isteğine köprü; istek deneme sırasında
+/// değişebilir (sunucuya geçiş, yeni giriş).
+private final class AudioSink {
+    private let lock = NSLock()
+    private var current: SFSpeechAudioBufferRecognitionRequest?
+
+    var request: SFSpeechAudioBufferRecognitionRequest? {
+        get {
+            lock.lock()
+            defer { lock.unlock() }
+            return current
+        }
+        set {
+            lock.lock()
+            current = newValue
+            lock.unlock()
+        }
+    }
+
+    func append(_ buffer: AVAudioPCMBuffer) {
+        request?.append(buffer)
+    }
+}
+
+/// Tanıma geri çağrısından ana iş parçacığına taşınan özet.
+private struct Heard {
+    /// Tanımanın verdiği bütün alternatif yazıya çevirmeler, en olasıdan başlayarak.
+    var candidates: [String] = []
+    /// En olası yazıya çevirme.
+    var best = ""
+    var isFinal = false
+    var error: NSError?
+
+    init(result: SFSpeechRecognitionResult?, error: Error?) {
+        self.error = error.map { $0 as NSError }
+        guard let result else { return }
+        best = result.bestTranscription.formattedString
+        isFinal = result.isFinal
+        var seen = Set<String>()
+        for transcription in result.transcriptions {
+            let text = transcription.formattedString.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !text.isEmpty, seen.insert(text).inserted { candidates.append(text) }
+        }
+    }
+}
+
 /// Telaffuz koçu ekranı.
 struct PronunciationView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
     @StateObject private var coach: SpeechCoach
     @State private var showPaywall = false
     let word: Word
@@ -227,7 +503,9 @@ struct PronunciationView: View {
 
     private var theme: WordTheme { model.settings.activeTheme }
     private var remaining: Int { model.remainingUses(.coach) }
-    private var locked: Bool { remaining == 0 && !coach.isListening }
+    private var locked: Bool { remaining == 0 && !coach.isBusy }
+    /// İzin soruluyor ya da sonuç bekleniyor: mikrofon düğmesi bu sırada çalışmaz.
+    private var waiting: Bool { coach.isBusy && !coach.isListening }
 
     var body: some View {
         NavigationStack {
@@ -250,8 +528,9 @@ struct PronunciationView: View {
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                     Button {
-                        coach.cancel()
-                        model.speak(word.text, language: word.language)
+                        // Koçun kendi seslendiricisi: mikrofona dokununca susturulabilir.
+                        coach.speak(word)
+                        model.record(.listen)
                     } label: {
                         Label("Önce dinle", systemImage: "speaker.wave.2.fill")
                     }
@@ -279,6 +558,10 @@ struct PronunciationView: View {
                 }
             }
             .onDisappear { coach.cancel() }
+            .onChange(of: scenePhase) { _, newPhase in
+                // Arka planda mikrofon kapanır: yarım kalan denemeyi bırak (hak düşmez).
+                if newPhase == .background, coach.isBusy { coach.cancel() }
+            }
             .onChange(of: coach.phase) { _, phase in
                 // Ücretsiz hak, sonuç alınınca düşer (duyulamayan denemeler sayılmaz).
                 if case .result(_, let score) = phase {
@@ -295,7 +578,7 @@ struct PronunciationView: View {
     }
 
     private var hint: String {
-        if coach.isListening { return String(localized: "Bitince dokun ya da bekle") }
+        if coach.isBusy { return String(localized: "Bitince dokun ya da bekle") }
         if premium.isActive { return String(localized: "Mikrofona dokun ve kelimeyi söyle") }
         if remaining == 0 { return String(localized: "Bugünkü ücretsiz denemeler bitti. Premium'la sınırsız.") }
         return String(localized: "Mikrofona dokun ve kelimeyi söyle · bugün \(remaining) ücretsiz deneme")
@@ -308,15 +591,22 @@ struct PronunciationView: View {
             Image(systemName: "waveform")
                 .font(.system(size: 64, weight: .light))
                 .foregroundStyle(.secondary.opacity(0.4))
-        case .listening:
+        case .preparing:
+            ProgressView()
+                .controlSize(.large)
+        case .listening, .processing:
             VStack(spacing: 12) {
                 Image(systemName: "waveform")
                     .font(.system(size: 64, weight: .light))
                     .foregroundStyle(theme.gradient(for: word.topic))
-                    .symbolEffect(.variableColor.iterative, isActive: true)
-                Text(coach.live.isEmpty ? String(localized: "Dinliyorum…") : coach.live)
-                    .font(.title3)
-                    .foregroundStyle(.secondary)
+                    .symbolEffect(.variableColor.iterative, isActive: coach.isListening)
+                if coach.isListening || !coach.live.isEmpty {
+                    Text(coach.live.isEmpty ? String(localized: "Dinliyorum…") : coach.live)
+                        .font(.title3)
+                        .foregroundStyle(.secondary)
+                } else {
+                    ProgressView()
+                }
             }
         case .result(let heard, let score):
             VStack(spacing: 14) {
@@ -333,6 +623,16 @@ struct PronunciationView: View {
             Label(message, systemImage: "exclamationmark.bubble")
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
+        case .denied:
+            VStack(spacing: 12) {
+                Label(SpeechCoach.permissionMessage, systemImage: "mic.slash.fill")
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                Button("Ayarları aç") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                }
+                .buttonStyle(.bordered)
+            }
         }
     }
 
@@ -358,8 +658,10 @@ struct PronunciationView: View {
                         .opacity(coach.isListening ? 1 : 0)
                 )
                 .shadow(color: .black.opacity(0.18), radius: 14, y: 6)
+                .opacity(waiting ? 0.5 : 1)
         }
         .buttonStyle(.plain)
+        .disabled(waiting)
         .accessibilityLabel(coach.isListening ? "Dinlemeyi bitir" : "Söylemeye başla")
     }
 

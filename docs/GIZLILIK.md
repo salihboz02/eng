@@ -1,6 +1,6 @@
 # Polyglow — Gizlilik Politikası
 
-*Son güncelleme: 6 Aralık 2026*
+*Son güncelleme: 7 Aralık 2026*
 
 Polyglow, kilit ekranında, ana ekranda ve uygulamada her gün yeni bir kelime gösteren bir iPhone
 uygulamasıdır (eski adı: eng). Polyglow'u hesap açmadan kullanabilirsin; **giriş yapmazsan Polyglow
@@ -23,8 +23,9 @@ Uygulamayı silince bunlar da silinir.
 
 ## Bildirimler
 
-Hatırlatmayı açarsan, seçtiğin saatte günün kelimesiyle bir bildirim gelir. Bildirimler telefonun
-kendisinde zamanlanır; bir sunucudan gönderilmez.
+Hatırlatmayı açarsan, seçtiğin saatte günün kelimesiyle bir bildirim gelir; gün içinde de kısa
+hatırlatmalar gelebilir (bunları Ayarlar'dan kapatabilirsin). Bildirimler telefonun kendisinde
+zamanlanır; bir sunucudan gönderilmez.
 
 ## Kamera (kelime avı)
 
@@ -42,8 +43,9 @@ Polyglow yalnızca fotoğraflarına ekleme izni ister; fotoğraflarını göreme
 ## Mikrofon ve konuşma tanıma (telaffuz koçu)
 
 Söylediğin kelime, Apple'ın konuşma tanıma özelliğiyle yazıya çevrilir. Telefon destekliyorsa bu
-işlem telefonda yapılır; desteklemiyorsa ses, Apple'ın konuşma tanıma hizmetine gönderilebilir
-(Apple'ın gizlilik politikası geçerlidir). Polyglow sesi kaydetmez ve saklamaz.
+işlem önce telefonda yapılır. Telefonda yapılamazsa (telefon desteklemiyorsa ya da tanıma
+başarısız olursa) ses, Apple'ın konuşma tanıma hizmetine gönderilebilir (Apple'ın gizlilik
+politikası geçerlidir). Polyglow sesi kaydetmez ve saklamaz.
 
 ## Çeviri
 
@@ -85,12 +87,15 @@ Soru, istek ve geri bildirim için: <eng.feedback@gmail.com>
 Polyglow (formerly eng) can be used without an account; if you don't sign in, it does not collect any
 personal data. There are no ads, analytics or tracking. Your settings and progress (XP, streak,
 quests, badges, stars, review boxes) stay on your device and are shared only with the app's own
-widgets. Reminders are local notifications scheduled on your iPhone. Camera frames are processed
+widgets. Reminders (a daily one and, unless you turn them off in Settings, short ones during the
+day) are local notifications scheduled on your iPhone. Camera frames are processed
 on-device with Apple's Vision framework and are never stored or sent; if you share a hunt, that
 frame is used on-device only to draw the share card. Share cards are drawn on your iPhone and
 contain only what you see; saving one asks for add-only access to Photos. Speech for the
-pronunciation coach is transcribed with Apple's Speech framework (on-device when supported;
-otherwise it may be sent to Apple's speech service); Polyglow does not record or store audio.
+pronunciation coach is transcribed with Apple's Speech framework, on your iPhone first when
+supported. If that can't be done on the device (not supported, or recognition fails), the audio may
+be sent to Apple's speech recognition service (Apple's privacy policy applies). Polyglow does not
+record or store audio.
 Translations use Apple's Translation framework. Purchases are processed entirely by Apple.
 Optional account: if you sign in with Apple or Google, sign-in is handled by Google Firebase
 Authentication (a user ID and your email address, or Apple's private relay address), and your progress

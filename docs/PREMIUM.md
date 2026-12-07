@@ -11,16 +11,23 @@ kurulumu bitmiş olmalı.
 | Diller | 8 dilin hepsi, her yönde | aynı |
 | Kategoriler | Günlük Konuşma | hepsi (Aşk & Duygular, İş, Mühendislik, Akademik/YDS, Seyahat, Sağlık) |
 | Temalar | Dağ gölü, Çiçek bahçesi, Galaksi, Kağıt, Kategoriye göre, Mor, Gece | yaklaşık 30 temanın hepsi |
-| Widget | Kilit ekranı, küçük, orta, "Seri ve görevler" | + büyük widget |
+| Günün Kelimesi widget'ı | Küçük boy ve kilit ekranı aksesuarları | + orta ve büyük boy |
+| "Seri ve görevler" widget'ı | Kilitli önizleme | Ana ekran ve kilit ekranı |
+| Uygulama simgesi | Varsayılan | + 5 alternatif simge (Gece, Gün batımı, Okyanus, Sakura, Altın) |
+| Dersler | Günde 1 ders | Sınırsız |
 | Telaffuz koçu | Günde 3 deneme | Sınırsız |
 | Kelime avı | Günde 3 av | Sınırsız |
 | Pratik oyunları | Günde 3 tur (tekrar kutuları sınırsız) | Sınırsız |
+| Favoriler | En çok 20 kelime | Sınırsız |
+| Gün içi hatırlatmalar | Var (Ayarlar'dan kapanır) | Var |
 | Görevler, seri, rozetler, gökyüzü | Var | Var |
 | Paylaşım kartları | Var (Premium temalar kilitli) | Bütün temalarla |
 
-Ödeme ekranı şuralarda açılır: karşılama ekranının sonunda (Premium kategori seçildiyse),
-ana ekrandaki davet kartında, Ayarlar'daki kilitli kategori/temalarda, paylaşım stüdyosundaki
-kilitli temalarda, günlük hak bitince ve kilitli büyük widget'a dokununca.
+Ödeme ekranı şuralarda açılır: ilk açılış turunun sonunda Premium olmayan herkese (kapatılabilir),
+ana ekrandaki davet kartında, Ayarlar'daki kilitli kategori/temalarda ve Ayarlar → Uygulama
+simgesi'ndeki kilitli simgelerde, paylaşım stüdyosundaki kilitli temalarda, günlük hak
+(ders, pratik, av, koç) bitince, favori sınırı dolunca ve kilitli orta/büyük Günün Kelimesi ya da
+"Seri ve görevler" widget'ına dokununca.
 
 ## 1. Sözleşme, banka, vergi
 
@@ -39,35 +46,56 @@ Yılda 1 milyon $'ın altında kazanıyorsan Apple'ın payı %30 yerine **%15** 
 ## 3. Ürünleri oluştur
 
 Kimlikler **birebir** aynı olmalı; kod bunları arıyor (`ios/App/PremiumStore.swift`).
+Yalnızca iki abonelik var: yıllık ve aylık. Ömür boyu (tek seferlik) ürün **yok**; açma.
 
 **Abonelikler** (App Store Connect → uygulaman → Para Kazanma → Abonelikler):
-1. Abonelik grubu oluştur: `Polyglow Premium`.
+1. Abonelik grubu oluştur: `Polyglow Premium`. İki abonelik **aynı grupta** olmalı; böylece
+   aylıktan yıllığa geçen kullanıcının eski aboneliğini Apple kendisi bitirir.
 2. Gruba iki abonelik ekle:
 
-| Referans adı | Ürün kimliği | Süre |
-|---|---|---|
-| Yıllık | `polyglow.premium.yearly` | 1 yıl |
-| Aylık | `polyglow.premium.monthly` | 1 ay |
+| Referans adı | Ürün kimliği | Süre | Fiyat (Türkiye) |
+|---|---|---|---|
+| Yıllık | `polyglow.premium.yearly` | 1 yıl | 359,99 TL (ya da 359 TL'ye en yakın basamak) |
+| Aylık | `polyglow.premium.monthly` | 1 ay | 59,99 TL |
 
-3. Her birine fiyat seç (bir ülke için girince diğer ülkeler otomatik hesaplanır) ve
-   Türkçe görünen ad/açıklama ekle.
-4. **Yıllık** → Abonelik Fiyatları → **Tanıtım Teklifi** → *Ücretsiz*, *1 hafta*,
-   yeni aboneler. Uygulama "7 gün ücretsiz dene" yazısını buradan otomatik alır.
+3. **Fiyat:** Abonelik Fiyatları → temel ülke/bölge olarak **Türkiye**'yi seç ve fiyatı TL
+   olarak seç; diğer ülkelerin fiyatını Apple kendisi hesaplar. Apple yalnızca hazır fiyat
+   basamakları sunar: aylık için 59,99 TL, yıllık için listede 359 TL'ye en yakın basamak
+   (359,99 TL varsa o). Yıllık, aylığa vurunca ~30 TL eder; aylık plana göre ~%50 ucuz.
+   Kodda fiyat yazılı değil; ödeme ekranı fiyatları App Store'dan, telefonun bölgesine göre alır.
+4. **1 hafta ücretsiz deneme:** Yıllık → Abonelik Fiyatları → **Tanıtım Teklifi**
+   (Introductory Offer) → tür *Ücretsiz* (Free), süre *1 hafta*, bütün ülkeler, yeni aboneler.
+   Apple bir abonelik grubunda her kullanıcıya tanıtım teklifini bir kez verir. Uygulama deneme
+   süresini ve kullanıcının hakkı olup olmadığını StoreKit'ten kendisi öğrenir
+   (`PremiumStore.trialEligible`); kod yalnızca **yıllık** planın teklifine bakar, aylığa
+   deneme ekleme.
+5. **Ürün adlarını 8 dilde yerelleştir:** her abonelikte Yerelleştirmeler (Localizations) →
+   Türkçe, İngilizce (ABD), İspanyolca (İspanya), Almanca, Fransızca, İtalyanca, Japonca,
+   Korece. İstersen İngilizce (BK) ve İspanyolca (Meksika) da aynı metinle eklenir. Abonelik
+   grubunun görünen adı da her dilde `Polyglow Premium`. Bu adlar satın alma onay penceresinde
+   ve iPhone'daki abonelik yönetiminde görünür. Önerilen metinler (görünen ad en çok 30,
+   açıklama en çok 45 karakter):
 
-**Ömür boyu** (Uygulama İçi Satın Alımlar → **Tüketilemez** / Non-Consumable):
-
-| Referans adı | Ürün kimliği |
-|---|---|
-| Ömür boyu | `polyglow.premium.lifetime` |
+| Dil | Yıllık görünen ad | Aylık görünen ad | Açıklama (ikisinde de) |
+|---|---|---|---|
+| Türkçe | Polyglow Premium · Yıllık | Polyglow Premium · Aylık | Tüm kategoriler, temalar, sınırsız pratik |
+| İngilizce | Polyglow Premium · Yearly | Polyglow Premium · Monthly | All categories, themes, unlimited practice |
+| İspanyolca | Polyglow Premium · Anual | Polyglow Premium · Mensual | Categorías, temas y práctica ilimitada |
+| Almanca | Polyglow Premium · Jährlich | Polyglow Premium · Monatlich | Alle Kategorien, Designs, unbegrenztes Üben |
+| Fransızca | Polyglow Premium · Annuel | Polyglow Premium · Mensuel | Catégories, thèmes et pratique illimitée |
+| İtalyanca | Polyglow Premium · Annuale | Polyglow Premium · Mensile | Categorie, temi e pratica illimitata |
+| Japonca | Polyglow Premium（年額） | Polyglow Premium（月額） | 全カテゴリー・全テーマ・練習し放題 |
+| Korece | Polyglow Premium 연간 | Polyglow Premium 월간 | 모든 카테고리·테마, 무제한 연습 |
 
 Her ürüne inceleme için ödeme ekranının bir ekran görüntüsünü ekle.
 
 ## 4. Uygulama sayfası
 
-- **Gizlilik politikası URL'si:** <https://github.com/salihboz02/eng/blob/main/docs/GIZLILIK.md>
+- **Gizlilik politikası URL'si:** <https://salihboz02.github.io/polyglow/gizlilik.html>
 - **Kullanım koşulları:** Apple'ın standart EULA'sı yeterli. Uygulama açıklamasının sonuna
   şu bağlantıyı ekle: <https://www.apple.com/legal/internet-services/itunes/dev/stdeula/>
-- **Uygulama Gizliliği:** "Veri toplanmıyor" (Data Not Collected).
+- **Uygulama Gizliliği:** [MAGAZA.md](MAGAZA.md#uygulama-gizliliği-app-privacy)'deki tabloya göre
+  (giriş kapalı derlenirse "Veri toplanmıyor" / Data Not Collected).
 - İlk sürümü incelemeye gönderirken ürünleri de **aynı sürüme ekle**
   (sürüm sayfası → Uygulama İçi Satın Alımlar ve Abonelikler).
 

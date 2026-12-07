@@ -1,17 +1,21 @@
 import SwiftUI
 
-/// Açılış ekranlarındaki vurgu rengi (gece manzarası üstünde parlayan mor).
-private let onboardingGlow = Color(red: 0.66, green: 0.58, blue: 1.0)
-private let onboardingGradient = LinearGradient(
+/// Açılış ekranlarındaki vurgu rengi (gece manzarası üstünde parlayan mor). Tanıtım turu da kullanır.
+let onboardingGlow = Color(red: 0.66, green: 0.58, blue: 1.0)
+let onboardingGradient = LinearGradient(
     colors: [Color(red: 0.45, green: 0.38, blue: 0.98), Color(red: 0.86, green: 0.42, blue: 0.92)],
     startPoint: .leading, endPoint: .trailing)
 
 /// İlk açılış: gece manzaraları üstünde kısa sorular. Önce ana dil, sonra öğrenilecek dil sorulur.
 /// Merhaba → ana dil → öğrenilecek dil → seviye → amaç (kategoriler) → hız → manzara →
-/// hatırlatma → ilk kelime. Her adımda arkadaki gece manzarası değişir.
+/// hatırlatma → ilk kelime → tanıtım turu (FeatureTourView) → ödeme ekranı → ana ekran.
+/// Her adımda arkadaki gece manzarası değişir; başlıklar harf harf yazılır (dokununca tamamlanır).
+/// Ödeme ekranı yalnızca turun sonunda, Premium değilse her zaman açılır; kapatınca ya da satın
+/// alınca seçimler kaydedilir ve ana ekrana geçilir.
 struct OnboardingView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var step: Step = .welcome
     @State private var native: Language = .tr
     @State private var target: Language = .en
@@ -22,8 +26,11 @@ struct OnboardingView: View {
     @State private var reminderTime = Calendar.current.date(bySettingHour: 20, minute: 0, second: 0, of: Date()) ?? Date()
     @State private var reminderOn = false
     @State private var firstWord: Word?
+    /// Son adımda ilk kelimenin kartı başlık yazılınca belirir.
+    @State private var wordShown = false
+    /// Sorular bitti, tanıtım turu gösteriliyor.
+    @State private var touring = false
     @State private var showPaywall = false
-    @State private var paywallShown = false
     @State private var showPlacement = false
 
     private enum Step: Int, CaseIterable {
@@ -58,35 +65,45 @@ struct OnboardingView: View {
 
     var body: some View {
         ZStack {
-            backdrop
-            VStack(spacing: 0) {
-                header
-                Group {
-                    switch step {
-                    case .welcome: welcome
-                    case .native: nativeStep
-                    case .target: targetStep
-                    case .level: levelStep
-                    case .topics: topicStep
-                    case .pace: paceStep
-                    case .scenery: sceneryStep
-                    case .reminder: reminderStep
-                    case .ready: readyStep
+            if touring {
+                FeatureTourView(word: firstWord, pair: pair, theme: theme, onFinish: tourFinished)
+                    .transition(.opacity)
+            } else {
+                ZStack {
+                    backdrop
+                    VStack(spacing: 0) {
+                        header
+                        Group {
+                            switch step {
+                            case .welcome: WelcomeIntro()
+                            case .native: nativeStep
+                            case .target: targetStep
+                            case .level: levelStep
+                            case .topics: topicStep
+                            case .pace: paceStep
+                            case .scenery: sceneryStep
+                            case .reminder: reminderStep
+                            case .ready: readyStep
+                            }
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                        .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                                                removal: .move(edge: .leading).combined(with: .opacity)))
+                        footer
                     }
+                    // Gece manzarası üstünde her şey koyu görünümde: beyaz yazı, koyu cam.
+                    .environment(\.colorScheme, .dark)
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-                .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
-                                        removal: .move(edge: .leading).combined(with: .opacity)))
-                footer
+                .transition(.opacity)
             }
-            // Gece manzarası üstünde her şey koyu görünümde: beyaz yazı, koyu cam.
-            .environment(\.colorScheme, .dark)
         }
         .animation(.spring(response: 0.45, dampingFraction: 0.9), value: step)
         .onAppear(perform: chooseDefaults)
-        .sheet(isPresented: $showPaywall, onDismiss: { step = .pace }) {
-            PaywallView(highlight: String(localized: "Seçtiğin kategorilerin bazıları Premium'a özel"))
+        // Turun sonunda; kapatınca da satın alınca da seçimler kaydedilip ana ekrana geçilir.
+        .sheet(isPresented: $showPaywall, onDismiss: finish) {
+            PaywallView(highlight: paywallNote)
                 .environmentObject(premium)
+                .environmentObject(model)
         }
     }
 
@@ -132,44 +149,6 @@ struct OnboardingView: View {
         }
         .padding(.horizontal, 16)
         .padding(.top, 8)
-    }
-
-    private var welcome: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            Spacer()
-            HStack(spacing: 14) {
-                PolyglowMark(size: 84)
-                    .shadow(color: onboardingGlow.opacity(0.6), radius: 24)
-                Text(Brand.name)
-                    .font(.system(size: 34, weight: .heavy, design: .rounded))
-            }
-            Text("Merhaba!\nHadi tanışalım.")
-                .font(.system(size: 40, weight: .bold))
-            Text("Kilit ekranına her baktığında yeni bir kelime öğreneceksin. Sana uygun kelimeleri seçebilmem için birkaç kısa soru soracağım.")
-                .font(.title3)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            VStack(alignment: .leading, spacing: 10) {
-                feature("globe.europe.africa.fill", String(localized: "8 dil: ana dilinden istediğin dile"))
-                feature("moon.stars.fill", String(localized: "Gündüz ve gece değişen manzaralar"))
-                feature("camera.viewfinder", String(localized: "Kamerayla çevrendeki nesneleri öğren"))
-            }
-            .padding(.top, 4)
-            Spacer().frame(height: 16)
-        }
-        .padding(.horizontal, 28)
-        .shadow(color: .black.opacity(0.35), radius: 8)
-    }
-
-    private func feature(_ symbol: String, _ text: String) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: symbol)
-                .font(.body.weight(.semibold))
-                .foregroundStyle(onboardingGlow)
-                .frame(width: 26)
-            Text(text)
-                .font(.subheadline.weight(.medium))
-        }
     }
 
     private var nativeStep: some View {
@@ -287,6 +266,13 @@ struct OnboardingView: View {
                         }
                     }
                 }
+                // Ödeme ekranı burada açılmaz (turun sonunda bir kez açılır); seçimin saklandığını söyle.
+                if !premium.isActive && topics.contains(where: { !$0.isFree }) {
+                    Label("Premium kategoriler Premium'la açılır; seçimin saklanır.", systemImage: "crown.fill")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 20)
@@ -352,9 +338,9 @@ struct OnboardingView: View {
                         .frame(width: 52, height: 52)
                         .background(onboardingGradient, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Günde bir bildirim")
+                        Text("Günde bir hatırlatma ve kısa ipuçları")
                             .font(.headline)
-                        Text("O gün zaten çalıştıysan hatırlatma gelmez. Ayarlar'dan kapatabilirsin.")
+                        Text("Gün içinde de bir iki kısa ipucu gelir. O gün zaten çalıştıysan gelmezler. Ayarlar'dan kapatabilirsin.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -375,7 +361,9 @@ struct OnboardingView: View {
     private var readyStep: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                title(String(localized: "Hazırsın! 🎉"), String(localized: "İşte ilk kelimen. Widget'ı ekleyince kilit ekranında her gün yenileri gelecek."))
+                title(String(localized: "Hazırsın! 🎉"),
+                      String(localized: "İşte ilk kelimen. Widget'ı ekleyince kilit ekranında her gün yenileri gelecek."),
+                      onTyped: { wordShown = true })
                 if let word = firstWord {
                     VStack(alignment: .leading, spacing: 10) {
                         HStack {
@@ -414,6 +402,10 @@ struct OnboardingView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(Material.ultraThinMaterial,
                                 in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+                    // Başlık yazılınca kart hafifçe büyüyerek belirir.
+                    .opacity(wordShown ? 1 : 0)
+                    .scaleEffect(wordShown || reduceMotion ? 1 : 0.92)
+                    .animation(.spring(response: 0.5, dampingFraction: 0.72), value: wordShown)
                 }
                 VStack(alignment: .leading, spacing: 8) {
                     Label("Kilit ekranı: basılı tut → Özelleştir → widget ekle", systemImage: "lock.fill")
@@ -421,11 +413,17 @@ struct OnboardingView: View {
                 }
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+                .opacity(wordShown ? 1 : 0)
+                .animation(.easeOut(duration: 0.4).delay(0.25), value: wordShown)
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 20)
         }
-        .onAppear { firstWord = previewWord }
+        .sensoryFeedback(.impact(weight: .light), trigger: wordShown) { _, shown in shown }
+        .onAppear {
+            firstWord = previewWord
+            wordShown = false
+        }
     }
 
     private var footer: some View {
@@ -464,14 +462,9 @@ struct OnboardingView: View {
         }
     }
 
-    private func title(_ text: String, _ subtitle: String) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(text).font(.system(size: 30, weight: .bold))
-            Text(subtitle).foregroundStyle(.secondary)
-        }
-        .padding(.top, 24)
-        .padding(.bottom, 8)
-        .shadow(color: .black.opacity(0.35), radius: 8)
+    /// Soru başlığı: harf harf yazılır, açıklaması yazı bitince belirir (bkz. StepTitle).
+    private func title(_ text: String, _ subtitle: String, onTyped: (() -> Void)? = nil) -> some View {
+        StepTitle(text: text, subtitle: subtitle, onTyped: onTyped)
     }
 
     private var canAdvance: Bool {
@@ -522,20 +515,33 @@ struct OnboardingView: View {
 
     private func advance() {
         switch step {
-        case .topics where !paywallShown && !premium.isActive && topics.contains(where: { !$0.isFree }):
-            // Premium bir kategori seçtiyse ödeme ekranını bir kez göster; kapanınca sonraki soru gelir.
-            paywallShown = true
-            showPaywall = true
         case .reminder:
             Task { @MainActor in
                 reminderOn = await Reminders.requestPermission()
                 go(1)
             }
         case .ready:
-            finish()
+            // Ana ekrana geçmeden önce kısa tanıtım turu; turun sonunda ödeme ekranı.
+            withAnimation(.easeInOut(duration: 0.45)) { touring = true }
         default:
             go(1)
         }
+    }
+
+    /// Tur bitti ya da geçildi: Premium değilse ödeme ekranı her zaman açılır (kapatma düğmesiyle);
+    /// kapanınca `finish`. Premium zaten açıksa (ör. geri yüklenen abonelik) doğrudan ana ekran.
+    private func tourFinished() {
+        if premium.isActive {
+            finish()
+        } else {
+            showPaywall = true
+        }
+    }
+
+    /// Ödeme ekranındaki not: Premium bir kategori seçildiyse onu hatırlatır.
+    private var paywallNote: String? {
+        guard !premium.isActive, topics.contains(where: { !$0.isFree }) else { return nil }
+        return String(localized: "Seçtiğin kategorilerin bazıları Premium'a özel")
     }
 
     private func finish() {
@@ -551,6 +557,12 @@ struct OnboardingView: View {
         s.reminderMinutes = (parts.hour ?? 20) * 60 + (parts.minute ?? 0)
         s.onboarded = true
         model.settings = s
+        // Turdaki "ilk kelimeni öğrendin" anı gerçek olsun: kelime gökyüzüne ilk yıldız olarak ve
+        // tekrar kutusuna girer (dersteki gibi; "Biliyorum" listesine girmez, sırada kalır).
+        // Kutlama (ilk rozet) ana ekranda görünür.
+        if let word = firstWord {
+            model.record(.learn(word.id))
+        }
     }
 }
 
@@ -706,5 +718,89 @@ private struct SceneTile: View {
         .buttonStyle(.plain)
         .sensoryFeedback(.selection, trigger: selected)
         .accessibilityLabel(theme.title)
+    }
+}
+
+/// Karşılama: "Merhaba!" harf harf yazılır, gerisi yazı bitince belirir. Ekrana dokununca hemen
+/// tamamlanır; geri dönülünce baştan oynar.
+private struct WelcomeIntro: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var typed = false
+    @State private var skip = 0
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            Spacer()
+            HStack(spacing: 14) {
+                PolyglowMark(size: 84)
+                    .shadow(color: onboardingGlow.opacity(0.6), radius: 24)
+                Text(Brand.name)
+                    .font(.system(size: 34, weight: .heavy, design: .rounded))
+            }
+            TypewriterText(String(localized: "Merhaba!\nHadi tanışalım."),
+                           startDelay: 0.4, completeTrigger: skip, onFinish: { typed = true })
+                .font(.system(size: 40, weight: .bold))
+            VStack(alignment: .leading, spacing: 18) {
+                Text("Kilit ekranına her baktığında yeni bir kelime öğreneceksin. Sana uygun kelimeleri seçebilmem için birkaç kısa soru soracağım.")
+                    .font(.title3)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: 10) {
+                    feature("globe.europe.africa.fill", String(localized: "8 dil: ana dilinden istediğin dile"))
+                    feature("moon.stars.fill", String(localized: "Gündüz ve gece değişen manzaralar"))
+                    feature("camera.viewfinder", String(localized: "Kamerayla çevrendeki nesneleri öğren"))
+                }
+                .padding(.top, 4)
+            }
+            .opacity(typed ? 1 : 0)
+            .offset(y: typed || reduceMotion ? 0 : 12)
+            .animation(.easeOut(duration: 0.5), value: typed)
+            Spacer().frame(height: 16)
+        }
+        .padding(.horizontal, 28)
+        .shadow(color: .black.opacity(0.35), radius: 8)
+        .contentShape(Rectangle())
+        .onTapGesture { skip += 1 }
+    }
+
+    private func feature(_ symbol: String, _ text: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: symbol)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(onboardingGlow)
+                .frame(width: 26)
+            Text(text)
+                .font(.subheadline.weight(.medium))
+        }
+    }
+}
+
+/// Soru başlığı: başlık harf harf yazılır (harflerde hafif titreşim), açıklaması yazı bitince
+/// belirir. Başlığa ya da açıklamaya dokununca hemen tamamlanır; sorulara cevap vermeyi beklemez.
+private struct StepTitle: View {
+    let text: String
+    let subtitle: String
+    /// Başlık yazılınca (ya da tamamlatılınca) bir kez.
+    var onTyped: (() -> Void)?
+    @State private var typed = false
+    @State private var skip = 0
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            TypewriterText(text, startDelay: 0.2, completeTrigger: skip, onFinish: {
+                typed = true
+                onTyped?()
+            })
+            .font(.system(size: 30, weight: .bold))
+            Text(subtitle)
+                .foregroundStyle(.secondary)
+                .opacity(typed ? 1 : 0)
+                .animation(.easeOut(duration: 0.35), value: typed)
+        }
+        .padding(.top, 24)
+        .padding(.bottom, 8)
+        .shadow(color: .black.opacity(0.35), radius: 8)
+        .contentShape(Rectangle())
+        .onTapGesture { skip += 1 }
     }
 }

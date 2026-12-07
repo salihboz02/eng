@@ -35,7 +35,9 @@ jobs:
   # (ücretsiz Apple ID ile iloader/SideStore gibi araçlar telefonda imzalar)
   build:
     if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.testflight) }}
-    runs-on: macos-15
+    # Xcode 26'nın bütün kararlı sürümleri (26.0.1 … 26.6) macos-26 imajında; macos-15'te en yenisi 26.3.
+    # Etiket sabit: macos-latest ileride kendiliğinden yeni macOS'a (ve yeni Xcode'a) geçerdi.
+    runs-on: macos-26
     timeout-minutes: 40
     concurrency:
       group: ios-build-${{ github.ref }}
@@ -48,8 +50,64 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Xcode seç
-        run: sudo xcode-select -s /Applications/Xcode_16.4.app || sudo xcode-select -s "$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)"
+      # Mağaza Nisan 2026'dan beri iOS 26 SDK'sıyla (Xcode 26+) derlenmiş uygulama istiyor; iOS 26'nın
+      # cam (Liquid Glass) görünümü de bu SDK ile gelir. İmajdaki en yeni KARARLI Xcode seçilir (en az
+      # XCODE_MIN_MAJOR). Beta/RC elenir: takma adlar (sembolik bağ) atlanır, adı yalnızca sürüm numarası
+      # olmayanlar (Xcode_27_beta_2, Xcode_26.2_Release_Candidate) ve lisansı "beta" olanlar sayılmaz
+      # (runner-images de betayı LicenseInfo.plist'teki licenseType ile ayırır). Uygun Xcode yoksa ya da
+      # iOS SDK'sı eskiyse iş burada durur; eski Xcode'a sessizce düşülmez. testflight işinde aynısı var.
+      - name: Xcode seç (en yeni kararlı, en az 26)
+        env:
+          XCODE_MIN_MAJOR: "26"
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          best="" best_key=-1 best_ver=""
+          for app in /Applications/Xcode_*.app; do
+            # Takma adlar (Xcode_26.4.app gibi) atlanır; gösterdikleri gerçek klasör zaten listede.
+            # Ön sürümün takma adı düz sürüm adı taşıyabilir (Xcode_27.0.app -> Xcode_27_beta_2.app).
+            if [ -L "$app" ]; then continue; fi
+            num=$(basename "$app" .app)
+            num=${num#Xcode_}
+            case "$num" in
+              ''|*[!0-9.]*|.*|*.|*..*) echo "Atlandı (ön sürüm adı): $app"; continue ;;
+            esac
+            lic="$app/Contents/Resources/LicenseInfo.plist"
+            license=""
+            if [ -f "$lic" ]; then
+              license=$(/usr/libexec/PlistBuddy -c 'Print :licenseType' "$lic" 2>/dev/null || true)
+            fi
+            case "$(printf '%s' "$license" | tr '[:upper:]' '[:lower:]')" in
+              *beta*) echo "Atlandı (beta lisansı): $app"; continue ;;
+            esac
+            ver=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist" 2>/dev/null || true)
+            case "$ver" in
+              ''|*[!0-9.]*|.*|*.|*..*) echo "Atlandı (sürüm okunamadı: '$ver'): $app"; continue ;;
+            esac
+            IFS=. read -r major minor patch rest <<< "$ver"
+            minor=${minor:-0}
+            patch=${patch:-0}
+            if [ "$major" -lt "$XCODE_MIN_MAJOR" ]; then continue; fi
+            echo "Aday: Xcode $ver ($app)"
+            key=$(( 10#$major * 1000000 + 10#$minor * 1000 + 10#$patch ))
+            if [ "$key" -gt "$best_key" ]; then best=$app best_key=$key best_ver=$ver; fi
+          done
+          if [ -z "$best" ]; then
+            echo "Kurulu Xcode'lar:"
+            ls -1 /Applications | grep -i '^xcode' || true
+            echo "::error::Bu runner imajında kararlı Xcode $XCODE_MIN_MAJOR veya üstü yok. Mağaza iOS $XCODE_MIN_MAJOR SDK'sı istiyor; eski Xcode'a düşülmedi. runs-on etiketini github.com/actions/runner-images listesinden kontrol et."
+            exit 1
+          fi
+          sudo xcode-select -s "$best"
+          xcodebuild -version
+          sdk=$(xcrun --sdk iphoneos --show-sdk-version)
+          sdk_major=${sdk%%.*}
+          case "$sdk_major" in ''|*[!0-9]*) sdk_major=0 ;; esac
+          if [ "$sdk_major" -lt "$XCODE_MIN_MAJOR" ]; then
+            echo "::error::Seçilen Xcode'un ($best) iOS SDK'sı '$sdk'; mağaza en az iOS $XCODE_MIN_MAJOR SDK'sı istiyor."
+            exit 1
+          fi
+          echo "::notice title=Xcode::Xcode $best_ver seçildi ($best), iOS SDK $sdk"
 
       - name: Kelimeleri üret
         working-directory: .
@@ -160,7 +218,8 @@ jobs:
   testflight:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.testflight && github.ref == 'refs/heads/main' }}
     needs: secret-scan
-    runs-on: macos-15
+    # build işiyle aynı imaj (Xcode 26; gerekçe orada).
+    runs-on: macos-26
     timeout-minutes: 40
     concurrency:
       group: ios-testflight
@@ -173,8 +232,60 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Xcode seç
-        run: sudo xcode-select -s /Applications/Xcode_16.4.app || sudo xcode-select -s "$(ls -d /Applications/Xcode_16*.app | sort -V | tail -1)"
+      # build işindeki adımın aynısı: en yeni kararlı Xcode (en az 26), bulunamazsa yükleme durur.
+      # Mağaza iOS 26 SDK'sı olmayan derlemeyi geri çevirir; değiştirirsen ikisini birlikte değiştir.
+      - name: Xcode seç (en yeni kararlı, en az 26)
+        env:
+          XCODE_MIN_MAJOR: "26"
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          best="" best_key=-1 best_ver=""
+          for app in /Applications/Xcode_*.app; do
+            # Takma adlar (Xcode_26.4.app gibi) atlanır; gösterdikleri gerçek klasör zaten listede.
+            # Ön sürümün takma adı düz sürüm adı taşıyabilir (Xcode_27.0.app -> Xcode_27_beta_2.app).
+            if [ -L "$app" ]; then continue; fi
+            num=$(basename "$app" .app)
+            num=${num#Xcode_}
+            case "$num" in
+              ''|*[!0-9.]*|.*|*.|*..*) echo "Atlandı (ön sürüm adı): $app"; continue ;;
+            esac
+            lic="$app/Contents/Resources/LicenseInfo.plist"
+            license=""
+            if [ -f "$lic" ]; then
+              license=$(/usr/libexec/PlistBuddy -c 'Print :licenseType' "$lic" 2>/dev/null || true)
+            fi
+            case "$(printf '%s' "$license" | tr '[:upper:]' '[:lower:]')" in
+              *beta*) echo "Atlandı (beta lisansı): $app"; continue ;;
+            esac
+            ver=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist" 2>/dev/null || true)
+            case "$ver" in
+              ''|*[!0-9.]*|.*|*.|*..*) echo "Atlandı (sürüm okunamadı: '$ver'): $app"; continue ;;
+            esac
+            IFS=. read -r major minor patch rest <<< "$ver"
+            minor=${minor:-0}
+            patch=${patch:-0}
+            if [ "$major" -lt "$XCODE_MIN_MAJOR" ]; then continue; fi
+            echo "Aday: Xcode $ver ($app)"
+            key=$(( 10#$major * 1000000 + 10#$minor * 1000 + 10#$patch ))
+            if [ "$key" -gt "$best_key" ]; then best=$app best_key=$key best_ver=$ver; fi
+          done
+          if [ -z "$best" ]; then
+            echo "Kurulu Xcode'lar:"
+            ls -1 /Applications | grep -i '^xcode' || true
+            echo "::error::Bu runner imajında kararlı Xcode $XCODE_MIN_MAJOR veya üstü yok. Mağaza iOS $XCODE_MIN_MAJOR SDK'sı istiyor; eski Xcode'a düşülmedi. runs-on etiketini github.com/actions/runner-images listesinden kontrol et."
+            exit 1
+          fi
+          sudo xcode-select -s "$best"
+          xcodebuild -version
+          sdk=$(xcrun --sdk iphoneos --show-sdk-version)
+          sdk_major=${sdk%%.*}
+          case "$sdk_major" in ''|*[!0-9]*) sdk_major=0 ;; esac
+          if [ "$sdk_major" -lt "$XCODE_MIN_MAJOR" ]; then
+            echo "::error::Seçilen Xcode'un ($best) iOS SDK'sı '$sdk'; mağaza en az iOS $XCODE_MIN_MAJOR SDK'sı istiyor."
+            exit 1
+          fi
+          echo "::notice title=Xcode::Xcode $best_ver seçildi ($best), iOS SDK $sdk"
 
       - name: Kelimeleri üret
         working-directory: .

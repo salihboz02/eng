@@ -1,11 +1,19 @@
 import SwiftUI
 import StoreKit
 
-/// Polyglow Premium ödeme ekranı.
+/// Polyglow Premium ödeme ekranı: gece zemini, başta 4 saniyelik tanıtım (PaywallDemoView),
+/// yıllık (varsayılan, "En avantajlı") ve aylık plan, altta hep görünen satın alma düğmesi.
+///
+/// Fiyat, aylığa vurulmuş tutar, yüzde ve yıllık kazanç ürünlerin gerçek fiyatlarından
+/// (`Product.price`) hesaplanır ve mağazanın biçimiyle (`priceFormatStyle`) yazılır; para birimi
+/// ülkeye göre kendiliğinden gelir. Apple 3.1.2: faturalanan tutar (kartın sağındaki fiyat) aylığa
+/// vurulmuş tutardan daha belirgin; kapatma düğmesi en baştan görünür; geri yükleme, otomatik
+/// yenileme açıklaması, Kullanım Koşulları ve Gizlilik bağlantıları ekranda.
 struct PaywallView: View {
     @EnvironmentObject private var premium: PremiumStore
     @EnvironmentObject private var model: AppModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var selectedID = PremiumStore.yearlyID
     let highlight: String?
 
@@ -14,46 +22,55 @@ struct PaywallView: View {
         self.highlight = highlight
     }
 
-    private var selected: Product? {
-        premium.product(selectedID) ?? premium.products.first
+    /// Satıştaki planlar: yalnızca yıllık ve aylık, bu sırayla.
+    private var planProducts: [Product] {
+        [PremiumStore.yearlyID, PremiumStore.monthlyID].compactMap { premium.product($0) }
     }
+
+    private var selected: Product? {
+        premium.product(selectedID) ?? planProducts.first
+    }
+
+    private var pair: LanguagePair { model.store.effectivePair(model.settings) }
 
     /// İngilizce–Türkçe listede 7 kategori ve 6.000+ kelime var. Diğer dil çiftlerinde kategori
     /// ve kelime daha az; orada sayı vermeden, o çiftte gerçekten açılan kategorileri sayıyoruz.
-    private var isClassic: Bool { model.store.effectivePair(model.settings).isClassic }
+    private var isClassic: Bool { pair.isClassic }
 
     private var premiumTopics: String {
-        let pair = model.store.effectivePair(model.settings)
-        return model.store.topics(for: pair).filter { $0 != .daily }
+        model.store.topics(for: pair).filter { $0 != .daily }
             .map(\.shortTitle).joined(separator: ", ")
+    }
+
+    /// Tanıtımdaki widget'ın kelimesi: Aşk & Duygular'dan "soulmate" (ruh eşi), öğrenilen dilde.
+    /// Bulunamazsa o kategoriden duygusal bir kelime, o da yoksa şu anki kelime.
+    private var demoWord: Word {
+        let s = model.settings
+        let love = model.store.words(in: .love, pair: pair)
+        let pick = love.first(where: { $0.conceptID == "l0066" || ($0.conceptID == nil && $0.text == "soulmate") })
+            ?? love.first(where: { $0.feel && $0.level == s.level })
+            ?? love.first(where: { $0.feel })
+        return pick ?? model.store.word(at: s.wordIndex(forSlot: s.slot()), settings: s) ?? .sample
     }
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 22) {
-                hero
-                features
+            VStack(spacing: 26) {
+                PaywallDemoView(word: demoWord, target: pair.target, native: pair.native)
+                    .padding(.top, 30)
+                header
                 plans
-                purchaseButton
+                features
                 legal
             }
             .padding(.horizontal, 20)
             .padding(.top, 12)
-            .padding(.bottom, 28)
+            .padding(.bottom, 24)
         }
-        .background(Color(.systemGroupedBackground).ignoresSafeArea())
-        .overlay(alignment: .topTrailing) {
-            Button { dismiss() } label: {
-                Image(systemName: "xmark")
-                    .font(.footnote.weight(.bold))
-                    .foregroundStyle(.white)
-                    .frame(width: 30, height: 30)
-                    .background(.black.opacity(0.25), in: Circle())
-            }
-            .padding(.top, 24)
-            .padding(.trailing, 32)
-            .accessibilityLabel("Kapat")
-        }
+        .scrollIndicators(.hidden)
+        .safeAreaInset(edge: .bottom, spacing: 0) { purchaseBar }
+        .background { NightBackground(dust: 70).ignoresSafeArea() }
+        .overlay(alignment: .topTrailing) { closeButton }
         .overlay {
             if premium.busy {
                 ProgressView()
@@ -62,6 +79,8 @@ struct PaywallView: View {
                     .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             }
         }
+        // Gece zemininde her şey koyu görünümde: beyaz yazı, koyu cam, temaların gece görselleri.
+        .environment(\.colorScheme, .dark)
         .task {
             await premium.loadIfNeeded()
         }
@@ -77,23 +96,43 @@ struct PaywallView: View {
 
     // MARK: - Parçalar
 
-    private var hero: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            PolyglowMark(size: 46)
-                .shadow(color: .black.opacity(0.25), radius: 10, y: 4)
+    /// En baştan görünen kapatma düğmesi; kaydırınca da yerinde kalır.
+    private var closeButton: some View {
+        Button { dismiss() } label: {
+            Image(systemName: "xmark")
+                .font(.system(size: 14, weight: .bold))
+                .foregroundStyle(.white)
+                .frame(width: 32, height: 32)
+                .background(.white.opacity(0.16), in: Circle())
+                .overlay(Circle().strokeBorder(.white.opacity(0.2), lineWidth: 1))
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.top, 8)
+        .padding(.trailing, 10)
+        .accessibilityLabel("Kapat")
+    }
+
+    private var header: some View {
+        VStack(spacing: 12) {
             HStack(spacing: 6) {
                 Image(systemName: "crown.fill")
                 Text("POLYGLOW PREMIUM")
                     .tracking(1.4)
             }
             .font(.caption.weight(.heavy))
-            .padding(.horizontal, 10)
+            .foregroundStyle(Glow.gradient)
+            .padding(.horizontal, 12)
             .padding(.vertical, 6)
-            .background(.white.opacity(0.2), in: Capsule())
+            .background(.white.opacity(0.08), in: Capsule())
+            .overlay(Capsule().strokeBorder(Glow.gradient, lineWidth: 1).opacity(0.5))
 
-            Text("Kelimelerin hepsi.\nRenklerin hepsi.")
-                .font(.system(size: 30, weight: .heavy, design: .serif))
+            Text("Her baktığın yerde\nyeni bir kelime.")
+                .font(.system(.largeTitle, design: .serif, weight: .heavy))
+                .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+
             Group {
                 if isClassic {
                     Text("Aşk & Duygular dahil 7 kategori, bütün temalar ve sınırsız pratik.")
@@ -101,88 +140,142 @@ struct PaywallView: View {
                     Text("Aşk & Duygular dahil bütün kategoriler, bütün temalar ve sınırsız pratik.")
                 }
             }
-                .font(.subheadline)
-                .foregroundStyle(.white.opacity(0.85))
-                .fixedSize(horizontal: false, vertical: true)
+            .font(.subheadline)
+            .foregroundStyle(.white.opacity(0.75))
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+
             if let highlight {
                 Label(highlight, systemImage: "lock.fill")
                     .font(.footnote.weight(.semibold))
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .background(.black.opacity(0.2), in: Capsule())
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 7)
+                    .background(.white.opacity(0.1), in: Capsule())
             }
         }
         .foregroundStyle(.white)
-        .padding(22)
-        .padding(.top, 18)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background {
-            ThemedBackground(theme: .rose, topic: .love, symbolSize: 170)
-                .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-        }
-    }
-
-    private var features: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            FeatureRow(symbol: "heart.fill", color: .pink,
-                       title: isClassic ? String(localized: "7 kategori, 6.000+ kelime")
-                                        : String(localized: "Bütün kategoriler"),
-                       detail: isClassic ? String(localized: "Aşk & Duygular, İş, Mühendislik, Akademik/YDS, Seyahat, Sağlık")
-                                         : premiumTopics)
-            FeatureRow(symbol: "paintpalette.fill", color: .orange,
-                       title: String(localized: "Tüm temalar ve büyük widget"),
-                       detail: String(localized: "Kilit ve ana ekranın sana özel renklerde"))
-            FeatureRow(symbol: "mic.fill", color: .purple,
-                       title: String(localized: "Sınırsız telaffuz koçu"),
-                       detail: String(localized: "Günde \(DailyUsage.freeLimit) deneme sınırı kalkar"))
-            FeatureRow(symbol: "camera.viewfinder", color: .teal,
-                       title: String(localized: "Sınırsız kelime avı"),
-                       detail: String(localized: "Etrafındaki her şeyin öğrendiğin dildeki adı"))
-            FeatureRow(symbol: "gamecontroller.fill", color: .blue,
-                       title: String(localized: "Sınırsız pratik oyunları"),
-                       detail: String(localized: "Hızlı test, dinle ve bul, boşluk doldur, harfleri diz, eşleştir"))
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(18)
-        .background(Color(.secondarySystemGroupedBackground),
-                    in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .frame(maxWidth: .infinity)
     }
 
     @ViewBuilder
     private var plans: some View {
         switch premium.loadState {
-        case .loaded:
-            VStack(spacing: 10) {
-                ForEach(premium.products, id: \.id) { product in
-                    PlanCard(title: title(for: product),
-                             detail: detail(for: product),
-                             badge: badge(for: product),
-                             selected: product.id == selected?.id) {
-                        selectedID = product.id
-                    }
+        case .loaded where !planProducts.isEmpty:
+            VStack(spacing: 14) {
+                if let yearly = premium.product(PremiumStore.yearlyID) {
+                    yearlyCard(yearly)
+                }
+                if let monthly = premium.product(PremiumStore.monthlyID) {
+                    monthlyCard(monthly)
                 }
             }
-        case .failed:
-            VStack(spacing: 10) {
-                Text("Satın alma seçenekleri yüklenemedi.")
-                    .font(.subheadline.weight(.semibold))
-                Text(unavailableHint)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                Button("Tekrar dene") {
-                    Task { await premium.loadProducts() }
-                }
-                .buttonStyle(.bordered)
-            }
-            .frame(maxWidth: .infinity)
-            .padding(18)
-            .background(Color(.secondarySystemGroupedBackground),
-                        in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .padding(.top, 10)  // "En avantajlı" şeridi kartın üst kenarından taşar
+        case .loaded, .failed:
+            unavailableCard
         default:
             ProgressView()
+                .tint(.white)
                 .frame(maxWidth: .infinity)
                 .padding(30)
+        }
+    }
+
+    private func yearlyCard(_ product: Product) -> some View {
+        // Yıllık fiyatın 12'de biri, mağazanın para birimi ve biçimiyle.
+        let perMonth = (product.price / 12).formatted(product.priceFormatStyle)
+        let saving = savings(yearly: product)
+        var notes: [PlanCard.Note] = []
+        if let trial = trialText(for: product) {
+            notes.append(PlanCard.Note(symbol: "gift.fill", tint: PaywallStyle.mint,
+                                       text: Text("\(trial) ücretsiz · bugün ödeme yok")))
+        }
+        if let saving {
+            notes.append(PlanCard.Note(symbol: "sparkles", tint: Glow.gold,
+                                       text: Text("Aylık plana göre yılda \(Text(saving.perYear).bold()) cebinde kalır")))
+        }
+        return PlanCard(title: String(localized: "Yıllık"),
+                        price: product.displayPrice,
+                        period: Text("/ yıl"),
+                        subtitle: Text("aylık \(perMonth)"),
+                        badge: saving.map { Text("\(Text($0.percent)) tasarruf") },
+                        ribbon: String(localized: "EN AVANTAJLI"),
+                        notes: notes,
+                        selected: product.id == selected?.id) {
+            selectedID = product.id
+        }
+    }
+
+    private func monthlyCard(_ product: Product) -> some View {
+        PlanCard(title: String(localized: "Aylık"),
+                 price: product.displayPrice,
+                 period: Text("/ ay"),
+                 subtitle: Text("Her ay yenilenir"),
+                 selected: product.id == selected?.id) {
+            selectedID = product.id
+        }
+    }
+
+    private var unavailableCard: some View {
+        VStack(spacing: 10) {
+            Text("Satın alma seçenekleri yüklenemedi.")
+                .font(.subheadline.weight(.semibold))
+            Text(unavailableHint)
+                .font(.footnote)
+                .foregroundStyle(.white.opacity(0.7))
+                .multilineTextAlignment(.center)
+            Button("Tekrar dene") {
+                Task { await premium.loadProducts() }
+            }
+            .buttonStyle(.bordered)
+            .tint(.white)
+        }
+        .foregroundStyle(.white)
+        .frame(maxWidth: .infinity)
+        .padding(18)
+        .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+    }
+
+    private var features: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            ForEach(featureList) { item in
+                FeatureRow(symbol: item.symbol, tint: item.tint, title: item.title, detail: item.detail)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(18)
+        .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .strokeBorder(.white.opacity(0.1), lineWidth: 1)
+        }
+    }
+
+    /// Altta hep görünen şerit: satın alma düğmesi ve hemen altında açık şart.
+    private var purchaseBar: some View {
+        VStack(spacing: 10) {
+            purchaseButton
+            if let line = purchaseTerms {
+                Text(line)
+                    .font(.footnote)
+                    .foregroundStyle(.white.opacity(0.75))
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 12)
+        .padding(.bottom, 8)
+        .frame(maxWidth: .infinity)
+        .background {
+            // Kaydırılan içerik şeridin üstünde gecenin rengine yumuşakça karışır.
+            LinearGradient(stops: [
+                .init(color: PaywallStyle.night.opacity(0), location: 0),
+                .init(color: PaywallStyle.night.opacity(0.92), location: 0.3),
+                .init(color: PaywallStyle.night, location: 1),
+            ], startPoint: .top, endPoint: .bottom)
+            .padding(.top, -28)
+            .ignoresSafeArea(edges: .bottom)
         }
     }
 
@@ -194,12 +287,20 @@ struct PaywallView: View {
             }
         } label: {
             Text(buttonTitle)
-                .font(.headline)
+                .font(.headline.weight(.bold))
+                .foregroundStyle(PaywallStyle.ink)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 16)
-                .foregroundStyle(.white)
-                .background(WordTheme.rose.gradient(for: .love),
-                            in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .frame(height: 56)
+                .background(PaywallStyle.button, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay {
+                    if !reduceMotion && selected != nil {
+                        ShineSweep()
+                            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    }
+                }
+                .shadow(color: Glow.pink.opacity(0.35), radius: 14, y: 6)
         }
         .buttonStyle(.plain)
         .disabled(selected == nil || premium.busy)
@@ -207,23 +308,92 @@ struct PaywallView: View {
     }
 
     private var legal: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 14) {
+            Button("Satın alımları geri yükle") {
+                Task { await premium.restore() }
+            }
+            .font(.subheadline.weight(.semibold))
+            .disabled(premium.busy)
+
             if !termsText.isEmpty {
                 Text(termsText)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.white.opacity(0.55))
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            HStack(spacing: 18) {
-                Button("Geri yükle") {
-                    Task { await premium.restore() }
-                }
+
+            HStack(spacing: 8) {
                 Link("Kullanım Koşulları", destination: Links.terms)
+                Text(verbatim: "·")
+                    .foregroundStyle(.white.opacity(0.4))
                 Link("Gizlilik", destination: Links.privacy)
             }
             .font(.caption.weight(.semibold))
         }
+        .tint(.white)
+        .frame(maxWidth: .infinity)
+    }
+
+    // MARK: - Özellikler
+
+    private struct Feature: Identifiable {
+        let symbol: String
+        let tint: Color
+        let title: String
+        let detail: String
+        var id: String { symbol }
+    }
+
+    /// Premium'un açtıkları; hepsi uygulamada gerçekten olan özellikler (sınav paketleri "yakında").
+    private var featureList: [Feature] {
+        let n: Int = AppSettings.freeFavoriteLimit
+        return [
+            Feature(symbol: "books.vertical.fill", tint: .pink,
+                    title: isClassic ? String(localized: "7 kategori, 6.000+ kelime")
+                                     : String(localized: "Bütün kategoriler"),
+                    detail: isClassic ? String(localized: "Aşk & Duygular, İş, Mühendislik, Akademik/YDS, Seyahat, Sağlık")
+                                      : premiumTopics),
+            Feature(symbol: "infinity", tint: .purple,
+                    title: String(localized: "Sınırsız ders, pratik ve kelime avı"),
+                    detail: String(localized: "Telaffuz koçu da sınırsız; günlük sınırlar kalkar")),
+            Feature(symbol: "apps.iphone", tint: .teal,
+                    title: String(localized: "Orta ve büyük widget, seri widget'ı"),
+                    detail: String(localized: "Kelimeler ana ekranında hep göz önünde")),
+            Feature(symbol: "paintpalette.fill", tint: .orange,
+                    title: String(localized: "Bütün temalar ve uygulama simgeleri"),
+                    detail: String(localized: "Kilit ve ana ekranın sana özel renklerde")),
+            Feature(symbol: "heart.fill", tint: .red,
+                    title: String(localized: "Sınırsız favori"),
+                    detail: String(localized: "Ücretsiz sürümdeki \(n) favori sınırı kalkar")),
+            Feature(symbol: "graduationcap.fill", tint: .blue,
+                    title: String(localized: "Yakında: sınav paketleri"),
+                    detail: String(localized: "Sınava hazırlananlara özel kelime setleri")),
+        ]
+    }
+
+    // MARK: - Fiyat hesapları
+
+    /// Yıllık planın aylık plana göre kazancı; ikisinin de gerçek fiyatından.
+    private struct Savings {
+        /// Arayüz dilinin yüzde biçimiyle, aşağı yuvarlanmış ("%49"): kazanç hiç abartılmaz.
+        let percent: String
+        /// Aylık planla bir yılda ödenecek tutardan farkı, mağazanın para birimiyle.
+        let perYear: String
+    }
+
+    private func savings(yearly: Product) -> Savings? {
+        guard let monthly = premium.product(PremiumStore.monthlyID), monthly.price > 0 else { return nil }
+        let monthlyYear = monthly.price * 12
+        guard yearly.price < monthlyYear else { return nil }
+        let ratio = NSDecimalNumber(decimal: yearly.price / monthlyYear).doubleValue
+        // Küçük pay: kayan nokta artığı (49,99999…) yüzdeyi bir eksik göstermesin.
+        let rawPercent: Double = (1 - ratio) * 100 + 0.000001
+        let percent = Int(rawPercent.rounded(.down))
+        guard percent >= 1 else { return nil }
+        let fraction = Double(percent) / 100
+        return Savings(percent: fraction.formatted(.percent.precision(.fractionLength(0)).locale(Locale.ui)),
+                       perYear: (monthlyYear - yearly.price).formatted(yearly.priceFormatStyle))
     }
 
     // MARK: - Metinler
@@ -237,16 +407,27 @@ struct PaywallView: View {
     }
 
     private var buttonTitle: String {
-        guard let product = selected else { return String(localized: "Premium'a geç") }
-        if let trial = trialText(for: product) { return String(localized: "\(trial) ücretsiz dene") }
-        return product.id == PremiumStore.lifetimeID ? String(localized: "Ömür boyu Premium al") : String(localized: "Premium'a geç")
+        if let product = selected, let trial = trialText(for: product) {
+            return String(localized: "\(trial) ücretsiz dene")
+        }
+        return String(localized: "Premium'a geç")
     }
 
+    /// Düğmenin hemen altındaki açık şart: deneme süresi, sonraki ücret, yenileme, iptal.
+    private var purchaseTerms: String? {
+        guard let product = selected else { return nil }
+        if let trial = trialText(for: product) {
+            return String(localized: "\(trial) ücretsiz, sonra \(product.displayPrice) / yıl. İstediğin zaman iptal et.")
+        }
+        if product.id == PremiumStore.monthlyID {
+            return String(localized: "\(product.displayPrice) / ay, her ay yenilenir. İstediğin zaman iptal et.")
+        }
+        return String(localized: "\(product.displayPrice) / yıl, her yıl yenilenir. İstediğin zaman iptal et.")
+    }
+
+    /// Otomatik yenileme açıklaması (Apple 3.1.2).
     private var termsText: String {
         guard let product = selected else { return "" }
-        if product.id == PremiumStore.lifetimeID {
-            return String(localized: "Tek seferlik ödeme, abonelik değildir. Ödeme Apple Kimliği hesabından alınır.")
-        }
         var text = String(localized: "Ödeme Apple Kimliği hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse otomatik yenilenir. İstediğin zaman Ayarlar → Apple Kimliği → Abonelikler'den iptal edebilirsin.")
         if trialText(for: product) != nil {
             text = String(localized: "Deneme bitmeden iptal edersen ücret alınmaz.") + " " + text
@@ -254,42 +435,7 @@ struct PaywallView: View {
         return text
     }
 
-    private func title(for product: Product) -> String {
-        switch product.id {
-        case PremiumStore.yearlyID: return String(localized: "Yıllık")
-        case PremiumStore.monthlyID: return String(localized: "Aylık")
-        case PremiumStore.lifetimeID: return String(localized: "Ömür boyu")
-        default: return product.displayName
-        }
-    }
-
-    private func detail(for product: Product) -> String {
-        switch product.id {
-        case PremiumStore.yearlyID:
-            let perMonth = (product.price / 12).formatted(product.priceFormatStyle)
-            return String(localized: "\(product.displayPrice) / yıl · aylık \(perMonth)")
-        case PremiumStore.monthlyID:
-            return String(localized: "\(product.displayPrice) / ay")
-        default:
-            return String(localized: "\(product.displayPrice) · tek sefer öde, hep senin")
-        }
-    }
-
-    private func badge(for product: Product) -> String? {
-        switch product.id {
-        case PremiumStore.yearlyID:
-            if let trial = trialText(for: product) {
-                return String(localized: "\(trial.uppercased(with: .ui)) ÜCRETSİZ")
-            }
-            return String(localized: "EN AVANTAJLI")
-        case PremiumStore.lifetimeID:
-            return String(localized: "ABONELİK YOK")
-        default:
-            return nil
-        }
-    }
-
-    /// "7 gün" gibi deneme süresi; deneme hakkı yoksa nil.
+    /// "1 hafta" gibi deneme süresi; deneme hakkı yoksa nil.
     private func trialText(for product: Product) -> String? {
         guard premium.trialEligible,
               product.id == PremiumStore.yearlyID,
@@ -300,73 +446,193 @@ struct PaywallView: View {
     }
 }
 
+// MARK: - Görünüm parçaları
+
+/// Ödeme ekranının renkleri.
+private enum PaywallStyle {
+    /// Işıltılı düğme ve şeritlerin üstündeki koyu yazı (gece plakasının tonu).
+    static let ink = Color(red: 0.10, green: 0.06, blue: 0.22)
+    /// Alttaki satın alma şeridinin zemini (gece arka planının alt tonu).
+    static let night = Color(red: 0.16, green: 0.09, blue: 0.30)
+    /// Tasarruf ve deneme yazılarının yeşili.
+    static let mint = Color(red: 0.42, green: 0.90, blue: 0.66)
+    /// Satın alma düğmesi ve "En avantajlı" şeridi: altın → pembe → mor.
+    static let button = LinearGradient(colors: [Glow.gold, Glow.pink, Glow.violet],
+                                       startPoint: .leading, endPoint: .trailing)
+}
+
 private struct FeatureRow: View {
     let symbol: String
-    let color: Color
+    let tint: Color
     let title: String
     let detail: String
 
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
             Image(systemName: symbol)
-                .font(.body.weight(.semibold))
+                .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(.white)
                 .frame(width: 36, height: 36)
-                .background(color.gradient, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .background(tint.gradient, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.white)
                 Text(detail)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.white.opacity(0.65))
                     .fixedSize(horizontal: false, vertical: true)
             }
+            Spacer(minLength: 0)
         }
+        .accessibilityElement(children: .combine)
     }
 }
 
+/// Bir abonelik planı: solda seçim işareti ve ad, sağda faturalanan tutar (en belirgin fiyat).
 private struct PlanCard: View {
+    struct Note {
+        let symbol: String
+        let tint: Color
+        let text: Text
+    }
+
     let title: String
-    let detail: String
-    let badge: String?
+    let price: String
+    let period: Text
+    var subtitle: Text? = nil
+    var badge: Text? = nil
+    var ribbon: String? = nil
+    var notes: [Note] = []
     let selected: Bool
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 14) {
-                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                    .font(.title2)
-                    .foregroundStyle(selected ? AnyShapeStyle(.tint) : AnyShapeStyle(Color.secondary.opacity(0.4)))
-                VStack(alignment: .leading, spacing: 3) {
-                    HStack(spacing: 8) {
-                        Text(title)
-                            .font(.headline)
-                        if let badge {
-                            Text(badge)
-                                .font(.system(size: 10, weight: .heavy))
-                                .foregroundStyle(.white)
-                                .padding(.horizontal, 7)
-                                .padding(.vertical, 3)
-                                .background(WordTheme.rose.gradient(for: .love), in: Capsule())
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(alignment: .center, spacing: 14) {
+                    SelectionMark(selected: selected)
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(spacing: 8) {
+                            Text(title)
+                                .font(.headline)
+                            if let badge {
+                                badge
+                                    .font(.caption2.weight(.heavy))
+                                    .foregroundStyle(PaywallStyle.mint)
+                                    .lineLimit(1)
+                                    .padding(.horizontal, 7)
+                                    .padding(.vertical, 3)
+                                    .background(PaywallStyle.mint.opacity(0.16), in: Capsule())
+                            }
+                        }
+                        if let subtitle {
+                            subtitle
+                                .font(.subheadline)
+                                .foregroundStyle(.white.opacity(0.7))
                         }
                     }
-                    Text(detail)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                    Spacer(minLength: 8)
+                    VStack(alignment: .trailing, spacing: 2) {
+                        Text(price)
+                            .font(.title3.weight(.bold))
+                        period
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(.white.opacity(0.6))
+                    }
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
                 }
-                Spacer(minLength: 0)
+                if !notes.isEmpty {
+                    Rectangle()
+                        .fill(.white.opacity(0.12))
+                        .frame(height: 1)
+                    VStack(alignment: .leading, spacing: 6) {
+                        ForEach(notes.indices, id: \.self) { i in
+                            Label {
+                                notes[i].text
+                            } icon: {
+                                Image(systemName: notes[i].symbol)
+                                    .foregroundStyle(notes[i].tint)
+                            }
+                            .font(.footnote)
+                            .foregroundStyle(.white.opacity(0.85))
+                        }
+                    }
+                }
             }
+            .foregroundStyle(.white)
             .padding(16)
-            .background(Color(.secondarySystemGroupedBackground),
-                        in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .stroke(selected ? AnyShapeStyle(.tint) : AnyShapeStyle(Color.clear), lineWidth: 2)
-            )
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.white.opacity(selected ? 0.1 : 0.05),
+                        in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .strokeBorder(selected ? AnyShapeStyle(Glow.gradient) : AnyShapeStyle(Color.white.opacity(0.14)),
+                                  lineWidth: selected ? 2 : 1)
+            }
+            .overlay(alignment: .topTrailing) {
+                if let ribbon {
+                    Text(ribbon)
+                        .font(.system(size: 11, weight: .heavy))
+                        .tracking(0.6)
+                        .foregroundStyle(PaywallStyle.ink)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 4)
+                        .background(PaywallStyle.button, in: Capsule())
+                        .shadow(color: Glow.pink.opacity(0.4), radius: 6, y: 2)
+                        .offset(x: -14, y: -11)
+                }
+            }
+            .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
         .buttonStyle(.plain)
         .sensoryFeedback(.selection, trigger: selected)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+/// Planın seçim işareti: seçiliyse ışıltılı daire ve onay.
+private struct SelectionMark: View {
+    let selected: Bool
+
+    var body: some View {
+        ZStack {
+            if selected {
+                Circle()
+                    .fill(Glow.gradient)
+                Image(systemName: "checkmark")
+                    .font(.system(size: 11, weight: .black))
+                    .foregroundStyle(PaywallStyle.ink)
+            } else {
+                Circle()
+                    .strokeBorder(.white.opacity(0.35), lineWidth: 1.5)
+            }
+        }
+        .frame(width: 24, height: 24)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Satın alma düğmesinin üstünden birkaç saniyede bir geçen ışık ("Hareketi Azalt"ta gösterilmez).
+private struct ShineSweep: View {
+    @State private var start = Date()
+
+    var body: some View {
+        TimelineView(.animation) { context in
+            let t = context.date.timeIntervalSince(start).truncatingRemainder(dividingBy: 3.6)
+            let p = CGFloat(min(max((t - 1.4) / 0.9, 0), 1))
+            GeometryReader { geo in
+                let band = geo.size.width * 0.3
+                LinearGradient(colors: [.white.opacity(0), .white.opacity(0.5), .white.opacity(0)],
+                               startPoint: .leading, endPoint: .trailing)
+                    .frame(width: band, height: geo.size.height * 2)
+                    .rotationEffect(.degrees(18))
+                    .offset(x: -band * 1.5 + p * (geo.size.width + band * 3), y: -geo.size.height / 2)
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
 
@@ -421,11 +687,17 @@ struct PremiumNudge: View {
 }
 
 extension Product.SubscriptionPeriod {
-    /// "7 gün", "1 ay", "1 yıl" gibi.
+    /// "1 hafta", "3 gün", "1 ay", "1 yıl" gibi, arayüz dilinde.
     var turkish: String {
         switch unit {
-        case .day: return String(localized: "\(value) gün")
-        case .week: return String(localized: "\(value * 7) gün")
+        case .day:
+            // Mağaza bir haftalık denemeyi 7 gün diye de verebilir: "1 hafta" yazılsın.
+            if value >= 7 && value % 7 == 0 {
+                let n = value / 7
+                return String(localized: "\(n) hafta")
+            }
+            return String(localized: "\(value) gün")
+        case .week: return String(localized: "\(value) hafta")
         case .month: return String(localized: "\(value) ay")
         case .year: return String(localized: "\(value) yıl")
         @unknown default: return "\(value)"

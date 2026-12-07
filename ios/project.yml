@@ -34,6 +34,9 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_PREFIX).eng
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # Premium'a özel alternatif simgeler (App/AppIconPicker.swift; görseller tools/make_icon.py).
+        # actool bunları Info.plist'e CFBundleAlternateIcons olarak yazar. Adlar AppIcon enum'uyla aynı.
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: [AppIcon-Night, AppIcon-Sunset, AppIcon-Ocean, AppIcon-Sakura, AppIcon-Gold]
         # Translation iOS 17.4+; daha eski iOS'ta da açılabilsin diye zayıf bağla.
         OTHER_LDFLAGS: ["$(inherited)", "-weak_framework", "Translation"]
     info:
@@ -51,7 +54,7 @@ targets:
         NSSpeechRecognitionUsageDescription: Söylediğin kelimeyi yazıya çevirip telaffuzunu puanlamak için.
         # Paylaşım penceresindeki "Görseli Kaydet" için (yalnızca ekleme izni; fotoğraflar okunmaz).
         NSPhotoLibraryAddUsageDescription: Paylaşım kartlarını fotoğraflarına kaydedebilmen için.
-        # Widget bağlantıları: polyglow://premium (kilitli büyük widget), polyglow://journey (seri).
+        # Widget bağlantıları: polyglow://premium (kilitli orta/büyük ve seri widget'ı), polyglow://journey (seri).
         # Eski eng:// adresleri de çalışmaya devam eder.
         CFBundleURLTypes:
           - CFBundleURLName: polyglow

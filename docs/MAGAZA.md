@@ -9,7 +9,7 @@ Karakter sınırları App Store Connect'inkiler; parantez içindeki sayılar met
 |---|---|---|
 | Ad | Polyglow | Ana ekranda görünen ad (`CFBundleDisplayName`) |
 | Paket kimliği | `com.example.eng` → hesap açılınca `<senin-önekin>.eng` | CI'da `BUNDLE_PREFIX` secret'ı ile değişir; sonradan değiştirilemez |
-| Ürünler | `polyglow.premium.yearly`, `polyglow.premium.monthly`, `polyglow.premium.lifetime` | Adımlar: [PREMIUM.md](PREMIUM.md) |
+| Ürünler | `polyglow.premium.yearly`, `polyglow.premium.monthly` (iki abonelik, ömür boyu ürün yok) | Adımlar: [PREMIUM.md](PREMIUM.md) |
 | Bağlantı adresi | `polyglow://` (eski `eng://` da çalışır) | Widget'lar kullanır |
 | Kategori | Eğitim (birincil), Başvuru (ikincil) | |
 | Yaş derecesi | 4+ | Reklam, sohbet, kullanıcılar arası içerik yok |
@@ -85,8 +85,9 @@ Her gün yeni bir kelime: gündüz/gece manzaralı widget'lar, günlük görevle
 >
 > POLYGLOW PREMIUM
 > Bütün kategoriler (Aşk ve Duygular, İş, Seyahat, Sağlık, Mühendislik, Akademik/YDS), bütün
-> temalar, büyük widget ve sınırsız telaffuz koçu, kelime avı ve oyun. Yıllık (7 gün ücretsiz
-> deneme), aylık ya da ömür boyu. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse
+> temalar, orta ve büyük Günün Kelimesi widget'ı, Seri ve görevler widget'ı, 5 farklı uygulama
+> simgesi; sınırsız ders, pratik, kelime avı, telaffuz koçu ve favori. Yıllık (1 hafta ücretsiz
+> deneme) ya da aylık. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse
 > kendiliğinden yenilenir; App Store hesap ayarlarından yönetilir.
 >
 > Kullanım koşulları: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
@@ -141,8 +142,9 @@ sky where every word you learn becomes a star.
 > Apple or Google to back it up.
 >
 > POLYGLOW PREMIUM
-> All categories, all themes, the large widget and unlimited coach, word hunt and games. Yearly
-> (7-day free trial), monthly or lifetime. Subscriptions renew automatically unless cancelled at
+> All categories, all themes, medium and large Word of the Day widgets, the Streak & quests
+> widget, 5 alternate app icons, and unlimited lessons, practice, word hunt, coach and favorites.
+> Yearly (1-week free trial) or monthly. Subscriptions renew automatically unless cancelled at
 > least 24 hours before the end of the period; manage them in your App Store account settings.
 >
 > Terms of use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

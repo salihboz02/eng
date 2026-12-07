@@ -8,11 +8,19 @@ Logo: gece plakasının üstünde, içinde parlayan dört köşeli bir yıldız 
   ios/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png         normal (köşesiz, opak)
   ios/App/Assets.xcassets/AppIcon.appiconset/icon-1024-dark.png    koyu ana ekran (iOS 18)
   ios/App/Assets.xcassets/AppIcon.appiconset/icon-1024-tinted.png  renklendirilmiş (iOS 18, gri tonlu)
+  ios/App/Assets.xcassets/AppIcon-<Ad>.appiconset/icon-1024.png    Premium'a özel alternatif simgeler
+                                                                    (ALTERNATES; tek boy, köşesiz, opak)
+  ios/App/Assets.xcassets/IconPreview-<Ad>.imageset/*.png           simge seçicideki önizlemeler (Default
+                                                                    dahil; alternatif simgeler UIImage ile
+                                                                    okunamadığı için ayrı görsel)
   site/icon-512.png, site/apple-touch-icon.png                      köşeleri yuvarlatılmış, şeffaf
   site/og.png                                                       bağlantı önizlemesi (1200×630)
 
-Kullanım: python3 tools/make_icon.py
+Kullanım:
+  python3 tools/make_icon.py               # hepsi
+  python3 tools/make_icon.py --alternates  # yalnızca alternatif simgeler ve önizlemeler
 """
+import argparse
 import json
 import math
 from pathlib import Path
@@ -21,8 +29,10 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-ICONSET = ROOT / "ios/App/Assets.xcassets/AppIcon.appiconset"
+ASSETS = ROOT / "ios/App/Assets.xcassets"
+ICONSET = ASSETS / "AppIcon.appiconset"
 SITE = ROOT / "site"
+PREVIEW_SIZE = 240  # simge seçicideki önizleme (76 pt × 3)
 
 SS = 3  # süper örnekleme: kenarlar yumuşak olsun
 
@@ -152,6 +162,166 @@ def draw(size, variant="normal"):
     return rgb.resize((size, size), Image.LANCZOS)
 
 
+# MARK: - Alternatif simgeler (Premium)
+
+# Logo aynı (balon, içinde parıltı, sağ üstte küçük parıltı); plaka, ışıma ve renkler farklı.
+# Ad; Assets.xcassets'teki AppIcon-<Ad>.appiconset ve IconPreview-<Ad>.imageset adlarında,
+# ios/App/AppIconPicker.swift'teki AppIcon enum'unda ve ios/project.yml'deki
+# ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES listesinde geçer: dördü aynı kalmalı.
+#   plate: plaka gradyanı (konum, renk), angle: gradyan açısı (45° sol üstten sağ alta, 90° yukarıdan aşağı)
+#   glow: (renk, güç, merkez (x, y) 0–1, erim) yumuşak ışıma
+#   bubble: balon gradyanı, bubble_glow: (renk, güç) balonun çevresindeki ışıltı
+#   star / star_halo: balondaki parıltının rengi ve halesi, small: sağ üstteki küçük parıltı
+#   dust / waves / petals: süs (yıldız tozu, dalga, sakura yaprağı)
+ALTERNATES = {
+    # Gece: kömür lacivert gökyüzü, yıldız tozu, buz mavisinden mora balon.
+    "Night": dict(
+        plate=[(0, (3, 5, 16)), (0.6, (10, 15, 40)), (1, (26, 32, 76))], angle=60,
+        glow=((86, 128, 255), 0.26, (0.5, 1.0), 0.75),
+        bubble=[(0, (168, 238, 255)), (0.3, (118, 186, 255)), (0.55, (100, 118, 255)), (0.8, (156, 96, 244)),
+                (1, (176, 92, 236))],
+        bubble_glow=((110, 150, 255), 0.5),
+        star=(255, 255, 255), star_halo=0.7, small=(255, 255, 255),
+        dust=80,
+    ),
+    # Gün batımı: altından mora gökyüzü, balonun arkasında güneş ışıltısı, fildişi balon.
+    "Sunset": dict(
+        plate=[(0, (255, 196, 108)), (0.5, (245, 112, 102)), (1, (116, 38, 112))], angle=90,
+        glow=((255, 236, 186), 0.42, (0.5, 0.5), 0.6),
+        bubble=[(0, (255, 252, 244)), (1, (255, 218, 190))],
+        bubble_glow=((255, 140, 100), 0.45),
+        star=(214, 64, 104), star_halo=0.0, small=(255, 255, 255),
+    ),
+    # Okyanus: lacivertten turkuaza, alttan su ışıltısı ve dalgalar.
+    "Ocean": dict(
+        plate=[(0, (3, 28, 64)), (1, (0, 124, 148))], angle=45,
+        glow=((64, 232, 214), 0.30, (0.5, 1.0), 0.75),
+        bubble=[(0, (140, 252, 226)), (0.5, (30, 172, 222)), (1, (26, 92, 212))],
+        bubble_glow=((60, 220, 230), 0.5),
+        star=(255, 255, 255), star_halo=0.7, small=(255, 255, 255),
+        waves=3,
+    ),
+    # Sakura: açık pembe zemin, uçuşan yapraklar, pembe balon.
+    "Sakura": dict(
+        plate=[(0, (255, 243, 247)), (0.55, (252, 212, 226)), (1, (243, 174, 200))], angle=45,
+        glow=((255, 255, 255), 0.55, (0.2, 0.1), 0.7),
+        bubble=[(0, (255, 166, 200)), (0.5, (241, 98, 154)), (1, (204, 62, 132))],
+        bubble_glow=((240, 110, 160), 0.35),
+        star=(255, 255, 255), star_halo=0.6, small=(230, 86, 146),
+        petals=True,
+    ),
+    # Altın: sıcak siyah plaka, metalik altın balon, koyu parıltı.
+    "Gold": dict(
+        plate=[(0, (24, 20, 14)), (1, (46, 36, 23))], angle=45,
+        glow=((255, 200, 100), 0.22, (0.5, 1.0), 0.75),
+        bubble=[(0, (255, 244, 206)), (0.38, (236, 188, 90)), (0.62, (255, 226, 150)), (1, (174, 116, 40))],
+        bubble_glow=((255, 196, 90), 0.35),
+        star=(44, 32, 18), star_halo=0.0, small=(255, 222, 140),
+    ),
+}
+
+# Sakura yaprakları: (x, y, boy, açı°); balonun ve küçük parıltının çevresinde.
+PETALS = [(0.14, 0.17, 1.0, 35), (0.09, 0.50, 0.8, -20), (0.19, 0.87, 1.1, 60), (0.52, 0.94, 0.7, 10),
+          (0.85, 0.86, 0.95, -40), (0.92, 0.55, 0.75, 75), (0.60, 0.07, 0.7, -65), (0.36, 0.06, 0.6, 20)]
+
+
+def star_dust(big, count, seed=11):
+    """Gökyüzüne serpiştirilmiş küçük yıldızlar (alfa maskesi)."""
+    layer = Image.new("L", (big, big), 0)
+    dots = ImageDraw.Draw(layer)
+    rng = np.random.default_rng(seed)
+    for _ in range(count):
+        px, py = rng.uniform(0, big), rng.uniform(0, big)
+        r = rng.uniform(0.0011, 0.0032) * big
+        dots.ellipse([px - r, py - r, px + r, py + r], fill=int(rng.uniform(70, 230)))
+    return np.asarray(layer, np.float32) / 255
+
+
+def wave_bands(x, y, big, count):
+    """Altta yumuşak dalga çizgileri (alfa maskesi)."""
+    out = np.zeros((big, big), np.float32)
+    for i in range(count):
+        line = big * (0.80 + 0.06 * i) + big * (0.010 + 0.003 * i) * np.sin(
+            2 * np.pi * x / (big * (0.30 + 0.06 * i)) + i * 1.7)
+        d = np.abs(y - line) / (big * 0.0045)
+        out = np.maximum(out, np.clip(1 - d, 0, 1) * (0.16 - 0.035 * i))
+    return blur(out, big * 0.002)
+
+
+def petal(cx, cy, scale, angle_deg, big):
+    """Sakura yaprağı: bir ucu daha dolgun küçük bir damla."""
+    rx, ry = big * 0.034 * scale, big * 0.021 * scale
+    a = math.radians(angle_deg)
+    pts = []
+    for i in range(48):
+        t = 2 * math.pi * i / 48
+        px = rx * math.cos(t)
+        py = ry * math.sin(t) * (0.75 + 0.25 * math.cos(t))
+        pts.append((cx * big + px * math.cos(a) - py * math.sin(a),
+                    cy * big + px * math.sin(a) + py * math.cos(a)))
+    return pts
+
+
+def draw_alternate(size, style):
+    """ALTERNATES'teki bir stille simge: köşesiz, opak (iOS köşeleri kendisi yuvarlar)."""
+    big = size * SS
+    y, x = np.mgrid[0:big, 0:big].astype(np.float32)
+    img = linear((big, big), style["plate"], angle_deg=style.get("angle", 45))
+    color, strength, (gx, gy), reach = style["glow"]
+    d = np.sqrt((x - big * gx) ** 2 + (y - big * gy) ** 2) / (big * reach)
+    img = over(img, color, np.clip(1 - d, 0, 1) * strength)
+
+    if style.get("dust"):
+        img = over(img, (255, 255, 255), star_dust(big, style["dust"]))
+    if style.get("waves"):
+        img = over(img, (255, 255, 255), wave_bands(x, y, big, style["waves"]))
+    if style.get("petals"):
+        for i, (px, py, scale, angle) in enumerate(PETALS):
+            tone, alpha = ((255, 255, 255), 0.85) if i % 2 == 0 else ((250, 160, 192), 0.9)
+            img = over(img, tone, blur(mask(petal(px, py, scale, angle, big), big), big * 0.0015) * alpha)
+
+    bubble_m = mask([(px * SS, py * SS) for px, py in bubble(size)], big)
+    star_m = mask(sparkle(big / 2, big / 2 - big * 0.04, big * 0.17), big)
+    small_m = mask(sparkle(big / 2 + big * 0.31, big / 2 - big * 0.31, big * 0.06), big)
+    glow_color, glow_alpha = style["bubble_glow"]
+    img = over(img, glow_color, blur(bubble_m, big * 0.025) * glow_alpha)  # balonun ışıltısı
+    img = over(img, linear((big, big), style["bubble"]), bubble_m)
+    if style.get("star_halo", 0) > 0:
+        img = over(img, style["star"], blur(star_m, big * 0.012) * style["star_halo"])
+    img = over(img, style["star"], star_m)
+    img = over(img, style["small"], small_m * 0.92)
+    rgb = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGB")
+    return rgb.resize((size, size), Image.LANCZOS)
+
+
+def write_contents(folder, images):
+    folder.mkdir(parents=True, exist_ok=True)
+    contents = {"images": images, "info": {"author": "xcode", "version": 1}}
+    (folder / "Contents.json").write_text(json.dumps(contents, indent=2) + "\n")
+
+
+def write_alternates():
+    """Alternatif simge setleri (tek boy 1024) ve seçicideki önizlemeler. Yazılan dosyaları döndürür."""
+    written = []
+    main_icon = ICONSET / "icon-1024.png"
+    previews = {"Default": Image.open(main_icon).convert("RGB") if main_icon.exists() else draw(1024, "normal")}
+    for name, style in ALTERNATES.items():
+        icon = draw_alternate(1024, style)
+        folder = ASSETS / f"AppIcon-{name}.appiconset"
+        write_contents(folder, [{"filename": "icon-1024.png", "idiom": "universal", "platform": "ios",
+                                 "size": "1024x1024"}])
+        icon.save(folder / "icon-1024.png", optimize=True)
+        written.append(folder / "icon-1024.png")
+        previews[name] = icon
+    for name, icon in previews.items():
+        folder = ASSETS / f"IconPreview-{name}.imageset"
+        filename = f"IconPreview-{name}.png"
+        write_contents(folder, [{"filename": filename, "idiom": "universal"}])
+        icon.resize((PREVIEW_SIZE, PREVIEW_SIZE), Image.LANCZOS).save(folder / filename, optimize=True)
+        written.append(folder / filename)
+    return written
+
+
 def og_image():
     """Bağlantı önizlemesi: gece gradyanı, logo, ad ve slogan."""
     w, h = 1200, 630
@@ -189,6 +359,15 @@ def og_image():
 
 
 def main():
+    ap = argparse.ArgumentParser(description="Polyglow simgeleri ve site görselleri")
+    ap.add_argument("--alternates", action="store_true",
+                    help="yalnızca alternatif simgeleri ve önizlemeleri üret (ana simge ve site değişmez)")
+    args = ap.parse_args()
+    if args.alternates:
+        for path in write_alternates():
+            print("yazıldı:", path.relative_to(ROOT))
+        return
+
     ICONSET.mkdir(parents=True, exist_ok=True)
     draw(1024, "normal").save(ICONSET / "icon-1024.png", optimize=True)
     draw(1024, "dark").save(ICONSET / "icon-1024-dark.png", optimize=True)
@@ -209,8 +388,9 @@ def main():
     draw(512, "clear").save(SITE / "icon-512.png", optimize=True)
     draw(180, "normal").save(SITE / "apple-touch-icon.png", optimize=True)
     og_image().save(SITE / "og.png", optimize=True)
+    alternates = write_alternates()
     for path in [ICONSET / "icon-1024.png", ICONSET / "icon-1024-dark.png", ICONSET / "icon-1024-tinted.png",
-                 SITE / "icon-512.png", SITE / "apple-touch-icon.png", SITE / "og.png"]:
+                 SITE / "icon-512.png", SITE / "apple-touch-icon.png", SITE / "og.png", *alternates]:
         print("yazıldı:", path.relative_to(ROOT))
 
 

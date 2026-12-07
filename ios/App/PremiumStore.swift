@@ -3,10 +3,9 @@ import StoreKit
 
 /// App Store satın alımları (StoreKit 2): ürünleri yükler, satın alır ve Premium hakkını takip eder.
 ///
-/// Ürünler App Store Connect'te bu kimliklerle açılmalı (bkz. docs/PREMIUM.md):
-/// - `polyglow.premium.yearly`  — yıllık abonelik (7 gün ücretsiz deneme)
+/// Ürünler App Store Connect'te aynı abonelik grubunda bu kimliklerle açılmalı (bkz. docs/PREMIUM.md):
+/// - `polyglow.premium.yearly`  — yıllık abonelik (1 hafta ücretsiz deneme: tanıtım teklifi)
 /// - `polyglow.premium.monthly` — aylık abonelik
-/// - `polyglow.premium.lifetime` — tek seferlik, ömür boyu
 @MainActor
 final class PremiumStore: ObservableObject {
     enum LoadState: Equatable {
@@ -15,13 +14,12 @@ final class PremiumStore: ObservableObject {
 
     nonisolated static let yearlyID = "polyglow.premium.yearly"
     nonisolated static let monthlyID = "polyglow.premium.monthly"
-    nonisolated static let lifetimeID = "polyglow.premium.lifetime"
-    nonisolated static let productIDs = [yearlyID, monthlyID, lifetimeID]
+    nonisolated static let productIDs = [yearlyID, monthlyID]
 
     @Published private(set) var products: [Product] = []
     @Published private(set) var loadState: LoadState = .idle
     @Published private(set) var isActive: Bool
-    /// Premium'u sağlayan ürün; ömür boyu mu abonelik mi göstermek için.
+    /// Premium'u sağlayan abonelik (yıllık ya da aylık); yoksa nil.
     @Published private(set) var activeProductID: String?
     /// Yıllık abonelikteki ücretsiz denemeden yararlanabilir mi?
     @Published private(set) var trialEligible = false
@@ -51,8 +49,6 @@ final class PremiumStore: ObservableObject {
             await self?.refreshEntitlements()
         }
     }
-
-    var isLifetime: Bool { activeProductID == Self.lifetimeID }
 
     /// Uyarı penceresi için: mesaj varken true; kapatılınca mesajı siler.
     var showsMessage: Bool {
@@ -92,9 +88,7 @@ final class PremiumStore: ObservableObject {
                   transaction.revocationDate == nil
             else { continue }
             if let expiration = transaction.expirationDate, expiration < Date() { continue }
-            if active == nil || transaction.productID == Self.lifetimeID {
-                active = transaction.productID
-            }
+            if active == nil { active = transaction.productID }
         }
         activeProductID = active
         #if SIDELOAD

@@ -26,15 +26,20 @@ seçersin; kelimeler buna göre gelir. (Projenin eski adı **eng**; klasör ve h
   her manzaranın gündüz ve gece hali var, telefon koyu moddayken gece hali gelir. Her widget'ın
   teması ayrı seçilebilir (widget'a basılı tut → Widget'ı Düzenle).
 - **Widget'lar:** "Günün Kelimesi" (kilit ekranı: dikdörtgen, tek satır, yuvarlak; ana ekran:
-  küçük, orta, büyük) ve "Seri ve görevler".
+  küçük, orta, büyük) ve "Seri ve görevler" (ana ekran küçük ve kilit ekranı).
 - **Telaffuz koçu:** kelimeyi söylersin, telefon dinleyip 0–100 puanlar.
 - **Kelime avı:** kamerayı bir nesneye tut, öğrendiğin dildeki adını gör; koleksiyona ekle
   (sözlükte yoksa iOS 18+ Apple çevirisi).
 - **Paylaşım stüdyosu:** günün kelimesi, "bil bakalım" sorusu, gökyüzü, rozet ve av fotoğrafı
   kartları; hikaye (9:16) ya da kare, gündüz/gece, tema seçimi. Kartlarda logo ve QR kod var.
-- **Hatırlatma:** seçilen saatte günün kelimesiyle yerel bildirim.
-- **Polyglow Premium:** bütün kategoriler, temaların çoğu, büyük widget ve sınırsız koç, av ve
-  oyun. Diller ve paylaşım herkese ücretsiz. → **[docs/PREMIUM.md](docs/PREMIUM.md)**
+- **Hatırlatma:** seçilen saatte günün kelimesiyle yerel bildirim; ayrıca herkese gün içi
+  hatırlatmalar (Ayarlar'dan kapanır).
+- **Polyglow Premium:** bütün kategoriler ve temalar, orta ve büyük Günün Kelimesi widget'ı,
+  "Seri ve görevler" widget'ı (ana ekran ve kilit ekranı), 5 alternatif uygulama simgesi, sınırsız
+  ders, pratik, av, koç ve favori (ücretsizde 20). Ücretsizde küçük Günün Kelimesi widget'ı ve kilit
+  ekranı aksesuarları var. Yıllık (1 hafta ücretsiz deneme) ya da aylık abonelik; ödeme ekranı ilk
+  açılış turunun sonunda da çıkar (kapatılabilir). Diller ve paylaşım herkese ücretsiz.
+  → **[docs/PREMIUM.md](docs/PREMIUM.md)**
 
 Linux'ta derlenemez; **GitHub Actions'taki macOS** derler.
 - **Ücretsiz deneme (99 $ gerekmez):** her push'ta imzasız `Eng.ipa` üretilir; ücretsiz Apple ID
@@ -166,4 +171,7 @@ python3 tools/build_words.py --scriptable daily travel
 - [x] Arayüz çevirileri: 8 dil, telefonun diline göre (izin metinleri dahil)
 - [x] Çok dilli sözlüğe Seyahat (186), Aşk ve Duygular (135), İş (115), Sağlık (105) kavramları
 - [x] Kelime arama ve favoriler (ücretsizde 20 favori)
+- [x] Liquid Glass görünümü (Xcode 26), yeni ödeme ekranı (yıllık + aylık, yıllıkta 1 hafta deneme)
+- [x] İlk açılış turu, Premium widget'lar (orta/büyük Günün Kelimesi, "Seri ve görevler")
+- [x] 5 alternatif uygulama simgesi, gün içi hatırlatmalar, telaffuz koçu düzeltmesi
 - [ ] Sınav paketleri (YDS, YÖKDİL, YDT, LGS)

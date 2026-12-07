@@ -69,8 +69,8 @@ struct RootView: View {
         .onChange(of: premium.isActive, initial: true) { _, active in
             model.setPremium(active)
         }
-        // Widget bağlantıları: polyglow://premium (kilitli büyük widget), polyglow://journey (seri
-        // widget'ı). Eski eng:// adresleri de kabul edilir; bilinmeyen adresler yok sayılır.
+        // Widget bağlantıları: polyglow://premium (kilitli orta/büyük ve Seri widget'ı),
+        // polyglow://journey (seri widget'ı). Eski eng:// adresleri de kabul edilir; bilinmeyen adresler yok sayılır.
         .onOpenURL { url in
             guard let scheme = url.scheme?.lowercased(), scheme == "polyglow" || scheme == "eng" else { return }
             switch url.host() {
@@ -94,7 +94,7 @@ struct MainTabView: View {
     var body: some View {
         TabView(selection: $model.tab) {
             HomeView()
-                .toolbarBackground(.visible, for: .tabBar)
+                .classicTabBarBackground()
                 .tabItem { Label("Bugün", systemImage: "sun.max.fill") }
                 .tag(AppTab.today)
             LessonsView()
@@ -104,18 +104,24 @@ struct MainTabView: View {
                 .tabItem { Label("Pratik", systemImage: "gamecontroller.fill") }
                 .tag(AppTab.practice)
             JourneyView()
-                .toolbarBackground(.visible, for: .tabBar)
-                .toolbarColorScheme(.dark, for: .tabBar)
+                .classicTabBarBackground(dark: true)
                 .tabItem { Label("İlerleme", systemImage: "star.fill") }
                 .tag(AppTab.journey)
             SettingsView()
                 .tabItem { Label("Ayarlar", systemImage: "gearshape.fill") }
                 .tag(AppTab.settings)
         }
+        .minimizesTabBarOnScroll()
         .sheet(isPresented: $model.paywallRequested) {
             PaywallView()
                 .environmentObject(premium)
                 .environmentObject(model)
+        }
+        // Premium kapanınca (abonelik bitti, iade) seçili uygulama simgesi ücretsiz kurala göre
+        // düzeltilir (AppIconManager, AppIconPicker.swift). Açılışta da bakılır: Premium kapalıyken
+        // kalmış alternatif simge sıfırlanır (simge zaten varsayılansa hiçbir şey yapılmaz).
+        .onChange(of: model.isPremium, initial: true) { _, isOn in
+            AppIconManager.enforce(premium: isOn)
         }
         // Mutlu bir anda (seri, seviye, bütün görevler) sürüm başına bir kez puan iste;
         // kutlama görünsün diye biraz bekle. Apple yılda en çok 3 kez gösterir.
@@ -128,6 +134,35 @@ struct MainTabView: View {
             }
             model.reviewRequested = false
             requestReview()
+        }
+    }
+}
+
+private extension View {
+    /// iOS 17-18: sekme çubuğunun zemini hep dolu, manzara ya da gökyüzü üstünde simgeler okunsun;
+    /// `dark` çubuğu koyu yapar (İlerleme'nin gece gökyüzü). iOS 26'da hiçbiri uygulanmaz: sistemin
+    /// cam (Liquid Glass) çubuğu altındaki içeriğe göre kendini ayarlar, bu ayarlar camı bastırırdı.
+    @ViewBuilder
+    func classicTabBarBackground(dark: Bool = false) -> some View {
+        if #available(iOS 26, *) {
+            self
+        } else if dark {
+            self
+                .toolbarBackground(.visible, for: .tabBar)
+                .toolbarColorScheme(.dark, for: .tabBar)
+        } else {
+            self.toolbarBackground(.visible, for: .tabBar)
+        }
+    }
+
+    /// iOS 26: aşağı kaydırınca cam sekme çubuğu küçülür, içerik daha çok görünür; dokununca açılır.
+    /// Önceki sürümlerde değişiklik yok.
+    @ViewBuilder
+    func minimizesTabBarOnScroll() -> some View {
+        if #available(iOS 26, *) {
+            self.tabBarMinimizeBehavior(.onScrollDown)
+        } else {
+            self
         }
     }
 }
