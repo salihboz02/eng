@@ -1,5 +1,5 @@
 {
- "//": "Arayüz çevirileri: sekmeler, Bugün, İlerleme ve Dersler (EngApp, HomeView, JourneyView, LessonsView).",
+ "//": "Arayüz çevirileri: sekmeler, Bugün, İlerleme ve Dersler (EngApp, HomeView, SearchView, JourneyView, LessonsView).",
 
  "Bugün": {"en": "Today", "es": "Hoy", "de": "Heute", "fr": "Aujourd'hui", "it": "Oggi", "ja": "今日", "ko": "오늘"},
  "Dersler": {"en": "Lessons", "es": "Lecciones", "de": "Lektionen", "fr": "Leçons", "it": "Lezioni", "ja": "レッスン", "ko": "레슨"},
@@ -96,5 +96,15 @@
  "Tekrar kutusunda": {"en": "In your review box", "es": "En tu caja de repaso", "de": "In deiner Wiederholungsbox", "fr": "Dans ta boîte de révision", "it": "Nella scatola del ripasso", "ja": "復習ボックス", "ko": "복습 상자에"},
  "Hepsini bildin! Yarın tekrar karşına çıkacaklar.": {"en": "You knew them all! They'll come back tomorrow.", "es": "¡Las sabías todas! Volverán mañana.", "de": "Alles gewusst! Morgen kommen sie wieder.", "fr": "Tu les connaissais tous ! Ils reviendront demain.", "it": "Le sapevi tutte! Domani torneranno.", "ja": "全問正解！明日また出てきます。", "ko": "모두 맞혔어요! 내일 다시 나와요."},
  "Bilemediklerin tekrar kutusunda; yarın yeniden sorulacak.": {"en": "The ones you missed are in your review box; you'll see them again tomorrow.", "es": "Las que fallaste están en tu caja de repaso; mañana te las volveremos a preguntar.", "de": "Was du nicht wusstest, liegt in deiner Wiederholungsbox; morgen wird es noch mal abgefragt.", "fr": "Ceux que tu as ratés sont dans ta boîte de révision ; ils reviendront demain.", "it": "Quelle che hai sbagliato sono nella scatola del ripasso; domani te le richiederemo.", "ja": "間違えた単語は復習ボックスへ。明日もう一度出題します。", "ko": "틀린 단어는 복습 상자에 있어요. 내일 다시 물어볼게요."},
- "Bitti": {"en": "Done", "es": "Listo", "de": "Fertig", "fr": "Terminé", "it": "Fine", "ja": "完了", "ko": "완료"}
+ "Bitti": {"en": "Done", "es": "Listo", "de": "Fertig", "fr": "Terminé", "it": "Fine", "ja": "完了", "ko": "완료"},
+
+ "Kelime ara": {"en": "Search words", "es": "Buscar palabras", "de": "Wörter suchen", "fr": "Rechercher des mots", "it": "Cerca parole", "ja": "単語を検索", "ko": "단어 검색"},
+ "Kelime ya da anlam ara": {"en": "Search for a word or meaning", "es": "Busca una palabra o un significado", "de": "Wort oder Bedeutung suchen", "fr": "Chercher un mot ou un sens", "it": "Cerca una parola o un significato", "ja": "単語または意味で検索", "ko": "단어나 뜻으로 검색"},
+ "Aramaya başla": {"en": "Start searching", "es": "Empieza a buscar", "de": "Suche starten", "fr": "Commence la recherche", "it": "Inizia la ricerca", "ja": "検索を始める", "ko": "검색을 시작하세요"},
+ "“%@” için sonuç yok": {"en": "No results for “%@”", "es": "Sin resultados para “%@”", "de": "Keine Ergebnisse für „%@“", "fr": "Aucun résultat pour « %@ »", "it": "Nessun risultato per “%@”", "ja": "「%@」の結果はありません", "ko": "“%@”에 대한 결과가 없어요"},
+ "Anlam": {"en": "Meaning", "es": "Significado", "de": "Bedeutung", "fr": "Sens", "it": "Significato", "ja": "意味", "ko": "뜻"},
+ "Örnek": {"en": "Example", "es": "Ejemplo", "de": "Beispiel", "fr": "Exemple", "it": "Esempio", "ja": "例文", "ko": "예문"},
+ "Favorilere ekle": {"en": "Add to favorites", "es": "Añadir a favoritos", "de": "Zu Favoriten hinzufügen", "fr": "Ajouter aux favoris", "it": "Aggiungi ai preferiti", "ja": "お気に入りに追加", "ko": "즐겨찾기에 추가"},
+ "Favorilerden çıkar": {"en": "Remove from favorites", "es": "Quitar de favoritos", "de": "Aus Favoriten entfernen", "fr": "Retirer des favoris", "it": "Rimuovi dai preferiti", "ja": "お気に入りから削除", "ko": "즐겨찾기에서 제거"},
+ "Ücretsiz sürümde en fazla %lld favori": {"en": "The free version allows up to %lld favorites", "es": "La versión gratuita permite hasta %lld favoritos", "de": "In der kostenlosen Version sind bis zu %lld Favoriten möglich", "fr": "La version gratuite permet jusqu'à %lld favoris", "it": "La versione gratuita consente fino a %lld preferiti", "ja": "無料版では最大 %lld 件のお気に入り", "ko": "무료 버전에서는 즐겨찾기를 %lld개까지 추가할 수 있어요"}
 }

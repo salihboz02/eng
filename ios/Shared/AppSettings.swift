@@ -25,8 +25,12 @@ struct AppSettings: Equatable {
     var reminderOn: Bool = false
     /// Hatırlatma saati, gece yarısından itibaren dakika (varsayılan 20.00).
     var reminderMinutes: Int = 20 * 60
+    /// Favori kelimeler (Word.id), en yenisi başta. Yedeğe girmez, widget okumaz.
+    var favorites: [String] = []
 
     static let intervalOptions = [5, 15, 30, 60, 120, 240]
+    /// Premium değilken en çok bu kadar favori eklenebilir.
+    static let freeFavoriteLimit = 20
 
     var pair: LanguagePair { LanguagePair(native: nativeLanguage, target: targetLanguage) }
 
@@ -129,9 +133,10 @@ struct AppSettings: Equatable {
         static let targetLanguage = "targetLanguage"
         static let reminderOn = "reminderOn"
         static let reminderMinutes = "reminderMinutes"
+        static let favorites = "favorites"
         static let all = [onboarded, level, topics, interval, seed, known, shift, theme, hunted, premium,
                           appearance, themeMigrated, nativeLanguage, targetLanguage,
-                          reminderOn, reminderMinutes]
+                          reminderOn, reminderMinutes, favorites]
     }
 
     static func load() -> AppSettings {
@@ -183,6 +188,7 @@ struct AppSettings: Equatable {
         if d.object(forKey: Key.reminderMinutes) != nil {
             s.reminderMinutes = min(max(d.integer(forKey: Key.reminderMinutes), 0), 24 * 60 - 1)
         }
+        s.favorites = d.stringArray(forKey: Key.favorites) ?? []
         return s
     }
 
@@ -203,6 +209,7 @@ struct AppSettings: Equatable {
         d.set(targetLanguage.rawValue, forKey: Key.targetLanguage)
         d.set(reminderOn, forKey: Key.reminderOn)
         d.set(reminderMinutes, forKey: Key.reminderMinutes)
+        d.set(favorites, forKey: Key.favorites)
     }
 
     // MARK: - Zaman dilimi

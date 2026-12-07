@@ -15,6 +15,7 @@ final class WordStore {
     private var conceptsCache: [ConceptRecord]?
     private var englishIndex: [String: String]?
     private var index: [String: Word]?
+    private var searchCache: [LanguagePair: [SearchEntry]] = [:]
     private let lock = NSRecursiveLock()
 
     // MARK: - Diller
@@ -143,6 +144,32 @@ final class WordStore {
         return words(for: LanguagePair(native: native, target: language)).first { $0.conceptID == tail }
     }
 
+    /// Seçili çiftte favori kelimeler (en yenisi başta). Yalnızca şu anki öğrenilen dile ait olanlar.
+    func favoriteWords(settings: AppSettings) -> [Word] {
+        let pair = effectivePair(settings)
+        return settings.favorites
+            .compactMap { word(id: $0, native: pair.native) }
+            .filter { $0.language == pair.target && (pair.isClassic ? $0.conceptID == nil : $0.conceptID != nil) }
+    }
+
+    /// Çiftin bütün kelimelerinde arama (seviye süzgeci yok; `topics` verilirse yalnızca o
+    /// kategoriler, Premium kuralı için). Sıra: kelime başı, kelime içi, anlam, okunuş.
+    /// Latin yazıda en az 2 harf, CJK'de 1 karakter gerekir.
+    func search(_ query: String, pair: LanguagePair, topics: Set<Topic>? = nil, limit: Int = 50) -> [Word] {
+        let key = Self.searchKey(query).trimmingCharacters(in: .whitespacesAndNewlines)
+        let minimum = key.unicodeScalars.contains(where: { Self.isCJK($0) }) ? 1 : 2
+        guard key.count >= minimum, limit > 0 else { return [] }
+        let entries = searchEntries(for: pair)
+        var hits: [(rank: Int, index: Int, word: Word)] = []
+        for (index, entry) in entries.enumerated() {
+            if let topics, !topics.contains(entry.word.topic) { continue }
+            guard let rank = Self.rank(of: entry, key: key) else { continue }
+            hits.append((rank, index, entry.word))
+        }
+        hits.sort { $0.rank != $1.rank ? $0.rank < $1.rank : $0.index < $1.index }
+        return hits.prefix(limit).map(\.word)
+    }
+
     /// Kelimeyle aynı listedeki kelimeler (oyunlarda yanlış şıklar için).
     func siblings(of word: Word, native: Language) -> [Word] {
         guard word.conceptID != nil, word.language != native else { return words(in: word.topic) }
@@ -216,6 +243,49 @@ final class WordStore {
         return loaded
     }
 
+    /// Arama için hazır biçim: çiftin her kelimesinin normalleştirilmiş alanları (bir kez hesaplanır).
+    private func searchEntries(for pair: LanguagePair) -> [SearchEntry] {
+        lock.lock()
+        defer { lock.unlock() }
+        if let cached = searchCache[pair] { return cached }
+        let all: [Word] = pair.isClassic ? Topic.allCases.flatMap { words(in: $0) } : words(for: pair)
+        let entries = all.map {
+            SearchEntry(word: $0, text: Self.searchKey($0.text), meaning: Self.searchKey($0.meaning),
+                        reading: Self.searchKey($0.reading))
+        }
+        searchCache[pair] = entries
+        return entries
+    }
+
+    /// ı/İ → i, ß → ss; sonra büyük-küçük harf, aksan ve tam/yarım genişlik farkı yok sayılır.
+    private static func searchKey(_ text: String) -> String {
+        let mapped = text
+            .replacingOccurrences(of: "ı", with: "i")
+            .replacingOccurrences(of: "İ", with: "i")
+            .replacingOccurrences(of: "ß", with: "ss")
+        return mapped.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
+    }
+
+    /// Eşleşmenin sırası (küçük önce); eşleşme yoksa nil.
+    private static func rank(of entry: SearchEntry, key: String) -> Int? {
+        let tokens = entry.text.split(whereSeparator: { !$0.isLetter && !$0.isNumber })
+        if entry.text.hasPrefix(key) || tokens.contains(where: { $0.hasPrefix(key) }) { return 0 }
+        if entry.text.range(of: key) != nil { return 1 }
+        if entry.meaning.range(of: key) != nil { return 2 }
+        if entry.reading.range(of: key) != nil { return 3 }
+        return nil
+    }
+
+    private static func isCJK(_ scalar: Unicode.Scalar) -> Bool {
+        switch scalar.value {
+        case 0x1100...0x11FF, 0x3040...0x30FF, 0x3130...0x318F, 0x3400...0x4DBF,
+             0x4E00...0x9FFF, 0xAC00...0xD7AF, 0xF900...0xFAFF:
+            return true
+        default:
+            return false
+        }
+    }
+
     private static func load(_ topic: Topic) -> [Word] {
         guard let url = Bundle.main.url(forResource: topic.rawValue, withExtension: "json"),
               let data = try? Data(contentsOf: url),
@@ -227,6 +297,14 @@ final class WordStore {
                         feel: r.f == 1)
         }
     }
+}
+
+/// Aramada kullanılan, normalleştirilmiş alanlarıyla bir kelime.
+private struct SearchEntry {
+    let word: Word
+    let text: String
+    let meaning: String
+    let reading: String
 }
 
 /// `lang-concepts.json` kaydı: {"i": "d0001", "c": "daily", "l": 1, "p": "n"}; duygusal ise "f": 1.

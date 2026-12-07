@@ -6,6 +6,7 @@ struct PracticeView: View {
     @EnvironmentObject private var premium: PremiumStore
     @State private var active: PracticeMode?
     @State private var showPaywall = false
+    @State private var favoritesRun = false
 
     private var remaining: Int { model.remainingUses(.practice) }
 
@@ -15,6 +16,9 @@ struct PracticeView: View {
                 VStack(alignment: .leading, spacing: 14) {
                     ReviewBanner(due: model.journey.dueReviews().count, boxes: boxCounts) {
                         start(.review)
+                    }
+                    FavoritesRow(count: model.favoriteCount) {
+                        start(.quiz, favoritesOnly: true)
                     }
                     Text("Oyunlar")
                         .font(.title3.weight(.bold))
@@ -40,6 +44,11 @@ struct PracticeView: View {
                 .environmentObject(model)
                 .environmentObject(premium)
         }
+        .fullScreenCover(isPresented: $favoritesRun) {
+            PracticeSessionView(mode: .quiz, favoritesOnly: true)
+                .environmentObject(model)
+                .environmentObject(premium)
+        }
         .sheet(isPresented: $showPaywall) {
             PaywallView(highlight: String(localized: "Bugünkü \(DailyUsage.freeLimit) ücretsiz oyun turun bitti"))
                 .environmentObject(premium)
@@ -61,12 +70,58 @@ struct PracticeView: View {
             : String(localized: "Ücretsiz sürümde günde \(DailyUsage.freeLimit) oyun turu; bugün \(remaining) tur kaldı. Tekrar herkese sınırsız.")
     }
 
-    private func start(_ mode: PracticeMode) {
+    /// Oyunu başlatır; günlük hak mod için normal şekilde düşer.
+    private func start(_ mode: PracticeMode, favoritesOnly: Bool = false) {
+        // Favori yetmiyorsa hak düşmeden açılır; oturum "en az 4 kelime" uyarısını gösterir.
+        if favoritesOnly && model.favoriteCount < 4 {
+            favoritesRun = true
+            return
+        }
         if mode.isFree || model.useFeature(.practice) {
-            active = mode
+            if favoritesOnly {
+                favoritesRun = true
+            } else {
+                active = mode
+            }
         } else {
             showPaywall = true
         }
+    }
+}
+
+/// Favori kelimelerle test satırı: kelime sayısı ve kısa açıklama.
+private struct FavoritesRow: View {
+    let count: Int
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 14) {
+                Image(systemName: "heart.fill")
+                    .font(.system(size: 20, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(width: 50, height: 50)
+                    .background(Glow.gradient, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Favorilerim")
+                        .font(.headline)
+                    Text("Yalnızca favori kelimelerinle test")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text("Favorilerinde \(count) kelime var")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(14)
+            .background(Color(.secondarySystemGroupedBackground),
+                        in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 }
 
@@ -175,6 +230,8 @@ private struct GameRow: View {
 /// Tam ekran oyun: soruları hazırlar, oyunu oynatır, sonucu gösterir.
 struct PracticeSessionView: View {
     let mode: PracticeMode
+    /// Yalnızca favori kelimelerle oyna (Pratik → Favorilerim).
+    var favoritesOnly = false
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
     @Environment(\.dismiss) private var dismiss
@@ -200,7 +257,7 @@ struct PracticeSessionView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color(.systemGroupedBackground).ignoresSafeArea())
-            .navigationTitle(mode.title)
+            .navigationTitle(favoritesOnly ? String(localized: "Favorilerim") : mode.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -237,7 +294,8 @@ struct PracticeSessionView: View {
     private func prepare() {
         startXP = model.journey.xp
         outcome = nil
-        content = PracticeBuilder.make(mode, settings: model.settings, journey: model.journey, store: model.store)
+        content = PracticeBuilder.make(mode, settings: model.settings, journey: model.journey, store: model.store,
+                                       favoritesOnly: favoritesOnly)
     }
 
     private func finish(_ result: PracticeOutcome) {

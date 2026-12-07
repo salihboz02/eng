@@ -120,15 +120,19 @@ struct PracticeOutcome {
 
 /// Oyunların sorularını hazırlar: seçili dil çifti, seviye ve kategorilerden.
 enum PracticeBuilder {
-    static func make(_ mode: PracticeMode, settings: AppSettings, journey: Journey, store: WordStore) -> PracticeContent {
-        let pool = deck(settings: settings, store: store)
-        let shortage = String(localized: "Bu seviye ve kategorilerde yeterli kelime yok. Ayarlar'dan başka bir seviye ya da kategori seç.")
+    static func make(_ mode: PracticeMode, settings: AppSettings, journey: Journey, store: WordStore,
+                     favoritesOnly: Bool = false) -> PracticeContent {
+        let pool = deck(settings: settings, store: store, favoritesOnly: favoritesOnly)
+        let shortage = favoritesOnly
+            ? String(localized: "Favorilerde en az 4 kelime olmalı. Bugün kartındaki kalple favori ekle.")
+            : String(localized: "Bu seviye ve kategorilerde yeterli kelime yok. Ayarlar'dan başka bir seviye ya da kategori seç.")
         guard pool.count >= 4 else { return .empty(shortage) }
         let count = mode.length
 
         switch mode {
         case .review:
-            return review(settings: settings, journey: journey, store: store, pool: pool)
+            return review(settings: settings, journey: journey, store: store, pool: pool,
+                          favoritesOnly: favoritesOnly)
 
         case .quiz:
             let questions = sample(pool, count).enumerated().compactMap { index, word in
@@ -187,7 +191,8 @@ enum PracticeBuilder {
     }
 
     /// Oyunların kelime havuzu: seviyedeki kelimeler; çok azsa kategorinin tamamı.
-    static func deck(settings: AppSettings, store: WordStore) -> [Word] {
+    static func deck(settings: AppSettings, store: WordStore, favoritesOnly: Bool = false) -> [Word] {
+        if favoritesOnly { return store.favoriteWords(settings: settings) }
         let pair = store.effectivePair(settings)
         let available = store.topics(for: pair)
         var topics = settings.activeTopics.filter { available.contains($0) }
@@ -199,20 +204,23 @@ enum PracticeBuilder {
 
     /// Tekrar: önce zamanı gelen kartlar; az ise öğrenilen kelimeler, o da yoksa havuz.
     private static func review(settings: AppSettings, journey: Journey, store: WordStore,
-                               pool: [Word]) -> PracticeContent {
+                               pool: [Word], favoritesOnly: Bool) -> PracticeContent {
         let native = settings.nativeLanguage
         let count = PracticeMode.review.length
+        // Favoriler modunda yalnızca favori havuzundaki kartlar girer.
+        let poolIDs = Set(pool.map(\.id))
+        let allowed: (Word) -> Bool = { !favoritesOnly || poolIDs.contains($0.id) }
         var words: [Word] = []
         var seen = Set<String>()
         for id in journey.dueReviews() where words.count < count {
-            if let word = store.word(id: id, native: native), seen.insert(word.id).inserted {
+            if let word = store.word(id: id, native: native), allowed(word), seen.insert(word.id).inserted {
                 words.append(word)
             }
         }
         let due = words.count
         if words.count < 5 {
             for id in journey.stars.shuffled() where words.count < count {
-                if let word = store.word(id: id, native: native), seen.insert(word.id).inserted {
+                if let word = store.word(id: id, native: native), allowed(word), seen.insert(word.id).inserted {
                     words.append(word)
                 }
             }

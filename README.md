@@ -165,5 +165,5 @@ python3 tools/build_words.py --scriptable daily travel
 - [x] Her kategoride duygusal, paylaşılası kelimeler (159 İngilizce–Türkçe, 29 kavram × 8 dil)
 - [x] Arayüz çevirileri: 8 dil, telefonun diline göre (izin metinleri dahil)
 - [x] Çok dilli sözlüğe Seyahat (186), Aşk ve Duygular (135), İş (115), Sağlık (105) kavramları
-- [ ] Kelime arama ve favoriler
+- [x] Kelime arama ve favoriler (ücretsizde 20 favori)
 - [ ] Sınav paketleri (YDS, YÖKDİL, YDT, LGS)

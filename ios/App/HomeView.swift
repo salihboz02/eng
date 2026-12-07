@@ -14,6 +14,10 @@ struct HomeView: View {
     /// Ana ekranda Polyglow widget'ı var mı (öğrenilene kadar var sayılır; hatırlatma yanıp sönmez).
     @State private var widgetOnHome = true
     @State private var showWidgetGuide = false
+    @State private var showSearch = false
+    @State private var showFavoritePaywall = false
+    /// Favori eklenince artar; hafif titreşim bu değere bağlı.
+    @State private var favoriteTick = 0
 
     private var slot: Int { model.settings.slot() }
     private var word: Word? {
@@ -32,7 +36,9 @@ struct HomeView: View {
                 WordCard(word: word,
                          theme: theme,
                          onSpeak: { model.speak(word.text, language: word.language) },
-                         onPractice: { showCoach = true })
+                         onPractice: { showCoach = true },
+                         isFavorite: model.isFavorite(word),
+                         onFavorite: { toggleFavorite(word) })
                     .id(word.id)
                     .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
                                             removal: .move(edge: .leading).combined(with: .opacity)))
@@ -111,6 +117,16 @@ struct HomeView: View {
             WidgetGuideView()
                 .environmentObject(model)
         }
+        .sheet(isPresented: $showSearch) {
+            SearchView()
+                .environmentObject(model)
+                .environmentObject(premium)
+        }
+        .sheet(isPresented: $showFavoritePaywall) {
+            PaywallView(highlight: favoriteLimitNote)
+                .environmentObject(premium)
+        }
+        .sensoryFeedback(.success, trigger: favoriteTick)
         // Uygulamaya her dönüşte: widget ana ekrana eklendiyse hatırlatma kalkar.
         .task(id: scenePhase) {
             guard scenePhase == .active else { return }
@@ -118,7 +134,25 @@ struct HomeView: View {
         }
     }
 
-    /// Üst çubuk: kamera, seri ve görevler, paylaş; hepsi manzaranın üstünde cam görünümlü.
+    /// Ücretsiz favori sınırı için ödeme ekranındaki not.
+    private var favoriteLimitNote: String {
+        let n: Int = AppSettings.freeFavoriteLimit
+        return String(localized: "Ücretsiz sürümde en fazla \(n) favori")
+    }
+
+    /// Favori aç/kapa. Ücretsiz sınır dolunca ödeme ekranı açılır.
+    private func toggleFavorite(_ word: Word) {
+        switch model.toggleFavorite(word) {
+        case .added:
+            favoriteTick += 1
+        case .removed:
+            break
+        case .limitReached:
+            showFavoritePaywall = true
+        }
+    }
+
+    /// Üst çubuk: kamera, arama, seri ve görevler, paylaş; hepsi manzaranın üstünde cam görünümlü.
     private var topBar: some View {
         HStack(spacing: 10) {
             Button { showHunt = true } label: {
@@ -126,6 +160,12 @@ struct HomeView: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Kamerayla kelime avı")
+
+            Button { showSearch = true } label: {
+                GlassIcon(symbol: "magnifyingglass")
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Kelime ara")
 
             Spacer(minLength: 0)
 
@@ -156,6 +196,8 @@ struct WordCard: View {
     let theme: WordTheme
     let onSpeak: () -> Void
     let onPractice: () -> Void
+    let isFavorite: Bool
+    let onFavorite: () -> Void
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
@@ -178,6 +220,9 @@ struct WordCard: View {
                 }
                 Spacer()
                 CircleButton(symbol: "mic.fill", label: String(localized: "Telaffuzunu dene"), action: onPractice)
+                CircleButton(symbol: isFavorite ? "heart.fill" : "heart",
+                             label: isFavorite ? String(localized: "Favorilerden çıkar") : String(localized: "Favorilere ekle"),
+                             action: onFavorite)
                 CircleButton(symbol: "speaker.wave.2.fill", label: String(localized: "Okunuşu dinle"), action: onSpeak)
             }
 

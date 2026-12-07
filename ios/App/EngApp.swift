@@ -132,6 +132,11 @@ struct MainTabView: View {
     }
 }
 
+/// Favori ekleme/çıkarma sonucu.
+enum FavoriteResult {
+    case added, removed, limitReached
+}
+
 /// Uygulama durumu. Ayar değişince kaydeder ve widget'ları yeniler.
 final class AppModel: ObservableObject {
     @Published var settings: AppSettings {
@@ -218,6 +223,25 @@ final class AppModel: ObservableObject {
         usage.save()
         return true
     }
+
+    /// Kelime favorilerde mi?
+    func isFavorite(_ w: Word) -> Bool { settings.favorites.contains(w.id) }
+
+    /// Favoriye ekler ya da çıkarır. Premium değilken favori sayısı sınırda ise ekleme yapılmaz.
+    func toggleFavorite(_ w: Word) -> FavoriteResult {
+        if isFavorite(w) {
+            settings.favorites.removeAll { $0 == w.id }
+            return .removed
+        }
+        // Sınır şu anki öğrenilen dilin favorilerine göre: başka dildeki ya da artık bulunamayan
+        // kimlikler burada görünmediği için silinemez, sınırı doldurmamalı.
+        guard isPremium || favoriteCount < AppSettings.freeFavoriteLimit else { return .limitReached }
+        settings.favorites.insert(w.id, at: 0)
+        return .added
+    }
+
+    /// Şu anki öğrenilen dile ait favori sayısı.
+    var favoriteCount: Int { store.favoriteWords(settings: settings).count }
 
     /// Metni seslendirir; dil verilmezse öğrenilen dil.
     func speak(_ text: String, language: Language? = nil) {
