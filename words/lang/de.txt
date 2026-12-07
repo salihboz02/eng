@@ -473,3 +473,324 @@ d0471|die Gelassenheit|Gelassenheit, innere Ruhe||Bei Sonnenaufgang finde ich am
 d0472|die Ehrfurcht|Ehrfurcht, Staunen||Voller Ehrfurcht standen wir unter dem Sternenhimmel.
 d0473|bittersüß|||Der Tag des Abschlusses war bittersüß.
 d0474|die Zugehörigkeit|Zugehörigkeit||Freunde geben uns ein Gefühl der Zugehörigkeit.
+t0001|der Reisepass|Reisepass, Pass||Ich bewahre meinen Reisepass immer an einem sicheren Ort auf.
+t0002|das Ticket|Ticket, Fahrkarte, Karte||Darf ich bitte Ihr Ticket sehen?
+t0003|der Koffer|||Mein Koffer ist zu schwer zum Tragen.
+t0004|der Rucksack|||Sie reist nur mit einem kleinen Rucksack.
+t0005|die Landkarte|Landkarte, Karte, Stadtplan||Schauen wir vor der Abfahrt auf die Landkarte.
+t0006|das Hotel|||Unser Hotel liegt direkt am Strand.
+t0007|der Flughafen|||Wir müssen bis sechs Uhr am Flughafen sein.
+t0008|das Flugzeug|||Das Flugzeug war fast leer.
+t0009|der Zug|||Der Zug fährt um neun Uhr ab.
+t0010|der Bus|||Dieser Bus fährt ins Stadtzentrum.
+t0011|der Bahnhof|Bahnhof, Station||Der Bahnhof ist zehn Minuten zu Fuß entfernt.
+t0012|das Taxi|||Nehmen wir ein Taxi, es regnet.
+t0013|das Boot|||Wir haben für den Tag ein kleines Boot gemietet.
+t0014|das Schiff|||Das Schiff fährt jeden Morgen zu den Inseln.
+t0015|das Fahrrad|||Wir haben die Altstadt mit dem Fahrrad erkundet.
+t0016|der Strand|||Wir haben den ganzen Tag am Strand verbracht.
+t0017|die Insel|||Die Insel ist mit dem Boot nur eine Stunde entfernt.
+t0018|der See|||Wir sind jeden Morgen im See geschwommen.
+t0019|der Wald|||Durch den Wald führt ein ruhiger Weg.
+t0020|das Dorf|||Wir haben in einem kleinen Dorf am Meer gewohnt.
+t0021|das Land|||Wie viele Länder hast du schon besucht?
+t0022|das Museum|||Das Museum ist montags geschlossen.
+t0023|das Restaurant|||Dieses Restaurant hat den besten Fisch der Stadt.
+t0024|die Speisekarte|||Könnten wir bitte die Speisekarte sehen?
+t0025|die Rechnung|||Können wir bitte die Rechnung haben?
+t0026|die Reise|||Wie war deine Reise nach Japan?
+t0027|der Urlaub|||Nächste Woche fahren wir in den Urlaub.
+t0028|der Tourist|Tourist, Touristin||Im Sommer ist die Altstadt voller Touristen.
+t0029|der Reiseleiter|Reiseleiter, Fremdenführer||Unser Reiseleiter kennt jede Straße der Stadt.
+t0030|die Kamera|||Vergiss nicht, deine Kamera aufzuladen.
+t0031|das Souvenir|Souvenir, Andenken||Ich habe meiner Mutter ein kleines Souvenir gekauft.
+t0032|die Postkarte|||Ich habe meiner Oma eine Postkarte aus Paris geschickt.
+t0033|die Sonnenbrille|||Es ist sehr sonnig, nimm deine Sonnenbrille mit.
+t0034|der Badeanzug|Badeanzug, Badehose||Ich habe sicherheitshalber meinen Badeanzug eingepackt.
+t0035|das Gepäck|||Bitte lassen Sie Ihr Gepäck nicht unbeaufsichtigt.
+t0036|der Sitzplatz|Sitzplatz, Platz||Ist dieser Sitzplatz noch frei?
+t0037|der Flug|||Unser Flug geht früh am Morgen.
+t0038|das Zelt|||Wir haben im Zelt am Fluss geschlafen.
+t0039|der Sand|||Der Sand ist zu heiß zum Laufen.
+t0040|die Welle|||Die Kinder spielen in den Wellen.
+t0041|die Aussicht|||Die Aussicht aus unserem Zimmer ist toll.
+t0042|die Brücke|||Lass uns bei Sonnenuntergang über die Brücke gehen.
+t0043|der Turm|||Vom Turm aus sieht man die ganze Stadt.
+t0044|die Burg|Burg, Schloss||Die Burg auf dem Hügel ist achthundert Jahre alt.
+t0045|der Platz|Platz, Marktplatz||Am Marktplatz gibt es ein schönes Café.
+t0046|der Markt|||Wir kaufen frisches Obst auf dem Markt.
+t0047|der Eingang|||Wir treffen uns am Haupteingang.
+t0048|der Ausgang|||Wo ist der nächste Ausgang?
+t0049|die Toilette|||Entschuldigung, wo ist die Toilette?
+t0050|der Aufzug|Aufzug, Fahrstuhl||Der Aufzug ist neben der Rezeption.
+t0051|der Pool|Pool, Schwimmbecken||Das Hotel hat einen großen Pool.
+t0052|die Landstraße|Landstraße, Straße||Diese Landstraße führt an der Küste entlang.
+t0053|die Ecke|||Die Bäckerei ist an der Ecke.
+t0054|links|||Biegen Sie an der Ampel links ab.
+t0055|rechts|||Nehmen Sie die zweite Straße rechts.
+t0056|geradeaus|||Gehen Sie zweihundert Meter geradeaus.
+t0057|in der Nähe von|nah, in der Nähe||Gibt es eine Apotheke in der Nähe des Hotels?
+t0058|weit|weit, weit weg||Ist der Strand weit von hier?
+t0059|schön|schön, wunderschön||Was für ein schönes Städtchen!
+t0060|berühmt|||Diese Straße ist für ihre Cafés berühmt.
+t0061|ankommen|||Wann kommt der Zug an?
+t0062|abfahren|abfahren, losfahren||Um fünf fahren wir zum Flughafen ab.
+t0063|reisen|||Ich reise sehr gern mit dem Zug.
+t0064|fliegen|||Morgen fliegen wir nach Istanbul.
+t0065|fahren|fahren, Auto fahren||Wir sind den ganzen Tag an der Küste entlanggefahren.
+t0066|packen|||Hast du deinen Koffer schon gepackt?
+t0067|einsteigen|||Wir sind in den falschen Bus eingestiegen!
+t0068|aussteigen|||Steigen Sie an der dritten Haltestelle aus.
+t0069|übernachten|übernachten, wohnen||Wir übernachten in einem kleinen Hotel am Bahnhof.
+t0070|wie viel kostet|wie viel||Wie viel kostet dieser Schal?
+t0071|der Sonnenuntergang|||Jeden Abend haben wir den Sonnenuntergang über dem Meer beobachtet.
+t0072|das Abenteuer|||Jede Reise ist ein neues Abenteuer.
+t0073|die Reservierung|Reservierung, Buchung||Ich habe eine Reservierung für zwei Nächte.
+t0074|der Abflug|Abflug, Abfahrt||Bitte kommen Sie zwei Stunden vor dem Abflug.
+t0075|die Ankunft|||Die Ankunftshalle ist im Erdgeschoss.
+t0076|die Verspätung|||Wegen des Schnees gibt es zwei Stunden Verspätung.
+t0077|die Bordkarte|||Bitte zeigen Sie Ihre Bordkarte am Gate.
+t0078|das Gate|Gate, Flugsteig||Unser Flug geht jetzt von Gate zwölf.
+t0079|der Zoll|||Wir haben eine Stunde am Zoll gewartet.
+t0080|die Grenze|||Wir haben die Grenze nachts überquert.
+t0081|das Visum|||Brauche ich für dieses Land ein Visum?
+t0082|die Währung|||Was ist hier die Landeswährung?
+t0083|der Wechselkurs|||Der Wechselkurs ist bei der Bank besser.
+t0084|das Reiseziel|Reiseziel, Ziel||Unser letztes Reiseziel ist Lissabon.
+t0085|die Unterkunft|||Unterkünfte in der Innenstadt sind teuer.
+t0086|die Jugendherberge|Jugendherberge, Hostel||In der Jugendherberge haben wir andere Reisende kennengelernt.
+t0087|die Rezeption|||Bitte geben Sie Ihren Schlüssel an der Rezeption ab.
+t0088|die Tour|Tour, Rundfahrt||Wir haben eine Bootstour durch die Bucht gebucht.
+t0089|die Besichtigung|Besichtigung, Sightseeing||Den Morgen haben wir mit Besichtigungen in der Altstadt verbracht.
+t0090|das Wahrzeichen|||Der Uhrturm ist das bekannteste Wahrzeichen der Stadt.
+t0091|das Denkmal|||Im Park steht ein Denkmal für den Dichter.
+t0092|der Hafen|||Die Fischerboote kehren im Morgengrauen in den Hafen zurück.
+t0093|die Küste|||Wir haben ein Haus an der Küste gemietet.
+t0094|das Tal|||Das Dorf liegt in einem grünen Tal.
+t0095|der Wasserfall|||Wir sind unter dem Wasserfall geschwommen.
+t0096|die Wüste|||Die Nächte in der Wüste sind sehr kalt.
+t0097|die Höhle|||Der Reiseleiter hat uns eine uralte Höhle gezeigt.
+t0098|die ländliche Gegend|ländliche Gegend, Land||Wir haben eine ruhige Woche in einer ländlichen Gegend verbracht.
+t0099|die Autobahn|||Nimm die Autobahn, das geht schneller.
+t0100|der Verkehr|||Morgens ist viel Verkehr.
+t0101|die Kreuzung|||Biegen Sie an der nächsten Kreuzung rechts ab.
+t0102|die Tankstelle|||Wir müssen an einer Tankstelle halten.
+t0103|der Mietwagen|||Wir haben den Mietwagen am Flughafen abgeholt.
+t0104|der Führerschein|||Sie brauchen einen internationalen Führerschein.
+t0105|die U-Bahn|||Mit der U-Bahn kommt man am schnellsten voran.
+t0106|der Bahnsteig|Bahnsteig, Gleis||Der Zug nach Mailand fährt von Bahnsteig vier ab.
+t0107|der Fahrplan|||Schau vor der Abfahrt auf den Busfahrplan.
+t0108|der Fahrpreis|||Der Fahrpreis für den Bus beträgt zwei Euro.
+t0109|der Passagier|Passagier, Fahrgast||Alle Passagiere müssen sich anschnallen.
+t0110|der Pilot|Pilot, Pilotin||Der Pilot sagt, dass wir bald landen.
+t0111|der Jetlag|||Nach dem langen Flug habe ich immer noch Jetlag.
+t0112|die Versicherung|Versicherung, Reiseversicherung||Reise nie ohne Reiseversicherung.
+t0113|die Sonnencreme|||Trag Sonnencreme auf, bevor du an den Strand gehst.
+t0114|die Ermäßigung|Ermäßigung, Rabatt||Studenten bekommen im Museum eine Ermäßigung.
+t0115|die Quittung|Quittung, Kassenbon||Heb die Quittung auf, falls du sie brauchst.
+t0116|das Trinkgeld|||Ist das Trinkgeld in der Rechnung enthalten?
+t0117|das Bargeld|||Manche kleinen Läden nehmen nur Bargeld.
+t0118|die Kreditkarte|||Kann ich mit Kreditkarte bezahlen?
+t0119|einheimisch|einheimisch, örtlich, lokal||Lass uns die einheimische Küche probieren.
+t0120|im Ausland|||Sie hat noch nie im Ausland gelebt.
+t0121|stornieren|stornieren, absagen||Wir mussten unsere Hotelbuchung stornieren.
+t0122|erkunden|||Wir erkunden sehr gern kleine Städte.
+t0123|mieten|mieten, leihen||Kann man hier Fahrräder mieten?
+t0124|einchecken|||Wir können ab zwei Uhr einchecken.
+t0125|auschecken|||Wir müssen bis elf Uhr auschecken.
+t0126|landen|||Das Flugzeug ist im Regen sicher gelandet.
+t0127|abheben|abheben, starten||Das Flugzeug hebt in zehn Minuten ab.
+t0128|sich sonnen|||Sie sonnt sich gern am Pool.
+t0129|wandern|||Wir sind bis auf den Gipfel gewandert.
+t0130|zelten|zelten, campen||Wir haben drei Nächte am See gezeltet.
+t0131|der Reiseführer|||Der Reiseführer empfiehlt dieses kleine Restaurant.
+t0132|die Natur|||In der Natur fühle ich mich ruhig.
+t0133|die Schlange|Schlange, Warteschlange||Vor dem Museum war eine lange Schlange.
+t0134|die Botschaft|||Ich habe meinen Pass verloren und die Botschaft angerufen.
+t0135|die Kultur|||Essen ist ein wichtiger Teil der lokalen Kultur.
+t0136|die Tradition|||Gemeinsam Tee zu trinken ist hier eine alte Tradition.
+t0137|die Küche|||Ich habe mich in die italienische Küche verliebt.
+t0138|die Fähre|||Wir sind mit der Fähre über den Bosporus gefahren.
+t0139|die Kreuzfahrt|||Meine Großeltern haben zum Jahrestag eine Kreuzfahrt gemacht.
+t0140|die Ferienanlage|Ferienanlage, Resort||Die Ferienanlage hat drei Pools und einen Privatstrand.
+t0141|der Campingplatz|||Der Campingplatz liegt direkt am Fluss.
+t0142|die Route|||Wir haben die malerische Route durch die Berge genommen.
+t0143|die Entfernung|Entfernung, Strecke||Die Entfernung zwischen den beiden Orten beträgt fünfzig Kilometer.
+t0144|die Menschenmenge|Menschenmenge, Menge||Eine riesige Menschenmenge wartete auf das Feuerwerk.
+t0145|der Tagesausflug|||Wir haben einen Tagesausflug zu den Inseln gemacht.
+t0146|exotisch|||Der Markt duftet nach exotischen Gewürzen.
+t0147|die Hochsaison|||In der Hochsaison sind die Preise höher.
+t0148|die Nebensaison|||In der Nebensaison ist die Insel sehr ruhig.
+t0149|das Nachtleben|||Die Stadt ist für ihr Nachtleben bekannt.
+t0150|der Leuchtturm|||Am Ende der Mole steht ein alter Leuchtturm.
+t0151|der Vulkan|||Wir sind nachts auf einen aktiven Vulkan gestiegen.
+t0152|die heiße Quelle|heiße Quelle, Thermalquelle||Nach der Wanderung haben wir uns in einer heißen Quelle entspannt.
+t0153|die Ruinen|||Wir sind durch die Ruinen einer antiken Stadt gelaufen.
+t0154|das Heimweh|||Nach einem Monat im Ausland bekam ich Heimweh.
+t0155|der Horizont|||Das Schiff verschwand langsam am Horizont.
+t0156|die Freiheit|||Allein zu reisen gibt mir ein Gefühl von Freiheit.
+t0157|der Sonnenaufgang|||Wir sind auf den Hügel gestiegen, um den Sonnenaufgang zu sehen.
+t0158|der Stern|||In der Wüste sieht man Tausende von Sternen.
+t0159|unvergesslich|||Es war eine unvergessliche Reise.
+t0160|der Zwischenstopp|Zwischenstopp, Aufenthalt||Wir haben einen dreistündigen Zwischenstopp in Doha.
+t0161|der Reiseplan|Reiseplan, Reiseroute||Unser Reiseplan umfasst drei Städte in fünf Tagen.
+t0162|der Umweg|||Die Straße war gesperrt, also haben wir einen Umweg gemacht.
+t0163|malerisch|||Wir haben einen malerischen Hafen mit bunten Häusern entdeckt.
+t0164|abgelegen|||Sie wohnen in einem abgelegenen Dorf in den Bergen.
+t0165|atemberaubend|||Die Aussicht vom Gipfel war atemberaubend.
+t0166|das Fernweh|||Jede Postkarte weckt mein Fernweh.
+t0167|der Nomade|Nomade, Nomadin||Sie arbeitet online und lebt wie eine digitale Nomadin.
+t0168|die Pilgerreise|Pilgerreise, Wallfahrt||Jedes Jahr machen Tausende eine Pilgerreise zu diesem Tempel.
+t0169|die Expedition|||Die Expedition erreichte nach vierzig Tagen den Nordpol.
+t0170|die Seereise|||Die Seereise über den Ozean dauerte drei Wochen.
+t0171|das Erbe|Erbe, Kulturerbe||Die Altstadt gehört zum Weltkulturerbe.
+t0172|die Inselgruppe|Inselgruppe, Archipel||Die Inselgruppe besteht aus über hundert Inseln.
+t0173|die Halbinsel|||Das Hotel liegt an der Spitze der Halbinsel.
+t0174|die Meerenge|||Der Bosporus ist eine Meerenge zwischen zwei Kontinenten.
+t0175|die Höhe|||In dieser Höhe fällt das Atmen schwerer.
+t0176|die Turbulenzen|||Bitte bleiben Sie während der Turbulenzen sitzen.
+t0177|an Bord gehen|an Bord gehen, sich einschiffen||Die Passagiere können ab Mittag an Bord gehen.
+t0178|auskosten|auskosten, genießen||Lass dir Zeit und koste jeden Moment der Reise aus.
+t0179|authentisch|||Wir haben ein authentisches einheimisches Restaurant gesucht.
+t0180|all-inclusive|all-inclusive, alles inklusive||Wir haben einen All-inclusive-Urlaub in Antalya gebucht.
+t0181|das Kopfsteinpflaster|||Mein Koffer holperte über das Kopfsteinpflaster.
+t0182|der glückliche Zufall|glücklicher Zufall, Serendipität||Dieses winzige Café zu finden war ein glücklicher Zufall.
+t0183|die Skyline|||Nachts leuchtet die Skyline der Stadt.
+t0184|der Gletscher|||Der Gletscher ist in zehn Jahren stark geschrumpft.
+t0185|die Schlucht|Schlucht, Canyon||Der Fluss hat eine tiefe Schlucht gegraben.
+t0186|die Oase|||Nach Stunden in der Wüste erreichten wir eine Oase.
+l0001|der Kuss|||Sie gab ihm einen Kuss auf die Wange.
+l0002|der feste Freund|fester Freund, Freund||Ihr fester Freund hat zu ihrem Geburtstag gekocht.
+l0003|die feste Freundin|feste Freundin, Freundin||Nach der Arbeit treffe ich meine feste Freundin.
+l0004|der Ehemann|Ehemann, Mann||Mein Mann und ich haben uns an der Uni kennengelernt.
+l0005|die Ehefrau|Ehefrau, Frau||Seine Frau ist Ärztin.
+l0006|das Paar|||Sie sind so ein süßes Paar.
+l0007|die Hochzeit|||Die Hochzeit ist im Juni, am Meer.
+l0008|der Ring|||Er hat den Ring in einem Stück Kuchen versteckt.
+l0009|die Rose|||Er hat ihr eine einzelne rote Rose mitgebracht.
+l0010|das Geschenk|||Dieses Geschenk ist für dich, ich habe es selbst gemacht.
+l0011|das Date|Date, Verabredung||Unser erstes Date war in einem kleinen Café.
+l0012|heiraten|||Willst du mich heiraten?
+l0013|traurig|||Warum siehst du heute so traurig aus?
+l0014|weinen|||Es ist okay, manchmal zu weinen.
+l0015|fühlen|fühlen, sich fühlen||Ich fühle mich sicher, wenn du da bist.
+l0016|das Gefühl|||Versteck deine Gefühle nicht vor mir.
+l0017|das Glücklichsein|Glück, Glücklichsein||Das Glücklichsein steckt in den kleinen Momenten.
+l0018|die Traurigkeit|||In ihren Augen lag eine stille Traurigkeit.
+l0019|die Angst|||Lass dich nicht von der Angst aufhalten.
+l0020|die Wut|Wut, Ärger||Atme tief durch und lass die Wut los.
+l0021|die Tränen|||Sie las seinen Brief mit Tränen in den Augen.
+l0022|niedlich|niedlich, süß||Schau dir den Welpen an, wie niedlich!
+l0023|gut aussehend|||Ihr Bruder ist groß und gut aussehend.
+l0024|einsam|||Ruf mich an, wenn du dich einsam fühlst.
+l0025|aufgeregt|aufgeregt, gespannt||Die Kinder sind wegen der Reise ganz aufgeregt.
+l0026|hassen|||Ich hasse Abschiede.
+l0027|die Freundschaft|||Unsere Freundschaft begann im Kindergarten.
+l0028|der beste Freund|bester Freund, beste Freundin||Meine beste Freundin kennt alle meine Geheimnisse.
+l0029|romantisch|||Wir hatten ein romantisches Abendessen bei Kerzenlicht.
+l0030|die Beziehung|||Vertrauen ist das Herz jeder Beziehung.
+l0031|sich verlieben|||Sie haben sich an einem verregneten Nachmittag verliebt.
+l0032|ehrlich|||Bitte sei ehrlich zu mir.
+l0033|für immer|||Ich werde diesen Tag für immer in Erinnerung behalten.
+l0034|Händchen halten|||Sie gingen Händchen haltend am Strand entlang.
+l0035|ich liebe dich|||Ich liebe dich mehr, als Worte sagen können.
+l0036|ich vermisse dich|||Ich vermisse dich jeden einzelnen Tag.
+l0037|der Wunsch|||Schließ die Augen und denk dir einen Wunsch aus.
+l0038|sich streiten|||Manchmal streiten wir uns, aber wir vertragen uns immer.
+l0039|Single|Single, ledig||Ist dein Bruder noch Single?
+l0040|reizend|reizend, schön||Was für eine reizende Überraschung!
+l0041|schüchtern|||Am Anfang ist er schüchtern, aber sehr lustig.
+l0042|froh|||Ich bin so froh, dass du gekommen bist.
+l0043|die Schokolade|Schokolade, Pralinen||Er hat ihr Schokolade auf den Schreibtisch gelegt.
+l0044|tanzen|||Tanzt du mit mir?
+l0045|sich kennenlernen|kennenlernen, treffen||Wir haben uns auf der Party eines Freundes kennengelernt.
+l0046|die Stimme|||Ich könnte deiner Stimme die ganze Nacht zuhören.
+l0047|das Liebeslied|||Dieses Liebeslied bringt mich immer zum Weinen.
+l0048|der Spaß|||Wir hatten so viel Spaß auf dem Festival.
+l0049|gelassen|gelassen, ruhig||Bleib gelassen, alles wird gut.
+l0050|herzlichen Glückwunsch|||Herzlichen Glückwunsch zum Baby!
+l0051|gute Nacht|||Gute Nacht, schlaf gut.
+l0052|süße Träume|||Süße Träume, bis morgen früh.
+l0053|pass auf dich auf|||Pass auf dich auf und ruf an, wenn du da bist.
+l0054|der Schatz|Schatz, Liebling||Guten Morgen, Schatz, ich habe dir Kaffee gemacht.
+l0055|der Partner|Partner, Lebensgefährte||Sie lebt mit ihrem Partner und zwei Katzen zusammen.
+l0056|der Herzschlag|||In deinen Armen konnte ich deinen Herzschlag hören.
+l0057|einen Heiratsantrag machen|||Er hat ihr auf dem Berggipfel einen Heiratsantrag gemacht.
+l0058|die Verlobung|||Sie haben ihre Verlobung beim Familienessen bekannt gegeben.
+l0059|die Flitterwochen|||Wir haben unsere Flitterwochen auf einer kleinen griechischen Insel verbracht.
+l0060|der Jahrestag|Jahrestag, Hochzeitstag||Morgen ist unser zehnter Jahrestag.
+l0061|die Eifersucht|||Ein bisschen Eifersucht ist in der Liebe normal.
+l0062|die Leidenschaft|||Sie spricht mit echter Leidenschaft über Musik.
+l0063|sich trennen|||Sie haben sich nach fünf Jahren getrennt.
+l0064|der Liebeskummer|||Zeit ist die beste Medizin gegen Liebeskummer.
+l0065|die erste Liebe|||Die erste Liebe vergisst man nie.
+l0066|der Seelenverwandte|Seelenverwandter, Seelenverwandte||Ich glaube, ich habe endlich meinen Seelenverwandten gefunden.
+l0067|der Liebesbrief|||Ich habe einen alten Liebesbrief meines Großvaters gefunden.
+l0068|die Zuneigung|||Hunde zeigen ihre Zuneigung auf viele Arten.
+l0069|das Bedauern|Bedauern, Reue||Lebe dein Leben ohne Bedauern.
+l0070|das Schuldgefühl|||Er hatte ein Schuldgefühl, weil er ihren Geburtstag vergessen hatte.
+l0071|die Schande|Schande, Scham||Es ist keine Schande, um Hilfe zu bitten.
+l0072|verlegen|verlegen, peinlich berührt||Ich war total verlegen, als ich auf der Bühne stolperte.
+l0073|die Erleichterung|||Die Ergebnisse sind gut, was für eine Erleichterung!
+l0074|enttäuscht|||Die Kinder waren enttäuscht, als das Konzert abgesagt wurde.
+l0075|dankbar|||Ich bin dankbar für jeden Tag, den wir zusammen verbringen.
+l0076|zuversichtlich|zuversichtlich, hoffnungsvoll||Ich bin zuversichtlich, dass alles besser wird.
+l0077|friedlich|||Sonntagmorgens ist es zu Hause so friedlich.
+l0078|fröhlich|||Unsere Nachbarin ist morgens immer fröhlich.
+l0079|gekränkt|gekränkt, aufgebracht||Sie war gekränkt, weil niemand sie angerufen hatte.
+l0080|die Stimmung|Stimmung, Laune||Musik bringt mich immer in gute Stimmung.
+l0081|die Emotion|Emotion, Gefühl||Es ist gesund, über seine Emotionen zu sprechen.
+l0082|trösten|||Sie umarmte ihre Freundin, um sie zu trösten.
+l0083|unterstützen|||Meine Familie unterstützt immer meine Träume.
+l0084|der Respekt|Respekt, Achtung||Liebe ohne Respekt kann nicht halten.
+l0085|treu|||Hunde sind treue Freunde.
+l0086|erröten|erröten, rot werden||Sie errötete, als er sie anlächelte.
+l0087|seufzen|||Er seufzte und schaute aus dem Fenster.
+l0088|vergöttern|vergöttern, anbeten||Er vergöttert seine kleine Tochter.
+l0089|bewundern|||Ich bewundere wirklich deinen Mut.
+l0090|das Lachen|Lachen, Gelächter||Das Haus war erfüllt vom Lachen der Kinder.
+l0091|verletzen|||Ich wollte dich nie verletzen.
+l0092|sich versöhnen|||Nach einem langen Gespräch haben sie sich versöhnt.
+l0093|die Scheidung|||Nach der Scheidung blieben sie gute Freunde.
+l0094|das Mondlicht|||Wir sind im Mondlicht nach Hause gelaufen.
+l0095|emotional|||Auf Hochzeiten werde ich immer emotional.
+l0096|sensibel|sensibel, empfindsam||Er ist sehr sensibel, also wähle deine Worte gut.
+l0097|gerührt|||Ihre Rede hat uns tief gerührt.
+l0098|rührend|||Der Film hat ein rührendes Ende.
+l0099|warmherzig|||Unsere Lehrerin ist eine warmherzige Frau.
+l0100|der Charme|||Ihr Lächeln hat einen besonderen Charme.
+l0101|unruhig|unruhig, ängstlich||Vor einer Prüfung bin ich immer unruhig.
+l0102|verwirrt|||Ich bin verwirrt, kannst du es noch mal erklären?
+l0103|frustriert|||Er war frustriert, weil die App ständig abstürzte.
+l0104|die Schönheit|||Wahre Schönheit kommt aus dem Herzen.
+l0105|die Wärme|||Ich erinnere mich noch an die Wärme ihrer Umarmung.
+l0106|liebevoll|liebevoll, zärtlich||Unsere Katze ist sehr liebevoll zu Kindern.
+l0107|zusammen sein|zusammen sein, mit jemandem gehen||Sie ist seit einem Jahr mit ihm zusammen.
+l0108|fürsorglich|||Er ist ein fürsorglicher Vater, der seinen Kindern zuhört.
+l0109|der Ex|Ex, Ex-Partner||Ich bin im Supermarkt meinem Ex begegnet.
+l0110|der Blumenstrauß|Blumenstrauß, Strauß||Er überraschte sie mit einem Blumenstrauß aus Tulpen.
+l0111|das Mitgefühl|||Sie behandelt jeden Patienten mit Mitgefühl.
+l0112|die Empathie|Empathie, Einfühlungsvermögen||Gute Führungskräfte hören mit Empathie zu.
+l0113|die Hingabe|||Ihre Hingabe an die Familie ist bewundernswert.
+l0114|die Vertrautheit|Vertrautheit, Nähe||Geheimnisse zu teilen schafft Vertrautheit unter Freunden.
+l0115|verletzlich|||Wer sein Herz öffnet, fühlt sich oft verletzlich.
+l0116|die unerwiderte Liebe|||Er schrieb Gedichte über seine unerwiderte Liebe.
+l0117|die Trauer|||Trauer braucht Zeit, sei sanft zu dir selbst.
+l0118|die Melancholie|Melancholie, Schwermut||Herbstregen erfüllt mich immer mit Melancholie.
+l0119|die Euphorie|||Nach dem letzten Tor herrschte im Stadion pure Euphorie.
+l0120|die Glückseligkeit|||Ein fauler Morgen mit Kaffee ist pure Glückseligkeit.
+l0121|die Zufriedenheit|||Sie fand Zufriedenheit in einem einfachen Leben am Meer.
+l0122|der Groll|Groll, Verbitterung||Groll festzuhalten schadet nur dir selbst.
+l0123|verzaubert|||Wir waren von Venedig bei Nacht verzaubert.
+l0124|herzlich|herzlich, von Herzen||Danke für deine herzlichen Worte.
+l0125|die Zärtlichkeit|||Sie sah ihr Neugeborenes mit unendlicher Zärtlichkeit an.
+l0126|das Gelübde|Gelübde, Schwur||Sie schrieben ihr Ehegelübde selbst.
+l0127|geliebt|||Die Stadt verabschiedete sich von ihrem geliebten Lehrer.
+l0128|verraten|||Ich habe ihm vertraut, aber er hat mich verraten.
+l0129|überwältigt|||Als sie das Baby sah, war sie überwältigt vor Freude.
+l0130|der Trost|||Nach dem Verlust fand sie Trost in der Musik.
+l0131|ergreifend|||Es ist eine ergreifende Geschichte über zwei alte Freunde.
+l0132|entfremdet|||Mit seinem entfremdeten Bruder spricht er seit Jahren nicht.
+l0133|die Gleichgültigkeit|||Das Gegenteil von Liebe ist nicht Hass, sondern Gleichgültigkeit.
+l0134|der gute Draht|guter Draht, Vertrauensverhältnis||Der neue Trainer hatte schnell einen guten Draht zu den Spielern.
+l0135|das offene Gespräch|offenes Gespräch, Aussprache||Gestern Abend hatten wir ein langes, offenes Gespräch.

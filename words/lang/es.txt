@@ -473,3 +473,324 @@ d0471|la serenidad|||Encuentro serenidad junto al mar al amanecer.
 d0472|el asombro|asombro, admiración||Contemplamos el cielo estrellado llenos de asombro.
 d0473|agridulce|||El día de la graduación fue agridulce.
 d0474|la pertenencia|||Los amigos nos dan un sentido de pertenencia.
+t0001|el pasaporte|||Siempre guardo el pasaporte en un lugar seguro.
+t0002|el billete|billete, boleto||¿Me enseña su billete, por favor?
+t0003|la maleta|||Mi maleta pesa demasiado para llevarla.
+t0004|la mochila|||Viaja solo con una mochila pequeña.
+t0005|el mapa|||Miremos el mapa antes de salir.
+t0006|el hotel|||Nuestro hotel está justo al lado de la playa.
+t0007|el aeropuerto|||Tenemos que estar en el aeropuerto antes de las seis.
+t0008|el avión|||El avión iba casi vacío.
+t0009|el tren|||El tren sale a las nueve.
+t0010|el autobús|||Este autobús va al centro de la ciudad.
+t0011|la estación|||La estación está a diez minutos a pie de aquí.
+t0012|el taxi|||Tomemos un taxi, está lloviendo.
+t0013|la barca|barca, bote||Alquilamos una barca pequeña para todo el día.
+t0014|el barco|barco, buque||El barco sale hacia las islas cada mañana.
+t0015|la bicicleta|||Recorrimos el casco antiguo en bicicleta.
+t0016|la playa|||Pasamos todo el día en la playa.
+t0017|la isla|||La isla está a solo una hora en barco.
+t0018|el lago|||Nadábamos en el lago todas las mañanas.
+t0019|el bosque|||Hay un sendero tranquilo que cruza el bosque.
+t0020|el pueblo|pueblo, aldea||Nos quedamos en un pueblo pequeño junto al mar.
+t0021|el país|||¿Cuántos países has visitado?
+t0022|el museo|||El museo cierra los lunes.
+t0023|el restaurante|||Este restaurante sirve el mejor pescado de la ciudad.
+t0024|la carta|carta, menú||¿Podemos ver la carta, por favor?
+t0025|la cuenta|||¿Nos trae la cuenta, por favor?
+t0026|el viaje|||¿Qué tal tu viaje a Japón?
+t0027|las vacaciones|||La semana que viene nos vamos de vacaciones.
+t0028|el turista|||En verano, el casco antiguo se llena de turistas.
+t0029|el guía|guía||Nuestro guía conoce cada calle de la ciudad.
+t0030|la cámara|cámara, cámara de fotos||No olvides cargar la cámara.
+t0031|el souvenir|souvenir, recuerdo||Le compré un pequeño souvenir a mi madre.
+t0032|la postal|||Le envié una postal a mi abuela desde París.
+t0033|las gafas de sol|gafas de sol, lentes de sol||Hace mucho sol, llévate las gafas de sol.
+t0034|el bañador|bañador, traje de baño||Metí el bañador en la maleta, por si acaso.
+t0035|el equipaje|||Por favor, no deje su equipaje sin vigilancia.
+t0036|el asiento|||¿Está libre este asiento?
+t0037|el vuelo|||Nuestro vuelo sale temprano por la mañana.
+t0038|la tienda de campaña|||Dormimos en una tienda de campaña junto al río.
+t0039|la arena|||La arena quema demasiado para caminar.
+t0040|la ola|||Los niños juegan entre las olas.
+t0041|la vista|||La vista desde nuestra habitación es increíble.
+t0042|el puente|||Crucemos el puente a pie al atardecer.
+t0043|la torre|||Desde la torre se ve toda la ciudad.
+t0044|el castillo|||El castillo de la colina tiene ochocientos años.
+t0045|la plaza|||Hay una cafetería preciosa en la plaza mayor.
+t0046|el mercado|||Compramos fruta fresca en el mercado.
+t0047|la entrada|||Nos vemos en la entrada principal.
+t0048|la salida|||¿Dónde está la salida más cercana?
+t0049|el baño|baño, aseo, servicio||Disculpe, ¿dónde está el baño?
+t0050|el ascensor|||El ascensor está al lado de la recepción.
+t0051|la piscina|||El hotel tiene una piscina grande.
+t0052|la carretera|||Esta carretera bordea la costa.
+t0053|la esquina|||La panadería está en la esquina.
+t0054|a la izquierda|izquierda||Gira a la izquierda en el semáforo.
+t0055|a la derecha|derecha||Tome la segunda calle a la derecha.
+t0056|todo recto|todo recto, derecho||Siga todo recto doscientos metros.
+t0057|cerca de|cerca||¿Hay una farmacia cerca del hotel?
+t0058|lejos|||¿La playa está lejos de aquí?
+t0059|precioso|precioso, hermoso, bonito||¡Qué pueblo tan precioso!
+t0060|famoso|||Esta calle es famosa por sus cafeterías.
+t0061|llegar|||¿A qué hora llega el tren?
+t0062|salir|salir, irse||Salimos hacia el aeropuerto a las cinco.
+t0063|viajar|||Me encanta viajar en tren.
+t0064|volar|||Mañana volamos a Estambul.
+t0065|conducir|conducir, manejar||Condujimos todo el día por la costa.
+t0066|hacer la maleta|||¿Ya has hecho la maleta?
+t0067|subir|subir, subirse||¡Nos subimos al autobús equivocado!
+t0068|bajar|bajar, bajarse||Bájese en la tercera parada.
+t0069|alojarse|alojarse, quedarse||Nos alojamos en un hotel pequeño cerca de la estación.
+t0070|cuánto cuesta|cuánto, cuánto cuesta||¿Cuánto cuesta esta bufanda?
+t0071|la puesta de sol|puesta de sol, atardecer||Cada tarde mirábamos la puesta de sol sobre el mar.
+t0072|la aventura|||Cada viaje es una nueva aventura.
+t0073|la reserva|||Tengo una reserva para dos noches.
+t0074|la partida|partida, salida||Por favor, llegue dos horas antes de la partida.
+t0075|la llegada|||La sala de llegadas está en la planta baja.
+t0076|el retraso|||Hay un retraso de dos horas por la nieve.
+t0077|la tarjeta de embarque|||Por favor, muestre la tarjeta de embarque en la puerta.
+t0078|la puerta de embarque|puerta||Nuestro vuelo sale ahora por la puerta doce.
+t0079|la aduana|||Esperamos una hora en la aduana.
+t0080|la frontera|||Cruzamos la frontera de noche.
+t0081|el visado|visado, visa||¿Necesito visado para este país?
+t0082|la moneda|moneda, divisa||¿Cuál es la moneda local aquí?
+t0083|el tipo de cambio|||El tipo de cambio es mejor en el banco.
+t0084|el destino|||Nuestro destino final es Lisboa.
+t0085|el alojamiento|||El alojamiento en el centro es caro.
+t0086|el albergue|albergue, hostal||Conocimos a otros viajeros en el albergue.
+t0087|la recepción|||Por favor, deje la llave en recepción.
+t0088|el tour|tour, excursión, visita guiada||Reservamos un tour en barco por la bahía.
+t0089|el turismo|turismo, visitas turísticas||Pasamos la mañana haciendo turismo por el casco antiguo.
+t0090|el lugar emblemático|lugar emblemático, monumento||La torre del reloj es el lugar más emblemático del pueblo.
+t0091|el monumento|||En el parque hay un monumento al poeta.
+t0092|el puerto|||Los barcos de pesca vuelven al puerto al amanecer.
+t0093|la costa|||Alquilamos una casa en la costa.
+t0094|el valle|||El pueblo está en un valle verde.
+t0095|la cascada|||Nadamos bajo la cascada.
+t0096|el desierto|||Las noches en el desierto son muy frías.
+t0097|la cueva|||El guía nos enseñó una cueva antiquísima.
+t0098|el campo|||Pasamos una semana tranquila en el campo.
+t0099|la autopista|||Toma la autopista, es más rápido.
+t0100|el tráfico|||Por la mañana hay mucho tráfico.
+t0101|el cruce|cruce, intersección||Gire a la derecha en el próximo cruce.
+t0102|la gasolinera|||Tenemos que parar en una gasolinera.
+t0103|el coche de alquiler|coche de alquiler, auto rentado||Recogimos el coche de alquiler en el aeropuerto.
+t0104|el carné de conducir|carné de conducir, licencia de conducir||Necesitas un carné de conducir internacional.
+t0105|el metro|||El metro es la forma más rápida de moverse.
+t0106|el andén|||El tren a Milán sale del andén cuatro.
+t0107|el horario|||Mira el horario de autobuses antes de salir.
+t0108|la tarifa|tarifa, precio del billete||La tarifa del autobús es de dos euros.
+t0109|el pasajero|||Todos los pasajeros deben abrocharse el cinturón.
+t0110|el piloto|||El piloto dice que aterrizaremos pronto.
+t0111|el jet lag|jet lag, desfase horario||Después del vuelo largo todavía tengo jet lag.
+t0112|el seguro|seguro, seguro de viaje||No viajes sin seguro de viaje.
+t0113|el protector solar|protector solar, crema solar||Ponte protector solar antes de ir a la playa.
+t0114|el descuento|||Los estudiantes tienen descuento en el museo.
+t0115|el recibo|recibo, tique||Guarda el recibo por si lo necesitas.
+t0116|la propina|||¿La propina está incluida en la cuenta?
+t0117|el efectivo|||Algunas tiendas pequeñas solo aceptan efectivo.
+t0118|la tarjeta de crédito|||¿Puedo pagar con tarjeta de crédito?
+t0119|local|||Probemos la comida local.
+t0120|en el extranjero|||Nunca ha vivido en el extranjero.
+t0121|cancelar|||Tuvimos que cancelar la reserva del hotel.
+t0122|explorar|explorar, recorrer||Nos encanta explorar pueblos pequeños.
+t0123|alquilar|alquilar, rentar||¿Se pueden alquilar bicis aquí?
+t0124|registrarse|registrarse, hacer el check-in||Podemos registrarnos a partir de las dos.
+t0125|dejar la habitación|dejar la habitación, hacer el check-out||Tenemos que dejar la habitación antes de las once.
+t0126|aterrizar|||El avión aterrizó sin problemas bajo la lluvia.
+t0127|despegar|||El avión despegará dentro de diez minutos.
+t0128|tomar el sol|||Le gusta tomar el sol junto a la piscina.
+t0129|hacer senderismo|||Hicimos senderismo hasta la cima de la montaña.
+t0130|acampar|||Acampamos junto al lago tres noches.
+t0131|la guía de viaje|guía de viaje, guía turística||La guía de viaje recomienda este pequeño restaurante.
+t0132|la naturaleza|||Me siento en calma cuando estoy cerca de la naturaleza.
+t0133|la cola|cola, fila||Había una cola larga en el museo.
+t0134|la embajada|||Perdí el pasaporte, así que llamé a la embajada.
+t0135|la cultura|||La comida es una parte importante de la cultura local.
+t0136|la tradición|||Aquí tomar té juntos es una vieja tradición.
+t0137|la cocina|cocina, gastronomía||Me enamoré de la cocina italiana.
+t0138|el ferry|ferry, transbordador||Cruzamos el Bósforo en ferry.
+t0139|el crucero|||Mis abuelos hicieron un crucero por su aniversario.
+t0140|el complejo turístico|complejo turístico, resort||El complejo turístico tiene tres piscinas y una playa privada.
+t0141|el camping|||El camping está justo al lado del río.
+t0142|la ruta|||Tomamos la ruta panorámica por las montañas.
+t0143|la distancia|||La distancia entre los dos pueblos es de cincuenta kilómetros.
+t0144|la multitud|multitud, gentío||Una enorme multitud esperaba los fuegos artificiales.
+t0145|la excursión de un día|||Hicimos una excursión de un día a las islas.
+t0146|exótico|||El mercado huele a especias exóticas.
+t0147|la temporada alta|||En temporada alta los precios son más altos.
+t0148|la temporada baja|||La isla está muy tranquila en temporada baja.
+t0149|la vida nocturna|||La ciudad es famosa por su vida nocturna.
+t0150|el faro|||Al final del muelle hay un faro antiguo.
+t0151|el volcán|||Subimos de noche a un volcán activo.
+t0152|las aguas termales|aguas termales, fuente termal||Después de la caminata nos relajamos en unas aguas termales.
+t0153|las ruinas|||Caminamos entre las ruinas de una ciudad antigua.
+t0154|la morriña|morriña, nostalgia del hogar||Después de un mes fuera, me entró la morriña.
+t0155|el horizonte|||El barco desapareció lentamente en el horizonte.
+t0156|la libertad|||Viajar solo me da una sensación de libertad.
+t0157|el amanecer|amanecer, salida del sol||Subimos a la colina para ver el amanecer.
+t0158|la estrella|||En el desierto se ven miles de estrellas.
+t0159|inolvidable|||Fue un viaje inolvidable.
+t0160|la escala|||Tenemos una escala de tres horas en Doha.
+t0161|el itinerario|||Nuestro itinerario incluye tres ciudades en cinco días.
+t0162|el desvío|||La carretera estaba cortada, así que tomamos un desvío.
+t0163|pintoresco|||Encontramos un puerto pintoresco con casas de colores.
+t0164|remoto|remoto, aislado||Viven en un pueblo remoto de la montaña.
+t0165|impresionante|impresionante, sobrecogedor||La vista desde la cumbre era impresionante.
+t0166|las ganas de viajar|ganas de viajar, pasión por viajar||Cada postal me despierta las ganas de viajar.
+t0167|el nómada|nómada||Trabaja en línea y vive como una nómada digital.
+t0168|la peregrinación|||Cada año, miles de personas hacen una peregrinación a este templo.
+t0169|la expedición|||La expedición llegó al Polo Norte tras cuarenta días.
+t0170|la travesía|||La travesía del océano duró tres semanas.
+t0171|el patrimonio|||El casco antiguo es Patrimonio de la Humanidad.
+t0172|el archipiélago|||El archipiélago tiene más de cien islas.
+t0173|la península|||El hotel está en la punta de la península.
+t0174|el estrecho|||El Bósforo es un estrecho entre dos continentes.
+t0175|la altitud|||A esta altitud cuesta más respirar.
+t0176|las turbulencias|||Permanezcan sentados durante las turbulencias, por favor.
+t0177|embarcar|||Los pasajeros pueden embarcar a partir del mediodía.
+t0178|saborear|||Ve más despacio y saborea cada momento del viaje.
+t0179|auténtico|||Buscábamos un restaurante local auténtico.
+t0180|todo incluido|||Reservamos unas vacaciones con todo incluido en Antalya.
+t0181|el adoquín|adoquín, empedrado||Mi maleta iba dando saltos sobre los adoquines.
+t0182|la serendipia|serendipia, feliz casualidad||Encontrar ese pequeño café fue pura serendipia.
+t0183|el perfil urbano|perfil urbano, skyline||De noche, el perfil urbano se llena de luces.
+t0184|el glaciar|||El glaciar se ha reducido mucho en diez años.
+t0185|el cañón|||El río ha excavado un cañón profundo.
+t0186|el oasis|||Tras horas en el desierto, llegamos a un oasis.
+l0001|el beso|||Le dio un beso en la mejilla.
+l0002|el novio|||Su novio le preparó la cena por su cumpleaños.
+l0003|la novia|||Después del trabajo he quedado con mi novia.
+l0004|el marido|marido, esposo||Mi marido y yo nos conocimos en la universidad.
+l0005|la esposa|esposa, mujer||Su esposa es médica.
+l0006|la pareja|||Hacen una pareja preciosa.
+l0007|la boda|||La boda es en junio, junto al mar.
+l0008|el anillo|||Escondió el anillo en un trozo de tarta.
+l0009|la rosa|||Le llevó una sola rosa roja.
+l0010|el regalo|||Este regalo es para ti, lo hice yo.
+l0011|la cita romántica|cita romántica, cita||Nuestra primera cita romántica fue en una cafetería pequeña.
+l0012|casarse|casarse con||¿Te quieres casar conmigo?
+l0013|triste|||¿Por qué estás tan triste hoy?
+l0014|llorar|||Está bien llorar a veces.
+l0015|sentir|sentir, sentirse||Me siento seguro cuando estás aquí.
+l0016|el sentimiento|||No me escondas tus sentimientos.
+l0017|la felicidad|||La felicidad está en los pequeños momentos.
+l0018|la tristeza|||Había una tristeza callada en sus ojos.
+l0019|el miedo|||No dejes que el miedo te detenga.
+l0020|el enfado|enfado, ira, rabia||Respira hondo y suelta el enfado.
+l0021|las lágrimas|||Leyó su carta con lágrimas en los ojos.
+l0022|mono|mono, lindo, tierno||¡Mira ese cachorro, qué mono!
+l0023|guapo|||Su hermano es alto y guapo.
+l0024|sentirse solo|sentirse solo, solitario||Llámame si alguna vez te sientes solo.
+l0025|emocionado|emocionado, ilusionado||Los niños están muy emocionados con el viaje.
+l0026|odiar|||Odio despedirme.
+l0027|la amistad|||Nuestra amistad empezó en el jardín de infancia.
+l0028|el mejor amigo|mejor amigo, mejor amiga||Mi mejor amiga sabe todos mis secretos.
+l0029|romántico|||Tuvimos una cena romántica a la luz de las velas.
+l0030|la relación|||La confianza es el corazón de toda relación.
+l0031|enamorarse|||Se enamoraron una tarde de lluvia.
+l0032|sincero|sincero, honesto||Por favor, sé sincero conmigo.
+l0033|para siempre|||Recordaré este día para siempre.
+l0034|tomarse de la mano|||Caminaron por la playa tomados de la mano.
+l0035|te quiero|te quiero, te amo||Te quiero más de lo que las palabras pueden decir.
+l0036|te echo de menos|te echo de menos, te extraño||Te echo de menos cada día.
+l0037|el deseo|||Cierra los ojos y pide un deseo.
+l0038|pelearse|pelearse, discutir||A veces nos peleamos, pero siempre nos reconciliamos.
+l0039|soltero|||¿Tu hermano sigue soltero?
+l0040|encantador|encantador, bonito||¡Qué sorpresa tan encantadora!
+l0041|tímido|||Al principio es tímido, pero muy gracioso.
+l0042|contento|contento, alegre||Estoy muy contento de que hayas venido.
+l0043|el chocolate|chocolate, bombones||Le dejó una caja de chocolates en el escritorio.
+l0044|bailar|||¿Bailas conmigo?
+l0045|conocerse|conocer, conocerse||Nos conocimos en la fiesta de un amigo.
+l0046|la voz|||Podría escuchar tu voz toda la noche.
+l0047|la canción de amor|||Esta canción de amor siempre me hace llorar.
+l0048|la diversión|||Nos divertimos muchísimo en el festival.
+l0049|calmado|calmado, sereno||Mantente calmado, todo va a salir bien.
+l0050|enhorabuena|enhorabuena, felicidades||¡Enhorabuena por el bebé!
+l0051|buenas noches|||Buenas noches, que descanses.
+l0052|dulces sueños|||Dulces sueños, nos vemos por la mañana.
+l0053|cuídate|||Cuídate y llámame cuando llegues.
+l0054|mi amor|mi amor, cariño||Buenos días, mi amor, te he hecho un café.
+l0055|el compañero|compañero, pareja||Vive con su compañero y dos gatos.
+l0056|el latido|latido, latido del corazón||En tus brazos, podía oír el latido de tu corazón.
+l0057|pedir matrimonio|pedir matrimonio, pedir la mano||Le pidió matrimonio en la cima de la montaña.
+l0058|el compromiso|compromiso, noviazgo formal||Anunciaron su compromiso en la cena familiar.
+l0059|la luna de miel|||Pasamos la luna de miel en una pequeña isla griega.
+l0060|el aniversario|||Mañana es nuestro décimo aniversario de boda.
+l0061|los celos|||Sentir un poco de celos es normal en el amor.
+l0062|la pasión|||Habla de música con verdadera pasión.
+l0063|cortar|cortar, terminar||Cortaron después de cinco años juntos.
+l0064|el desamor|desamor, corazón roto||El tiempo es la mejor medicina para el desamor.
+l0065|el primer amor|||El primer amor nunca se olvida.
+l0066|el alma gemela|||Creo que por fin he encontrado a mi alma gemela.
+l0067|la carta de amor|||Encontré una vieja carta de amor de mi abuelo.
+l0068|el cariño|cariño, afecto||Los perros muestran su cariño de muchas maneras.
+l0069|el arrepentimiento|||Vive tu vida sin arrepentimientos.
+l0070|la culpa|||Sintió culpa por olvidar su cumpleaños.
+l0071|la vergüenza|||Pedir ayuda no es ninguna vergüenza.
+l0072|avergonzado|||Me sentí muy avergonzado cuando tropecé en el escenario.
+l0073|el alivio|||Los resultados son buenos, ¡qué alivio!
+l0074|decepcionado|||Los niños se quedaron decepcionados cuando cancelaron el concierto.
+l0075|agradecido|||Estoy agradecido por cada día que pasamos juntos.
+l0076|esperanzado|||Estoy esperanzado: las cosas van a mejorar.
+l0077|apacible|apacible, tranquilo||Los domingos por la mañana en casa son muy apacibles.
+l0078|alegre|||Nuestra vecina siempre está alegre por la mañana.
+l0079|disgustado|||Estaba disgustada porque nadie la llamó.
+l0080|el humor|humor, estado de ánimo||La música siempre me pone de buen humor.
+l0081|la emoción|||Hablar de tus emociones es sano.
+l0082|consolar|||Abrazó a su amiga para consolarla.
+l0083|apoyar|||Mi familia siempre apoya mis sueños.
+l0084|el respeto|||El amor sin respeto no puede durar.
+l0085|leal|leal, fiel||Los perros son amigos leales.
+l0086|sonrojarse|||Se sonrojó cuando él le sonrió.
+l0087|suspirar|||Suspiró y miró por la ventana.
+l0088|adorar|||Adora a su hija pequeña.
+l0089|admirar|||Admiro de verdad tu valentía.
+l0090|la risa|||La casa estaba llena de risas de niños.
+l0091|hacer daño|hacer daño, herir||Nunca quise hacerte daño.
+l0092|reconciliarse|reconciliarse, hacer las paces||Se reconciliaron después de una larga charla.
+l0093|el divorcio|||Después del divorcio, siguieron siendo buenos amigos.
+l0094|la luz de la luna|||Volvimos a casa caminando a la luz de la luna.
+l0095|emotivo|emotivo, sentimental||Siempre me pongo emotivo en las bodas.
+l0096|sensible|||Es muy sensible, así que elige bien tus palabras.
+l0097|conmovido|||Su discurso nos dejó profundamente conmovidos.
+l0098|enternecedor|enternecedor, emotivo||La película tiene un final enternecedor.
+l0099|bondadoso|bondadoso, de buen corazón||Nuestra profesora es una mujer bondadosa.
+l0100|el encanto|||Su sonrisa tiene un encanto especial.
+l0101|ansioso|||Siempre me siento ansioso antes de un examen.
+l0102|confundido|||Estoy confundido, ¿me lo explicas otra vez?
+l0103|frustrado|||Se sintió frustrado porque la aplicación se colgaba sin parar.
+l0104|la belleza|||La verdadera belleza viene del corazón.
+l0105|la calidez|||Todavía recuerdo la calidez de su abrazo.
+l0106|cariñoso|||Nuestro gato es muy cariñoso con los niños.
+l0107|salir con|||Lleva un año saliendo con él.
+l0108|atento|atento, cariñoso||Es un padre atento que escucha a sus hijos.
+l0109|el ex|ex, ex pareja||Me encontré con mi ex en el supermercado.
+l0110|el ramo|ramo, ramo de flores||La sorprendió con un ramo de tulipanes.
+l0111|la compasión|||Trata a cada paciente con compasión.
+l0112|la empatía|||Los buenos líderes escuchan con empatía.
+l0113|la devoción|devoción, entrega||Su devoción por su familia es admirable.
+l0114|la intimidad|||Compartir secretos crea intimidad entre amigos.
+l0115|vulnerable|||Abrir tu corazón puede hacerte sentir vulnerable.
+l0116|el amor no correspondido|||Escribió poemas sobre su amor no correspondido.
+l0117|el duelo|duelo, pena||El duelo lleva tiempo, sé amable contigo mismo.
+l0118|la melancolía|||La lluvia de otoño siempre me llena de melancolía.
+l0119|la euforia|||Tras el último gol, el estadio era pura euforia.
+l0120|la dicha|||Una mañana perezosa con café es pura dicha.
+l0121|la satisfacción|satisfacción, contento||Encontró la satisfacción en una vida sencilla junto al mar.
+l0122|el resentimiento|||Guardar resentimiento solo te hace daño a ti.
+l0123|embelesado|embelesado, encantado||Quedamos embelesados con Venecia de noche.
+l0124|sentido|sentido, de corazón||Gracias por tus palabras tan sentidas.
+l0125|la ternura|||Miró a su recién nacido con infinita ternura.
+l0126|el voto|voto, promesa solemne||Escribieron sus propios votos matrimoniales.
+l0127|querido|querido, amado||El pueblo se despidió de su querido maestro.
+l0128|traicionar|||Confié en él, pero me traicionó.
+l0129|sobrecogido|sobrecogido, abrumado||Se quedó sobrecogida de alegría al ver al bebé.
+l0130|el consuelo|||Tras la pérdida, encontró consuelo en la música.
+l0131|desgarrador|desgarrador, conmovedor||Es una historia desgarradora sobre dos viejos amigos.
+l0132|distanciado|||Hace años que no habla con su hermano, del que está distanciado.
+l0133|la apatía|apatía, indiferencia||Lo contrario del amor no es el odio, sino la apatía.
+l0134|la sintonía|sintonía, buena relación||El nuevo entrenador creó enseguida sintonía con los jugadores.
+l0135|la conversación sincera|||Anoche tuvimos una larga conversación sincera.

@@ -239,13 +239,16 @@ enum PracticeBuilder {
     static func choice(_ word: Word, prompt: ChoiceQuestion.Prompt, correct: String, pool: [Word],
                                value: (Word) -> String) -> ChoiceQuestion? {
         var options = [correct]
-        let others = pool.filter { $0.id != word.id }
+        // Aynı kelimeyi ya da aynı anlamı taşıyan başka kavram şık olursa iki doğru cevap çıkar
+        // (fr "le souvenir": hatıra ve hediyelik eşya), o yüzden onlar şık yapılmaz.
+        let others = pool.filter {
+            $0.id != word.id && !sameText($0.bareText, word.bareText)
+                && !sameText($0.shortMeaning, word.shortMeaning)
+        }
         let ordered = others.filter { $0.pos == word.pos }.shuffled() + others.filter { $0.pos != word.pos }.shuffled()
         for candidate in ordered {
             let option = value(candidate)
-            guard !option.isEmpty,
-                  !options.contains(where: { $0.compare(option, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame })
-            else { continue }
+            guard !option.isEmpty, !options.contains(where: { sameText($0, option) }) else { continue }
             options.append(option)
             if options.count == 4 { break }
         }
@@ -253,6 +256,10 @@ enum PracticeBuilder {
         options.shuffle()
         guard let answer = options.firstIndex(of: correct) else { return nil }
         return ChoiceQuestion(word: word, prompt: prompt, options: options, answer: answer)
+    }
+
+    private static func sameText(_ a: String, _ b: String) -> Bool {
+        a.compare(b, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame
     }
 
     /// Örnek cümlede kelimeyi bulup boşluk bırakır. Boşluklu dillerde kelime sınırına bakılır;

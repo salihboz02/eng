@@ -480,3 +480,330 @@ d0471|daily|3|n|serenity|feel
 d0472|daily|3|n|awe|feel
 d0473|daily|3|adj|bittersweet|feel
 d0474|daily|3|n|belonging|feel
+# travel — seviye 1
+t0001|travel|1|n|passport
+t0002|travel|1|n|ticket
+t0003|travel|1|n|suitcase
+t0004|travel|1|n|backpack
+t0005|travel|1|n|map
+t0006|travel|1|n|hotel
+t0007|travel|1|n|airport
+t0008|travel|1|n|airplane
+t0009|travel|1|n|train
+t0010|travel|1|n|bus
+t0011|travel|1|n|station
+t0012|travel|1|n|taxi
+t0013|travel|1|n|boat
+t0014|travel|1|n|ship
+t0015|travel|1|n|bicycle
+t0016|travel|1|n|beach
+t0017|travel|1|n|island
+t0018|travel|1|n|lake
+t0019|travel|1|n|forest
+t0020|travel|1|n|village
+t0021|travel|1|n|country
+t0022|travel|1|n|museum
+t0023|travel|1|n|restaurant
+t0024|travel|1|n|menu
+t0025|travel|1|n|bill
+t0026|travel|1|n|trip
+t0027|travel|1|n|vacation
+t0028|travel|1|n|tourist
+t0029|travel|1|n|guide
+t0030|travel|1|n|camera
+t0031|travel|1|n|souvenir
+t0032|travel|1|n|postcard
+t0033|travel|1|n|sunglasses
+t0034|travel|1|n|swimsuit
+t0035|travel|1|n|luggage
+t0036|travel|1|n|seat
+t0037|travel|1|n|flight
+t0038|travel|1|n|tent
+t0039|travel|1|n|sand
+t0040|travel|1|n|wave
+t0041|travel|1|n|view
+t0042|travel|1|n|bridge
+t0043|travel|1|n|tower
+t0044|travel|1|n|castle
+t0045|travel|1|n|square
+t0046|travel|1|n|market
+t0047|travel|1|n|entrance
+t0048|travel|1|n|exit
+t0049|travel|1|n|toilet
+t0050|travel|1|n|elevator
+t0051|travel|1|n|swimming pool
+t0052|travel|1|n|road
+t0053|travel|1|n|corner
+t0054|travel|1|adv|left
+t0055|travel|1|adv|right
+t0056|travel|1|adv|straight ahead
+t0057|travel|1|prep|near
+t0058|travel|1|adj|far
+t0059|travel|1|adj|beautiful
+t0060|travel|1|adj|famous
+t0061|travel|1|v|arrive
+t0062|travel|1|v|leave
+t0063|travel|1|v|travel
+t0064|travel|1|v|fly
+t0065|travel|1|v|drive
+t0066|travel|1|v|pack
+t0067|travel|1|v|get on
+t0068|travel|1|v|get off
+t0069|travel|1|v|stay
+t0070|travel|1|phr|how much
+t0071|travel|1|n|sunset|feel
+t0072|travel|1|n|adventure|feel
+# travel — seviye 2
+t0073|travel|2|n|reservation
+t0074|travel|2|n|departure
+t0075|travel|2|n|arrival
+t0076|travel|2|n|delay
+t0077|travel|2|n|boarding pass
+t0078|travel|2|n|gate
+t0079|travel|2|n|customs
+t0080|travel|2|n|border
+t0081|travel|2|n|visa
+t0082|travel|2|n|currency
+t0083|travel|2|n|exchange rate
+t0084|travel|2|n|destination
+t0085|travel|2|n|accommodation
+t0086|travel|2|n|hostel
+t0087|travel|2|n|reception
+t0088|travel|2|n|tour
+t0089|travel|2|n|sightseeing
+t0090|travel|2|n|landmark
+t0091|travel|2|n|monument
+t0092|travel|2|n|harbor
+t0093|travel|2|n|coast
+t0094|travel|2|n|valley
+t0095|travel|2|n|waterfall
+t0096|travel|2|n|desert
+t0097|travel|2|n|cave
+t0098|travel|2|n|countryside
+t0099|travel|2|n|highway
+t0100|travel|2|n|traffic
+t0101|travel|2|n|intersection
+t0102|travel|2|n|gas station
+t0103|travel|2|n|rental car
+t0104|travel|2|n|driver's license
+t0105|travel|2|n|subway
+t0106|travel|2|n|platform
+t0107|travel|2|n|timetable
+t0108|travel|2|n|fare
+t0109|travel|2|n|passenger
+t0110|travel|2|n|pilot
+t0111|travel|2|n|jet lag
+t0112|travel|2|n|insurance
+t0113|travel|2|n|sunscreen
+t0114|travel|2|n|discount
+t0115|travel|2|n|receipt
+t0116|travel|2|n|tip
+t0117|travel|2|n|cash
+t0118|travel|2|n|credit card
+t0119|travel|2|adj|local
+t0120|travel|2|adv|abroad
+t0121|travel|2|v|cancel
+t0122|travel|2|v|explore
+t0123|travel|2|v|rent
+t0124|travel|2|v|check in
+t0125|travel|2|v|check out
+t0126|travel|2|v|land
+t0127|travel|2|v|take off
+t0128|travel|2|v|sunbathe
+t0129|travel|2|v|hike
+t0130|travel|2|v|camp
+t0131|travel|2|n|guidebook
+t0132|travel|2|n|nature
+t0133|travel|2|n|line
+t0134|travel|2|n|embassy
+t0135|travel|2|n|culture
+t0136|travel|2|n|tradition
+t0137|travel|2|n|cuisine
+t0138|travel|2|n|ferry
+t0139|travel|2|n|cruise
+t0140|travel|2|n|resort
+t0141|travel|2|n|campsite
+t0142|travel|2|n|route
+t0143|travel|2|n|distance
+t0144|travel|2|n|crowd
+t0145|travel|2|n|day trip
+t0146|travel|2|adj|exotic
+t0147|travel|2|n|peak season
+t0148|travel|2|n|off-season
+t0149|travel|2|n|nightlife
+t0150|travel|2|n|lighthouse
+t0151|travel|2|n|volcano
+t0152|travel|2|n|hot spring
+t0153|travel|2|n|ruins
+t0154|travel|2|n|homesickness|feel
+t0155|travel|2|n|horizon|feel
+t0156|travel|2|n|freedom|feel
+t0157|travel|2|n|sunrise|feel
+t0158|travel|2|n|star|feel
+t0159|travel|2|adj|unforgettable|feel
+# travel — seviye 3
+t0160|travel|3|n|layover
+t0161|travel|3|n|itinerary
+t0162|travel|3|n|detour
+t0163|travel|3|adj|picturesque
+t0164|travel|3|adj|remote
+t0165|travel|3|adj|breathtaking|feel
+t0166|travel|3|n|wanderlust|feel
+t0167|travel|3|n|nomad
+t0168|travel|3|n|pilgrimage
+t0169|travel|3|n|expedition
+t0170|travel|3|n|voyage
+t0171|travel|3|n|heritage
+t0172|travel|3|n|archipelago
+t0173|travel|3|n|peninsula
+t0174|travel|3|n|strait
+t0175|travel|3|n|altitude
+t0176|travel|3|n|turbulence
+t0177|travel|3|v|embark
+t0178|travel|3|v|savor|feel
+t0179|travel|3|adj|authentic
+t0180|travel|3|adj|all-inclusive
+t0181|travel|3|n|cobblestone
+t0182|travel|3|n|serendipity|feel
+t0183|travel|3|n|skyline
+t0184|travel|3|n|glacier
+t0185|travel|3|n|canyon
+t0186|travel|3|n|oasis
+# love — seviye 1
+l0001|love|1|n|kiss
+l0002|love|1|n|boyfriend
+l0003|love|1|n|girlfriend
+l0004|love|1|n|husband
+l0005|love|1|n|wife
+l0006|love|1|n|couple
+l0007|love|1|n|wedding
+l0008|love|1|n|ring
+l0009|love|1|n|rose
+l0010|love|1|n|gift
+l0011|love|1|n|date
+l0012|love|1|v|marry
+l0013|love|1|adj|sad
+l0014|love|1|v|cry
+l0015|love|1|v|feel
+l0016|love|1|n|feeling
+l0017|love|1|n|happiness|feel
+l0018|love|1|n|sadness
+l0019|love|1|n|fear
+l0020|love|1|n|anger
+l0021|love|1|n|tears
+l0022|love|1|adj|cute
+l0023|love|1|adj|handsome
+l0024|love|1|adj|lonely
+l0025|love|1|adj|excited
+l0026|love|1|v|hate
+l0027|love|1|n|friendship|feel
+l0028|love|1|n|best friend
+l0029|love|1|adj|romantic
+l0030|love|1|n|relationship
+l0031|love|1|v|fall in love|feel
+l0032|love|1|adj|honest
+l0033|love|1|adv|forever|feel
+l0034|love|1|v|hold hands|feel
+l0035|love|1|phr|I love you|feel
+l0036|love|1|phr|I miss you|feel
+l0037|love|1|n|wish|feel
+l0038|love|1|v|fight
+l0039|love|1|adj|single
+l0040|love|1|adj|lovely
+l0041|love|1|adj|shy
+l0042|love|1|adj|glad
+l0043|love|1|n|chocolate
+l0044|love|1|v|dance
+l0045|love|1|v|meet
+l0046|love|1|n|voice
+l0047|love|1|n|love song
+l0048|love|1|n|fun
+l0049|love|1|adj|calm
+l0050|love|1|phr|congratulations
+l0051|love|1|phr|good night
+l0052|love|1|phr|sweet dreams|feel
+l0053|love|1|phr|take care
+# love — seviye 2
+l0054|love|2|n|darling
+l0055|love|2|n|partner
+l0056|love|2|n|heartbeat|feel
+l0057|love|2|v|propose
+l0058|love|2|n|engagement
+l0059|love|2|n|honeymoon
+l0060|love|2|n|anniversary
+l0061|love|2|n|jealousy
+l0062|love|2|n|passion
+l0063|love|2|v|break up
+l0064|love|2|n|heartbreak|feel
+l0065|love|2|n|first love|feel
+l0066|love|2|n|soulmate|feel
+l0067|love|2|n|love letter|feel
+l0068|love|2|n|affection
+l0069|love|2|n|regret
+l0070|love|2|n|guilt
+l0071|love|2|n|shame
+l0072|love|2|adj|embarrassed
+l0073|love|2|n|relief
+l0074|love|2|adj|disappointed
+l0075|love|2|adj|grateful
+l0076|love|2|adj|hopeful
+l0077|love|2|adj|peaceful
+l0078|love|2|adj|cheerful
+l0079|love|2|adj|upset
+l0080|love|2|n|mood
+l0081|love|2|n|emotion
+l0082|love|2|v|comfort
+l0083|love|2|v|support
+l0084|love|2|n|respect
+l0085|love|2|adj|loyal
+l0086|love|2|v|blush
+l0087|love|2|v|sigh
+l0088|love|2|v|adore
+l0089|love|2|v|admire
+l0090|love|2|n|laughter|feel
+l0091|love|2|v|hurt
+l0092|love|2|v|make up
+l0093|love|2|n|divorce
+l0094|love|2|n|moonlight|feel
+l0095|love|2|adj|emotional
+l0096|love|2|adj|sensitive
+l0097|love|2|adj|moved|feel
+l0098|love|2|adj|touching
+l0099|love|2|adj|warm-hearted
+l0100|love|2|n|charm
+l0101|love|2|adj|anxious
+l0102|love|2|adj|confused
+l0103|love|2|adj|frustrated
+l0104|love|2|n|beauty
+l0105|love|2|n|warmth|feel
+l0106|love|2|adj|affectionate
+l0107|love|2|v|go out with
+l0108|love|2|adj|caring
+l0109|love|2|n|ex
+l0110|love|2|n|bouquet
+# love — seviye 3
+l0111|love|3|n|compassion
+l0112|love|3|n|empathy
+l0113|love|3|n|devotion
+l0114|love|3|n|intimacy
+l0115|love|3|adj|vulnerable
+l0116|love|3|n|unrequited love|feel
+l0117|love|3|n|grief
+l0118|love|3|n|melancholy|feel
+l0119|love|3|n|euphoria
+l0120|love|3|n|bliss|feel
+l0121|love|3|n|contentment
+l0122|love|3|n|resentment
+l0123|love|3|adj|enchanted
+l0124|love|3|adj|heartfelt|feel
+l0125|love|3|n|tenderness|feel
+l0126|love|3|n|vow|feel
+l0127|love|3|adj|beloved
+l0128|love|3|v|betray
+l0129|love|3|adj|overwhelmed
+l0130|love|3|n|solace|feel
+l0131|love|3|adj|poignant
+l0132|love|3|adj|estranged
+l0133|love|3|n|apathy
+l0134|love|3|n|rapport
+l0135|love|3|n|heart-to-heart

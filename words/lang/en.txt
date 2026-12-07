@@ -473,3 +473,324 @@ d0471|serenity|serenity, calm||I find serenity by the sea at dawn.
 d0472|awe|awe, wonder||We stood in awe under the starry sky.
 d0473|bittersweet|||Graduation day felt bittersweet.
 d0474|belonging|||Friends give us a sense of belonging.
+t0001|passport|||I always keep my passport in a safe place.
+t0002|ticket|||Can I see your ticket, please?
+t0003|suitcase|||My suitcase is too heavy to carry.
+t0004|backpack|||She travels with only a small backpack.
+t0005|map|||Let's look at the map before we go.
+t0006|hotel|||Our hotel is right next to the beach.
+t0007|airport|||We need to be at the airport by six.
+t0008|airplane|airplane, plane||The airplane was almost empty.
+t0009|train|||The train leaves at nine o'clock.
+t0010|bus|||This bus goes to the city center.
+t0011|station|||The station is a ten-minute walk from here.
+t0012|taxi|||Let's take a taxi, it's raining.
+t0013|boat|||We rented a small boat for the day.
+t0014|ship|||The ship sails to the islands every morning.
+t0015|bicycle|bicycle, bike||We explored the old town by bicycle.
+t0016|beach|||We spent the whole day at the beach.
+t0017|island|||The island is only an hour away by boat.
+t0018|lake|||We swam in the lake every morning.
+t0019|forest|forest, woods||There is a quiet path through the forest.
+t0020|village|||We stayed in a small village by the sea.
+t0021|country|||How many countries have you visited?
+t0022|museum|||The museum is closed on Mondays.
+t0023|restaurant|||This restaurant serves the best fish in town.
+t0024|menu|||Could we see the menu, please?
+t0025|bill|bill, check||Can we have the bill, please?
+t0026|trip|||How was your trip to Japan?
+t0027|vacation|vacation, holiday||We're going on vacation next week.
+t0028|tourist|||The old town is full of tourists in summer.
+t0029|guide|guide, tour guide||Our guide knows every street in the city.
+t0030|camera|||Don't forget to charge your camera.
+t0031|souvenir|||I bought a small souvenir for my mother.
+t0032|postcard|||I sent my grandmother a postcard from Paris.
+t0033|sunglasses|||It's very sunny, take your sunglasses.
+t0034|swimsuit|||I packed my swimsuit just in case.
+t0035|luggage|luggage, baggage||Please don't leave your luggage unattended.
+t0036|seat|||Is this seat free?
+t0037|flight|||Our flight leaves early in the morning.
+t0038|tent|||We slept in a tent by the river.
+t0039|sand|||The sand is too hot to walk on.
+t0040|wave|||The children are playing in the waves.
+t0041|view|||The view from our room is amazing.
+t0042|bridge|||Let's walk across the bridge at sunset.
+t0043|tower|||You can see the whole city from the tower.
+t0044|castle|||The castle on the hill is eight hundred years old.
+t0045|square|square, town square||There's a lovely café on the main square.
+t0046|market|||We buy fresh fruit at the market.
+t0047|entrance|||I'll meet you at the main entrance.
+t0048|exit|||Where is the nearest exit?
+t0049|toilet|toilet, restroom||Excuse me, where is the toilet?
+t0050|elevator|elevator, lift||The elevator is next to the reception.
+t0051|swimming pool|swimming pool, pool||The hotel has a big swimming pool.
+t0052|road|||This road goes along the coast.
+t0053|corner|||The bakery is on the corner.
+t0054|left|||Turn left at the traffic lights.
+t0055|right|||Take the second street on the right.
+t0056|straight ahead|||Go straight ahead for two hundred meters.
+t0057|near|||Is there a pharmacy near the hotel?
+t0058|far|||Is the beach far from here?
+t0059|beautiful|||What a beautiful little town!
+t0060|famous|||This street is famous for its cafés.
+t0061|arrive|||What time does the train arrive?
+t0062|leave|leave, depart||We leave for the airport at five.
+t0063|travel|||I love to travel by train.
+t0064|fly|||We're flying to Istanbul tomorrow.
+t0065|drive|||We drove along the coast all day.
+t0066|pack|||Have you packed your suitcase yet?
+t0067|get on|get on, board||We got on the wrong bus!
+t0068|get off|||Get off at the third stop.
+t0069|stay|||We're staying at a small hotel near the station.
+t0070|how much|||How much is this scarf?
+t0071|sunset|||Every evening we watched the sunset over the sea.
+t0072|adventure|||Every trip is a new adventure.
+t0073|reservation|reservation, booking||I have a reservation for two nights.
+t0074|departure|||Please arrive two hours before departure.
+t0075|arrival|||The arrival hall is on the ground floor.
+t0076|delay|||There is a two-hour delay because of the snow.
+t0077|boarding pass|||Please show your boarding pass at the gate.
+t0078|gate|||Our flight now leaves from gate twelve.
+t0079|customs|||We waited an hour at customs.
+t0080|border|||We crossed the border at night.
+t0081|visa|||Do I need a visa for this country?
+t0082|currency|||What is the local currency here?
+t0083|exchange rate|||The exchange rate is better at the bank.
+t0084|destination|||Our final destination is Lisbon.
+t0085|accommodation|||Accommodation in the city center is expensive.
+t0086|hostel|||We met other travelers at the hostel.
+t0087|reception|reception, front desk||Please leave your key at reception.
+t0088|tour|||We booked a boat tour of the bay.
+t0089|sightseeing|||We spent the morning sightseeing in the old town.
+t0090|landmark|||The clock tower is the town's most famous landmark.
+t0091|monument|||There is a monument to the poet in the park.
+t0092|harbor|harbor, port||The fishing boats return to the harbor at dawn.
+t0093|coast|||We rented a house on the coast.
+t0094|valley|||The village lies in a green valley.
+t0095|waterfall|||We swam under the waterfall.
+t0096|desert|||The nights in the desert are very cold.
+t0097|cave|||The guide showed us an ancient cave.
+t0098|countryside|||We spent a quiet week in the countryside.
+t0099|highway|highway, motorway||Take the highway, it's faster.
+t0100|traffic|||There is a lot of traffic in the morning.
+t0101|intersection|||Turn right at the next intersection.
+t0102|gas station|gas station, petrol station||We need to stop at a gas station.
+t0103|rental car|||We picked up the rental car at the airport.
+t0104|driver's license|||You need an international driver's license.
+t0105|subway|subway, metro||The subway is the fastest way to get around.
+t0106|platform|||The train to Milan leaves from platform four.
+t0107|timetable|timetable, schedule||Check the bus timetable before you leave.
+t0108|fare|||The bus fare is two euros.
+t0109|passenger|||All passengers must fasten their seat belts.
+t0110|pilot|||The pilot says we will land soon.
+t0111|jet lag|||I still have jet lag after the long flight.
+t0112|insurance|insurance, travel insurance||Don't travel without travel insurance.
+t0113|sunscreen|||Put on sunscreen before you go to the beach.
+t0114|discount|||Students get a discount at the museum.
+t0115|receipt|||Keep the receipt in case you need it.
+t0116|tip|||Is a tip included in the bill?
+t0117|cash|||Some small shops only accept cash.
+t0118|credit card|||Can I pay by credit card?
+t0119|local|||Let's try the local food.
+t0120|abroad|||She has never lived abroad.
+t0121|cancel|||We had to cancel our hotel reservation.
+t0122|explore|||We love to explore small towns.
+t0123|rent|||Can we rent bikes here?
+t0124|check in|||We can check in after two o'clock.
+t0125|check out|||We have to check out by eleven.
+t0126|land|||The plane landed safely in the rain.
+t0127|take off|||The plane will take off in ten minutes.
+t0128|sunbathe|||She likes to sunbathe by the pool.
+t0129|hike|||We hiked to the top of the mountain.
+t0130|camp|||We camped by the lake for three nights.
+t0131|guidebook|||The guidebook recommends this little restaurant.
+t0132|nature|||I feel calm when I'm close to nature.
+t0133|line|line, queue||There was a long line at the museum.
+t0134|embassy|||I lost my passport, so I called the embassy.
+t0135|culture|||Food is a big part of the local culture.
+t0136|tradition|||Drinking tea together is an old tradition here.
+t0137|cuisine|||I fell in love with Italian cuisine.
+t0138|ferry|||We took the ferry across the Bosphorus.
+t0139|cruise|||My grandparents went on a cruise for their anniversary.
+t0140|resort|||The resort has three pools and a private beach.
+t0141|campsite|||The campsite is right next to the river.
+t0142|route|||We took the scenic route through the mountains.
+t0143|distance|||The distance between the two towns is fifty kilometers.
+t0144|crowd|||A huge crowd waited for the fireworks.
+t0145|day trip|||We took a day trip to the islands.
+t0146|exotic|||The market smells of exotic spices.
+t0147|peak season|||Prices are higher in peak season.
+t0148|off-season|||The island is very quiet in the off-season.
+t0149|nightlife|||The city is famous for its nightlife.
+t0150|lighthouse|||An old lighthouse stands at the end of the pier.
+t0151|volcano|||We climbed an active volcano at night.
+t0152|hot spring|||After the hike we relaxed in a hot spring.
+t0153|ruins|||We walked among the ruins of an ancient city.
+t0154|homesickness|||After a month abroad, homesickness hit me.
+t0155|horizon|||The ship slowly disappeared over the horizon.
+t0156|freedom|||Traveling alone gives me a feeling of freedom.
+t0157|sunrise|||We climbed the hill to watch the sunrise.
+t0158|star|||In the desert you can see thousands of stars.
+t0159|unforgettable|||It was an unforgettable trip.
+t0160|layover|layover, stopover||We have a three-hour layover in Doha.
+t0161|itinerary|||Our itinerary includes three cities in five days.
+t0162|detour|||The road was closed, so we took a detour.
+t0163|picturesque|||We found a picturesque harbor with colorful houses.
+t0164|remote|||They live in a remote village in the mountains.
+t0165|breathtaking|||The view from the summit was breathtaking.
+t0166|wanderlust|||Every postcard fills me with wanderlust.
+t0167|nomad|||She works online and lives like a digital nomad.
+t0168|pilgrimage|||Every year thousands make a pilgrimage to this temple.
+t0169|expedition|||The expedition reached the North Pole after forty days.
+t0170|voyage|||The voyage across the ocean took three weeks.
+t0171|heritage|||The old town is a World Heritage Site.
+t0172|archipelago|||The archipelago has more than a hundred islands.
+t0173|peninsula|||The hotel is at the tip of the peninsula.
+t0174|strait|||The Bosphorus is a strait between two continents.
+t0175|altitude|||At this altitude, breathing becomes harder.
+t0176|turbulence|||Please stay seated during the turbulence.
+t0177|embark|embark, board a ship||Passengers can embark from noon.
+t0178|savor|||Slow down and savor every moment of the trip.
+t0179|authentic|||We were looking for an authentic local restaurant.
+t0180|all-inclusive|||We booked an all-inclusive vacation in Antalya.
+t0181|cobblestone|||My suitcase bounced along the cobblestones.
+t0182|serendipity|||Finding that tiny café was pure serendipity.
+t0183|skyline|||At night, the city skyline is full of lights.
+t0184|glacier|||The glacier has shrunk a lot in ten years.
+t0185|canyon|||The river has carved a deep canyon.
+t0186|oasis|||After hours in the desert, we reached an oasis.
+l0001|kiss|||She gave him a kiss on the cheek.
+l0002|boyfriend|||Her boyfriend cooked dinner for her birthday.
+l0003|girlfriend|||I'm meeting my girlfriend after work.
+l0004|husband|||My husband and I met at university.
+l0005|wife|||His wife is a doctor.
+l0006|couple|||They are such a sweet couple.
+l0007|wedding|||The wedding is in June, by the sea.
+l0008|ring|||He hid the ring in a piece of cake.
+l0009|rose|||He brought her a single red rose.
+l0010|gift|gift, present||This gift is for you, I made it myself.
+l0011|date|||Our first date was at a little café.
+l0012|marry|||Will you marry me?
+l0013|sad|||Why do you look so sad today?
+l0014|cry|||It's okay to cry sometimes.
+l0015|feel|||I feel safe when you are here.
+l0016|feeling|||Don't hide your feelings from me.
+l0017|happiness|||Happiness is found in small moments.
+l0018|sadness|||There was a quiet sadness in her eyes.
+l0019|fear|||Don't let fear stop you.
+l0020|anger|||Take a deep breath and let the anger go.
+l0021|tears|||She read his letter with tears in her eyes.
+l0022|cute|||Look at that puppy, it's so cute!
+l0023|handsome|||Her brother is tall and handsome.
+l0024|lonely|||Call me if you ever feel lonely.
+l0025|excited|||The kids are so excited about the trip.
+l0026|hate|||I hate saying goodbye.
+l0027|friendship|||Our friendship started in kindergarten.
+l0028|best friend|||My best friend knows all my secrets.
+l0029|romantic|||We had a romantic dinner by candlelight.
+l0030|relationship|||Trust is the heart of every relationship.
+l0031|fall in love|||They fell in love on a rainy afternoon.
+l0032|honest|||Please be honest with me.
+l0033|forever|||I will remember this day forever.
+l0034|hold hands|||They walked along the beach, holding hands.
+l0035|I love you|||I love you more than words can say.
+l0036|I miss you|||I miss you every single day.
+l0037|wish|||Close your eyes and make a wish.
+l0038|fight|fight, argue||We sometimes fight, but we always make up.
+l0039|single|||Is your brother still single?
+l0040|lovely|||What a lovely surprise!
+l0041|shy|||He's shy at first, but very funny.
+l0042|glad|||I'm so glad you came.
+l0043|chocolate|||He left a box of chocolates on her desk.
+l0044|dance|||Will you dance with me?
+l0045|meet|||We met at a friend's party.
+l0046|voice|||I could listen to your voice all night.
+l0047|love song|||This love song always makes me cry.
+l0048|fun|||We had so much fun at the festival.
+l0049|calm|||Stay calm, everything will be fine.
+l0050|congratulations|||Congratulations on your new baby!
+l0051|good night|||Good night, sleep well.
+l0052|sweet dreams|||Sweet dreams, see you in the morning.
+l0053|take care|||Take care, and call me when you arrive.
+l0054|darling|||Good morning, darling, I made you coffee.
+l0055|partner|||She lives with her partner and two cats.
+l0056|heartbeat|||In your arms, I could hear your heartbeat.
+l0057|propose|||He proposed to her on top of the mountain.
+l0058|engagement|||They announced their engagement at the family dinner.
+l0059|honeymoon|||We spent our honeymoon on a small Greek island.
+l0060|anniversary|||Tomorrow is our tenth wedding anniversary.
+l0061|jealousy|||A little jealousy is normal in love.
+l0062|passion|||She talks about music with real passion.
+l0063|break up|||They broke up after five years together.
+l0064|heartbreak|||Time is the best medicine for heartbreak.
+l0065|first love|||You never forget your first love.
+l0066|soulmate|||I think I've finally found my soulmate.
+l0067|love letter|||I found an old love letter from my grandfather.
+l0068|affection|||Dogs show their affection in many ways.
+l0069|regret|||Live your life with no regrets.
+l0070|guilt|||He felt guilt for forgetting her birthday.
+l0071|shame|||There's no shame in asking for help.
+l0072|embarrassed|||I felt so embarrassed when I tripped on stage.
+l0073|relief|||The test results are good, what a relief!
+l0074|disappointed|||The kids were disappointed when the concert was cancelled.
+l0075|grateful|||I'm grateful for every day we spend together.
+l0076|hopeful|||I'm hopeful that things will get better.
+l0077|peaceful|||Sunday mornings at home are so peaceful.
+l0078|cheerful|||Our neighbor is always cheerful in the morning.
+l0079|upset|||She was upset because nobody called her.
+l0080|mood|||Music always puts me in a good mood.
+l0081|emotion|||It's healthy to talk about your emotions.
+l0082|comfort|||She hugged her friend to comfort her.
+l0083|support|||My family always supports my dreams.
+l0084|respect|||Love without respect cannot last.
+l0085|loyal|||Dogs are loyal friends.
+l0086|blush|||She blushed when he smiled at her.
+l0087|sigh|||He sighed and looked out of the window.
+l0088|adore|||He adores his little daughter.
+l0089|admire|||I really admire your courage.
+l0090|laughter|||The house was full of children's laughter.
+l0091|hurt|||I never wanted to hurt you.
+l0092|make up|||They made up after a long talk.
+l0093|divorce|||After the divorce, they stayed good friends.
+l0094|moonlight|||We walked home in the moonlight.
+l0095|emotional|||I always get emotional at weddings.
+l0096|sensitive|||He's very sensitive, so choose your words carefully.
+l0097|moved|||We were deeply moved by her speech.
+l0098|touching|||The movie has a touching ending.
+l0099|warm-hearted|||Our teacher is a warm-hearted woman.
+l0100|charm|||Her smile has a special charm.
+l0101|anxious|||I always feel anxious before an exam.
+l0102|confused|||I'm confused, can you explain it again?
+l0103|frustrated|||He felt frustrated when the app kept crashing.
+l0104|beauty|||True beauty comes from the heart.
+l0105|warmth|||I still remember the warmth of her hug.
+l0106|affectionate|||Our cat is very affectionate with children.
+l0107|go out with|||She has been going out with him for a year.
+l0108|caring|||He's a caring father who listens to his kids.
+l0109|ex|||I ran into my ex at the supermarket.
+l0110|bouquet|||He surprised her with a bouquet of tulips.
+l0111|compassion|||She treats every patient with compassion.
+l0112|empathy|||Good leaders listen with empathy.
+l0113|devotion|||Her devotion to her family is admirable.
+l0114|intimacy|||Sharing secrets builds intimacy between friends.
+l0115|vulnerable|||Opening your heart can make you feel vulnerable.
+l0116|unrequited love|||He wrote poems about his unrequited love.
+l0117|grief|||Grief takes time, so be gentle with yourself.
+l0118|melancholy|||Autumn rain always fills me with melancholy.
+l0119|euphoria|||After the final goal, the stadium was pure euphoria.
+l0120|bliss|||A lazy morning with coffee is pure bliss.
+l0121|contentment|||She found contentment in a simple life by the sea.
+l0122|resentment|||Holding on to resentment only hurts you.
+l0123|enchanted|||We were enchanted by Venice at night.
+l0124|heartfelt|||Thank you for your heartfelt words.
+l0125|tenderness|||She looked at her newborn with endless tenderness.
+l0126|vow|||They wrote their own wedding vows.
+l0127|beloved|||The town said goodbye to its beloved teacher.
+l0128|betray|||I trusted him, but he betrayed me.
+l0129|overwhelmed|||She was overwhelmed with joy when she saw the baby.
+l0130|solace|||After the loss, she found solace in music.
+l0131|poignant|||It's a poignant story about two old friends.
+l0132|estranged|||He hasn't spoken to his estranged brother in years.
+l0133|apathy|||The opposite of love is not hate, but apathy.
+l0134|rapport|||The new coach quickly built a rapport with the players.
+l0135|heart-to-heart|||We had a long heart-to-heart last night.

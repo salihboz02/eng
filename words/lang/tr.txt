@@ -473,3 +473,324 @@ d0471|dinginlik|dinginlik, huzur||Şafakta deniz kenarında dinginlik buluyorum.
 d0472|hayranlık|hayranlık, derin saygı||Yıldızlı gökyüzünün altında hayranlıkla durduk.
 d0473|buruk|buruk, hem tatlı hem acı||Mezuniyet günü içimde buruk bir sevinç vardı.
 d0474|aidiyet|aidiyet, bir yere ait olma||Arkadaşlar bize aidiyet duygusu verir.
+t0001|pasaport|||Pasaportumu her zaman güvenli bir yerde saklarım.
+t0002|bilet|||Biletinizi görebilir miyim, lütfen?
+t0003|bavul|bavul, valiz||Bavulum taşınamayacak kadar ağır.
+t0004|sırt çantası|||Sadece küçük bir sırt çantasıyla seyahat ediyor.
+t0005|harita|||Gitmeden önce haritaya bakalım.
+t0006|otel|||Otelimiz plajın hemen yanında.
+t0007|havalimanı|havalimanı, havaalanı||Altıya kadar havalimanında olmamız lazım.
+t0008|uçak|||Uçak neredeyse boştu.
+t0009|tren|||Tren saat dokuzda kalkıyor.
+t0010|otobüs|||Bu otobüs şehir merkezine gidiyor.
+t0011|istasyon|istasyon, gar||İstasyon buradan on dakika yürüme mesafesinde.
+t0012|taksi|||Taksiye binelim, yağmur yağıyor.
+t0013|tekne|tekne, sandal||Gün boyu küçük bir tekne kiraladık.
+t0014|gemi|||Gemi her sabah adalara gidiyor.
+t0015|bisiklet|||Eski şehri bisikletle gezdik.
+t0016|plaj|plaj, kumsal||Bütün günü plajda geçirdik.
+t0017|ada|||Ada tekneyle sadece bir saat uzaklıkta.
+t0018|göl|||Her sabah gölde yüzdük.
+t0019|orman|||Ormanın içinden geçen sessiz bir patika var.
+t0020|köy|||Deniz kenarında küçük bir köyde kaldık.
+t0021|ülke|||Kaç ülke gezdin?
+t0022|müze|||Müze pazartesileri kapalı.
+t0023|restoran|restoran, lokanta||Bu restoran şehrin en iyi balığını yapıyor.
+t0024|menü|||Menüyü görebilir miyiz, lütfen?
+t0025|hesap|||Hesabı alabilir miyiz, lütfen?
+t0026|gezi|gezi, seyahat||Japonya gezin nasıl geçti?
+t0027|tatil|||Haftaya tatile gidiyoruz.
+t0028|turist|||Eski şehir yazın turistlerle dolu olur.
+t0029|rehber|rehber, tur rehberi||Rehberimiz şehirdeki her sokağı biliyor.
+t0030|fotoğraf makinesi|fotoğraf makinesi, kamera||Fotoğraf makineni şarj etmeyi unutma.
+t0031|hediyelik eşya|hediyelik eşya, hatıra||Annem için küçük bir hediyelik eşya aldım.
+t0032|kartpostal|||Büyükanneme Paris'ten bir kartpostal gönderdim.
+t0033|güneş gözlüğü|||Hava çok güneşli, güneş gözlüğünü al.
+t0034|mayo|mayo, deniz şortu||Ne olur ne olmaz diye mayomu da koydum.
+t0035|bagaj|bagaj, valiz||Lütfen bagajınızı başıboş bırakmayın.
+t0036|koltuk|koltuk, yer||Bu koltuk boş mu?
+t0037|uçuş|||Uçuşumuz sabah erkenden kalkıyor.
+t0038|çadır|||Nehrin kenarında çadırda uyuduk.
+t0039|kum|||Kum, üzerinde yürünemeyecek kadar sıcak.
+t0040|dalga|||Çocuklar dalgalarda oynuyor.
+t0041|manzara|||Odamızın manzarası harika.
+t0042|köprü|||Gün batımında köprüden karşıya yürüyelim.
+t0043|kule|||Kuleden bütün şehri görebilirsin.
+t0044|kale|kale, şato||Tepedeki kale sekiz yüz yaşında.
+t0045|meydan|||Ana meydanda çok güzel bir kafe var.
+t0046|pazar|pazar, çarşı||Taze meyveyi pazardan alırız.
+t0047|giriş|||Ana girişte buluşalım.
+t0048|çıkış|||En yakın çıkış nerede?
+t0049|tuvalet|||Affedersiniz, tuvalet nerede?
+t0050|asansör|||Asansör resepsiyonun yanında.
+t0051|yüzme havuzu|yüzme havuzu, havuz||Otelin büyük bir yüzme havuzu var.
+t0052|yol|||Bu yol sahil boyunca uzanıyor.
+t0053|köşe|||Fırın köşede.
+t0054|sola|sola, sol||Trafik ışıklarından sola dön.
+t0055|sağa|sağa, sağ||İkinci sokaktan sağa dönün.
+t0056|dümdüz|dümdüz, düz ileri||İki yüz metre dümdüz gidin.
+t0057|yakınında|yakın, yakınında||Otelin yakınında eczane var mı?
+t0058|uzak|||Plaj buradan uzak mı?
+t0059|güzel|||Ne güzel bir kasaba!
+t0060|ünlü|ünlü, meşhur||Bu sokak kafeleriyle ünlü.
+t0061|varmak|varmak, gelmek||Tren saat kaçta varıyor?
+t0062|yola çıkmak|yola çıkmak, ayrılmak||Havalimanına beşte yola çıkıyoruz.
+t0063|seyahat etmek|seyahat etmek, gezmek||Trenle seyahat etmeyi çok severim.
+t0064|uçmak|uçmak, uçakla gitmek||Yarın İstanbul'a uçuyoruz.
+t0065|araba sürmek|araba sürmek, araba kullanmak||Bütün gün sahil boyunca araba sürdük.
+t0066|bavul hazırlamak|bavul hazırlamak, toplamak||Bavulunu hazırladın mı?
+t0067|binmek|||Yanlış otobüse bindik!
+t0068|inmek|||Üçüncü durakta inin.
+t0069|kalmak|kalmak, konaklamak||İstasyonun yakınında küçük bir otelde kalıyoruz.
+t0070|ne kadar|ne kadar, kaç para||Bu atkı ne kadar?
+t0071|gün batımı|||Her akşam denizin üzerinde gün batımını izledik.
+t0072|macera|||Her yolculuk yeni bir macera.
+t0073|rezervasyon|||İki gecelik rezervasyonum var.
+t0074|kalkış|kalkış, hareket||Lütfen kalkıştan iki saat önce gelin.
+t0075|varış|||Varış salonu zemin katta.
+t0076|rötar|rötar, gecikme||Kar yüzünden iki saatlik rötar var.
+t0077|biniş kartı|||Lütfen biniş kartınızı kapıda gösterin.
+t0078|biniş kapısı|biniş kapısı, kapı||Uçuşumuz artık on iki numaralı biniş kapısından kalkıyor.
+t0079|gümrük|||Gümrükte bir saat bekledik.
+t0080|sınır|||Sınırı gece geçtik.
+t0081|vize|||Bu ülke için vizeye ihtiyacım var mı?
+t0082|para birimi|||Buranın para birimi ne?
+t0083|döviz kuru|||Döviz kuru bankada daha iyi.
+t0084|varış noktası|varış noktası, gidilecek yer||Son varış noktamız Lizbon.
+t0085|konaklama|||Şehir merkezinde konaklama pahalı.
+t0086|hostel|hostel, gençlik yurdu||Hostelde başka gezginlerle tanıştık.
+t0087|resepsiyon|||Lütfen anahtarınızı resepsiyona bırakın.
+t0088|tur|||Körfezde bir tekne turu ayarladık.
+t0089|gezip görme|gezip görme, şehir turu||Sabahı eski şehri gezip görerek geçirdik.
+t0090|simge yapı|simge yapı, sembol||Saat kulesi kasabanın en ünlü simge yapısı.
+t0091|anıt|||Parkta şaire adanmış bir anıt var.
+t0092|liman|||Balıkçı tekneleri şafakta limana dönüyor.
+t0093|sahil|sahil, kıyı||Sahilde bir ev kiraladık.
+t0094|vadi|||Köy yemyeşil bir vadide.
+t0095|şelale|||Şelalenin altında yüzdük.
+t0096|çöl|||Çölde geceler çok soğuk olur.
+t0097|mağara|||Rehber bize çok eski bir mağara gösterdi.
+t0098|kırsal|kırsal, kırlar||Kırsalda sakin bir hafta geçirdik.
+t0099|otoyol|||Otoyoldan git, daha hızlı.
+t0100|trafik|||Sabahları trafik çok yoğun.
+t0101|kavşak|||Bir sonraki kavşaktan sağa dönün.
+t0102|benzin istasyonu|||Bir benzin istasyonunda durmamız lazım.
+t0103|kiralık araba|||Kiralık arabayı havalimanından aldık.
+t0104|ehliyet|ehliyet, sürücü belgesi||Uluslararası ehliyete ihtiyacınız var.
+t0105|metro|||Şehirde gezmenin en hızlı yolu metro.
+t0106|peron|||Milano treni dört numaralı perondan kalkıyor.
+t0107|sefer saatleri|sefer saatleri, tarife||Çıkmadan önce otobüs sefer saatlerine bak.
+t0108|bilet ücreti|bilet ücreti, ücret||Otobüs bilet ücreti iki avro.
+t0109|yolcu|||Bütün yolcuların emniyet kemerini takması gerekiyor.
+t0110|pilot|||Pilot yakında ineceğimizi söylüyor.
+t0111|jet lag|jet lag, saat farkı yorgunluğu||Uzun uçuştan sonra hâlâ jet lag yaşıyorum.
+t0112|sigorta|sigorta, seyahat sigortası||Seyahat sigortası olmadan yolculuğa çıkma.
+t0113|güneş kremi|||Plaja gitmeden önce güneş kremi sür.
+t0114|indirim|||Öğrenciler müzede indirim alıyor.
+t0115|fiş|fiş, makbuz||Lazım olur diye fişi sakla.
+t0116|bahşiş|||Bahşiş hesaba dahil mi?
+t0117|nakit|||Bazı küçük dükkânlar sadece nakit kabul ediyor.
+t0118|kredi kartı|||Kredi kartıyla ödeyebilir miyim?
+t0119|yerel|||Yerel yemekleri deneyelim.
+t0120|yurt dışında|||Hiç yurt dışında yaşamadı.
+t0121|iptal etmek|||Otel rezervasyonumuzu iptal etmek zorunda kaldık.
+t0122|keşfetmek|||Küçük kasabaları keşfetmeyi çok seviyoruz.
+t0123|kiralamak|||Burada bisiklet kiralayabilir miyiz?
+t0124|giriş yapmak|giriş yapmak, check-in yapmak||Saat ikiden sonra otele giriş yapabiliriz.
+t0125|çıkış yapmak|çıkış yapmak, odayı boşaltmak||On bire kadar otelden çıkış yapmamız lazım.
+t0126|iniş yapmak|iniş yapmak, inmek||Uçak yağmurda sorunsuz iniş yaptı.
+t0127|kalkış yapmak|kalkış yapmak, havalanmak||Uçak on dakika içinde kalkış yapacak.
+t0128|güneşlenmek|||Havuz kenarında güneşlenmeyi seviyor.
+t0129|doğa yürüyüşü yapmak|||Dağın zirvesine kadar doğa yürüyüşü yaptık.
+t0130|kamp yapmak|||Göl kenarında üç gece kamp yaptık.
+t0131|gezi rehberi|gezi rehberi, rehber kitap||Gezi rehberi bu küçük restoranı öneriyor.
+t0132|doğa|||Doğaya yakın olunca kendimi sakin hissediyorum.
+t0133|sıra|sıra, kuyruk||Müzede uzun bir sıra vardı.
+t0134|büyükelçilik|||Pasaportumu kaybettim, o yüzden büyükelçiliği aradım.
+t0135|kültür|||Yemek, yerel kültürün önemli bir parçası.
+t0136|gelenek|||Burada birlikte çay içmek eski bir gelenek.
+t0137|mutfak|mutfak, yemek kültürü||İtalyan mutfağına âşık oldum.
+t0138|vapur|vapur, feribot||Vapurla Boğaz'ın karşısına geçtik.
+t0139|gemi turu|gemi turu, kruvaziyer||Büyükannemle büyükbabam yıldönümleri için gemi turuna çıktı.
+t0140|tatil köyü|tatil köyü, tatil tesisi||Tatil köyünün üç havuzu ve özel bir plajı var.
+t0141|kamp alanı|||Kamp alanı nehrin hemen yanında.
+t0142|güzergâh|güzergâh, rota||Dağların arasından geçen manzaralı güzergâhı seçtik.
+t0143|mesafe|||İki kasaba arasındaki mesafe elli kilometre.
+t0144|kalabalık|||Büyük bir kalabalık havai fişekleri bekliyordu.
+t0145|günübirlik gezi|||Adalara günübirlik bir gezi yaptık.
+t0146|egzotik|||Pazar egzotik baharat kokuyor.
+t0147|yüksek sezon|||Yüksek sezonda fiyatlar daha yüksek.
+t0148|sezon dışı|sezon dışı, ölü sezon||Ada sezon dışında çok sakin.
+t0149|gece hayatı|||Şehir gece hayatıyla ünlü.
+t0150|deniz feneri|||İskelenin ucunda eski bir deniz feneri var.
+t0151|yanardağ|yanardağ, volkan||Gece aktif bir yanardağa tırmandık.
+t0152|kaplıca|kaplıca, sıcak su kaynağı||Yürüyüşten sonra kaplıcada dinlendik.
+t0153|kalıntılar|kalıntılar, harabeler||Antik bir kentin kalıntıları arasında dolaştık.
+t0154|sıla hasreti|sıla hasreti, memleket özlemi||Yurt dışındaki ilk ayın sonunda sıla hasreti başladı.
+t0155|ufuk|||Gemi yavaş yavaş ufukta kayboldu.
+t0156|özgürlük|||Yalnız seyahat etmek bana özgürlük hissi veriyor.
+t0157|gün doğumu|||Gün doğumunu izlemek için tepeye tırmandık.
+t0158|yıldız|||Çölde binlerce yıldız görebilirsin.
+t0159|unutulmaz|||Unutulmaz bir yolculuktu.
+t0160|aktarma|aktarma, ara durak||Doha'da üç saatlik aktarmamız var.
+t0161|gezi planı|gezi planı, program||Gezi planımızda beş günde üç şehir var.
+t0162|dolambaçlı yol|dolambaçlı yol, sapma||Yol kapalıydı, o yüzden dolambaçlı bir yoldan gittik.
+t0163|pitoresk|pitoresk, resim gibi||Renkli evleri olan pitoresk bir liman bulduk.
+t0164|ücra|ücra, ıssız, uzak||Dağlarda ücra bir köyde yaşıyorlar.
+t0165|nefes kesici|||Zirveden manzara nefes kesiciydi.
+t0166|gezme tutkusu|gezme tutkusu, yollara düşme isteği||Her kartpostal içimde gezme tutkusunu uyandırıyor.
+t0167|göçebe|||İnternetten çalışıyor ve dijital bir göçebe gibi yaşıyor.
+t0168|kutsal yolculuk|kutsal yolculuk, hac||Her yıl binlerce kişi bu tapınağa kutsal yolculuk yapıyor.
+t0169|keşif gezisi|keşif gezisi, sefer||Keşif gezisi kırk gün sonra Kuzey Kutbu'na ulaştı.
+t0170|deniz yolculuğu|||Okyanusu aşan deniz yolculuğu üç hafta sürdü.
+t0171|miras|miras, kültürel miras||Eski şehir Dünya Mirası Listesi'nde.
+t0172|takımada|||Takımadada yüzden fazla ada var.
+t0173|yarımada|||Otel yarımadanın ucunda.
+t0174|boğaz|||İstanbul Boğazı, iki kıta arasındaki bir boğazdır.
+t0175|rakım|rakım, yükseklik||Bu rakımda nefes almak zorlaşıyor.
+t0176|türbülans|||Lütfen türbülans sırasında yerinizden kalkmayın.
+t0177|gemiye binmek|gemiye binmek, yola çıkmak||Yolcular öğleden itibaren gemiye binebilir.
+t0178|tadını çıkarmak|||Yavaşla ve yolculuğun her anının tadını çıkar.
+t0179|otantik|otantik, gerçek||Otantik bir yerel restoran arıyorduk.
+t0180|her şey dahil|||Antalya'da her şey dahil bir tatil ayarladık.
+t0181|arnavut kaldırımı|||Bavulum arnavut kaldırımında hoplaya zıplaya ilerledi.
+t0182|güzel tesadüf|güzel tesadüf, mutlu rastlantı||O minik kafeyi bulmak tam bir güzel tesadüftü.
+t0183|siluet|siluet, şehir silueti||Geceleri şehrin silueti ışıl ışıl.
+t0184|buzul|||Buzul on yılda çok küçüldü.
+t0185|kanyon|||Nehir derin bir kanyon oymuş.
+t0186|vaha|||Çölde saatlerce yol aldıktan sonra bir vahaya vardık.
+l0001|öpücük|||Yanağına bir öpücük kondurdu.
+l0002|erkek arkadaş|erkek arkadaş, sevgili||Erkek arkadaşı doğum günü için akşam yemeği hazırladı.
+l0003|kız arkadaş|kız arkadaş, sevgili||İşten sonra kız arkadaşımla buluşuyorum.
+l0004|koca|koca, eş||Kocamla üniversitede tanıştık.
+l0005|karı|karı, eş, hanım||Karısı doktor.
+l0006|çift|||Çok tatlı bir çiftler.
+l0007|düğün|||Düğün haziranda, deniz kenarında.
+l0008|yüzük|||Yüzüğü bir dilim pastanın içine sakladı.
+l0009|gül|||Ona tek bir kırmızı gül getirdi.
+l0010|hediye|||Bu hediye senin için, kendim yaptım.
+l0011|buluşma|buluşma, randevu||İlk buluşmamız küçük bir kafedeydi.
+l0012|evlenmek|||Benimle evlenir misin?
+l0013|üzgün|||Bugün neden bu kadar üzgün görünüyorsun?
+l0014|ağlamak|||Bazen ağlamak normaldir.
+l0015|hissetmek|||Sen buradayken kendimi güvende hissediyorum.
+l0016|his|his, duygu||Hislerini benden saklama.
+l0017|mutluluk|||Mutluluk küçük anlarda saklıdır.
+l0018|hüzün|hüzün, üzüntü||Gözlerinde sessiz bir hüzün vardı.
+l0019|korku|||Korkunun seni durdurmasına izin verme.
+l0020|öfke|||Derin bir nefes al ve öfkeni bırak.
+l0021|gözyaşları|gözyaşı, gözyaşları||Mektubunu gözyaşları içinde okudu.
+l0022|sevimli|sevimli, tatlı||Şu köpek yavrusuna bak, çok sevimli!
+l0023|yakışıklı|||Ağabeyi uzun boylu ve yakışıklı.
+l0024|yalnız|yalnız, kimsesiz||Kendini yalnız hissedersen beni ara.
+l0025|heyecanlı|||Çocuklar gezi için çok heyecanlı.
+l0026|nefret etmek|||Vedalaşmaktan nefret ederim.
+l0027|arkadaşlık|arkadaşlık, dostluk||Arkadaşlığımız anaokulunda başladı.
+l0028|en yakın arkadaş|en yakın arkadaş, kanka||En yakın arkadaşım bütün sırlarımı bilir.
+l0029|romantik|||Mum ışığında romantik bir akşam yemeği yedik.
+l0030|ilişki|||Güven, her ilişkinin kalbidir.
+l0031|âşık olmak|||Yağmurlu bir öğleden sonra birbirlerine âşık oldular.
+l0032|dürüst|||Lütfen bana karşı dürüst ol.
+l0033|sonsuza dek|sonsuza dek, ömür boyu||Bu günü sonsuza dek hatırlayacağım.
+l0034|el ele tutuşmak|||Sahil boyunca el ele tutuşarak yürüdüler.
+l0035|seni seviyorum|||Seni kelimelerin anlatamayacağı kadar çok seviyorum.
+l0036|seni özledim|seni özledim, seni özlüyorum||Seni her gün özlüyorum.
+l0037|dilek|||Gözlerini kapat ve bir dilek tut.
+l0038|kavga etmek|kavga etmek, tartışmak||Bazen kavga ediyoruz ama hep barışıyoruz.
+l0039|bekâr|||Ağabeyin hâlâ bekâr mı?
+l0040|hoş|hoş, çok güzel||Ne hoş bir sürpriz!
+l0041|utangaç|||İlk başta utangaçtır ama çok komiktir.
+l0042|memnun|memnun, sevinçli||Gelmene çok memnun oldum.
+l0043|çikolata|||Masasına bir kutu çikolata bıraktı.
+l0044|dans etmek|||Benimle dans eder misin?
+l0045|tanışmak|tanışmak, buluşmak||Bir arkadaşın partisinde tanıştık.
+l0046|ses|||Sesini bütün gece dinleyebilirim.
+l0047|aşk şarkısı|||Bu aşk şarkısı beni hep ağlatır.
+l0048|eğlence|||Festivalde çok eğlendik.
+l0049|sakin|||Sakin ol, her şey yoluna girecek.
+l0050|tebrikler|tebrikler, tebrik ederim||Yeni bebeğiniz için tebrikler!
+l0051|iyi geceler|||İyi geceler, iyi uykular.
+l0052|tatlı rüyalar|||Tatlı rüyalar, sabah görüşürüz.
+l0053|kendine iyi bak|||Kendine iyi bak, varınca beni ara.
+l0054|sevgilim|sevgilim, canım||Günaydın sevgilim, sana kahve yaptım.
+l0055|hayat arkadaşı|hayat arkadaşı, partner||Hayat arkadaşı ve iki kedisiyle yaşıyor.
+l0056|kalp atışı|||Kollarındayken kalp atışını duyabiliyordum.
+l0057|evlenme teklif etmek|||Dağın zirvesinde ona evlenme teklif etti.
+l0058|nişan|||Nişanlarını aile yemeğinde duyurdular.
+l0059|balayı|||Balayımızı küçük bir Yunan adasında geçirdik.
+l0060|yıldönümü|yıldönümü, evlilik yıldönümü||Yarın onuncu evlilik yıldönümümüz.
+l0061|kıskançlık|||Aşkta biraz kıskançlık normaldir.
+l0062|tutku|||Müzikten gerçek bir tutkuyla bahsediyor.
+l0063|ayrılmak|ayrılmak, ilişkiyi bitirmek||Beş yıl birlikte kaldıktan sonra ayrıldılar.
+l0064|kalp kırıklığı|||Kalp kırıklığına en iyi ilaç zamandır.
+l0065|ilk aşk|||İlk aşk asla unutulmaz.
+l0066|ruh eşi|||Sanırım sonunda ruh eşimi buldum.
+l0067|aşk mektubu|||Dedemin yazdığı eski bir aşk mektubu buldum.
+l0068|şefkat|şefkat, sevgi||Köpekler şefkatlerini pek çok şekilde gösterir.
+l0069|pişmanlık|||Hayatını pişmanlık duymadan yaşa.
+l0070|suçluluk duygusu|||Doğum gününü unuttuğu için suçluluk duygusu hissetti.
+l0071|utanç|||Yardım istemek utanç verici değildir.
+l0072|mahcup|mahcup, utanmış||Sahnede tökezleyince çok mahcup oldum.
+l0073|rahatlama|rahatlama, ferahlama||Test sonuçları iyi çıktı, ne büyük rahatlama!
+l0074|hayal kırıklığına uğramış|||Konser iptal edilince çocuklar hayal kırıklığına uğradı.
+l0075|minnettar|||Birlikte geçirdiğimiz her gün için minnettarım.
+l0076|umutlu|||İşlerin düzeleceği konusunda umutluyum.
+l0077|huzurlu|||Evde pazar sabahları çok huzurlu.
+l0078|neşeli|||Komşumuz sabahları hep neşelidir.
+l0079|morali bozuk|morali bozuk, üzgün||Kimse onu aramadığı için morali bozuktu.
+l0080|ruh hali|ruh hali, keyif||Müzik beni hep iyi bir ruh haline sokar.
+l0081|duygu|||Duygularından bahsetmek sağlıklıdır.
+l0082|teselli etmek|||Arkadaşını teselli etmek için ona sarıldı.
+l0083|desteklemek|||Ailem hayallerimi hep destekler.
+l0084|saygı|||Saygı olmadan aşk sürmez.
+l0085|sadık|||Köpekler sadık dostlardır.
+l0086|kızarmak|kızarmak, yüzü kızarmak||O gülümseyince kızın yanakları kızardı.
+l0087|iç çekmek|||İç çekti ve pencereden dışarı baktı.
+l0088|bayılmak|bayılmak, tapmak||Küçük kızına bayılıyor.
+l0089|hayran olmak|||Cesaretine gerçekten hayranım.
+l0090|kahkaha|kahkaha, gülüşme||Ev çocukların kahkahalarıyla doluydu.
+l0091|kalbini kırmak|kalbini kırmak, incitmek||Kalbini kırmak hiç istemedim.
+l0092|barışmak|||Uzun bir konuşmadan sonra barıştılar.
+l0093|boşanma|||Boşanmadan sonra iyi arkadaş kaldılar.
+l0094|ay ışığı|||Ay ışığında eve yürüdük.
+l0095|duygusal|||Düğünlerde hep duygusallaşırım.
+l0096|hassas|hassas, duyarlı||Çok hassastır, o yüzden sözlerini dikkatli seç.
+l0097|duygulanmış|duygulanmış, etkilenmiş||Konuşmasıyla derinden duygulandık.
+l0098|dokunaklı|||Filmin dokunaklı bir sonu var.
+l0099|iyi kalpli|iyi kalpli, yufka yürekli||Öğretmenimiz iyi kalpli bir kadın.
+l0100|cazibe|cazibe, çekicilik||Gülüşünün özel bir cazibesi var.
+l0101|kaygılı|kaygılı, tedirgin||Sınavdan önce hep kaygılı olurum.
+l0102|kafası karışık|||Kafam karıştı, tekrar açıklar mısın?
+l0103|sinirleri bozulmuş|sinirleri bozulmuş, bıkmış||Uygulama sürekli çökünce sinirleri bozuldu.
+l0104|güzellik|||Gerçek güzellik kalpten gelir.
+l0105|sıcaklık|||Sarılışının sıcaklığını hâlâ hatırlıyorum.
+l0106|sevecen|||Kedimiz çocuklara karşı çok sevecen.
+l0107|biriyle çıkmak|biriyle çıkmak, sevgili olmak||Bir yıldır onunla çıkıyor.
+l0108|şefkatli|şefkatli, ilgili||O, çocuklarını dinleyen şefkatli bir babadır.
+l0109|eski sevgili|||Süpermarkette eski sevgilime rastladım.
+l0110|buket|buket, çiçek demeti||Ona bir buket laleyle sürpriz yaptı.
+l0111|merhamet|merhamet, şefkat||Her hastaya merhametle davranıyor.
+l0112|empati|||İyi liderler empatiyle dinler.
+l0113|adanmışlık|adanmışlık, bağlılık||Ailesine olan adanmışlığı takdire değer.
+l0114|yakınlık|yakınlık, samimiyet||Sır paylaşmak arkadaşlar arasında yakınlık kurar.
+l0115|savunmasız|savunmasız, kırılgan||Kalbini açmak insanı savunmasız hissettirebilir.
+l0116|karşılıksız aşk|||Karşılıksız aşkı hakkında şiirler yazdı.
+l0117|yas|yas, keder||Yas zaman alır, kendine nazik davran.
+l0118|melankoli|melankoli, hüzün||Sonbahar yağmuru içimi hep melankoliyle doldurur.
+l0119|coşku|coşku, aşırı sevinç||Son golden sonra stat tam bir coşku içindeydi.
+l0120|saadet|saadet, mutluluk||Kahveyle geçen tembel bir sabah tam bir saadettir.
+l0121|hoşnutluk|hoşnutluk, kanaat||Deniz kenarında sade bir hayatta hoşnutluğu buldu.
+l0122|kırgınlık|kırgınlık, içerleme||Kırgınlığa tutunmak yalnızca sana zarar verir.
+l0123|büyülenmiş|||Gece Venedik'i görünce büyülendik.
+l0124|yürekten|yürekten, içten||Yürekten sözlerin için teşekkür ederim.
+l0125|sevecenlik|sevecenlik, şefkat||Yeni doğan bebeğine sonsuz bir sevecenlikle baktı.
+l0126|yemin|yemin, ant||Evlilik yeminlerini kendileri yazdılar.
+l0127|çok sevilen|||Kasaba çok sevilen öğretmenine veda etti.
+l0128|ihanet etmek|||Ona güvendim ama bana ihanet etti.
+l0129|duygulara boğulmuş|||Bebeği görünce mutluluktan duygulara boğuldu.
+l0130|teselli|teselli, avuntu||Kayıptan sonra teselliyi müzikte buldu.
+l0131|yürek burkucu|yürek burkucu, dokunaklı||İki eski dost hakkında yürek burkucu bir hikâye.
+l0132|küs|küs, araları açık||Küs olduğu kardeşiyle yıllardır konuşmuyor.
+l0133|umursamazlık|umursamazlık, kayıtsızlık||Aşkın zıttı nefret değil, umursamazlıktır.
+l0134|gönül bağı|gönül bağı, uyum||Yeni antrenör oyuncularla hemen bir gönül bağı kurdu.
+l0135|dertleşme|dertleşme, içini dökme||Dün gece uzun uzun dertleştik.
