@@ -5,7 +5,8 @@ struct AppSettings: Equatable {
     var onboarded: Bool = false
     var level: Level = .intermediate
     var topics: Set<Topic> = [.daily]
-    var intervalMinutes: Int = 30
+    /// Widget'taki kelimenin değişme aralığı (dakika). Yeni kurulumda 5; kayıtlı değer varsa o (load).
+    var intervalMinutes: Int = 5
     var seed: UInt64 = 0
     var known: Set<String> = []
     /// "Sonraki"ye her basışta bir artar; uygulama ve widget aynı kelimeyi gösterir.
