@@ -16,7 +16,7 @@ kurulumu bitmiş olmalı.
 | "Seri ve görevler" widget'ı | Kilitli önizleme | Ana ekran ve kilit ekranı |
 | Uygulama simgesi | Klasik | 7 simgenin hepsi: Klasik + Gece, Gün batımı, Okyanus, Sakura, Altın, Kutup ışığı (Aurora) |
 | Dersler | Günde 1 ders | Sınırsız |
-| Yol haritası (İlerleme sekmesi) | Takvim gününde 1 yeni plan günü (ertesi gün kendiliğinden açılır) | Gün bitince "Hemen devam et" ile sıradaki gün |
+| Yol haritası (İlerleme sekmesi, 50 gün) | 1–10. günler; takvim gününde 1 yeni plan günü (ertesi gün kendiliğinden açılır) | 50 günün hepsi (11–50. günler Premium); gün bitince "Hemen devam et" ile sıradaki gün. Premium biterse süren gün yine bitirilebilir, yenisi açılmaz |
 | Telaffuz koçu | Günde 3 deneme | Sınırsız |
 | Kelime avı | Günde 3 av | Sınırsız |
 | Pratik oyunları | Günde 3 tur (tekrar kutuları sınırsız) | Sınırsız |

@@ -255,7 +255,7 @@ struct CoachTourView: View {
     /// başlatılabiliyorsa. Normalde son adım Kişiselleştir'dir; yol haritası yalnız o adım
     /// bulunamazsa son kalır.)
     private func startsPathDay(_ step: CoachStep) -> Bool {
-        !tour.isReplay && step.mark == .journeyPath && model.journey.canStartPathDay()
+        !tour.isReplay && step.mark == .journeyPath && model.canStartPathDay
     }
 
     /// Son adımın düğme metni: Kişiselleştir adımında "Tamam"; yol haritası son kaldıysa

@@ -62,12 +62,15 @@ final class AppModel: ObservableObject {
     }
 
     /// Dinamik Ada'daki "Günün sorusu"nun cevabı (AnswerQuizIntent App Group'a yazar) burada alınır:
-    /// aynı gün cevaplandıysa tekrar kutusunu günceller ve günün ilk cevabına tekrar olayı gibi XP verir. Önceki günden kalan sonuç yalnızca silinir (bugünün serisine sayılmasın).
+    /// aynı gün cevaplandıysa, günün ilk cevabında tekrar kutusunu günceller ve tekrar olayı gibi XP verir;
+    /// sonraki cevaplar yok sayılır. Önceki günden kalan sonuç yalnızca silinir (bugünün serisine sayılmasın).
     func syncLiveQuiz() {
         guard let result = LiveQuizStore.takeResult(), result.day == Journey.day(Date()) else { return }
+        // Kutu ve XP günde bir kez (deneme düğmesiyle aynı kelime tekrar tekrar kutu atlamasın,
+        // sınırsız XP toplanmasın). Kutu değişikliğini record kaydeder.
+        guard LiveQuizStore.claimReward(day: result.day) else { return }
         journey.grade(result.wordID, correct: result.correct)
-        // XP günde bir kez (deneme düğmesiyle sınırsız XP toplanmasın).
-        if LiveQuizStore.claimReward(day: result.day) { record(.review(correct: result.correct)) }
+        record(.review(correct: result.correct))
     }
 
     /// Kutlama dışındaki kısa bildirimler (ör. Ayarlar'daki uyarılar) için.
@@ -167,7 +170,7 @@ final class AppModel: ObservableObject {
     /// Bir öğrenme olayını kaydeder (XP, seri, görevler, rozetler); önemli anlarda kutlar.
     func record(_ event: JourneyEvent) {
         let before = streakSnapshot
-        let update = journey.record(event, seed: settings.seed)
+        let update = journey.record(event, seed: settings.seed, premium: isPremium)
         journey.save()
         if streakSnapshot != before {
             WidgetCenter.shared.reloadTimelines(ofKind: Journey.widgetKind)
@@ -175,13 +178,32 @@ final class AppModel: ObservableObject {
         celebrate(update)
     }
 
+    /// Yol haritasında sıradaki gün şimdi başlayabilir mi? (Yol bitmemiş, 11–50. gün Premium, bekleme bitti.)
+    var canStartPathDay: Bool { journey.canStartPathDay(now: Date(), premium: isPremium) }
+
     /// Yol haritasında sıradaki günü başlatır. `skipWait`: "Hemen devam et" (yalnızca Premium'da
-    /// beklemeyi atlar; ücretsizde takvim gününde en çok bir yeni gün). Başladıysa true.
+    /// beklemeyi atlar; ücretsizde takvim gününde en çok bir yeni gün). 11–50. günler yalnızca
+    /// Premium'da başlar. Başladıysa true.
     @discardableResult
     func startPathDay(skipWait: Bool = false) -> Bool {
-        let started = journey.startPathDay(force: skipWait && isPremium)
+        let started = journey.startPathDay(now: Date(), force: skipWait && isPremium, premium: isPremium)
         if started { journey.save() }
         return started
+    }
+
+    /// Oyunun en iyi skoru (journey.counters["best.<mode>"]); hiç oynanmadıysa nil.
+    func bestScore(_ mode: String) -> Int? { journey.counters["best.\(mode)"] }
+
+    /// Oyun skorunu kaydeder; önceki en iyi skor geçildiyse true (yeni rekor). İlk skor kaydedilir
+    /// ama rekor sayılmaz (geçilecek bir skor yoktu).
+    @discardableResult
+    func noteBest(_ mode: String, score: Int) -> Bool {
+        let key = "best.\(mode)"
+        let previous = journey.counters[key]
+        guard score > (previous ?? Int.min) else { return false }
+        journey.counters[key] = score
+        journey.save()
+        return previous != nil
     }
 
     /// Tekrar cevabı: doğruysa kelime bir üst kutuya, yanlışsa 1. kutuya; XP ve görev işlenir.
@@ -225,14 +247,23 @@ final class AppModel: ObservableObject {
                                detail: task.title))
         }
         if let n = update.pathDayDone {
-            queue.append(Toast(symbol: "map.fill", title: String(localized: "\(n). gün tamam!"),
-                               detail: isPremium ? String(localized: "İstersen hemen \(n + 1). güne devam et.")
-                                                 : String(localized: "Yarın \(n + 1). gün açılır."),
-                               share: .sky))
+            let detail: String
+            if update.pathFinale {
+                detail = String(localized: "50 günün hepsini bitirdin!")
+            } else if !isPremium && PathPlan.isPremiumDay(n + 1) {
+                detail = String(localized: "11. gün ve sonrası Premium'la açılır")
+            } else if isPremium {
+                detail = String(localized: "İstersen hemen \(n + 1). güne devam et.")
+            } else {
+                detail = String(localized: "Yarın \(n + 1). gün açılır.")
+            }
+            queue.append(Toast(symbol: update.pathFinale ? "trophy.fill" : "map.fill",
+                               title: String(localized: "\(n). gün tamam!"), detail: detail, share: .sky))
             let dayTotal = journey.pathTasksDone * PathPlan.taskXP + PathPlan.dayXP
                 + (update.pathChest ? PathPlan.chestXP : 0)
+                + (update.pathFinale ? PathPlan.finaleXP : 0)
             pathCelebration = PathCelebration(day: n, stars: journey.pathRecord(for: n)?.stars ?? 1,
-                                              xp: dayTotal, chest: update.pathChest)
+                                              xp: dayTotal, chest: update.pathChest, finale: update.pathFinale)
         }
         if update.pathChest {
             let xp = PathPlan.chestXP
@@ -250,6 +281,7 @@ final class AppModel: ObservableObject {
             || (update.levelUp ?? 0) >= 3
             || update.badges.contains(.streak7)
             || update.pathChest
+            || update.pathFinale
         if happy { askForReviewOncePerVersion() }
     }
 

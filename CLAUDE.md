@@ -65,6 +65,11 @@ klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği, Keychain servisi (`po
     açılır (bekleyen bildirimler bitene dek, en çok ~6 sn; `PaywallGate`, `.tourEnd`), tekrar izleme açmaz. Ödeme ekranı sıklığı `PaywallGate.swift`
     (kurulum günü ≤3, sonra günde ≤2).
   - Paylaşım: `ShareStudio.swift` (stüdyo, paylaşım penceresi), `ShareCards.swift` (kartlar, QR).
+  - Pratik oyunları: motor `Practice.swift`, ekranlar `PracticeView.swift` + `PracticeGames.swift` (Doğru mu yanlış mı,
+    Dikte, Kelime yağmuru, Hafıza kartları); en iyi skor `journey.counters["best.<mode>"]` (`AppModel.noteBest`).
+  - Giriş daveti `App/AccountPrompt.swift`: Premium satın alma/geri yüklemeden hemen sonra (kapatma yok, küçük "Sonra"),
+    girişsizse her soğuk açılışta tekrar (`AccountPromptSchedule`, `AccountPromptGate`; giriş mümkün değilse hiç açılmaz;
+    hesap silinince bir daha sormaz). `PaywallView` hesap deposunu `\.accountStore` ortam değerinden okur; `PresentationProbe`.
   - Marka: `Shared/Brand.swift` (ad, QR bağlantısı `shareURL`, `appStoreID`). Logo: dört köşeli yıldız, ortada
     daire pencere ve yedigen; uygulama içinde sade tek renk `LidaMark`, simge taklidi `LidaAppIcon`.
     Uygulama simgesi ve Premium alternatif simgeler (`AppIconPicker.swift`, `AppIconManager.enforce`)
@@ -79,7 +84,7 @@ klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği, Keychain servisi (`po
     başlatma `App/LiveQuiz.swift`, görünüm `Widget/QuizLiveActivity.swift`. Otomatik akış
     (`AppSettings.liveQuiz`, varsayılan açık): uygulama öne gelince günde bir kez başlar, arka plana
     geçince günde bir kez uyarıyla Ada'da açılır; cevap App Group'a yazılır, `AppModel.syncLiveQuiz()`
-    aynı gün ise tekrar kutusunu günceller, günün ilk cevabına XP verir (`claimReward`). Ayarlar → "3 saniye sonra dene" herkese açık test düğmesi.
+    aynı günün ilk cevabı tekrar kutusunu günceller ve XP verir (`claimReward`), sonrakiler yok sayılır. Ayarlar → "3 saniye sonra dene" herkese açık test düğmesi.
 - Derleme: bu makine Linux (Xcode, Swift, node yok). Swift kodu yalnızca GitHub Actions'ta
   (`.github/workflows/ios.yml`, macos-26, en yeni kararlı Xcode ≥ 26) derlenir — dikkatli yaz, CI loguna göre düzelt.
   Her push'ta imzasız Eng.ipa artifact'i üretilir (ücretsiz deneme: `docs/TELEFONDA_DENE.md`);
@@ -88,7 +93,8 @@ klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği, Keychain servisi (`po
   kimlikleri `lida.premium.yearly/monthly` (yalnızca iki abonelik, yıllıkta 1 hafta deneme) (App Store Connect adımları: `docs/PREMIUM.md`).
   Ücretsiz/Premium kuralı `AppSettings.activeTopics/activeTheme` + `premium` bayrağında (widget da
   okur); orta/büyük Günün Kelimesi ve Seri widget'ı Premium; günlük haklar `DailyUsage` (koç, av, pratik).
-  Diller ve paylaşım herkese ücretsiz.
+  Diller ve paylaşım herkese ücretsiz. Yol haritası 50 gün (`PathPlan.totalDays`): 1–10 ücretsiz (`PathPlan.freeDays`),
+  11–50 Premium; Premium biterse süren gün bitirilebilir, yenisi başlamaz.
   İmzasız CI derlemesi `SIDELOAD` derleme bayrağıyla gelir: satın alma çalışmadığı için Premium
   Ayarlar → Destek ve hakkında → Geliştirici'den açılır/kapanır; TestFlight/App Store derlemesinde bu kod yok.
 - Hesap (isteğe bağlı): `App/Account.swift` (Firebase Auth + Firestore REST, SDK yok; Apple ve Google

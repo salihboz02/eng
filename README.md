@@ -20,10 +20,12 @@ seçersin; kelimeler buna göre gelir. (Projenin eski adları **Polyglow** ve **
   vurgulanır; Ayarlar → Destek ve hakkında'dan tekrar izlenebilir.
 - **Sekmeler:** Bugün · Dersler · Pratik · İlerleme · Ayarlar.
   - **Bugün:** tam ekran manzara üstünde cam kelime kartı, sesli okunuş, "Biliyorum", "Sonraki".
-  - **Pratik:** aralıklı tekrar (Leitner, 5 kutu) ve beş oyun: hızlı test, dinle ve bul,
-    boşluk doldur, harfleri diz, süreli eşleştir.
-  - **İlerleme:** en üstte gün gün **yol haritası** (her plan gününde ders ve oyun görevleri,
-    yıldızlar, haftada bir sandık; ücretsizde günde 1 plan günü, Premium'da "Hemen devam et"),
+  - **Pratik:** aralıklı tekrar (Leitner, 5 kutu) ve dokuz oyun: hızlı test, dinle ve bul,
+    boşluk doldur, harfleri diz, süreli eşleştir, doğru mu yanlış mı (60 sn), dikte, kelime
+    yağmuru ve hafıza kartları (son dördü `App/PracticeGames.swift`; skorlu oyunlarda en iyi skor).
+  - **İlerleme:** en üstte 50 günlük **yol haritası** (her plan gününde ders ve oyun görevleri,
+    yıldızlar, haftada bir sandık; 1–10. günler ücretsiz ve takvim gününde 1 plan günü, 11–50.
+    günler ve "Hemen devam et" Premium),
     XP ve seviye, gün serisi, günde 3 görev, rozetler, her kelimenin bir yıldız olduğu kişisel
     gökyüzü, son haftaların etkinliği.
 - **Temalar:** 65 tema, beş kategoride: Doğa, Gece, Tatlı, Macera, Sade (renk temaları Sade'de).
@@ -171,7 +173,7 @@ python3 tools/build_words.py --scriptable daily travel
 - [x] Manzaralı temalar, gündüz/gece görünümü, widget başına tema
 - [x] 8 dil, ana dil ve öğrenilecek dil seçimi (çok dilli sözlük: 1015 kavram)
 - [x] Görevler, seri, seviye, rozetler, gökyüzü, "Seri ve görevler" widget'ı, hatırlatma
-- [x] Pratik: aralıklı tekrar ve beş oyun
+- [x] Pratik: aralıklı tekrar ve dokuz oyun; 50 günlük yol haritası (ilk 10 gün ücretsiz)
 - [x] Paylaşım stüdyosu, LIDA adı ve logosu (dört köşeli yıldız, ortasında daire pencere ve yedigen)
 - [x] Ayarlar: Apple/Google ile giriş ve bulut yedeği, geri bildirim, abonelik yönetimi
 - [x] "Seviyemi bul": 12 soruluk uyarlanır seviye testi (açılışta ve Ayarlar'da)

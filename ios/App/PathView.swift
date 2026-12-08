@@ -12,11 +12,32 @@ struct PathView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var openDay: PathDayItem?
     @State private var celebration: PathCelebration?
-    @State private var showPaywall = false
+    /// Açık ödeme ekranı ve üstündeki not (neden açıldı).
+    @State private var paywall: PathPaywallRequest?
+    /// "Bütün yolu gör" listesi.
+    @State private var showOverview = false
+    /// Listede seçilen gün: liste kapanınca o günün penceresi açılır.
+    @State private var openAfterOverview: Int?
     /// Kutlamada "Hemen devam et" denince kutlama kapanınca sıradaki günün görevleri açılır.
     @State private var openNextAfterCelebration = false
 
     private var journey: Journey { model.journey }
+
+    /// Premium durumu. Yol motoru (AppModel.canStartPathDay/startPathDay) ayarlardaki bayrağı kullanır
+    /// (PremiumStore.isActive oraya yazılır); kilit görünümü de aynısını okur ki hep tutarlı olsun.
+    private var isPremium: Bool { model.isPremium }
+
+    /// Ödeme ekranı notları.
+    static var waitNote: String { String(localized: "Premium'la yol haritasında beklemeden sonraki güne geç") }
+    static var premiumDaysNote: String {
+        let value = PathPlan.freeDays + 1
+        let total = PathPlan.totalDays
+        return String(localized: "Yol haritasının \(value)–\(total). günleri Premium'a özel")
+    }
+
+    private func premiumLocked(_ day: Int) -> Bool {
+        journey.isPathDayPremiumLocked(day, premium: isPremium)
+    }
 
     /// Düğümler arası dikey mesafe ve zikzağın yatay genliği.
     private static let rowHeight: CGFloat = 96
@@ -29,6 +50,15 @@ struct PathView: View {
                 .coachMark(.journeyPath)
             trail
                 .padding(.top, 18)
+            Button {
+                Haptics.play(.select)
+                showOverview = true
+            } label: {
+                Label("Bütün yolu gör", systemImage: "list.bullet")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(PathGlowButtonStyle(subtle: true))
+            .padding(.top, 6)
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -61,9 +91,26 @@ struct PathView: View {
             .environmentObject(model)
             .environmentObject(premium)
         }
-        .sheet(isPresented: $showPaywall) {
-            PaywallView(highlight: String(localized: "Premium'la yol haritasında beklemeden sonraki güne geç"))
+        .sheet(item: $paywall, onDismiss: presentCelebrationIfNeeded) { request in
+            // .sheet ortamı (accountStore dahil) miras alır; ortam nesneleri yine de açıkça verilir.
+            PaywallView(highlight: request.note)
                 .environmentObject(premium)
+                .environmentObject(model)
+        }
+        .sheet(isPresented: $showOverview, onDismiss: {
+            if let day = openAfterOverview {
+                openAfterOverview = nil
+                open(day)
+            } else {
+                presentCelebrationIfNeeded()
+            }
+        }) {
+            PathOverviewSheet { day in
+                openAfterOverview = day
+                showOverview = false
+            }
+            .environmentObject(model)
+            .environmentObject(premium)
         }
         .onAppear(perform: presentCelebrationIfNeeded)
         .onChange(of: model.pathCelebration?.id) { presentCelebrationIfNeeded() }
@@ -80,11 +127,17 @@ struct PathView: View {
         case ready
         /// Bugünkü gün bitti; sıradaki yarın (Premium'da "Hemen devam et").
         case waiting
+        /// Ücretsiz sürümde ilk günler bitti; sıradaki gün Premium'a özel.
+        case premiumLocked
+        /// Yolun bütün günleri bitti.
+        case finished
     }
 
     private var status: Status {
         if journey.isPathDayActive { return .running }
-        return journey.canStartPathDay() ? .ready : .waiting
+        if journey.pathFinished { return .finished }
+        if journey.pathLockedByPremium(premium: isPremium) { return .premiumLocked }
+        return model.canStartPathDay ? .ready : .waiting
     }
 
     private var header: some View {
@@ -127,9 +180,16 @@ struct PathView: View {
         case .ready:
             return String(localized: "\(n). gün seni bekliyor")
         case .waiting:
-            return premium.isActive
+            return isPremium
                 ? String(localized: "Bugünü bitirdin. İstersen hemen \(n). güne geç.")
                 : String(localized: "Bugünü bitirdin. Yarın \(n). gün açılır.")
+        case .premiumLocked:
+            let count = PathPlan.freeDays
+            let value = PathPlan.totalDays - PathPlan.freeDays
+            return String(localized: "İlk \(count) günü bitirdin! Kalan \(value) gün Premium'la")
+        case .finished:
+            let total = PathPlan.totalDays
+            return String(localized: "\(total) günün hepsi tamam")
         }
     }
 
@@ -154,11 +214,23 @@ struct PathView: View {
             } label: {
                 HStack(spacing: 8) {
                     Text("Hemen devam et")
-                    if !premium.isActive { PremiumBadge() }
+                    if !isPremium { PremiumBadge() }
                 }
                 .frame(maxWidth: .infinity)
             }
-            .buttonStyle(PathGlowButtonStyle(subtle: !premium.isActive))
+            .buttonStyle(PathGlowButtonStyle(subtle: !isPremium))
+        case .premiumLocked:
+            Button {
+                openPaywall(Self.premiumDaysNote)
+            } label: {
+                Label("Premium'la devam et", systemImage: "crown.fill")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(PathGlowButtonStyle())
+        case .finished:
+            Label("Yolun sonu", systemImage: "trophy.fill")
+                .font(.headline)
+                .foregroundStyle(Glow.gold)
         }
     }
 
@@ -176,15 +248,26 @@ struct PathView: View {
         var id: Int { day }
     }
 
-    /// Son biten günler, bugünkü gün ve kilitli günler (yukarıdan aşağı).
+    /// Son biten günler, bugünkü gün ve kilitli günler (yukarıdan aşağı); 1…totalDays içinde.
+    /// Yol bittiyse son günler (sonuncusu kupa) biten olarak görünür.
     private var nodes: [Node] {
-        let current = journey.pathDay
+        let total = PathPlan.totalDays
+        if journey.pathFinished {
+            let first = max(1, total - PathPlan.shownDone)
+            return (first...total).map { day in
+                Node(day: day, kind: .done(stars: journey.pathRecord(for: day)?.stars ?? 1))
+            }
+        }
+        let current = min(max(journey.pathDay, 1), total)
         let first = max(1, current - PathPlan.shownDone)
         var list = (first..<current).map { day in
             Node(day: day, kind: .done(stars: journey.pathRecord(for: day)?.stars ?? 1))
         }
         list.append(Node(day: current, kind: .current))
-        list += (current + 1...current + PathPlan.shownLocked).map { Node(day: $0, kind: .locked) }
+        let last = min(current + PathPlan.shownLocked, total)
+        if last > current {
+            list += (current + 1...last).map { Node(day: $0, kind: .locked) }
+        }
         return list
     }
 
@@ -196,12 +279,22 @@ struct PathView: View {
 
     private var trail: some View {
         let list = nodes
-        let currentIndex = list.firstIndex { $0.kind == .current } ?? 0
+        // Yol bittiyse bütün yol yürünmüş sayılır.
+        let currentIndex = list.firstIndex { $0.kind == .current } ?? max(list.count - 1, 0)
+        let firstDay = list.first?.day ?? 1
         return VStack(spacing: 0) {
             ForEach(list) { node in
                 row(node)
                     .frame(height: Self.rowHeight)
                     .frame(maxWidth: .infinity)
+                    // Ücretsiz sürümde son ücretsiz günle ilk Premium gün arasında ayıraç.
+                    .overlay(alignment: .top) {
+                        if !isPremium && node.day == PathPlan.freeDays + 1 && node.day > firstDay {
+                            PremiumZoneDivider()
+                                .alignmentGuide(.top) { d in d[VerticalAlignment.center] }
+                                .allowsHitTesting(false)
+                        }
+                    }
                     .zIndex(node.kind == .current ? 1 : 0)
             }
         }
@@ -286,22 +379,30 @@ struct PathView: View {
     @ViewBuilder
     private func nodeView(_ node: Node) -> some View {
         let chest = PathPlan.isChest(node.day)
+        let finale = PathPlan.isFinale(node.day)
+        let big = chest || finale
         switch node.kind {
         case .done:
-            Image(systemName: chest ? "gift.fill" : "checkmark")
-                .font(.system(size: chest ? 26 : 22, weight: .heavy))
+            Image(systemName: finale ? "trophy.fill" : (chest ? "gift.fill" : "checkmark"))
+                .font(.system(size: big ? 26 : 22, weight: .heavy))
                 .foregroundStyle(.white)
-                .frame(width: chest ? 68 : 60, height: chest ? 68 : 60)
+                .frame(width: big ? 68 : 60, height: big ? 68 : 60)
                 .background(Glow.gradient.opacity(0.9), in: Circle())
                 .overlay { Circle().strokeBorder(Color.white.opacity(0.35), lineWidth: 2) }
         case .current:
-            CurrentNode(progress: currentProgress, waiting: status == .waiting, chest: chest,
+            CurrentNode(progress: currentProgress, waiting: status == .waiting,
+                        premiumLocked: status == .premiumLocked, chest: chest, finale: finale,
                         reduceMotion: reduceMotion)
         case .locked:
+            let crown = premiumLocked(node.day)
             ZStack {
                 Circle().fill(Color.white.opacity(0.07))
-                Circle().strokeBorder(Color.white.opacity(chest ? 0.35 : 0.16), lineWidth: chest ? 2 : 1.5)
-                if chest {
+                Circle().strokeBorder(Color.white.opacity(big ? 0.35 : 0.16), lineWidth: big ? 2 : 1.5)
+                if finale {
+                    Image(systemName: "trophy.fill")
+                        .font(.system(size: 28, weight: .bold))
+                        .foregroundStyle(Glow.gold.opacity(0.8))
+                } else if chest {
                     Image(systemName: "gift.fill")
                         .font(.system(size: 26, weight: .bold))
                         .foregroundStyle(Glow.gold.opacity(0.75))
@@ -311,11 +412,12 @@ struct PathView: View {
                         .foregroundStyle(Color.white.opacity(0.45))
                 }
             }
-            .frame(width: chest ? 68 : 56, height: chest ? 68 : 56)
+            .frame(width: big ? 68 : 56, height: big ? 68 : 56)
             .overlay(alignment: .bottomTrailing) {
-                Image(systemName: "lock.fill")
-                    .font(.system(size: 9, weight: .bold))
-                    .foregroundStyle(Color.white.opacity(0.8))
+                // Ücretsiz sürümde Premium günleri taç, diğerleri kilit.
+                Image(systemName: crown ? "crown.fill" : "lock.fill")
+                    .font(.system(size: crown ? 10 : 9, weight: .bold))
+                    .foregroundStyle(crown ? Glow.gold : Color.white.opacity(0.8))
                     .padding(5)
                     .background(Color.black.opacity(0.55), in: Circle())
             }
@@ -336,7 +438,11 @@ struct PathView: View {
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Glow.gold)
             case .locked:
-                if PathPlan.isChest(node.day) {
+                if PathPlan.isFinale(node.day) {
+                    Text("Yolun sonu")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Glow.gold.opacity(0.8))
+                } else if PathPlan.isChest(node.day) {
                     Text("Sandık")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(Glow.gold.opacity(0.8))
@@ -370,6 +476,10 @@ struct PathView: View {
             return String(localized: "Bugün")
         case .waiting:
             return String(localized: "Yarın")
+        case .premiumLocked:
+            return String(localized: "Premium'a özel")
+        case .finished:
+            return String(localized: "Yolun sonu")
         }
     }
 
@@ -380,7 +490,9 @@ struct PathView: View {
         case .ready:
             return String(localized: "Başla")
         case .waiting:
-            return premium.isActive ? String(localized: "Hemen devam et") : nil
+            return isPremium ? String(localized: "Hemen devam et") : nil
+        case .premiumLocked, .finished:
+            return nil
         }
     }
 
@@ -391,15 +503,21 @@ struct PathView: View {
         case .current:
             return Text(currentCaption)
         case .locked:
-            return Text("Kilitli")
+            return premiumLocked(node.day) ? Text("Premium'a özel") : Text("Kilitli")
         }
     }
 
     // MARK: Eylemler
 
     /// Günün penceresini açar; bugünkü gün başlayabiliyorsa başlatır.
+    /// Ücretsiz sürümde Premium günü (11–50) seçilirse ödeme ekranı açılır.
     private func open(_ day: Int) {
-        if day == journey.pathDay && journey.canStartPathDay() {
+        guard day >= 1, day <= PathPlan.totalDays else { return }
+        if premiumLocked(day) {
+            openPaywall(Self.premiumDaysNote)
+            return
+        }
+        if day == journey.pathDay && model.canStartPathDay {
             model.startPathDay()
         }
         Haptics.play(day == journey.pathDay && journey.isPathDayActive ? .reward : .select)
@@ -408,17 +526,22 @@ struct PathView: View {
 
     /// "Hemen devam et": Premium'da sıradaki gün başlar; ücretsizde ödeme ekranı.
     private func continueNow() {
-        guard premium.isActive else {
-            showPaywall = true
+        guard isPremium else {
+            openPaywall(Self.waitNote)
             return
         }
         model.startPathDay(skipWait: true)
         open(journey.pathDay)
     }
 
+    private func openPaywall(_ note: String) {
+        Haptics.play(.select)
+        paywall = PathPaywallRequest(note: note)
+    }
+
     /// Biten günün kutlaması bekliyorsa (ve İlerleme açık, başka pencere yokken) gösterir.
     private func presentCelebrationIfNeeded() {
-        guard model.tab == .journey, openDay == nil, celebration == nil, !showPaywall,
+        guard model.tab == .journey, openDay == nil, celebration == nil, paywall == nil, !showOverview,
               let pending = model.pathCelebration else { return }
         model.pathCelebration = nil
         celebration = pending
@@ -431,18 +554,178 @@ struct PathDayItem: Identifiable {
     var id: Int { day }
 }
 
+/// Yol haritasından açılan ödeme ekranı ve notu.
+private struct PathPaywallRequest: Identifiable {
+    let id = UUID()
+    let note: String
+}
+
+fileprivate extension Journey {
+    /// Ücretsiz sürümde açılamayan (Premium'a özel) plan günü mü? Süren ve biten günler açık kalır.
+    func isPathDayPremiumLocked(_ day: Int, premium: Bool) -> Bool {
+        guard !premium, PathPlan.isPremiumDay(day), pathRecord(for: day) == nil else { return false }
+        return !(day == pathDay && isPathDayActive)
+    }
+}
+
+// MARK: - Bütün yol
+
+/// "Bütün yolu gör": yolun bütün günleri; açılınca bugünkü güne kayar. Güne dokununca `onSelect`
+/// (PathView pencereyi kapatıp günü açar; ücretsiz sürümde Premium günleri ödeme ekranını açar).
+struct PathOverviewSheet: View {
+    let onSelect: (Int) -> Void
+
+    @EnvironmentObject private var model: AppModel
+    @Environment(\.dismiss) private var dismiss
+
+    init(onSelect: @escaping (Int) -> Void) {
+        self.onSelect = onSelect
+    }
+
+    private var journey: Journey { model.journey }
+    private var isPremium: Bool { model.isPremium }
+    /// Sıradaki (ya da süren) gün; yol bittiyse yok.
+    private var current: Int? { journey.pathFinished ? nil : min(max(journey.pathDay, 1), PathPlan.totalDays) }
+
+    var body: some View {
+        let done = min(max(journey.pathDay - 1, 0), PathPlan.totalDays)
+        let total = PathPlan.totalDays
+        NavigationStack {
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("\(done)/\(total) gün tamam")
+                            .font(.headline)
+                            .foregroundStyle(Color.white.opacity(0.8))
+                            .padding(.bottom, 4)
+                        ForEach(1...PathPlan.totalDays, id: \.self) { day in
+                            dayRow(day)
+                                .id(day)
+                            if day == PathPlan.freeDays && !isPremium {
+                                PremiumZoneDivider()
+                                    .padding(.vertical, 8)
+                            }
+                        }
+                    }
+                    .padding(20)
+                }
+                .scrollIndicators(.hidden)
+                .onAppear {
+                    proxy.scrollTo(current ?? PathPlan.totalDays, anchor: .center)
+                }
+            }
+            .foregroundStyle(.white)
+            .background { NightBackground(dust: 40).ignoresSafeArea() }
+            .navigationTitle(Text("Yol haritan"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button {
+                        dismiss()
+                    } label: {
+                        Image(systemName: "xmark")
+                    }
+                    .accessibilityLabel("Kapat")
+                }
+            }
+        }
+        .environment(\.colorScheme, .dark)
+        .presentationDragIndicator(.visible)
+    }
+
+    private func dayRow(_ day: Int) -> some View {
+        let n = day
+        let record = journey.pathRecord(for: day)
+        let isCurrent = day == current
+        let crown = journey.isPathDayPremiumLocked(day, premium: isPremium)
+        let finale = PathPlan.isFinale(day)
+        let chest = PathPlan.isChest(day)
+        let reached = record != nil || isCurrent
+        let symbol: String = {
+            if finale { return "trophy.fill" }
+            if chest { return "gift.fill" }
+            if record != nil { return "checkmark" }
+            if isCurrent { return "play.fill" }
+            return crown ? "crown.fill" : "lock.fill"
+        }()
+        return Button {
+            onSelect(day)
+        } label: {
+            HStack(spacing: 12) {
+                ZStack {
+                    Circle()
+                        .fill(reached ? AnyShapeStyle(Glow.gradient) : AnyShapeStyle(Color.white.opacity(0.08)))
+                    Image(systemName: symbol)
+                        .font(.system(size: 17, weight: .heavy))
+                        .foregroundStyle(reached ? Color.white
+                                                 : (finale || chest || crown ? Glow.gold.opacity(0.8) : Color.white.opacity(0.45)))
+                }
+                .frame(width: 44, height: 44)
+                VStack(alignment: .leading, spacing: 5) {
+                    Text("\(n). gün")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(Color.white.opacity(reached ? 1 : 0.7))
+                    HStack(spacing: 6) {
+                        ForEach(Array(PathPlan.template(for: day).enumerated()), id: \.offset) { _, task in
+                            Image(systemName: task.kind.symbol)
+                                .font(.system(size: 11, weight: .semibold))
+                                .foregroundStyle(task.bonus ? Glow.gold.opacity(0.7) : Color.white.opacity(0.5))
+                        }
+                    }
+                    .accessibilityHidden(true)
+                }
+                Spacer(minLength: 4)
+                if let record {
+                    StarsRow(stars: record.stars, size: 11)
+                } else if crown {
+                    PremiumBadge()
+                } else if isCurrent {
+                    Text(journey.isPathDayActive || model.canStartPathDay ? String(localized: "Bugün")
+                                                                          : String(localized: "Yarın"))
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(Glow.gold)
+                }
+            }
+            .padding(12)
+            .background(isCurrent ? AnyShapeStyle(Glow.pink.opacity(0.18)) : AnyShapeStyle(Color.white.opacity(0.07)),
+                        in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay {
+                if isCurrent {
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .strokeBorder(Glow.gradient.opacity(0.7), lineWidth: 1.5)
+                }
+            }
+            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(crown ? Text("Premium'a özel") : Text(verbatim: ""))
+    }
+}
+
 // MARK: - Düğüm parçaları
 
 /// Bugünkü gün: ışıltılı, nabız atan halkalar ve görev ilerlemesi halkası.
 private struct CurrentNode: View {
     let progress: Double
     let waiting: Bool
+    /// Sıradaki gün Premium'a özel (ücretsiz sürüm): soluk, taçlı, nabızsız.
+    let premiumLocked: Bool
     let chest: Bool
+    let finale: Bool
     let reduceMotion: Bool
 
+    private var symbol: String {
+        if premiumLocked { return "crown.fill" }
+        if waiting { return "moon.zzz.fill" }
+        if finale { return "trophy.fill" }
+        return chest ? "gift.fill" : "play.fill"
+    }
+
     var body: some View {
+        let dim = waiting || premiumLocked
         ZStack {
-            if !reduceMotion && !waiting {
+            if !reduceMotion && !dim {
                 TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
                     let t = timeline.date.timeIntervalSinceReferenceDate
                     let first = t.truncatingRemainder(dividingBy: 1.8) / 1.8
@@ -459,8 +742,8 @@ private struct CurrentNode: View {
             }
             Circle()
                 .fill(Glow.gradient)
-                .opacity(waiting ? 0.5 : 1)
-                .shadow(color: Glow.pink.opacity(waiting ? 0 : 0.65), radius: 16)
+                .opacity(dim ? 0.5 : 1)
+                .shadow(color: Glow.pink.opacity(dim ? 0 : 0.65), radius: 16)
             Circle()
                 .stroke(Color.white.opacity(0.25), lineWidth: 5)
                 .padding(6)
@@ -470,10 +753,10 @@ private struct CurrentNode: View {
                 .rotationEffect(.degrees(-90))
                 .padding(6)
                 .opacity(progress > 0 ? 1 : 0)
-            Image(systemName: waiting ? "moon.zzz.fill" : (chest ? "gift.fill" : "play.fill"))
+            Image(systemName: symbol)
                 .font(.system(size: 30, weight: .heavy))
                 .foregroundStyle(.white)
-                .offset(x: waiting || chest ? 0 : 2)
+                .offset(x: symbol == "play.fill" ? 2 : 0)
         }
         .frame(width: 84, height: 84)
     }
@@ -549,6 +832,34 @@ private struct PathProgressBar: View {
         }
         .frame(height: 8)
         .accessibilityHidden(true)
+    }
+}
+
+/// Son ücretsiz günle ilk Premium gün arasındaki "Premium bölge" ayıracı (ücretsiz sürümde).
+private struct PremiumZoneDivider: View {
+    var body: some View {
+        HStack(spacing: 10) {
+            line
+            Label("Premium bölge", systemImage: "crown.fill")
+                .font(.caption.weight(.heavy))
+                .textCase(.uppercase)
+                .foregroundStyle(Glow.gold)
+                .lineLimit(1)
+                .fixedSize()
+                .padding(.horizontal, 10)
+                .padding(.vertical, 5)
+                .background(Color.black.opacity(0.55), in: Capsule())
+                .overlay { Capsule().strokeBorder(Glow.gold.opacity(0.5), lineWidth: 1) }
+            line
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Premium bölge"))
+    }
+
+    private var line: some View {
+        Capsule()
+            .fill(Glow.gold.opacity(0.35))
+            .frame(height: 1)
     }
 }
 
@@ -701,10 +1012,16 @@ struct PathDaySheet: View {
                 .environmentObject(premium)
         }
         .sheet(isPresented: $showPaywall) {
-            PaywallView(highlight: String(localized: "Premium'la yol haritasında beklemeden sonraki güne geç"))
+            PaywallView(highlight: lockedByPremium ? PathView.premiumDaysNote : PathView.waitNote)
                 .environmentObject(premium)
+                .environmentObject(model)
         }
     }
+
+    /// Premium durumu (yol motoruyla aynı kaynak; bkz. PathView.isPremium).
+    private var isPremium: Bool { model.isPremium }
+    /// Ücretsiz sürümde bu gün Premium'a özel mi?
+    private var lockedByPremium: Bool { journey.isPathDayPremiumLocked(planDay, premium: isPremium) }
 
     // MARK: Üst bölüm
 
@@ -743,9 +1060,12 @@ struct PathDaySheet: View {
     }
 
     private var heroSymbol: String {
+        if PathPlan.isFinale(planDay) && journey.pathRecord(for: planDay) != nil { return "trophy.fill" }
         if journey.pathRecord(for: planDay) != nil { return PathPlan.isChest(planDay) ? "gift.fill" : "checkmark" }
+        if lockedByPremium { return "crown.fill" }
+        if PathPlan.isFinale(planDay) { return "trophy.fill" }
         if planDay > journey.pathDay { return PathPlan.isChest(planDay) ? "gift.fill" : "lock.fill" }
-        if !isRunning && !journey.canStartPathDay() { return "moon.zzz.fill" }
+        if !isRunning && !model.canStartPathDay { return "moon.zzz.fill" }
         return PathPlan.isChest(planDay) ? "gift.fill" : "map.fill"
     }
 
@@ -753,16 +1073,21 @@ struct PathDaySheet: View {
         let n = planDay
         let current = journey.pathDay
         if journey.pathRecord(for: n) != nil { return String(localized: "Bu günü bitirdin") }
+        if lockedByPremium { return PathView.premiumDaysNote }
         if n > current {
             let value = current
             return String(localized: "Önce \(value). günü bitir")
         }
         if isRunning { return String(localized: "Görevleri bitir, günü tamamla") }
-        if journey.canStartPathDay() { return String(localized: "\(n). gün seni bekliyor") }
+        if model.canStartPathDay { return String(localized: "\(n). gün seni bekliyor") }
         return String(localized: "\(n). gün yarın açılır")
     }
 
     private var heroDetail: String {
+        if lockedByPremium {
+            let count = PathPlan.freeDays
+            return String(localized: "İlk \(count) gün ücretsiz; Premium'la yolun sonuna kadar devam et.")
+        }
         if planDay > journey.pathDay {
             return String(localized: "Günler sırayla açılır; kaçırdığın gün kaybettirmez.")
         }
@@ -772,8 +1097,16 @@ struct PathDaySheet: View {
     @ViewBuilder
     private var heroAction: some View {
         let n = planDay
-        if isCurrent && !isRunning {
-            if journey.canStartPathDay() {
+        if lockedByPremium {
+            Button {
+                showPaywall = true
+            } label: {
+                Label("Premium'la devam et", systemImage: "crown.fill")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(PathGlowButtonStyle())
+        } else if isCurrent && !isRunning {
+            if model.canStartPathDay {
                 Button {
                     if model.startPathDay() { Haptics.play(.reward) }
                 } label: {
@@ -783,7 +1116,7 @@ struct PathDaySheet: View {
                 .buttonStyle(PathGlowButtonStyle())
             } else {
                 Button {
-                    if premium.isActive {
+                    if isPremium {
                         if model.startPathDay(skipWait: true) { Haptics.play(.reward) }
                     } else {
                         showPaywall = true
@@ -791,11 +1124,11 @@ struct PathDaySheet: View {
                 } label: {
                     HStack(spacing: 8) {
                         Text("Hemen devam et")
-                        if !premium.isActive { PremiumBadge() }
+                        if !isPremium { PremiumBadge() }
                     }
                     .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(PathGlowButtonStyle(subtle: !premium.isActive))
+                .buttonStyle(PathGlowButtonStyle(subtle: !isPremium))
             }
         }
     }
@@ -916,7 +1249,7 @@ struct PathDaySheet: View {
             coachWord = model.store.word(at: settings.wordIndex(forSlot: settings.slot()), settings: settings)
         case .hunt:
             showHunt = true
-        case .quiz, .listen, .blank, .letters, .match:
+        case .quiz, .listen, .blank, .letters, .match, .trueFalse, .dictation, .rain, .memory:
             guard let mode = PracticeMode(rawValue: task.kind.rawValue) else { return }
             let content = PracticeBuilder.make(mode, settings: model.settings, journey: model.journey,
                                                store: model.store)
@@ -960,6 +1293,12 @@ struct PathCelebrationView: View {
     }
 
     private var next: Int { celebration.day + 1 }
+    /// Premium durumu (yol motoruyla aynı kaynak; bkz. PathView.isPremium).
+    private var isPremium: Bool { model.isPremium }
+    /// Ücretsiz sürümde sıradaki gün Premium'a özel mi? (Son ücretsiz gün bitti.)
+    private var nextIsPremium: Bool {
+        !isPremium && !celebration.finale && PathPlan.isPremiumDay(next) && next <= PathPlan.totalDays
+    }
     /// Sandık açılmadan önce sayılan XP.
     private var baseXP: Int { celebration.xp - (celebration.chest ? PathPlan.chestXP : 0) }
 
@@ -975,11 +1314,17 @@ struct PathCelebrationView: View {
                         Circle()
                             .fill(Glow.gradient)
                             .shadow(color: Glow.pink.opacity(0.6), radius: 24)
-                        VStack(spacing: -2) {
-                            Text(verbatim: "\(celebration.day)")
-                                .font(.system(size: 54, weight: .heavy, design: .rounded))
-                            Image(systemName: "checkmark")
-                                .font(.system(size: 18, weight: .heavy))
+                        if celebration.finale {
+                            // Yolun sonu: kupa.
+                            Image(systemName: "trophy.fill")
+                                .font(.system(size: 62, weight: .heavy))
+                        } else {
+                            VStack(spacing: -2) {
+                                Text(verbatim: "\(celebration.day)")
+                                    .font(.system(size: 54, weight: .heavy, design: .rounded))
+                                Image(systemName: "checkmark")
+                                    .font(.system(size: 18, weight: .heavy))
+                            }
                         }
                     }
                     .frame(width: 140, height: 140)
@@ -987,9 +1332,15 @@ struct PathCelebrationView: View {
                     .opacity(appeared ? 1 : 0)
                     .padding(.top, 36)
 
-                    Text("\(n). gün tamam!")
-                        .font(.largeTitle.weight(.heavy))
-                        .multilineTextAlignment(.center)
+                    Group {
+                        if celebration.finale {
+                            Text("Yolun sonu")
+                        } else {
+                            Text("\(n). gün tamam!")
+                        }
+                    }
+                    .font(.largeTitle.weight(.heavy))
+                    .multilineTextAlignment(.center)
 
                     HStack(spacing: 10) {
                         ForEach(0..<3, id: \.self) { i in
@@ -1029,8 +1380,9 @@ struct PathCelebrationView: View {
         .environment(\.colorScheme, .dark)
         .task { await play() }
         .sheet(isPresented: $showPaywall) {
-            PaywallView(highlight: String(localized: "Premium'la yol haritasında beklemeden sonraki güne geç"))
+            PaywallView(highlight: nextIsPremium ? PathView.premiumDaysNote : PathView.waitNote)
                 .environmentObject(premium)
+                .environmentObject(model)
         }
     }
 
@@ -1076,7 +1428,46 @@ struct PathCelebrationView: View {
     private var nextSection: some View {
         let n = next
         VStack(spacing: 12) {
-            if premium.isActive {
+            if celebration.finale {
+                Text("50 günün hepsini bitirdin!")
+                    .font(.headline)
+                    .multilineTextAlignment(.center)
+                Text("Kelimelerini Pratik sekmesindeki oyunlarla taze tut.")
+                    .font(.subheadline)
+                    .foregroundStyle(Color.white.opacity(0.75))
+                    .multilineTextAlignment(.center)
+                Button {
+                    dismiss()
+                } label: {
+                    Text("Tamam")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(PathGlowButtonStyle())
+            } else if nextIsPremium {
+                let count = PathPlan.freeDays
+                let value = PathPlan.totalDays - PathPlan.freeDays
+                Text("11. gün ve sonrası Premium'la açılır")
+                    .font(.headline)
+                    .multilineTextAlignment(.center)
+                Text("İlk \(count) günü bitirdin! Kalan \(value) gün Premium'la")
+                    .font(.subheadline)
+                    .foregroundStyle(Color.white.opacity(0.75))
+                    .multilineTextAlignment(.center)
+                Button {
+                    showPaywall = true
+                } label: {
+                    Label("Premium'la devam et", systemImage: "crown.fill")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(PathGlowButtonStyle())
+                Button {
+                    dismiss()
+                } label: {
+                    Text("Sonra")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(PathGlowButtonStyle(subtle: true))
+            } else if isPremium {
                 Text("\(n). gün hazır. İstersen hemen devam et.")
                     .font(.headline)
                     .multilineTextAlignment(.center)

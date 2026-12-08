@@ -3,7 +3,8 @@ import Foundation
 // MARK: - Yol haritası (İlerleme sekmesi)
 
 /// Yol haritasındaki görev türleri. Oyunların ham değerleri `PracticeMode` ile aynıdır (quiz, listen,
-/// blank, letters, match): pratik olayının `mode`'u görevle bu adla eşleşir.
+/// blank, letters, match, truefalse, dictation, rain, memory): pratik olayının `mode`'u görevle bu adla
+/// eşleşir. Ham değerler kayıtlarda (pathTasks) durur: değiştirilmez, yeni türler sona eklenir.
 enum PathTaskKind: String, Codable, CaseIterable {
     case lesson
     case review
@@ -14,12 +15,37 @@ enum PathTaskKind: String, Codable, CaseIterable {
     case match
     case coach
     case hunt
+    case trueFalse = "truefalse"
+    case dictation
+    case rain
+    case memory
 
     /// Pratik oyunu olan görevler (pratik olayının `mode`'u bunlardan biri olmalı).
-    static let games: Set<PathTaskKind> = [.quiz, .listen, .blank, .letters, .match]
+    static let games: Set<PathTaskKind> = [.quiz, .listen, .blank, .letters, .match,
+                                           .trueFalse, .dictation, .rain, .memory]
+
+    /// Oyunun kısa adı (birden çok turlu görevin başlığında); oyun olmayan görevlerde nil.
+    var gameName: String? {
+        switch self {
+        case .quiz: return String(localized: "Hızlı test")
+        case .listen: return String(localized: "Dinle ve bul")
+        case .blank: return String(localized: "Boşluk doldur")
+        case .letters: return String(localized: "Harfleri diz")
+        case .match: return String(localized: "Eşleştir")
+        case .trueFalse: return String(localized: "Doğru mu, yanlış mı?")
+        case .dictation: return String(localized: "Dikte")
+        case .rain: return String(localized: "Kelime yağmuru")
+        case .memory: return String(localized: "Hafıza kartları")
+        case .lesson, .review, .coach, .hunt: return nil
+        }
+    }
 
     func title(target: Int) -> String {
         let count = target
+        // Birden çok turlu oyun görevi: "Eşleştir · 2 tur".
+        if count >= 2, let title = gameName {
+            return String(localized: "\(title) · \(count) tur")
+        }
         switch self {
         case .lesson: return String(localized: "Günün dersini bitir")
         case .review: return String(localized: "\(count) kelimeyi tekrar et")
@@ -30,6 +56,10 @@ enum PathTaskKind: String, Codable, CaseIterable {
         case .match: return String(localized: "Kelimeleri anlamlarıyla eşleştir")
         case .coach: return String(localized: "Telaffuz koçundan 70+ puan al")
         case .hunt: return String(localized: "Kamerayla bir nesne avla")
+        case .trueFalse: return String(localized: "Bir doğru mu, yanlış mı turu oyna")
+        case .dictation: return String(localized: "Dinleyip kelimeleri yaz")
+        case .rain: return String(localized: "Kelime yağmurunda doğruları yakala")
+        case .memory: return String(localized: "Hafıza kartlarını eşleştir")
         }
     }
 
@@ -44,6 +74,10 @@ enum PathTaskKind: String, Codable, CaseIterable {
         case .match: return "square.grid.2x2.fill"
         case .coach: return "mic.fill"
         case .hunt: return "camera.viewfinder"
+        case .trueFalse: return "checkmark.circle.fill"
+        case .dictation: return "keyboard"
+        case .rain: return "cloud.rain.fill"
+        case .memory: return "rectangle.on.rectangle.angled"
         }
     }
 }
@@ -63,30 +97,102 @@ struct PathDayRecord: Codable, Equatable {
     var stars: Int
 }
 
-/// Plan günlerinin şablonu ve ödülleri. Şablon 7 günde bir döner; her 7. gün sandık.
+/// Plan günlerinin şablonu ve ödülleri. Yol 50 gündür: 1–10 ücretsiz, 11–50 Premium; her 7. gün sandık,
+/// 50. gün final. 50. gün bitince yol tamamlanır (`pathDay == totalDays + 1`).
 enum PathPlan {
     static let taskXP = 10, dayXP = 20, chestXP = 50
-    /// "Tekrar" görevinin hedefi (cevap sayısı).
+    /// Son günün (50.) ek ödülü.
+    static let finaleXP = 100
+    /// Yolun gün sayısı ve ücretsiz gün sayısı.
+    static let totalDays = 50, freeDays = 10
+    /// "Tekrar" görevinin varsayılan hedefi (cevap sayısı).
     static let reviewTarget = 5
     /// Tekrar zamanı gelmiş kelime bundan azsa "tekrar" görevi hızlı teste dönüşür.
     static let minimumDue = 3
     /// Yolda gösterilen biten ve kilitli gün sayıları.
     static let shownDone = 4, shownLocked = 6
 
+    /// Bu gün Premium'a mı özel? (11–50)
+    static func isPremiumDay(_ planDay: Int) -> Bool { planDay > freeDays }
+
+    /// Yolun son günü mü?
+    static func isFinale(_ planDay: Int) -> Bool { planDay == totalDays }
+
+    /// Günün görevleri (çözülmemiş). Yolun dışındaki günlerde boş.
     static func template(for planDay: Int) -> [PathTask] {
-        let lesson = PathTask(kind: .lesson, target: 1, bonus: false)
-        let review = PathTask(kind: .review, target: reviewTarget, bonus: false)
-        func game(_ kind: PathTaskKind) -> PathTask { PathTask(kind: kind, target: 1, bonus: false) }
-        switch (max(planDay, 1) - 1) % 7 {
-        case 0: return [lesson, game(.letters)]
-        case 1: return [lesson, game(.quiz)]
-        case 2: return [review, game(.listen)]
-        case 3: return [lesson, game(.match)]
-        case 4: return [lesson, game(.blank), PathTask(kind: .coach, target: 1, bonus: true)]
-        case 5: return [review, game(.letters), PathTask(kind: .hunt, target: 1, bonus: true)]
-        default: return [lesson, game(.match), game(.quiz)]
-        }
+        guard planDay >= 1, planDay <= table.count else { return [] }
+        return table[planDay - 1]
     }
+
+    /// 50 günün görevleri (sıra: gün 1, 2…). Değişirse yalnızca henüz başlamamış günler etkilenir;
+    /// süren günün görevleri kayıtta (pathTasks) durur.
+    private static let table: [[PathTask]] = {
+        // Kısaltmalar: l ders, g(oyun, tur) oyun görevi, r(n) n cevaplık tekrar, bonus(tür) bonus görev.
+        let l = PathTask(kind: .lesson, target: 1, bonus: false)
+        func g(_ kind: PathTaskKind, _ rounds: Int = 1) -> PathTask {
+            PathTask(kind: kind, target: rounds, bonus: false)
+        }
+        func r(_ answers: Int) -> PathTask { PathTask(kind: .review, target: answers, bonus: false) }
+        func bonus(_ kind: PathTaskKind) -> PathTask { PathTask(kind: kind, target: 1, bonus: true) }
+        let days: [[PathTask]] = [
+            // 1–10 (ücretsiz)
+            [l, g(.quiz)],
+            [l, g(.letters)],
+            [r(5), g(.listen)],
+            [l, g(.match), bonus(.coach)],
+            [l, g(.trueFalse)],
+            [r(5), g(.blank), bonus(.hunt)],
+            [l, g(.memory), g(.quiz)],
+            [l, g(.dictation)],
+            [r(5), g(.rain), bonus(.coach)],
+            [l, g(.trueFalse), g(.match), bonus(.hunt)],
+            // 11–20
+            [l, g(.letters), g(.listen)],
+            [l, g(.dictation), g(.quiz), bonus(.coach)],
+            [r(8), g(.memory), g(.blank)],
+            [l, g(.rain), g(.match), bonus(.hunt)],
+            [l, g(.trueFalse), g(.letters)],
+            [r(8), g(.listen), g(.dictation), bonus(.coach)],
+            [l, g(.blank), g(.memory)],
+            [l, g(.quiz), g(.rain), bonus(.hunt)],
+            [r(8), g(.match), g(.trueFalse)],
+            [l, g(.dictation), g(.letters), bonus(.coach)],
+            // 21–35
+            [l, g(.memory), g(.listen), bonus(.hunt)],
+            [l, g(.trueFalse, 2), g(.blank)],
+            [r(10), g(.rain), g(.letters), bonus(.coach)],
+            [l, g(.dictation), g(.match, 2)],
+            [l, g(.quiz, 2), g(.memory), bonus(.hunt)],
+            [r(10), g(.listen), g(.dictation)],
+            [l, g(.blank, 2), g(.rain), bonus(.coach)],
+            [l, g(.trueFalse, 2), g(.memory), bonus(.hunt)],
+            [l, g(.letters, 2), g(.dictation)],
+            [r(10), g(.match), g(.rain, 2), bonus(.coach)],
+            [l, g(.quiz), g(.listen, 2)],
+            [l, g(.dictation, 2), g(.blank), bonus(.hunt)],
+            [r(10), g(.memory, 2), g(.trueFalse)],
+            [l, g(.rain), g(.letters), bonus(.coach)],
+            [l, g(.match, 2), g(.dictation, 2), bonus(.hunt)],
+            // 36–50
+            [l, r(12), g(.trueFalse), g(.listen)],
+            [l, g(.dictation), g(.memory), g(.quiz), bonus(.coach)],
+            [r(12), g(.rain, 2), g(.blank), g(.letters)],
+            [l, g(.match), g(.trueFalse, 2), g(.dictation), bonus(.hunt)],
+            [l, g(.listen), g(.memory), g(.rain), bonus(.coach)],
+            [r(12), g(.quiz, 2), g(.letters), g(.blank)],
+            [l, g(.dictation, 2), g(.match), g(.trueFalse), bonus(.hunt)],
+            [l, g(.rain, 2), g(.listen), g(.memory)],
+            [r(15), g(.blank), g(.dictation), g(.quiz), bonus(.coach)],
+            [l, g(.letters, 2), g(.trueFalse), g(.rain), bonus(.hunt)],
+            [l, g(.memory, 2), g(.match), g(.listen)],
+            [r(15), g(.dictation, 2), g(.quiz), g(.blank), bonus(.coach)],
+            [l, g(.trueFalse, 2), g(.rain), g(.letters), bonus(.hunt)],
+            [l, g(.memory), g(.match, 2), g(.dictation)],
+            [l, r(15), g(.trueFalse, 2), g(.rain), g(.memory), bonus(.coach), bonus(.hunt)],
+        ]
+        assert(days.count == PathPlan.totalDays)
+        return days
+    }()
 
     static func isChest(_ planDay: Int) -> Bool { planDay > 0 && planDay % 7 == 0 }
 
@@ -106,6 +212,8 @@ struct PathCelebration: Identifiable, Equatable {
     let stars: Int
     let xp: Int
     let chest: Bool
+    /// Yolun son günü (50.) bitti.
+    let finale: Bool
 }
 
 // MARK: - Motor
@@ -114,9 +222,19 @@ extension Journey {
     /// Bir plan günü sürüyor mu?
     var isPathDayActive: Bool { pathStarted != nil }
 
-    /// Şimdi yeni plan günü başlayabilir mi? (Ücretsiz kural: takvim gününde en çok bir yeni gün.)
-    func canStartPathDay(now: Date = Date()) -> Bool {
-        guard pathStarted == nil else { return false }
+    /// 50 günün hepsi bitti mi?
+    var pathFinished: Bool { pathDay > PathPlan.totalDays }
+
+    /// Sıradaki gün Premium'a özel olduğu için başlayamıyor mu? (Ücretsiz, gün sürmüyor, 11–50. gün.)
+    /// Süren gün Premium bitse de bitirilebilir; yalnızca yeni günün başlaması engellenir.
+    func pathLockedByPremium(premium: Bool) -> Bool {
+        !premium && pathStarted == nil && !pathFinished && PathPlan.isPremiumDay(pathDay)
+    }
+
+    /// Şimdi yeni plan günü başlayabilir mi? (Yol bitmemiş; 11. günden sonrası Premium; takvim gününde
+    /// en çok bir yeni gün.)
+    func canStartPathDay(now: Date, premium: Bool) -> Bool {
+        guard pathStarted == nil, !pathFinished, !pathLockedByPremium(premium: premium) else { return false }
         guard let unlock = pathUnlock else { return true }
         return unlock <= Self.day(now)
     }
@@ -153,10 +271,12 @@ extension Journey {
     var pathStarsTotal: Int { pathLog.values.reduce(0) { $0 + $1.stars } }
 
     /// Sıradaki plan gününü başlatır ve görevlerini çözüp kaydeder. `force`: bekleme yok sayılır
-    /// (Premium "Hemen devam et"; çağıran Premium'u denetler). Başladıysa true.
+    /// (Premium "Hemen devam et"; çağıran Premium'u denetler). `force` yol sonunu ve Premium kilidini
+    /// aşmaz. Başladıysa true.
     @discardableResult
-    mutating func startPathDay(now: Date = Date(), force: Bool = false) -> Bool {
-        guard pathStarted == nil, force || canStartPathDay(now: now) else { return false }
+    mutating func startPathDay(now: Date, force: Bool, premium: Bool) -> Bool {
+        guard pathStarted == nil, !pathFinished, !pathLockedByPremium(premium: premium),
+              force || canStartPathDay(now: now, premium: premium) else { return false }
         pathStarted = Self.day(now)
         pathProgress = [:]
         pathTasks = PathPlan.resolve(PathPlan.template(for: pathDay), dueCount: dueReviews(now: now).count)
@@ -165,9 +285,9 @@ extension Journey {
 
     /// `record` içinden çağrılır: gün başlamamışsa ve açılma günü geldiyse başlatır, olayın ilerlettiği
     /// görevi işler, günü bitirir. Kazanılan yol XP'sini döner (olayın XP'sine eklenir).
-    mutating func advancePath(_ event: JourneyEvent, now: Date, update: inout JourneyUpdate) -> Int {
-        if pathStarted == nil && canStartPathDay(now: now) {
-            startPathDay(now: now)
+    mutating func advancePath(_ event: JourneyEvent, now: Date, premium: Bool, update: inout JourneyUpdate) -> Int {
+        if pathStarted == nil && canStartPathDay(now: now, premium: premium) {
+            startPathDay(now: now, force: false, premium: premium)
         }
         let active = pathStarted != nil
         let bonusOnly = !active && pathBonusOpen(now: now)
@@ -232,7 +352,7 @@ extension Journey {
         }
     }
 
-    /// Günü bitirir: yıldızlar, kayıt, sıradaki gün (açılışı yarın), gün ve sandık XP'si.
+    /// Günü bitirir: yıldızlar, kayıt, sıradaki gün (açılışı yarın), gün, sandık ve final XP'si.
     private mutating func finishPathDay(now: Date, update: inout JourneyUpdate) -> Int {
         let planDay = pathDay
         let asked = pathProgress["asked"] ?? 0
@@ -254,6 +374,10 @@ extension Journey {
         if PathPlan.isChest(planDay) {
             gained += PathPlan.chestXP
             update.pathChest = true
+        }
+        if PathPlan.isFinale(planDay) {
+            gained += PathPlan.finaleXP
+            update.pathFinale = true
         }
         return gained
     }

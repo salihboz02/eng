@@ -1,45 +1,63 @@
 import SwiftUI
 
-/// Pratik sekmesi: aralıklı tekrar ve beş oyun.
+/// Pratik sekmesi: selamlama ve kalan hak, aralıklı tekrar, "Günün oyunu" ve oyun ızgarası.
 struct PracticeView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
     @Environment(CoachTour.self) private var tour: CoachTour?
-    @State private var active: PracticeMode?
+    /// Bir kez oynanan oyunlar (virgülle ayrılmış ham değerler); "Yeni" rozeti oynanana dek görünür.
+    @AppStorage(PracticePlayed.key) private var played = ""
+    @State private var run: PracticeRun?
     @State private var showPaywall = false
     @State private var favoritesRun = false
 
     private var remaining: Int { model.remainingUses(.practice) }
+    private var locked: Bool { !premium.isActive && remaining == 0 }
+    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
 
     var body: some View {
+        let pick = dailyPick
+        let games = PracticeMode.games
         NavigationStack {
             ScrollViewReader { proxy in
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 14) {
+                    VStack(alignment: .leading, spacing: 16) {
+                        header
                         ReviewBanner(due: model.journey.dueReviews().count, boxes: boxCounts) {
                             start(.review)
                         }
-                        FavoritesRow(count: model.favoriteCount) {
-                            start(.quiz, favoritesOnly: true)
-                        }
-                        // Tur yalnız başlığı ve ilk iki oyunu gösterir (bütün liste küçük ekrana sığmaz).
-                        VStack(alignment: .leading, spacing: 14) {
+                        // Tur öne çıkan kartı ve ızgaranın ilk satırını gösterir (hepsi küçük ekrana sığmaz).
+                        VStack(alignment: .leading, spacing: 12) {
+                            FeaturedGameCard(mode: pick.mode, pathLabel: pick.pathLabel,
+                                             detail: pick.task?.title ?? pick.mode.subtitle,
+                                             best: model.bestScore(pick.mode.rawValue),
+                                             locked: locked && pick.task == nil) {
+                                startPick(pick)
+                            }
                             Text("Oyunlar")
                                 .font(.title3.weight(.bold))
-                                .padding(.top, 8)
-                            ForEach(Array(PracticeMode.games.prefix(2))) { mode in
-                                gameRow(mode)
+                                .padding(.top, 6)
+                            LazyVGrid(columns: columns, spacing: 12) {
+                                ForEach(Array(games.prefix(2))) { mode in
+                                    tile(mode)
+                                }
                             }
                         }
                         .coachMark(.practiceGames)
                         .id(CoachMarkID.practiceGames)
-                        ForEach(Array(PracticeMode.games.dropFirst(2))) { mode in
-                            gameRow(mode)
+                        LazyVGrid(columns: columns, spacing: 12) {
+                            ForEach(Array(games.dropFirst(2))) { mode in
+                                tile(mode)
+                            }
                         }
+                        FavoritesRow(count: model.favoriteCount) {
+                            start(.quiz, favoritesOnly: true)
+                        }
+                        .padding(.top, 4)
                         Text(footnote)
                             .font(.footnote)
                             .foregroundStyle(.secondary)
-                            .padding(.top, 4)
+                            .padding(.top, 2)
                     }
                     .padding(.horizontal, 20)
                     .padding(.bottom, 24)
@@ -52,11 +70,20 @@ struct PracticeView: View {
                     }
                 }
             }
-            .background(Color(.systemGroupedBackground))
+            .background {
+                ZStack {
+                    Color(.systemGroupedBackground)
+                    RadialGradient(colors: [Glow.violet.opacity(0.14), .clear], center: .topTrailing,
+                                   startRadius: 10, endRadius: 420)
+                    RadialGradient(colors: [Glow.pink.opacity(0.08), .clear], center: .topLeading,
+                                   startRadius: 10, endRadius: 320)
+                }
+                .ignoresSafeArea()
+            }
             .navigationTitle("Pratik")
         }
-        .fullScreenCover(item: $active) { mode in
-            PracticeSessionView(mode: mode)
+        .fullScreenCover(item: $run) { run in
+            PracticeSessionView(mode: run.mode, creditAs: run.creditAs)
                 .environmentObject(model)
                 .environmentObject(premium)
         }
@@ -71,8 +98,61 @@ struct PracticeView: View {
         }
     }
 
-    private func gameRow(_ mode: PracticeMode) -> some View {
-        GameRow(mode: mode, locked: !premium.isActive && remaining == 0) {
+    // MARK: Üst bölüm
+
+    private var header: some View {
+        HStack(alignment: .center, spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(greeting)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                Text("Bugün ne oynayalım?")
+                    .font(.title2.weight(.bold))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 8)
+            Button {
+                if !premium.isActive { showPaywall = true }
+            } label: {
+                usesChip
+            }
+            .buttonStyle(PressScaleStyle())
+            .disabled(premium.isActive)
+        }
+        .padding(.top, 4)
+    }
+
+    private var usesChip: some View {
+        let count = remaining
+        return Group {
+            if premium.isActive {
+                Label("Premium · sınırsız", systemImage: "crown.fill")
+            } else {
+                Label("Bugün \(count) tur kaldı", systemImage: count > 0 ? "bolt.fill" : "bolt.slash.fill")
+            }
+        }
+        .font(.footnote.weight(.bold))
+        .lineLimit(1)
+        .foregroundStyle(premium.isActive ? AnyShapeStyle(Glow.gradient) : AnyShapeStyle(Color.primary))
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .practiceGlass(Capsule())
+    }
+
+    private var greeting: String {
+        let hour = Calendar.current.component(.hour, from: Date())
+        switch hour {
+        case 5..<12: return String(localized: "Günaydın")
+        case 12..<18: return String(localized: "İyi günler")
+        case 18..<23: return String(localized: "İyi akşamlar")
+        default: return String(localized: "İyi geceler")
+        }
+    }
+
+    private func tile(_ mode: PracticeMode) -> some View {
+        GameTile(mode: mode, locked: locked,
+                 isNew: mode.isNew && !PracticePlayed.contains(played, mode),
+                 best: model.bestScore(mode.rawValue)) {
             start(mode)
         }
     }
@@ -92,6 +172,47 @@ struct PracticeView: View {
             : String(localized: "Ücretsiz sürümde günde \(DailyUsage.freeLimit) oyun turu; bugün \(remaining) tur kaldı. Tekrar herkese sınırsız.")
     }
 
+    // MARK: Günün oyunu
+
+    /// Öne çıkan oyun: yol haritasının süren (ya da bugün başlayabilecek) gününde bitmemiş bir oyun
+    /// görevi varsa o; yoksa tohum ve takvim gününe göre her gün başka bir oyun.
+    private var dailyPick: DailyPick {
+        let journey = model.journey
+        var tasks: [PathTask] = []
+        if journey.isPathDayActive {
+            tasks = journey.pathTasks.indices
+                .filter { !journey.isPathTaskDone($0) }
+                .map { journey.pathTasks[$0] }
+        } else if model.canStartPathDay {
+            tasks = PathPlan.template(for: journey.pathDay)
+        }
+        if let task = tasks.first(where: { !$0.bonus && PathTaskKind.games.contains($0.kind) }),
+           let mode = PracticeMode(rawValue: task.kind.rawValue) {
+            let n = journey.pathDay
+            return DailyPick(mode: mode, task: task, pathLabel: String(localized: "Yol görevi · \(n). gün"))
+        }
+        let games = PracticeMode.games
+        let dayNumber = Calendar.current.ordinality(of: .day, in: .era, for: Date()) ?? 0
+        let offset = Int(model.settings.seed % 97)
+        return DailyPick(mode: games[(dayNumber + offset) % games.count], task: nil, pathLabel: nil)
+    }
+
+    /// Günün oyununu başlatır. Yol görevi ise yol haritasındaki gibi hak düşmez; oyuna kelime
+    /// yetmezse hızlı test açılır ve sonuç görevin oyunu sayılır.
+    private func startPick(_ pick: DailyPick) {
+        guard pick.task != nil else {
+            start(pick.mode)
+            return
+        }
+        let content = PracticeBuilder.make(pick.mode, settings: model.settings, journey: model.journey,
+                                           store: model.store)
+        if pick.mode != .quiz, case .empty = content {
+            run = PracticeRun(mode: .quiz, creditAs: pick.mode)
+        } else {
+            run = PracticeRun(mode: pick.mode, creditAs: nil)
+        }
+    }
+
     /// Oyunu başlatır; günlük hak mod için normal şekilde düşer.
     private func start(_ mode: PracticeMode, favoritesOnly: Bool = false) {
         // Favori yetmiyorsa hak düşmeden açılır; oturum "en az 4 kelime" uyarısını gösterir.
@@ -103,11 +224,204 @@ struct PracticeView: View {
             if favoritesOnly {
                 favoritesRun = true
             } else {
-                active = mode
+                run = PracticeRun(mode: mode, creditAs: nil)
             }
         } else {
             showPaywall = true
         }
+    }
+}
+
+/// Açılan oyun turu (Pratik sekmesi). `creditAs`: kelime yetmeyince açılan hızlı testin sayılacağı oyun.
+private struct PracticeRun: Identifiable {
+    let id = UUID()
+    let mode: PracticeMode
+    let creditAs: PracticeMode?
+}
+
+/// Günün oyunu: oyun, varsa yol görevi ve rozet metni.
+private struct DailyPick {
+    let mode: PracticeMode
+    let task: PathTask?
+    let pathLabel: String?
+}
+
+/// Bir kez oynanan oyunların listesi (UserDefaults.standard, "practice.played"): "Yeni" rozeti için.
+enum PracticePlayed {
+    static let key = "practice.played"
+
+    static func contains(_ stored: String, _ mode: PracticeMode) -> Bool {
+        stored.split(separator: ",").contains { $0 == Substring(mode.rawValue) }
+    }
+
+    static func adding(_ mode: PracticeMode, to stored: String) -> String {
+        contains(stored, mode) ? stored : (stored.isEmpty ? mode.rawValue : stored + "," + mode.rawValue)
+    }
+}
+
+/// Öne çıkan "Günün oyunu" kartı: büyük gradyan, simge, açıklama, Oyna düğmesi; yol görevi rozeti.
+private struct FeaturedGameCard: View {
+    let mode: PracticeMode
+    let pathLabel: String?
+    let detail: String
+    let best: Int?
+    let locked: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(spacing: 8) {
+                    Label("Günün oyunu", systemImage: "sparkles")
+                        .font(.caption.weight(.heavy))
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(Color.white.opacity(0.22), in: Capsule())
+                    if let pathLabel {
+                        Label(pathLabel, systemImage: "map.fill")
+                            .font(.caption.weight(.heavy))
+                            .lineLimit(1)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 5)
+                            .background(Color.white.opacity(0.22), in: Capsule())
+                    }
+                    Spacer(minLength: 0)
+                    if locked {
+                        PremiumBadge()
+                    }
+                }
+                HStack(alignment: .center, spacing: 14) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(mode.title)
+                            .font(.title2.weight(.heavy))
+                            .fixedSize(horizontal: false, vertical: true)
+                        Text(detail)
+                            .font(.subheadline)
+                            .foregroundStyle(Color.white.opacity(0.9))
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: mode.symbol)
+                        .font(.system(size: 34, weight: .bold))
+                        .frame(width: 72, height: 72)
+                        .background(Color.white.opacity(0.2), in: Circle())
+                        .overlay { Circle().strokeBorder(Color.white.opacity(0.35), lineWidth: 1) }
+                        .accessibilityHidden(true)
+                }
+                HStack(spacing: 10) {
+                    Label("Oyna", systemImage: "play.fill")
+                        .font(.headline)
+                        .foregroundStyle(Color.black.opacity(0.85))
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 10)
+                        .background(Color.white, in: Capsule())
+                    if let value = best {
+                        Label("En iyi: \(value)", systemImage: "trophy.fill")
+                            .font(.subheadline.weight(.bold))
+                    }
+                    if let count = mode.timeLimit {
+                        Label("\(count) sn", systemImage: "timer")
+                            .font(.subheadline.weight(.bold))
+                    }
+                }
+            }
+            .foregroundStyle(.white)
+            .padding(20)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background {
+                ZStack(alignment: .bottomTrailing) {
+                    mode.gradient
+                    LinearGradient(colors: [.clear, .black.opacity(0.18)], startPoint: .top, endPoint: .bottom)
+                    Circle()
+                        .fill(Color.white.opacity(0.10))
+                        .frame(width: 220, height: 220)
+                        .offset(x: 70, y: 90)
+                    Image(systemName: mode.symbol)
+                        .font(.system(size: 120, weight: .black))
+                        .foregroundStyle(Color.white.opacity(0.08))
+                        .rotationEffect(.degrees(-14))
+                        .offset(x: 24, y: 30)
+                }
+                .accessibilityHidden(true)
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+            .shadow(color: .black.opacity(0.16), radius: 18, y: 10)
+        }
+        .buttonStyle(PressScaleStyle())
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// Oyun ızgarasındaki kart: gradyan, büyük simge, açıklama; "Yeni", en iyi skor ve Premium rozetleri.
+private struct GameTile: View {
+    let mode: PracticeMode
+    let locked: Bool
+    let isNew: Bool
+    let best: Int?
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(alignment: .top, spacing: 6) {
+                    Image(systemName: mode.symbol)
+                        .font(.system(size: 22, weight: .bold))
+                        .frame(width: 46, height: 46)
+                        .background(Color.white.opacity(0.22), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .accessibilityHidden(true)
+                    Spacer(minLength: 0)
+                    if locked {
+                        PremiumBadge()
+                    } else if isNew {
+                        Text("Yeni")
+                            .font(.system(size: 11, weight: .heavy))
+                            .foregroundStyle(Color.black.opacity(0.8))
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(Color.white, in: Capsule())
+                    }
+                }
+                Spacer(minLength: 4)
+                Text(mode.title)
+                    .font(.headline)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(mode.subtitle)
+                    .font(.caption)
+                    .foregroundStyle(Color.white.opacity(0.88))
+                    .lineLimit(3)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let value = best {
+                    Label("En iyi: \(value)", systemImage: "trophy.fill")
+                        .font(.caption.weight(.bold))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Color.white.opacity(0.22), in: Capsule())
+                }
+            }
+            .foregroundStyle(.white)
+            .padding(14)
+            .frame(maxWidth: .infinity, minHeight: 182, alignment: .topLeading)
+            .background {
+                ZStack(alignment: .bottomTrailing) {
+                    mode.gradient
+                    LinearGradient(colors: [.clear, .black.opacity(0.22)], startPoint: .top, endPoint: .bottom)
+                    Image(systemName: mode.symbol)
+                        .font(.system(size: 76, weight: .black))
+                        .foregroundStyle(Color.white.opacity(0.10))
+                        .rotationEffect(.degrees(-14))
+                        .offset(x: 18, y: 18)
+                }
+                .accessibilityHidden(true)
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .shadow(color: .black.opacity(0.10), radius: 10, y: 5)
+        }
+        .buttonStyle(PressScaleStyle())
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
     }
 }
 
@@ -210,43 +524,6 @@ private struct ReviewBanner: View {
     }
 }
 
-private struct GameRow: View {
-    let mode: PracticeMode
-    let locked: Bool
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: 14) {
-                Image(systemName: mode.symbol)
-                    .font(.system(size: 20, weight: .bold))
-                    .foregroundStyle(.white)
-                    .frame(width: 50, height: 50)
-                    .background(mode.gradient, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(mode.title)
-                        .font(.headline)
-                    Text(mode.subtitle)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer(minLength: 0)
-                if locked {
-                    PremiumBadge()
-                } else {
-                    Image(systemName: "chevron.right")
-                        .foregroundStyle(.tertiary)
-                }
-            }
-            .padding(14)
-            .background(Color(.secondarySystemGroupedBackground),
-                        in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-        }
-        .buttonStyle(.plain)
-    }
-}
-
 // MARK: - Oyun oturumu
 
 /// Tam ekran oyun: soruları hazırlar, oyunu oynatır, sonucu gösterir.
@@ -265,6 +542,10 @@ struct PracticeSessionView: View {
     @State private var startXP = 0
     @State private var round = 0
     @State private var showPaywall = false
+    /// Bu turda en iyi skor geçildi mi (Doğru mu yanlış mı, Kelime yağmuru) ve güncel en iyi skor.
+    @State private var newRecord = false
+    @State private var best: Int?
+    @AppStorage(PracticePlayed.key) private var played = ""
 
     init(mode: PracticeMode, favoritesOnly: Bool = false, creditAs: PracticeMode? = nil) {
         self.mode = mode
@@ -277,6 +558,7 @@ struct PracticeSessionView: View {
             Group {
                 if let outcome {
                     PracticeResultView(mode: mode, outcome: outcome, xp: gainedXP,
+                                       newRecord: newRecord, best: best,
                                        onAgain: again, onDone: { dismiss() })
                 } else if let content {
                     game(content)
@@ -315,6 +597,14 @@ struct PracticeSessionView: View {
             LetterGame(puzzles: puzzles, onFinish: finish)
         case .match(let words):
             MatchGame(words: words, onFinish: finish)
+        case .statements(let items):
+            TrueFalseGame(items: items, limit: mode.timeLimit ?? 60, onFinish: finish)
+        case .dictation(let words):
+            DictationGame(words: words, onFinish: finish)
+        case .rain(let questions):
+            RainGame(questions: questions, onFinish: finish)
+        case .memory(let words):
+            MemoryGame(words: words, onFinish: finish)
         case .empty(let message):
             ContentUnavailableView("Kelime yetmedi", systemImage: "text.book.closed",
                                    description: Text(message))
@@ -324,6 +614,8 @@ struct PracticeSessionView: View {
     private func prepare() {
         startXP = model.journey.xp
         outcome = nil
+        newRecord = false
+        best = nil
         content = PracticeBuilder.make(mode, settings: model.settings, journey: model.journey, store: model.store,
                                        favoritesOnly: favoritesOnly)
     }
@@ -333,6 +625,12 @@ struct PracticeSessionView: View {
         if mode != .review {
             model.record(.practice(correct: result.correct, total: result.total, mode: (creditAs ?? mode).rawValue))
         }
+        // Skorlu oyunlarda (Doğru mu yanlış mı, Kelime yağmuru) en iyi skor; favori turu sayılmaz.
+        if (mode == .trueFalse || mode == .rain) && !favoritesOnly && creditAs == nil {
+            newRecord = model.noteBest(mode.rawValue, score: result.correct)
+            best = model.bestScore(mode.rawValue)
+        }
+        played = PracticePlayed.adding(mode, to: played)
         gainedXP = max(0, model.journey.xp - startXP)
         outcome = result
     }
@@ -584,7 +882,7 @@ struct OptionButton: View {
 }
 
 /// Tur ilerlemesi ve doğru sayısı.
-private struct RoundHeader: View {
+struct RoundHeader: View {
     let index: Int
     let total: Int
     let correct: Int
@@ -805,7 +1103,7 @@ private struct LetterGame: View {
 }
 
 /// Yanlış denemede yatay sallanma.
-private struct Shake: GeometryEffect {
+struct Shake: GeometryEffect {
     var amount: CGFloat
 
     var animatableData: CGFloat {
@@ -960,8 +1258,12 @@ private struct PracticeResultView: View {
     let mode: PracticeMode
     let outcome: PracticeOutcome
     let xp: Int
+    var newRecord = false
+    var best: Int? = nil
     let onAgain: () -> Void
     let onDone: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var confetti: Date?
 
     private var ratio: Double { Double(outcome.correct) / Double(max(outcome.total, 1)) }
 
@@ -990,10 +1292,23 @@ private struct PracticeResultView: View {
                 Text(headline)
                     .font(.title2.weight(.bold))
 
+                if newRecord {
+                    Label("Yeni rekor!", systemImage: "trophy.fill")
+                        .font(.headline.weight(.heavy))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 8)
+                        .background(Glow.gradient, in: Capsule())
+                        .transition(.scale.combined(with: .opacity))
+                }
+
                 HStack(spacing: 10) {
                     StatChip(symbol: "sparkles", text: "+\(xp) XP")
                     if let seconds = outcome.seconds {
                         StatChip(symbol: "stopwatch", text: String(format: "%d:%02d", seconds / 60, seconds % 60))
+                    }
+                    if let value = best {
+                        StatChip(symbol: "trophy.fill", text: String(localized: "En iyi: \(value)"))
                     }
                 }
 
@@ -1028,6 +1343,21 @@ private struct PracticeResultView: View {
             }
             .padding(20)
         }
+        .overlay {
+            if let confetti {
+                ConfettiBurst(start: confetti)
+                    .ignoresSafeArea()
+            }
+        }
+        .task {
+            // Yeni rekorda titreşim ve kısa konfeti (Hareketi Azalt açıksa konfeti yok).
+            guard newRecord else { return }
+            await MainActor.run { Haptics.play(.celebrate) }
+            guard !reduceMotion else { return }
+            confetti = Date()
+            try? await Task.sleep(nanoseconds: UInt64(ConfettiBurst.duration * 1_000_000_000))
+            confetti = nil
+        }
     }
 
     private var headline: String {
@@ -1051,7 +1381,7 @@ private struct StatChip: View {
     }
 }
 
-private struct MissedRow: View {
+struct MissedRow: View {
     let word: Word
     @EnvironmentObject private var model: AppModel
 

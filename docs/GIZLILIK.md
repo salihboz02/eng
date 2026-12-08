@@ -15,7 +15,7 @@ Bu metnin tanıtım sayfasındaki kopyası: `site/gizlilik.html`. İkisi birlikt
 - seçtiğin diller, seviye, kategoriler, sınav hedefi, tema ve hatırlatma saati;
 - "biliyorum" dediğin kelimeler ve kelime avı koleksiyonun;
 - ilerlemen: deneyim puanı (XP), seviye, gün serisi, son 120 günün etkinliği, günlük görevler,
-  rozetler, gökyüzündeki yıldızlar ve tekrar kutuları;
+  rozetler, gökyüzündeki yıldızlar, tekrar kutuları, yol haritası ilerlemesi ve oyun rekorları;
 - ücretsiz sürümün günlük kullanım sayaçları.
 
 Uygulama ile widget'lar bu bilgileri telefonun içindeki ortak bir alanda (App Group) paylaşır.
@@ -58,8 +58,9 @@ Ayarlar'dan Apple ya da Google ile giriş yaparsan:
 - giriş, Google'ın Firebase Authentication hizmetiyle yapılır. Firebase'e bir kullanıcı kimliği ve
   e-posta adresin kaydedilir (Apple ile girişte "E-postamı Gizle"yi seçersen Apple'ın verdiği gizli
   adres kullanılır);
-- ilerlemen (ayarların, bildiğin kelimeler, XP, seri, görevler, rozetler, yıldızlar, tekrar kutuları)
-  başka bir telefonda geri gelebilmesi için Google Cloud Firestore'da hesabına bağlı olarak saklanır.
+- ilerlemen (ayarların, bildiğin kelimeler, XP, seri, görevler, rozetler, yıldızlar, tekrar kutuları,
+  yol haritası ilerlemesi, oyun rekorları, kelime avı koleksiyonu) başka bir telefonda geri
+  gelebilmesi için Google Cloud Firestore'da hesabına bağlı olarak saklanır.
   Bu kayda yalnızca senin hesabın erişebilir;
 - bu bilgiler reklam, analiz ya da takip için kullanılmaz, satılmaz, kimseyle paylaşılmaz. Firebase
   Google'ın hizmetidir; Google'ın gizlilik koşulları da geçerlidir;

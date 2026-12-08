@@ -25,6 +25,8 @@ final class PremiumStore: ObservableObject {
     /// Yıllık abonelikteki ücretsiz denemeden yararlanabilir mi?
     @Published private(set) var trialEligible = false
     @Published private(set) var busy = false
+    /// Onay bekleyen bir alım var (ör. Ask to Buy); onaylanınca giriş davetinde "satın aldın" başlığı çıkar.
+    @Published var pendingPurchase = false
     /// App Store'daki haklara en az bir kez bakıldı mı? İlk `refreshEntitlements` bitince true olur
     /// ve öyle kalır. O zamana kadar `isActive` yalnız önbellekten gelir; ödeme ekranı gibi
     /// Premium'a göre karar verenler bunu bekler.
@@ -113,6 +115,7 @@ final class PremiumStore: ObservableObject {
                 await refreshEntitlements()
                 return isActive
             case .pending:
+                pendingPurchase = true
                 message = String(localized: "Satın alma onay bekliyor. Onaylanınca Premium kendiliğinden açılır.")
                 return false
             case .userCancelled:

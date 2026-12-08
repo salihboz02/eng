@@ -149,9 +149,7 @@ struct NextWordIntent: AppIntent {
     static var isDiscoverable: Bool = false
 
     func perform() async throws -> some IntentResult {
-        var settings = AppSettings.load()
-        settings.shift += 1
-        settings.save()
+        AppSettings.advanceShift()
         WidgetCenter.shared.reloadTimelines(ofKind: "WordWidget")
         return .result()
     }

@@ -9,13 +9,37 @@ import StoreKit
 /// ülkeye göre kendiliğinden gelir. Apple 3.1.2: faturalanan tutar (kartın sağındaki fiyat) aylığa
 /// vurulmuş tutardan daha belirgin; kapatma düğmesi en baştan görünür; geri yükleme, otomatik
 /// yenileme açıklaması, Kullanım Koşulları ve Gizlilik bağlantıları ekranda.
+///
+/// Satın alma ya da geri yükleme Premium'u açınca, giriş yapılmamışsa ve bu derlemede giriş
+/// mümkünse ekran giriş davetine (AccountPromptView) döner: kapatma düğmesi ve kaydırarak kapatma
+/// yok, yalnız en altta "Sonra". Değilse ekran kapanır.
 struct PaywallView: View {
     @EnvironmentObject private var premium: PremiumStore
     @EnvironmentObject private var model: AppModel
+    /// İsteğe bağlı ortam değeri (AccountPrompt.swift): ödeme ekranı pek çok yerden açıldığı için
+    /// `@EnvironmentObject` yerine bu; yoksa giriş daveti atlanır, çökme olmaz.
+    @Environment(\.accountStore) private var accountStore
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var selectedID = PremiumStore.yearlyID
+    @State private var phase: Phase = .offer
+    /// Sürmekte olan işlem. Satın alma ya da geri yükleme sürerken `isActive` değişse de davete
+    /// işlem bitince geçilir: başlık işlemin sonucuna göre seçilir ("Premium'un hazır" yalnız
+    /// `purchase()` true döndüğünde).
+    @State private var action: Action = .none
+    @State private var finished = false
     let highlight: String?
+
+    private enum Action {
+        case none, purchasing, restoring
+    }
+
+    private enum Phase: Equatable {
+        /// Planlar ve satın alma.
+        case offer
+        /// Premium açıldı: giriş daveti.
+        case account(AccountPromptView.Reason)
+    }
 
     /// - Parameter highlight: Ekranın neden açıldığını anlatan kısa not (örn. kilitli özellik).
     init(highlight: String? = nil) {
@@ -54,6 +78,51 @@ struct PaywallView: View {
     }
 
     var body: some View {
+        Group {
+            if case .account(let reason) = phase, let accountStore {
+                AccountPromptView(reason: reason, onClose: { dismiss() })
+                    .environmentObject(accountStore)
+                    .environmentObject(model)
+                    .transition(.opacity)
+            } else {
+                offer
+            }
+        }
+        .animation(.easeInOut(duration: 0.3), value: phase)
+        .interactiveDismissDisabled(phase != .offer)
+        .onChange(of: premium.isActive) { _, active in
+            // Satın alma ve geri yükleme kendi sonucunu bekler; burası yalnız başka yoldan açılan
+            // Premium için (onaylanan bekleyen alım, başka cihazdaki abonelik).
+            if active && action == .none {
+                finishPurchase(premium.pendingPurchase ? .purchased : .restored)
+                premium.pendingPurchase = false
+            }
+        }
+        .alert("LIDA Premium", isPresented: $premium.showsMessage) {
+            Button("Tamam", role: .cancel) {}
+        } message: {
+            Text(premium.message ?? "")
+        }
+    }
+
+    /// Premium açıldı (satın alma, geri yükleme ya da bekleyen alımın onayı): giriş yoksa ve
+    /// yapılabiliyorsa giriş davetine geçilir, değilse ekran kapanır. Bir kez çalışır.
+    private func finishPurchase(_ reason: AccountPromptView.Reason) {
+        guard !finished else { return }
+        finished = true
+        if let accountStore, accountStore.user == nil, accountStore.signInAvailable,
+           !AccountPromptSchedule.optedOut {
+            // Geri yüklemenin "Premium geri yüklendi." uyarısı davetin üstünde, giriş pencereleriyle
+            // çakışarak açılmasın: davetin başlığı ("Tekrar hoş geldin") bunu zaten söylüyor.
+            premium.message = nil
+            AccountPromptSchedule.recordShown()
+            phase = .account(reason)
+        } else {
+            dismiss()
+        }
+    }
+
+    private var offer: some View {
         ScrollView {
             VStack(spacing: 26) {
                 PaywallDemoView(word: demoWord, target: pair.target, native: pair.native)
@@ -83,14 +152,6 @@ struct PaywallView: View {
         .environment(\.colorScheme, .dark)
         .task {
             await premium.loadIfNeeded()
-        }
-        .onChange(of: premium.isActive) { _, active in
-            if active { dismiss() }
-        }
-        .alert("LIDA Premium", isPresented: $premium.showsMessage) {
-            Button("Tamam", role: .cancel) {}
-        } message: {
-            Text(premium.message ?? "")
         }
     }
 
@@ -282,8 +343,17 @@ struct PaywallView: View {
     private var purchaseButton: some View {
         Button {
             guard let product = selected else { return }
+            action = .purchasing
+            let wasActive = premium.isActive
             Task {
-                if await premium.purchase(product) { dismiss() }
+                let bought = await premium.purchase(product)
+                action = .none
+                if bought {
+                    finishPurchase(.purchased)
+                } else if premium.isActive && !wasActive {
+                    // Alım tamamlanmadı ama Premium bu arada başka yoldan açıldı.
+                    finishPurchase(.restored)
+                }
             }
         } label: {
             Text(buttonTitle)
@@ -310,7 +380,12 @@ struct PaywallView: View {
     private var legal: some View {
         VStack(spacing: 14) {
             Button("Satın alımları geri yükle") {
-                Task { await premium.restore() }
+                action = .restoring
+                Task {
+                    await premium.restore()
+                    action = .none
+                    if premium.isActive { finishPurchase(.restored) }
+                }
             }
             .font(.subheadline.weight(.semibold))
             .disabled(premium.busy)
@@ -358,6 +433,9 @@ struct PaywallView: View {
             Feature(symbol: "infinity", tint: .purple,
                     title: String(localized: "Sınırsız ders, pratik ve kelime avı"),
                     detail: String(localized: "Telaffuz koçu da sınırsız; günlük sınırlar kalkar")),
+            Feature(symbol: "map.fill", tint: .green,
+                    title: String(localized: "50 günlük yol haritasının tamamı"),
+                    detail: String(localized: "İlk 10 gün ücretsiz; 11–50. günler Premium'la açılır")),
             Feature(symbol: "apps.iphone", tint: .teal,
                     title: String(localized: "Orta ve büyük widget, seri widget'ı"),
                     detail: String(localized: "Kelimeler ana ekranında hep göz önünde")),

@@ -1,6 +1,8 @@
 import SwiftUI
 
-/// Pratik oyunları. Tekrar herkese ücretsiz; diğerleri ücretsiz sürümde günde 3 tur.
+/// Pratik oyunları. Tekrar herkese ücretsiz; diğerleri ücretsiz sürümde günde 3 tur
+/// (`DailyUsage.Feature.practice`, bütün oyunlar ortak). Ham değerler yol haritasındaki
+/// `PathTaskKind` ile aynıdır ("truefalse" dahil) ve pratik olayının `mode` metni olarak kaydedilir.
 enum PracticeMode: String, CaseIterable, Identifiable {
     case review
     case quiz
@@ -8,12 +10,26 @@ enum PracticeMode: String, CaseIterable, Identifiable {
     case blank
     case letters
     case match
+    /// Doğru mu yanlış mı: kelime + anlam gösterilir, 60 saniyede olabildiğince çok kart (`timeLimit`).
+    case trueFalse = "truefalse"
+    /// Yazım (dikte): kelime seslendirilir, kullanıcı yazar (`PracticeBuilder.dictationMatch`).
+    case dictation
+    /// Kelime yağmuru: kelime üstte, düşen dört anlamdan doğrusu yere düşmeden seçilir.
+    case rain
+    /// Hafıza kartları: kapalı kartlarda kelime ve anlam çiftleri (6 çift, 12 kart).
+    case memory
 
     var id: String { rawValue }
 
     var isFree: Bool { self == .review }
 
     static var games: [PracticeMode] { allCases.filter { $0 != .review } }
+
+    /// Bu sürümde eklenen oyunlar; arayüz bir kez oynanana dek "Yeni" rozeti gösterir.
+    var isNew: Bool { [.trueFalse, .dictation, .rain, .memory].contains(self) }
+
+    /// Süreli oyunlarda turun saniyesi (yalnızca Doğru mu yanlış mı: 60). Diğerlerinde nil.
+    var timeLimit: Int? { self == .trueFalse ? 60 : nil }
 
     var title: String {
         switch self {
@@ -23,6 +39,10 @@ enum PracticeMode: String, CaseIterable, Identifiable {
         case .blank: return String(localized: "Boşluk doldur")
         case .letters: return String(localized: "Harfleri diz")
         case .match: return String(localized: "Eşleştir")
+        case .trueFalse: return String(localized: "Doğru mu, yanlış mı?")
+        case .dictation: return String(localized: "Dikte")
+        case .rain: return String(localized: "Kelime yağmuru")
+        case .memory: return String(localized: "Hafıza kartları")
         }
     }
 
@@ -34,6 +54,10 @@ enum PracticeMode: String, CaseIterable, Identifiable {
         case .blank: return String(localized: "Örnek cümledeki boşluğa doğru kelimeyi koy")
         case .letters: return String(localized: "Karışık harflerden kelimeyi kur")
         case .match: return String(localized: "Kelimeleri anlamlarıyla saate karşı eşleştir")
+        case .trueFalse: return String(localized: "Anlam doğru mu? 60 saniyede olabildiğince çok kart")
+        case .dictation: return String(localized: "Dinle, duyduğun kelimeyi yaz")
+        case .rain: return String(localized: "Doğru anlam yere düşmeden yakala")
+        case .memory: return String(localized: "Kartları çevir, kelimeyi anlamıyla eşle")
         }
     }
 
@@ -45,6 +69,10 @@ enum PracticeMode: String, CaseIterable, Identifiable {
         case .blank: return "pencil.line"
         case .letters: return "textformat.abc"
         case .match: return "square.grid.2x2.fill"
+        case .trueFalse: return "checkmark.circle.fill"
+        case .dictation: return "keyboard"
+        case .rain: return "cloud.rain.fill"
+        case .memory: return "rectangle.on.rectangle.angled"
         }
     }
 
@@ -57,14 +85,21 @@ enum PracticeMode: String, CaseIterable, Identifiable {
         case .blank: colors = [Color(red: 0.20, green: 0.76, blue: 0.55), Color(red: 0.08, green: 0.56, blue: 0.62)]
         case .letters: colors = [Color(red: 0.96, green: 0.42, blue: 0.68), Color(red: 0.72, green: 0.36, blue: 0.95)]
         case .match: colors = [Color(red: 0.98, green: 0.78, blue: 0.25), Color(red: 0.98, green: 0.52, blue: 0.20)]
+        case .trueFalse: colors = [Color(red: 0.30, green: 0.82, blue: 0.45), Color(red: 0.95, green: 0.35, blue: 0.40)]
+        case .dictation: colors = [Color(red: 0.40, green: 0.48, blue: 0.62), Color(red: 0.22, green: 0.28, blue: 0.45)]
+        case .rain: colors = [Color(red: 0.36, green: 0.78, blue: 0.98), Color(red: 0.20, green: 0.36, blue: 0.80)]
+        case .memory: colors = [Color(red: 0.62, green: 0.36, blue: 0.95), Color(red: 0.92, green: 0.38, blue: 0.72)]
         }
         return LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 
-    /// Bir turdaki soru sayısı.
+    /// Bir turdaki soru sayısı. Doğru mu yanlış mı'da hazırlanan kart sayısı (süre bitince kalanlar
+    /// gösterilmez), hafızada çift sayısı (kart sayısı bunun iki katı).
     var length: Int {
         switch self {
-        case .letters, .match: return 6
+        case .letters, .match, .memory: return 6
+        case .trueFalse: return 40
+        case .dictation: return 8
         default: return 10
         }
     }
@@ -105,10 +140,42 @@ struct LetterPuzzle: Identifiable {
     let tiles: [Tile]
 }
 
+/// Doğru mu yanlış mı kartı: kelime ve bir anlam; anlam kelimenin kendi kısa anlamıysa `isTrue`.
+struct TrueFalseItem: Identifiable {
+    let id = UUID()
+    let word: Word
+    /// Kartta kelimenin altında gösterilen anlam.
+    let shown: String
+    /// `shown` kelimenin gerçek anlamı mı? Yanlış kartta başka bir kelimenin kısa anlamıdır
+    /// (anlamı kesişen kelimeler `PracticeBuilder.conflicts` ile elenir).
+    let isTrue: Bool
+}
+
+/// Dikte cevabının değerlendirmesi (`PracticeBuilder.dictationMatch`).
+enum DictationVerdict {
+    /// Birebir doğru (büyük/küçük harf, baştaki/sondaki boşluk ve kesme işareti yok sayılır).
+    case exact
+    /// Yalnızca aksanlar eksik ya da farklı ("cafe" ↔ "café"): doğru sayılır, doğru yazılış gösterilir.
+    case accentsOff
+    case wrong
+
+    /// Doğru sayılır mı (`exact` ya da `accentsOff`)?
+    var isCorrect: Bool { self != .wrong }
+}
+
 enum PracticeContent {
     case choices([ChoiceQuestion], note: String?)
     case letters([LetterPuzzle])
     case match([Word])
+    /// Doğru mu yanlış mı kartları (`PracticeMode.trueFalse`), yaklaşık yarısı doğru.
+    case statements([TrueFalseItem])
+    /// Dikte edilecek kelimeler (`PracticeMode.dictation`); cevaplar `PracticeBuilder.dictationAnswers`.
+    case dictation([Word])
+    /// Kelime yağmuru soruları (`PracticeMode.rain`): kelime gösterilir (`.word`), dört anlamdan biri seçilir.
+    case rain([ChoiceQuestion])
+    /// Hafıza kartlarının kelimeleri (`PracticeMode.memory`); her kelime bir kelime + bir anlam kartı,
+    /// metinleri ve kısa anlamları birbirinden farklı. Normalde 6 kelime (12 kart), en az 3.
+    case memory([Word])
     case empty(String)
 }
 
@@ -178,18 +245,143 @@ enum PracticeBuilder {
                 : .letters(puzzles)
 
         case .match:
+            let words = uniquePairs(pool, count)
+            return words.count < 3 ? .empty(shortage) : .match(words)
+
+        case .memory:
+            let words = uniquePairs(pool, count)
+            return words.count < 3 ? .empty(shortage) : .memory(words)
+
+        case .trueFalse:
+            let items = statements(pool, count: count)
+            return items.count < 10 ? .empty(shortage) : .statements(items)
+
+        case .dictation:
             var words: [Word] = []
-            var texts = Set<String>(), meanings = Set<String>()
+            var answers = Set<String>()
             for word in pool.shuffled() {
-                let text = word.text.lowercased(), meaning = word.shortMeaning.lowercased()
-                guard !texts.contains(text), !meanings.contains(meaning) else { continue }
-                texts.insert(text)
-                meanings.insert(meaning)
+                guard let typed = dictationAnswers(word).last,
+                      (2...20).contains(typed.count),
+                      answers.insert(normalized(typed)).inserted
+                else { continue }
                 words.append(word)
                 if words.count == count { break }
             }
-            return words.count < 3 ? .empty(shortage) : .match(words)
+            return words.count < 3
+                ? .empty(String(localized: "Bu dilde dikteye uygun kelime az. Başka bir oyun dene."))
+                : .dictation(words)
+
+        case .rain:
+            let questions = sample(pool, count).compactMap { word in
+                choice(word, prompt: .word, correct: word.shortMeaning, pool: pool, value: { $0.shortMeaning })
+            }
+            return questions.count < 3 ? .empty(shortage) : .rain(questions)
         }
+    }
+
+    /// Metni ve kısa anlamı birbirinden farklı en çok `count` kelime (Eşleştir ve Hafıza kartları;
+    /// aynı metin ya da anlam iki kez çıkarsa iki doğru eşleşme olurdu).
+    static func uniquePairs(_ pool: [Word], _ count: Int) -> [Word] {
+        var words: [Word] = []
+        var texts = Set<String>(), meanings = Set<String>()
+        for word in pool.shuffled() {
+            let text = word.text.lowercased(), meaning = word.shortMeaning.lowercased()
+            guard !texts.contains(text), !meanings.contains(meaning) else { continue }
+            texts.insert(text)
+            meanings.insert(meaning)
+            words.append(word)
+            if words.count == count { break }
+        }
+        return words
+    }
+
+    /// Doğru mu yanlış mı kartları: havuz karıştırılıp gerekirse tekrarlanarak `count` kart; yaklaşık
+    /// yarısı doğru anlamla, yarısı anlamı kesişmeyen (`conflicts`) başka bir kelimenin kısa anlamıyla.
+    /// Uygun yanlış anlam bulunamayan kart doğru kart olur. Aynı kelime art arda gelmez.
+    static func statements(_ pool: [Word], count: Int) -> [TrueFalseItem] {
+        let usable = pool.filter { !$0.shortMeaning.isEmpty }
+        guard usable.count >= 2 else { return [] }
+        var order: [Word] = []
+        while order.count < count {
+            var batch = usable.shuffled()
+            if let last = order.last, batch.first?.id == last.id, batch.count > 1 { batch.swapAt(0, 1) }
+            order += batch
+        }
+        var items: [TrueFalseItem] = []
+        for word in order.prefix(count) {
+            if Bool.random() {
+                items.append(TrueFalseItem(word: word, shown: word.shortMeaning, isTrue: true))
+                continue
+            }
+            let others = usable.filter { !conflicts(word, $0) }
+            let sameKind = others.filter { $0.pos == word.pos }
+            if let other = (sameKind.isEmpty ? others : sameKind).randomElement() {
+                items.append(TrueFalseItem(word: word, shown: other.shortMeaning, isTrue: false))
+            } else {
+                items.append(TrueFalseItem(word: word, shown: word.shortMeaning, isTrue: true))
+            }
+        }
+        return items
+    }
+
+    /// Diktede kabul edilen yazılışlar: kelimenin kendisi, artikelsiz hali ve Japoncada okunuşun
+    /// kana kısmı ("ねこ · neko" → "ねこ"). Tekrarsız; son eleman yazılması beklenen biçimdir
+    /// (Japoncada kana, diğerlerinde artikelsiz hali), uzunluk süzgeci ona bakar.
+    static func dictationAnswers(_ w: Word) -> [String] {
+        var answers: [String] = []
+        var candidates = [w.text, w.bareText]
+        if w.language == .ja {
+            let kana = w.reading.components(separatedBy: "·").first?
+                .trimmingCharacters(in: .whitespaces) ?? ""
+            if !kana.isEmpty { candidates.append(kana) }
+        }
+        for candidate in candidates {
+            let trimmed = candidate.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !trimmed.isEmpty else { continue }
+            answers.removeAll { $0 == trimmed }
+            answers.append(trimmed)
+        }
+        return answers
+    }
+
+    /// Dikte cevabını değerlendirir. Büyük/küçük harf, baştaki/sondaki boşluk, art arda boşluk ve
+    /// kesme işaretleri (’ ' ‘) yok sayılır. Japoncada hiragana ile katakana eşit sayılır. Latin
+    /// alfabeli dillerde yalnızca aksan farkı `.accentsOff` (doğru sayılır); Japonca ve Korecede
+    /// aksan katlaması yapılmaz (dakuten/jamo bozulmasın).
+    static func dictationMatch(_ input: String, _ w: Word) -> DictationVerdict {
+        let given = normalized(input, japanese: w.language == .ja)
+        guard !given.isEmpty else { return .wrong }
+        let answers = dictationAnswers(w).map { normalized($0, japanese: w.language == .ja) }
+        if answers.contains(given) { return .exact }
+        guard w.language != .ja, w.language != .ko else { return .wrong }
+        let folded = accentFolded(given)
+        if answers.contains(where: { accentFolded($0) == folded }) {
+            return .accentsOff
+        }
+        return .wrong
+    }
+
+    /// Aksan katlaması. Önce aksan sayılmayan ama klavyede aksan gibi duran harfler eşlenir
+    /// (ı, İ → i; ß, ẞ → ss); sonra aksanlar atılır ("İ" küçültülünce kalan birleşik nokta da).
+    private static func accentFolded(_ text: String) -> String {
+        var value = text
+        for (from, to) in [("ı", "i"), ("İ", "i"), ("ß", "ss"), ("ẞ", "ss")] {  // l10n-ignore
+            value = value.replacingOccurrences(of: from, with: to)
+        }
+        return value.folding(options: [.diacriticInsensitive], locale: nil)
+    }
+
+    /// Dikte karşılaştırması için sadeleştirme: küçük harf, kesme işaretsiz, tek boşluklu; Japoncada
+    /// tam/yarım genişlik eşitlenir ve hiragana katakanaya çevrilir.
+    private static func normalized(_ text: String, japanese: Bool = false) -> String {
+        var value = text.lowercased()
+        for mark in ["’", "'", "‘", "`"] { value = value.replacingOccurrences(of: mark, with: "") }
+        value = value.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
+        if japanese {
+            value = value.folding(options: [.widthInsensitive], locale: nil)
+            value = value.applyingTransform(.hiraganaToKatakana, reverse: false) ?? value
+        }
+        return value
     }
 
     /// Oyunların kelime havuzu: seviyedeki kelimeler; çok azsa kategorinin tamamı.

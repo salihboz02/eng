@@ -32,7 +32,11 @@ struct AccountSection: View {
             }
         }
         .confirmationDialog("Çıkış yapılsın mı?", isPresented: $confirmSignOut, titleVisibility: .visible) {
-            Button("Çıkış yap", role: .destructive) { account.signOut() }
+            Button("Çıkış yap", role: .destructive) {
+                account.signOut()
+                // Kendi isteğiyle çıkan Premium kullanıcıya giriş daveti hemen değil, en erken bir saat sonra.
+                AccountPromptSchedule.recordShown()
+            }
         } message: {
             Text("Telefonundaki ilerleme yerinde kalır; yedeğin bulutta durur.")
         }
@@ -41,23 +45,9 @@ struct AccountSection: View {
         } message: {
             Text("Hesabın ve buluttaki yedeğin kalıcı olarak silinir; telefonundaki ilerleme kalır. Onay için bir kez daha giriş yapman istenir.")
         }
-        .confirmationDialog("Bu hesapta bir yedek var", isPresented: conflictShown,
-                            titleVisibility: .visible, presenting: account.conflict) { cloud in
-            Button("Yedeği yükle (\(cloud.summary))") {
-                Task { await account.resolveConflict(useCloud: true, model: model) }
-            }
-            Button("Bu telefondakini sakla") {
-                Task { await account.resolveConflict(useCloud: false, model: model) }
-            }
-        } message: { cloud in
-            Text("Bulutta \(cloud.summary), bu telefonda \(model.backupSnapshot.summary) var. Hangisiyle devam edelim? Diğeri silinir.")
-        }
         .sheet(isPresented: $appleDelete) { appleDeleteSheet }
-        .alert("Hesap", isPresented: $account.showsMessage) {
-            Button("Tamam", role: .cancel) {}
-        } message: {
-            Text(account.message ?? "")
-        }
+        // Giriş daveti açıkken (ör. Ayarlar'dan açılan ödeme ekranının içinde) pencereleri davet gösterir.
+        .accountDialogs(enabled: !account.promptOpen)
     }
 
     // MARK: - Giriş
@@ -68,28 +58,8 @@ struct AccountSection: View {
         Text("Apple ile giriş App Store sürümünde açılır (ücretsiz imzada bu izin yok).")
             .font(.footnote)
             .foregroundStyle(.secondary)
-        #else
-        SignInWithAppleButton(.signIn) { request in
-            account.prepareApple(request)
-        } onCompletion: { result in
-            Task { await account.completeApple(result, model: model) }
-        }
-        .signInWithAppleButtonStyle(scheme == .dark ? .white : .black)
-        .frame(height: 46)
-        .disabled(account.busy)
         #endif
-        if account.supportsGoogle {
-            Button {
-                Task { await google(forDelete: false) }
-            } label: {
-                Label("Google ile giriş yap", systemImage: "g.circle.fill")
-            }
-            .disabled(account.busy)
-        }
-        if account.busy {
-            ProgressView()
-                .frame(maxWidth: .infinity)
-        }
+        SignInButtons()
     }
 
     // MARK: - Girişten sonra
@@ -134,11 +104,6 @@ struct AccountSection: View {
         guard let date = account.lastBackup else { return String(localized: "Henüz yedeklenmedi") }
         let when = date.formatted(date: .abbreviated, time: .shortened)
         return String(localized: "Son yedek: \(when)")
-    }
-
-    private var conflictShown: Binding<Bool> {
-        Binding(get: { account.conflict != nil },
-                set: { shown in if !shown { account.conflict = nil } })
     }
 
     // MARK: - Silme
@@ -192,6 +157,122 @@ struct AccountSection: View {
         } catch {
             account.reportAuthError(error)
         }
+    }
+}
+
+// MARK: - Ortak giriş parçaları
+
+/// Apple (imzasız SIDELOAD derlemesinde gizli) ve Google ile giriş düğmeleri, sürerken dönen çark.
+/// Ayarlar → Hesap ve giriş daveti (AccountPromptView) kullanır. Ortamda `AccountStore` ve
+/// `AppModel` olmalı. `card`: liste dışında (davet ekranı) büyük, tam genişlik düğmeler.
+struct SignInButtons: View {
+    var card = false
+
+    @EnvironmentObject private var account: AccountStore
+    @EnvironmentObject private var model: AppModel
+    @Environment(\.webAuthenticationSession) private var webAuthenticationSession
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        #if !SIDELOAD
+        SignInWithAppleButton(.signIn) { request in
+            account.prepareApple(request)
+        } onCompletion: { result in
+            Task { await account.completeApple(result, model: model) }
+        }
+        .signInWithAppleButtonStyle(scheme == .dark ? .white : .black)
+        .frame(height: card ? 50 : 46)
+        .frame(maxWidth: card ? .infinity : nil)
+        .disabled(account.busy)
+        #endif
+        if account.supportsGoogle {
+            if card {
+                Button {
+                    Task { await google() }
+                } label: {
+                    Label("Google ile giriş yap", systemImage: "g.circle.fill")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 50)
+                        .background(Color.primary.opacity(0.08),
+                                    in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .disabled(account.busy)
+            } else {
+                Button {
+                    Task { await google() }
+                } label: {
+                    Label("Google ile giriş yap", systemImage: "g.circle.fill")
+                }
+                .disabled(account.busy)
+            }
+        }
+        if account.busy {
+            ProgressView()
+                .frame(maxWidth: .infinity)
+        }
+    }
+
+    private func google() async {
+        guard let request = account.googleRequest() else { return }
+        do {
+            let callback = try await webAuthenticationSession.authenticate(using: request.url,
+                                                                           callbackURLScheme: request.scheme)
+            await account.completeGoogle(callback: callback, request: request, model: model)
+        } catch {
+            account.reportAuthError(error)
+        }
+    }
+}
+
+/// Girişten sonraki ortak pencereler: bulutta da telefonda da ilerleme varsa seçim, hesap mesajları.
+/// Ortamda `AccountStore` ve `AppModel` olmalı.
+private struct AccountDialogs: ViewModifier {
+    /// false: pencereler bağlanmaz (aynı durumu başka bir görünüm gösteriyor).
+    let enabled: Bool
+    @EnvironmentObject private var account: AccountStore
+    @EnvironmentObject private var model: AppModel
+
+    func body(content: Content) -> some View {
+        content
+            .confirmationDialog("Bu hesapta bir yedek var", isPresented: conflictShown,
+                                titleVisibility: .visible, presenting: account.conflict) { cloud in
+                Button("Yedeği yükle (\(cloud.summary))") {
+                    Task { await account.resolveConflict(useCloud: true, model: model) }
+                }
+                Button("Bu telefondakini sakla") {
+                    Task { await account.resolveConflict(useCloud: false, model: model) }
+                }
+            } message: { cloud in
+                Text("Bulutta \(cloud.summary), bu telefonda \(model.backupSnapshot.summary) var. Hangisiyle devam edelim? Diğeri silinir.")
+            }
+            .alert("Hesap", isPresented: messageShown) {
+                Button("Tamam", role: .cancel) {}
+            } message: {
+                Text(account.message ?? "")
+            }
+    }
+
+    private var conflictShown: Binding<Bool> {
+        let enabled = enabled
+        return Binding(get: { enabled && account.conflict != nil },
+                       set: { shown in if enabled && !shown { account.conflict = nil } })
+    }
+
+    private var messageShown: Binding<Bool> {
+        let enabled = enabled
+        return Binding(get: { enabled && account.showsMessage },
+                       set: { shown in if enabled && !shown { account.showsMessage = false } })
+    }
+}
+
+extension View {
+    /// Giriş çakışması seçimi ve hesap mesajı pencereleri (AccountDialogs). `enabled` false iken
+    /// bağlanmaz: aynı anda iki görünüm aynı pencereyi açmaya çalışmasın.
+    func accountDialogs(enabled: Bool = true) -> some View {
+        modifier(AccountDialogs(enabled: enabled))
     }
 }
 

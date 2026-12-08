@@ -115,8 +115,9 @@ struct Journey: Equatable {
     // MARK: - Olaylar
 
     /// Bir öğrenme olayını işler; kazanılan XP'yi, biten görevleri ve yeni rozetleri döner.
+    /// `premium`: yol haritasının 11–50. günleri yalnızca Premium'da başlar.
     @discardableResult
-    mutating func record(_ event: JourneyEvent, seed: UInt64, now: Date = Date()) -> JourneyUpdate {
+    mutating func record(_ event: JourneyEvent, seed: UInt64, premium: Bool, now: Date = Date()) -> JourneyUpdate {
         let today = Self.day(now)
         if questDay != today {
             questDay = today
@@ -162,7 +163,8 @@ struct Journey: Equatable {
         case .practice(let correct, let total, _):
             counters["practice", default: 0] += 1
             if total > 0 && correct * 5 >= total * 4 { steps[.practice] = 1 }
-            if total > 0 && correct == total { counters["perfect", default: 0] += 1 }
+            // "Kusursuz" rozeti kısa turlarla (ör. tek soru) kolayca alınmasın.
+            if total >= 5 && correct == total { counters["perfect", default: 0] += 1 }
         case .share:
             steps[.share] = 1
             counters["share", default: 0] += 1
@@ -194,7 +196,7 @@ struct Journey: Equatable {
         }
 
         // Yol haritası: gün kendiliğinden başlar, görev ilerler, gün biter (XP olayınkine eklenir).
-        gained += advancePath(event, now: now, update: &update)
+        gained += advancePath(event, now: now, premium: premium, update: &update)
 
         if gained > 0 {
             xp += gained
@@ -324,13 +326,21 @@ extension Journey: Codable {
         review = try c.decodeIfPresent([String: ReviewCard].self, forKey: .review) ?? [:]
         lessons = try c.decodeIfPresent([String: Int].self, forKey: .lessons) ?? [:]
         let storedPathDay = try c.decodeIfPresent(Int.self, forKey: .pathDay) ?? 1
-        pathDay = max(1, storedPathDay)
+        // Yol 50 gün: eski sürümde (sonsuz yol) 51'i geçen kayıt "tamamlandı"ya (51) çekilir.
+        pathDay = min(max(1, storedPathDay), PathPlan.totalDays + 1)
         pathStarted = try c.decodeIfPresent(String.self, forKey: .pathStarted)
         // Tanınmayan görev türü (daha yeni bir sürümden) bütün kaydı bozmasın.
         pathTasks = (try? c.decodeIfPresent([PathTask].self, forKey: .pathTasks)) ?? []
         pathProgress = try c.decodeIfPresent([String: Int].self, forKey: .pathProgress) ?? [:]
         pathUnlock = try c.decodeIfPresent(String.self, forKey: .pathUnlock)
         pathLog = (try? c.decodeIfPresent([String: PathDayRecord].self, forKey: .pathLog)) ?? [:]
+        // Yolun dışında kalan gün (sınırlanan ya da eski sürümde başlamış 51+. gün) sürmez. Yeni sürümde
+        // 50. gün biten kayıt (51, gün sürmüyor) olduğu gibi kalır: aynı gün bonus görevi açık kalsın.
+        if storedPathDay > PathPlan.totalDays + 1 || (pathDay > PathPlan.totalDays && pathStarted != nil) {
+            pathStarted = nil
+            pathTasks = []
+            pathProgress = [:]
+        }
     }
 }
 
@@ -369,7 +379,7 @@ enum JourneyEvent {
         case .review(let correct): return correct ? 2 : 1
         case .coach(let score): return score >= 70 ? 5 : 1
         case .hunt, .share: return 10
-        case .practice(let correct, _, _): return correct * 2
+        case .practice(let correct, _, _): return min(max(correct, 0), 10) * 2
         case .lesson: return 15
         }
     }
@@ -401,6 +411,8 @@ struct JourneyUpdate {
     var pathDayDone: Int?
     /// Biten gün sandık günüydü (her 7. gün).
     var pathChest = false
+    /// Biten gün yolun son günüydü (50.); yol tamamlandı.
+    var pathFinale = false
 }
 
 /// Günlük görev türleri.
@@ -474,6 +486,7 @@ enum Badge: String, CaseIterable, Identifiable {
     // Yeni rozetler hep sona eklenir (ham değerler kayıtlarda anahtar).
     case pathWeek
     case pathMonth
+    case pathComplete
 
     var id: String { rawValue }
 
@@ -496,6 +509,7 @@ enum Badge: String, CaseIterable, Identifiable {
         case .polyglot: return String(localized: "Poliglot")
         case .pathWeek: return String(localized: "Yolcu")
         case .pathMonth: return String(localized: "Uzun yol")
+        case .pathComplete: return String(localized: "Yolun sonu")
         }
     }
 
@@ -518,6 +532,7 @@ enum Badge: String, CaseIterable, Identifiable {
         case .polyglot: return String(localized: "İki ayrı dilde kelime öğrendin")
         case .pathWeek: return String(localized: "Yol haritasında 7 gün bitirdin")
         case .pathMonth: return String(localized: "Yol haritasında 30 gün bitirdin")
+        case .pathComplete: return String(localized: "Yol haritasının 50 gününü bitirdin")
         }
     }
 
@@ -540,6 +555,7 @@ enum Badge: String, CaseIterable, Identifiable {
         case .polyglot: return "globe.europe.africa.fill"
         case .pathWeek: return "map.fill"
         case .pathMonth: return "flag.checkered"
+        case .pathComplete: return "trophy.fill"
         }
     }
 
@@ -562,6 +578,7 @@ enum Badge: String, CaseIterable, Identifiable {
         case .polyglot: return Set(j.stars.map(Self.language(of:))).count >= 2
         case .pathWeek: return (j.counters["pathDays"] ?? 0) >= 7
         case .pathMonth: return (j.counters["pathDays"] ?? 0) >= 30
+        case .pathComplete: return j.pathLog[String(PathPlan.totalDays)] != nil
         }
     }
 

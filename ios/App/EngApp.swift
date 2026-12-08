@@ -16,6 +16,8 @@ struct EngApp: App {
                 .environmentObject(model)
                 .environmentObject(premium)
                 .environmentObject(account)
+                // Ödeme ekranının isteğe bağlı okuduğu hesap (giriş daveti; AccountPrompt.swift).
+                .environment(\.accountStore, account)
                 // Düğmeler ve seçili sekme temanın renginde (Kişiselleştir → Tema).
                 .themeAccent(model.settings.activeTheme)
                 // Kişiselleştir → Görünüm: Otomatik (telefonu izle), Gündüz ya da Gece.
@@ -100,11 +102,14 @@ struct RootView: View {
 struct MainTabView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
+    @EnvironmentObject private var account: AccountStore
     @Environment(\.requestReview) private var requestReview
     @Environment(\.scenePhase) private var scenePhase
     @Environment(CoachTour.self) private var tour: CoachTour?
     /// Kendiliğinden açılan ödeme ekranının kapısı (sıklık kuralı: PaywallSchedule).
     @State private var gate = PaywallGate()
+    /// Premium'dan sonra giriş yapılmadıysa açılışlarda gelen giriş daveti (AccountPrompt.swift).
+    @State private var accountGate = AccountPromptGate()
 
     var body: some View {
         TabView(selection: $model.tab) {
@@ -156,6 +161,22 @@ struct MainTabView: View {
                 return
             }
             gate.present(.launch, model: model, premium: premium, tour: tour)
+        }
+        // Premium açık ama giriş yok: uygulama öne gelince (Premium durumu okununca, Premium açılınca,
+        // çıkış yapılınca) giriş daveti denenir. Sıklık: AccountPromptSchedule.
+        .task(id: "\(scenePhase)-\(premium.entitlementsChecked)-\(premium.isActive)-\(account.user == nil)") {
+            guard scenePhase == .active else { return }
+            do {
+                try await Task.sleep(for: .seconds(1.2))
+            } catch {
+                return
+            }
+            accountGate.present(model: model, premium: premium, account: account, tour: tour)
+        }
+        .sheet(isPresented: $accountGate.isPresented) {
+            AccountPromptView(reason: .reminder, onClose: { accountGate.isPresented = false })
+                .environmentObject(account)
+                .environmentObject(model)
         }
         // Premium kapanınca (abonelik bitti, iade) seçili uygulama simgesi ücretsiz kurala göre
         // düzeltilir (AppIconManager, AppIconPicker.swift). Açılışta da bakılır: Premium kapalıyken

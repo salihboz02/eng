@@ -240,6 +240,14 @@ struct AppSettings: Equatable {
         d.set(liveQuiz, forKey: Key.liveQuiz)
     }
 
+    /// Widget'taki "Sonraki" (NextWordIntent): yalnızca sıra sayacını (shift) diskte bir ilerletir.
+    /// Bütün ayarları yeniden yazmaz; böylece widget süreci eski bir kopyayla Premium, tema gibi
+    /// ayarları ezmez. Uygulama açılınca `AppModel.syncFromWidget()` yeni değeri alır.
+    static func advanceShift() {
+        let d = defaults
+        d.set(d.integer(forKey: Key.shift) + 1, forKey: Key.shift)
+    }
+
     // MARK: - Zaman dilimi
 
     /// Verilen anın hangi kelime dilimine düştüğü. Widget ve uygulama aynı kelimeyi gösterir.

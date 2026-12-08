@@ -424,6 +424,13 @@ final class AccountStore: ObservableObject {
     @Published var conflict: Backup?
     @Published var message: String?
     @Published var showsMessage = false
+    /// Son girişte ilk eşitleme (yedeği okuma, gerekirse yükleme ya da çakışma seçimi) başarıyla
+    /// bitti mi? Giriş daveti "Giriş yapıldı" bildirimini yalnız bu true iken gösterir.
+    @Published private(set) var signInSynced = false
+    /// Açık giriş daveti sayısı (AccountPromptView). Davet açıkken çakışma seçimi ve hesap mesajını
+    /// yalnız davet gösterir; Ayarlar → Hesap'taki pencereler bağlanmaz (`accountDialogs(enabled:)`).
+    @Published var openPrompts = 0
+    var promptOpen: Bool { openPrompts > 0 }
 
     let client: FirebaseClient?
     private var session: FirebaseClient.Session?
@@ -449,6 +456,18 @@ final class AccountStore: ObservableObject {
 
     var isConfigured: Bool { client != nil }
     var supportsGoogle: Bool { client?.config.supportsGoogle ?? false }
+
+    /// Bu derlemede giriş yapılabilir mi? Firebase ayarı yoksa hayır; imzasız (SIDELOAD) derlemede
+    /// Apple ile giriş gizli olduğundan yalnız Google ayarlıysa. Giriş daveti (AccountPrompt.swift)
+    /// buna bakar: giriş mümkün değilse hiç açılmaz.
+    var signInAvailable: Bool {
+        guard isConfigured else { return false }
+        #if SIDELOAD
+        return supportsGoogle
+        #else
+        return true
+        #endif
+    }
 
     // MARK: Apple
 
@@ -520,6 +539,7 @@ final class AccountStore: ObservableObject {
         guard let client else { return }
         busy = true
         defer { busy = false }
+        signInSynced = false
         do {
             let fresh = try await client.signIn(idpToken: idpToken, provider: provider, nonce: nonce)
             session = fresh
@@ -531,11 +551,13 @@ final class AccountStore: ObservableObject {
                     conflict = cloud
                 } else {
                     apply(cloud, model: model)
+                    signInSynced = true
                     let summary = cloud.summary
                     say(String(localized: "Yedeğin geri yüklendi: \(summary)"))
                 }
             } else {
                 try await upload(local)
+                signInSynced = true
             }
         } catch {
             report(error)
@@ -578,15 +600,18 @@ final class AccountStore: ObservableObject {
     /// Girişte iki taraf da doluysa kullanıcının seçimi.
     func resolveConflict(useCloud: Bool, model: AppModel) async {
         guard let cloud = conflict else { return }
-        conflict = nil
         if useCloud {
             apply(cloud, model: model)
+            signInSynced = true
+            conflict = nil
             return
         }
         busy = true
         defer { busy = false }
+        conflict = nil
         do {
             try await upload(model.backupSnapshot)
+            signInSynced = true
         } catch {
             report(error)
         }
@@ -652,6 +677,7 @@ final class AccountStore: ObservableObject {
         lastUploaded = nil
         conflict = nil
         lastBackup = nil
+        signInSynced = false
     }
 
     func deleteWithApple(_ result: Result<ASAuthorization, Error>) async {
@@ -684,6 +710,8 @@ final class AccountStore: ObservableObject {
             }
             try await client.deleteAccount(idToken: fresh.idToken)
             signOut()
+            // Hesabını silen kullanıcıya giriş daveti bir daha gösterilmez.
+            AccountPromptSchedule.optOut()
             say(String(localized: "Hesabın ve buluttaki yedeğin silindi. Telefonundaki ilerleme yerinde duruyor."))
         } catch {
             report(error)

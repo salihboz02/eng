@@ -120,9 +120,14 @@ Her gün yeni bir kelime: 65 temalı widget'lar, günlük görevler, oyunlar ve 
 > Her gün üç yeni görev, gün serisi, seviyeler ve rozetler. Öğrendiğin her kelime kişisel
 > gökyüzünde bir yıldız olur; her on yıldız bir takımyıldız.
 >
+> 50 GÜNLÜK YOL HARİTASI
+> Her gün ders ve oyun görevleriyle bir adım; yıldız topla, haftada bir sandık aç. İlk 10 gün
+> ücretsiz.
+>
 > PRATİK OYUNLARI
-> Hızlı test, dinle ve bul, boşluk doldur, harfleri diz, süreli eşleştirme. Aralıklı tekrar
-> kutuları unuttuğun kelimeleri tam zamanında geri getirir.
+> Dokuz oyun: hızlı test, dinle ve bul, boşluk doldur, harfleri diz, süreli eşleştirme, doğru mu
+> yanlış mı, dikte, kelime yağmuru ve hafıza kartları. Aralıklı tekrar kutuları unuttuğun
+> kelimeleri tam zamanında geri getirir.
 >
 > SINAV PAKETLERİ
 > YDS/YÖKDİL, YDT ve IELTS/TOEFL için 1540 sınav kelimesi; ünitelere ve 20 kelimelik bölümlere
@@ -146,9 +151,9 @@ Her gün yeni bir kelime: 65 temalı widget'lar, günlük görevler, oyunlar ve 
 >
 > LIDA PREMIUM
 > Bütün kategoriler (Aşk ve Duygular, İş, Seyahat, Sağlık, Mühendislik, Akademik/YDS), bütün
-> temalar, sınav paketlerinin bütün bölümleri, orta ve büyük Günün Kelimesi widget'ı, Seri ve
-> görevler widget'ı, 6 farklı uygulama simgesi; sınırsız ders, pratik, kelime avı, telaffuz koçu
-> ve favori. Yıllık (1 hafta ücretsiz deneme) ya da aylık. Abonelik, dönem bitmeden en az 24 saat
+> temalar, sınav paketlerinin bütün bölümleri, yol haritasının 11–50. günleri, orta ve büyük
+> Günün Kelimesi widget'ı, Seri ve görevler widget'ı, 6 farklı uygulama simgesi; sınırsız ders,
+> pratik, kelime avı, telaffuz koçu ve favori. Yıllık (1 hafta ücretsiz deneme) ya da aylık. Abonelik, dönem bitmeden en az 24 saat
 > önce iptal edilmezse kendiliğinden yenilenir; App Store hesap ayarlarından yönetilir.
 >
 > Sınav paketleri bağımsız olarak hazırlanmıştır; ÖSYM, ETS, British Council, IDP ve Cambridge ile
@@ -188,9 +193,14 @@ sky where every word you learn becomes a star.
 > Three new quests every day, streaks, levels and badges. Every word you learn becomes a star in
 > your own sky; every ten stars form a constellation.
 >
+> 50-DAY ROADMAP
+> One step a day with lesson and game goals; collect stars and open a chest every week. The
+> first 10 days are free.
+>
 > PRACTICE GAMES
-> Quick quiz, listen and pick, fill the gap, spell it, timed matching. Spaced-repetition boxes
-> bring back the words you forget right on time.
+> Nine games: quick quiz, listen and pick, fill the gap, spell it, timed matching, true or false,
+> dictation, word rain and memory cards. Spaced-repetition boxes bring back the words you forget
+> right on time.
 >
 > EXAM PACKS
 > 1,540 exam words for YDS/YÖKDİL, YDT and IELTS/TOEFL, grouped into units and 20-word sections.
@@ -213,8 +223,8 @@ sky where every word you learn becomes a star.
 > Apple or Google to back it up.
 >
 > LIDA PREMIUM
-> All categories, all themes, every section of the exam packs, medium and large Word of the Day
-> widgets, the Streak & quests widget, 6 alternate app icons, and unlimited lessons, practice,
+> All categories, all themes, every section of the exam packs, days 11–50 of the roadmap, medium
+> and large Word of the Day widgets, the Streak & quests widget, 6 alternate app icons, and unlimited lessons, practice,
 > word hunt, coach and favorites.
 > Yearly (1-week free trial) or monthly. Subscriptions renew automatically unless cancelled at
 > least 24 hours before the end of the period; manage them in your App Store account settings.
@@ -235,10 +245,10 @@ küçültür. Önerilen sıra (her birinin üstünde kısa bir başlık):
 3. **"Her widget'a ayrı tema"**: Doğa, Tatlı ve Macera gibi farklı kategorilerden üç widget.
 4. **"8 dil, her yönde"**: açılış ekranının dil seçimi.
 5. **"Görevler, seri ve gökyüzün"**: İlerleme sekmesi.
-6. **"Oyunlarla pekiştir"**: Pratik sekmesi ve bir oyun.
+6. **"Dokuz oyunla pekiştir"**: Pratik sekmesi ve bir oyun (ör. kelime yağmuru).
 7. **"Kamerayla kelime avı"**: kameranın bir nesneyi tanıdığı an.
 8. **"Arkadaşlarınla paylaş"**: hikaye ve "bil bakalım" kartları.
-9. **"Gün gün yol haritası"**: İlerleme sekmesinin üstündeki yol; tamamlanan günler, nabız atan
+9. **"50 günlük yol haritası"**: İlerleme sekmesinin üstündeki yol; tamamlanan günler, nabız atan
    aktif gün ve sandık düğümü.
 10. **"Uygulamayı gezdiren tur"**: tanıtım turunun bir adımı (karartılmış ekranda vurgulanan kelime
     kartı ve balon).

@@ -117,7 +117,7 @@ final class PaywallGate {
               UserDefaults.standard.bool(forKey: CoachTourView.doneKey),
               tour?.isActive != true,
               !model.paywallRequested,
-              !Self.somethingPresented
+              !PresentationProbe.somethingPresented
         else { return false }
         guard PaywallSchedule.allows(trigger) else { return false }
         note = Self.note(for: model)
@@ -152,9 +152,13 @@ final class PaywallGate {
         }
         return nil
     }
+}
 
+/// Kendiliğinden açılan ekranların (ödeme ekranı, giriş daveti) ortak engel denetimi.
+@MainActor
+enum PresentationProbe {
     /// Ekranda başka bir sayfa (sheet, tam ekran, uyarı) açık mı?
-    private static var somethingPresented: Bool {
+    static var somethingPresented: Bool {
         let windows = UIApplication.shared.connectedScenes
             .compactMap { $0 as? UIWindowScene }
             .flatMap { $0.windows }
