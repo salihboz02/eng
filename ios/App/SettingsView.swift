@@ -185,7 +185,7 @@ struct SettingsView: View {
     private var aboutSection: some View {
         Section {
             HStack(spacing: 14) {
-                PolyglowMark(size: 48)
+                LidaMark(size: 48)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(Brand.name)
                         .font(.headline)

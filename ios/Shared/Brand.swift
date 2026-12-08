@@ -36,60 +36,120 @@ enum Brand {
         return "\(short) (\(build))"
     }
 
-    /// Logonun gece plakası.
-    static let plate = LinearGradient(colors: [Color(red: 0.06, green: 0.05, blue: 0.20),
-                                               Color(red: 0.18, green: 0.08, blue: 0.37)],
-                                      startPoint: .topLeading, endPoint: .bottomTrailing)
+    /// Uygulama simgesinin gece zemini (LidaAppIcon).
+    /// Renkler tools/make_icon.py'deki PLATE ile aynı.
+    static let plate = LinearGradient(colors: [Color(red: 0.086, green: 0.118, blue: 0.243),
+                                               Brand.plateDeep],
+                                      startPoint: .top, endPoint: .bottom)
+    /// Zeminin koyu tonu (simgedeki pencere).
+    static let plateDeep = Color(red: 0.039, green: 0.055, blue: 0.125)
 }
 
-/// LIDA logosu: gece plakasının üstünde, içinde parlayan bir yıldız olan konuşma balonu.
-/// Vektör çizildiği için her boyutta keskin; uygulama simgesi (tools/make_icon.py) aynı ölçüleri kullanır.
-struct PolyglowMark: View {
+/// LIDA logosu (sade, tek renk): dört köşeli yıldız, ortasında daire pencere ve içinde yedigen.
+/// Pencere boş kalır, arkadaki zemin görünür. Vektör çizildiği için her boyutta keskin;
+/// uygulama simgesi (tools/make_icon.py) aynı geometriyi kullanır.
+struct LidaMark: View {
     var size: CGFloat = 40
-    /// Yuvarlatılmış gece plakası çizilsin mi? (Koyu zeminde plakasız da kullanılabilir.)
-    var plate = true
+    var color: Color = .primary
 
-    private var corner: CGFloat { size * 0.235 }
+    var body: some View {
+        LidaMarkShape()
+            .fill(color, style: FillStyle(eoFill: true))
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
+    }
+}
+
+/// Uygulama simgesinin vektör taklidi (ör. tanıtımdaki sahte ana ekran): gece zemini, ortada
+/// hafif hale; yıldız ve yedigen ışıltı renkleriyle dolu, pencere zeminin koyu tonunda.
+struct LidaAppIcon: View {
+    var size: CGFloat = 60
+
+    private var tile: RoundedRectangle {
+        RoundedRectangle(cornerRadius: size * 0.225, style: .continuous)
+    }
 
     var body: some View {
         ZStack {
-            if plate {
-                RoundedRectangle(cornerRadius: corner, style: .continuous)
-                    .fill(Brand.plate)
-                RadialGradient(colors: [Glow.pink.opacity(0.32), .clear],
-                               center: .bottom, startRadius: 0, endRadius: size * 0.75)
-                    .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
-            }
-            SpeechBubble()
+            tile.fill(Brand.plate)
+            RadialGradient(colors: [Color(red: 0.345, green: 0.275, blue: 0.627).opacity(0.55), .clear],
+                           center: .center, startRadius: 0, endRadius: size * 0.48)
+            LidaMarkShape(part: .star)
+                .fill(Glow.gradient, style: FillStyle(eoFill: true))
+                .frame(width: size * 0.71, height: size * 0.71)
+            Circle()
+                .fill(Brand.plateDeep)
+                .frame(width: size * 0.238, height: size * 0.238)
+            LidaMarkShape(part: .core)
                 .fill(Glow.gradient)
-                .shadow(color: Glow.pink.opacity(0.5), radius: size * 0.05)
-            Sparkle()
-                .fill(Color.white)
-                .frame(width: size * 0.34, height: size * 0.34)
-                .offset(y: -size * 0.04)
-                .shadow(color: Color.white.opacity(0.7), radius: size * 0.025)
-            Sparkle()
-                .fill(Color.white.opacity(0.92))
-                .frame(width: size * 0.12, height: size * 0.12)
-                .offset(x: size * 0.31, y: -size * 0.31)
+                .frame(width: size * 0.71, height: size * 0.71)
         }
         .frame(width: size, height: size)
+        .clipShape(tile)
         .accessibilityHidden(true)
     }
 }
 
-/// Logo ve yanında "LIDA" yazısı.
-struct PolyglowWordmark: View {
-    var size: CGFloat = 28
+/// Logonun geometrisi. Birim koordinatlarda (merkez 0,0; y aşağı; yıldızın boyu 2 birim):
+/// yıldızın uçları (0,-1), (0.84,0), (0,1), (-0.84,0); her kenar ikinci dereceden Bézier,
+/// kontrol noktası 0.27 × (uçA + uçB). Pencere 0.335 yarıçaplı daire. Çekirdek çevrel yarıçapı
+/// 0.235 olan düzgün yedigen (bir köşesi yukarıda), köşeleri kenarın %20'si kadar yuvarlatılmış.
+/// `.all` çizimi even-odd ile doldurulmalı (yıldız dolu, pencere boş, yedigen dolu).
+struct LidaMarkShape: Shape {
+    enum Part {
+        case all, star, core
+    }
 
-    var body: some View {
-        HStack(spacing: size * 0.3) {
-            PolyglowMark(size: size)
-            Text(Brand.name)
-                .font(.system(size: size * 0.62, weight: .heavy, design: .rounded))
+    var part: Part = .all
+
+    func path(in rect: CGRect) -> Path {
+        let unit = min(rect.width / 1.68, rect.height / 2)
+        let cx = rect.midX
+        let cy = rect.midY
+        func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+            CGPoint(x: cx + x * unit, y: cy + y * unit)
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Brand.name)
+
+        var path = Path()
+        if part != .core {
+            let tips: [CGPoint] = [CGPoint(x: 0, y: -1), CGPoint(x: 0.84, y: 0),
+                                   CGPoint(x: 0, y: 1), CGPoint(x: -0.84, y: 0)]
+            path.move(to: point(tips[0].x, tips[0].y))
+            for i in 0..<4 {
+                let a = tips[i]
+                let b = tips[(i + 1) % 4]
+                let control = point(0.27 * (a.x + b.x), 0.27 * (a.y + b.y))
+                path.addQuadCurve(to: point(b.x, b.y), control: control)
+            }
+            path.closeSubpath()
+            let r: CGFloat = 0.335 * unit
+            path.addEllipse(in: CGRect(x: cx - r, y: cy - r, width: r * 2, height: r * 2))
+        }
+        if part != .star {
+            let sides = 7
+            let radius: CGFloat = 0.235
+            let corner: CGFloat = 0.2
+            var vertices: [CGPoint] = []
+            for i in 0..<sides {
+                let angle = -Double.pi / 2 + 2 * Double.pi * Double(i) / Double(sides)
+                vertices.append(CGPoint(x: radius * CGFloat(cos(angle)), y: radius * CGFloat(sin(angle))))
+            }
+            for i in 0..<sides {
+                let v = vertices[i]
+                let prev = vertices[(i + sides - 1) % sides]
+                let next = vertices[(i + 1) % sides]
+                let start = point(v.x + (prev.x - v.x) * corner, v.y + (prev.y - v.y) * corner)
+                let end = point(v.x + (next.x - v.x) * corner, v.y + (next.y - v.y) * corner)
+                if i == 0 {
+                    path.move(to: start)
+                } else {
+                    path.addLine(to: start)
+                }
+                path.addQuadCurve(to: end, control: point(v.x, v.y))
+            }
+            path.closeSubpath()
+        }
+        return path
     }
 }
 
@@ -113,33 +173,6 @@ struct Sparkle: Shape {
         path.addQuadCurve(to: bottom, control: CGPoint(x: c.x + rx * k, y: c.y + ry * k))
         path.addQuadCurve(to: left, control: CGPoint(x: c.x - rx * k, y: c.y + ry * k))
         path.addQuadCurve(to: top, control: CGPoint(x: c.x - rx * k, y: c.y - ry * k))
-        path.closeSubpath()
-        return path
-    }
-}
-
-/// Konuşma balonu: bir daire ve sol altta içe kıvrık bir kuyruk, tek parça.
-struct SpeechBubble: Shape {
-    func path(in rect: CGRect) -> Path {
-        let side = min(rect.width, rect.height)
-        let r = side * 0.33
-        let c = CGPoint(x: rect.midX, y: rect.midY - side * 0.04)
-        // Açılar derece; y aşağı doğru büyür (90° alt, 180° sol, 270° üst).
-        func onCircle(_ degrees: Double) -> CGPoint {
-            let a = degrees * .pi / 180
-            return CGPoint(x: c.x + r * CGFloat(cos(a)), y: c.y + r * CGFloat(sin(a)))
-        }
-        func local(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: c.x + r * x, y: c.y + r * y) }
-
-        var path = Path()
-        // Kuyruğun iki ucu arasındaki dar dilim (105°–150°) dışında bütün daire.
-        let steps = 72
-        for i in 0...steps {
-            let point = onCircle(150 + 315 * Double(i) / Double(steps))
-            if i == 0 { path.move(to: point) } else { path.addLine(to: point) }
-        }
-        path.addQuadCurve(to: local(-0.91, 1.27), control: local(-0.52, 1.03))
-        path.addQuadCurve(to: onCircle(150), control: local(-0.76, 0.88))
         path.closeSubpath()
         return path
     }

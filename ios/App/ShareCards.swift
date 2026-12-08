@@ -42,7 +42,7 @@ struct ShareCardFooter: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: compact ? 9 : 12) {
-            PolyglowMark(size: compact ? 30 : 40)
+            LidaMark(size: compact ? 30 : 40, color: ink)
             VStack(alignment: .leading, spacing: 2) {
                 Text(Brand.name)
                     .font(.system(size: compact ? 15 : 19, weight: .heavy, design: .rounded))

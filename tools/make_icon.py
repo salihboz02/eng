@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """LIDA uygulama simgesini ve tanıtım sayfasının görsellerini üretir.
 
-Logo: gece plakasının üstünde, içinde parlayan dört köşeli bir yıldız olan konuşma balonu.
-Ölçüler uygulamadaki vektör logoyla (ios/Shared/Brand.swift: PolyglowMark) aynıdır.
+Logo: dört köşeli yıldız, ortasında daire pencere ve içinde köşeleri yuvarlatılmış yedigen.
+Geometri uygulamadaki vektör logoyla (ios/Shared/Brand.swift: LidaMarkShape, LidaMark, LidaAppIcon)
+birebir aynıdır; birini değiştirirsen ötekini de değiştir. Simgede yıldız ve yedigen ışıltı
+renkleriyle dolu, pencere koyu zemin renginde (yedigen beyaz değil); site görsellerinde sade,
+tek renkli logo kullanılır.
 
 Çıktılar:
   ios/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png         normal (köşesiz, opak)
@@ -39,8 +42,13 @@ SS = 3  # süper örnekleme: kenarlar yumuşak olsun
 GOLD = (255, 204, 97)       # Glow.gold
 PINK = (250, 120, 184)      # Glow.pink
 VIOLET = (143, 115, 255)    # Glow.violet
-PLATE = [(15, 13, 51), (46, 20, 94)]         # Brand.plate
-PLATE_DARK = [(9, 8, 20), (24, 16, 44)]      # koyu ana ekran için daha koyu plaka
+PLATE = [(22, 30, 62), (10, 14, 32)]         # Brand.plate: gece gradyanı (yukarıdan aşağı)
+PLATE_DARK = [(8, 9, 16), (2, 3, 8)]         # koyu ana ekran (iOS 18): neredeyse siyah
+HALO = (88, 70, 160)                         # ortadaki mor-pembe hale
+WINDOW = PLATE[1]                            # pencere: zeminin koyu tonu
+LOGO_SCALE = 0.355                           # yıldızın boyu simgenin %71'i (birim × 0.355 × boy)
+INTER = Path.home() / ".local/share/fonts/Inter/InterVariable.ttf"
+LATO = Path("/usr/share/fonts/truetype/lato")
 
 
 # MARK: - Çizim yardımcıları
@@ -69,40 +77,49 @@ def quad(p0, c, p1, n=32):
             for t in (j / n for j in range(1, n + 1))]
 
 
-def bubble(side):
-    """Konuşma balonu: Brand.swift'teki SpeechBubble ile aynı geometri."""
-    r = side * 0.33
-    cx, cy = side / 2, side / 2 - side * 0.04
+# Logo geometrisi (Brand.swift LidaMarkShape ile aynı). Birim koordinatlar: merkez 0,0, y aşağı,
+# yıldızın boyu 2 birim. Uçlar (0,-1), (0.84,0), (0,1), (-0.84,0); her kenar ikinci dereceden
+# Bézier, kontrol noktası 0.27 × (uçA + uçB). Pencere 0.335 yarıçaplı daire. Çekirdek çevrel
+# yarıçapı 0.235 düzgün yedigen (bir köşesi yukarıda), köşeleri kenarın %20'si kadar yuvarlatılmış.
 
-    def on_circle(deg):
-        a = math.radians(deg)
-        return (cx + r * math.cos(a), cy + r * math.sin(a))
-
-    def local(x, y):
-        return (cx + r * x, cy + r * y)
-
-    pts = [on_circle(150 + 315 * i / 144) for i in range(145)]
-    tip = local(-0.91, 1.27)
-    pts += quad(pts[-1], local(-0.52, 1.03), tip)
-    pts += quad(tip, local(-0.76, 0.88), pts[0])
-    return pts
+def star_points(cx, cy, unit, n=64):
+    tips = [(0, -1), (0.84, 0), (0, 1), (-0.84, 0)]
+    pts = []
+    for a, b in zip(tips, tips[1:] + tips[:1]):
+        c = (0.27 * (a[0] + b[0]), 0.27 * (a[1] + b[1]))
+        pts += quad(a, c, b, n)
+    return [(cx + x * unit, cy + y * unit) for x, y in pts]
 
 
-def sparkle(cx, cy, radius, pinch=0.78):
-    """Dört köşeli parıltı: Brand.swift'teki Sparkle ile aynı."""
-    k = 1 - pinch
-    top, right, bottom, left = (cx, cy - radius), (cx + radius, cy), (cx, cy + radius), (cx - radius, cy)
-    controls = [(cx + radius * k, cy - radius * k), (cx + radius * k, cy + radius * k),
-                (cx - radius * k, cy + radius * k), (cx - radius * k, cy - radius * k)]
-    seq = [top, right, bottom, left, top]
-    pts = [top]
-    for i in range(4):
-        pts += quad(seq[i], controls[i], seq[i + 1])
-    return pts
+def window_points(cx, cy, unit, n=240):
+    r = 0.335 * unit
+    return [(cx + r * math.cos(2 * math.pi * i / n), cy + r * math.sin(2 * math.pi * i / n)) for i in range(n)]
+
+
+def core_points(cx, cy, unit, sides=7, radius=0.235, corner=0.2, n=12):
+    v = [(radius * math.cos(-math.pi / 2 + 2 * math.pi * i / sides),
+          radius * math.sin(-math.pi / 2 + 2 * math.pi * i / sides)) for i in range(sides)]
+    pts = []
+    for i in range(sides):
+        prev, p, nxt = v[i - 1], v[i], v[(i + 1) % sides]
+        a = (p[0] + (prev[0] - p[0]) * corner, p[1] + (prev[1] - p[1]) * corner)
+        b = (p[0] + (nxt[0] - p[0]) * corner, p[1] + (nxt[1] - p[1]) * corner)
+        pts.append(a)
+        pts += quad(a, p, b, n)
+    return [(cx + x * unit, cy + y * unit) for x, y in pts]
+
+
+def logo_masks(big, cx=None, cy=None, scale=LOGO_SCALE):
+    """(yıldız, pencere, yedigen) alfa maskeleri; yıldız maskesinde pencere oyuk değildir."""
+    cx = big / 2 if cx is None else cx
+    cy = big / 2 if cy is None else cy
+    unit = big * scale
+    return (mask(star_points(cx, cy, unit), big), mask(window_points(cx, cy, unit), big),
+            mask(core_points(cx, cy, unit), big))
 
 
 def mask(points, size):
-    m = Image.new("L", (size, size), 0)
+    m = Image.new("L", size if isinstance(size, tuple) else (size, size), 0)
     ImageDraw.Draw(m).polygon(points, fill=255)
     return np.asarray(m, np.float32) / 255
 
@@ -128,34 +145,31 @@ def draw(size, variant="normal"):
     if variant == "tinted":
         img = np.zeros((big, big, 3), np.float32)  # siyah zemin; sistem açık tonları renklendirir
     else:
-        img = linear((big, big), [(0, (PLATE_DARK if variant == "dark" else PLATE)[0]),
-                                  (1, (PLATE_DARK if variant == "dark" else PLATE)[1])])
-        # Altta pembe ışıma
-        d = np.sqrt((x - big / 2) ** 2 + (y - big) ** 2) / (big * 0.75)
-        img = over(img, PINK, np.clip(1 - d, 0, 1) * (0.18 if variant == "dark" else 0.32))
+        plate = PLATE_DARK if variant == "dark" else PLATE
+        img = linear((big, big), [(0, plate[0]), (1, plate[1])], angle_deg=90)
+        # Ortada yumuşak mor-pembe hale
+        d = np.sqrt((x - big / 2) ** 2 + (y - big / 2) ** 2) / (big * 0.48)
+        img = over(img, HALO, np.clip(1 - d, 0, 1) ** 1.6 * (0.35 if variant == "dark" else 0.55))
 
-    bubble_m = mask([(px * SS, py * SS) for px, py in bubble(size)], big)
-    star_m = mask(sparkle(big / 2, big / 2 - big * 0.04, big * 0.17), big)
-    small_m = mask(sparkle(big / 2 + big * 0.31, big / 2 - big * 0.31, big * 0.06), big)
+    star_m, window_m, core_m = logo_masks(big)
 
     if variant == "tinted":
-        # Gri tonlu: balon açık (renklenir), içindeki yıldız oyuk, küçük parıltı beyaz.
-        shade = linear((big, big), [(0, (255, 255, 255)), (1, (170, 170, 170))])
-        img = over(img, shade, bubble_m)
-        img = over(img, (0, 0, 0), star_m)
-        img = over(img, (255, 255, 255), small_m)
+        # Gri tonlu: yıldız ve yedigen açık (renklenir), pencere siyah.
+        shade = linear((big, big), [(0, (255, 255, 255)), (1, (176, 176, 176))])
+        img = over(img, shade, star_m)
+        img = over(img, (0, 0, 0), window_m)
+        img = over(img, shade, core_m)
     else:
-        img = over(img, PINK, blur(bubble_m, big * 0.025) * 0.5)          # balonun ışıltısı
-        img = over(img, linear((big, big), [(0, GOLD), (0.5, PINK), (1, VIOLET)]), bubble_m)
-        img = over(img, (255, 255, 255), blur(star_m, big * 0.012) * 0.7)  # yıldızın halesi
-        img = over(img, (255, 255, 255), star_m)
-        img = over(img, (255, 255, 255), small_m * 0.92)
+        glow = linear((big, big), [(0, GOLD), (0.5, PINK), (1, VIOLET)], angle_deg=60)
+        img = over(img, glow, star_m)
+        img = over(img, PLATE_DARK[1] if variant == "dark" else WINDOW, window_m)
+        img = over(img, glow, core_m)
 
     rgb = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGB")
     if variant == "clear":
         # Web: köşeleri yuvarlatılmış, şeffaf zemin.
         corner = Image.new("L", (big, big), 0)
-        ImageDraw.Draw(corner).rounded_rectangle([0, 0, big - 1, big - 1], radius=int(big * 0.235), fill=255)
+        ImageDraw.Draw(corner).rounded_rectangle([0, 0, big - 1, big - 1], radius=int(big * 0.225), fill=255)
         out = Image.new("RGBA", (big, big), (0, 0, 0, 0))
         out.paste(rgb, (0, 0), corner)
         return out.resize((size, size), Image.LANCZOS)
@@ -164,63 +178,63 @@ def draw(size, variant="normal"):
 
 # MARK: - Alternatif simgeler (Premium)
 
-# Logo aynı (balon, içinde parıltı, sağ üstte küçük parıltı); plaka, ışıma ve renkler farklı.
+# Logo aynı (yıldız, pencere, yedigen); zemin, ışıma, süs ve logo rengi farklı.
 # Ad; Assets.xcassets'teki AppIcon-<Ad>.appiconset ve IconPreview-<Ad>.imageset adlarında,
 # ios/App/AppIconPicker.swift'teki AppIcon enum'unda ve ios/project.yml'deki
 # ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES listesinde geçer: dördü aynı kalmalı.
-#   plate: plaka gradyanı (konum, renk), angle: gradyan açısı (45° sol üstten sağ alta, 90° yukarıdan aşağı)
+#   plate: zemin gradyanı (konum, renk), angle: gradyan açısı (45° sol üstten sağ alta, 90° yukarıdan aşağı)
 #   glow: (renk, güç, merkez (x, y) 0–1, erim) yumuşak ışıma
-#   bubble: balon gradyanı, bubble_glow: (renk, güç) balonun çevresindeki ışıltı
-#   star / star_halo: balondaki parıltının rengi ve halesi, small: sağ üstteki küçük parıltı
+#   logo: yıldız ve yedigenin gradyanı, logo_glow: (renk, güç) yıldızın çevresindeki ışıltı
+#   window: penceredeki zemin tonu
 #   dust / waves / petals: süs (yıldız tozu, dalga, sakura yaprağı)
 ALTERNATES = {
-    # Gece: kömür lacivert gökyüzü, yıldız tozu, buz mavisinden mora balon.
+    # Gece: kömür lacivert gökyüzü, yıldız tozu, buz mavisinden mora logo.
     "Night": dict(
         plate=[(0, (3, 5, 16)), (0.6, (10, 15, 40)), (1, (26, 32, 76))], angle=60,
         glow=((86, 128, 255), 0.26, (0.5, 1.0), 0.75),
-        bubble=[(0, (168, 238, 255)), (0.3, (118, 186, 255)), (0.55, (100, 118, 255)), (0.8, (156, 96, 244)),
-                (1, (176, 92, 236))],
-        bubble_glow=((110, 150, 255), 0.5),
-        star=(255, 255, 255), star_halo=0.7, small=(255, 255, 255),
+        logo=[(0, (168, 238, 255)), (0.3, (118, 186, 255)), (0.55, (100, 118, 255)), (0.8, (156, 96, 244)),
+              (1, (176, 92, 236))],
+        logo_glow=((110, 150, 255), 0.45),
+        window=(6, 9, 26),
         dust=80,
     ),
-    # Gün batımı: altından mora gökyüzü, balonun arkasında güneş ışıltısı, fildişi balon.
+    # Gün batımı: altından mora gökyüzü, logonun arkasında güneş ışıltısı, fildişi logo.
     "Sunset": dict(
         plate=[(0, (255, 196, 108)), (0.5, (245, 112, 102)), (1, (116, 38, 112))], angle=90,
         glow=((255, 236, 186), 0.42, (0.5, 0.5), 0.6),
-        bubble=[(0, (255, 252, 244)), (1, (255, 218, 190))],
-        bubble_glow=((255, 140, 100), 0.45),
-        star=(214, 64, 104), star_halo=0.0, small=(255, 255, 255),
+        logo=[(0, (255, 252, 244)), (1, (255, 218, 190))],
+        logo_glow=((255, 140, 100), 0.45),
+        window=(176, 58, 108),
     ),
     # Okyanus: lacivertten turkuaza, alttan su ışıltısı ve dalgalar.
     "Ocean": dict(
         plate=[(0, (3, 28, 64)), (1, (0, 124, 148))], angle=45,
         glow=((64, 232, 214), 0.30, (0.5, 1.0), 0.75),
-        bubble=[(0, (140, 252, 226)), (0.5, (30, 172, 222)), (1, (26, 92, 212))],
-        bubble_glow=((60, 220, 230), 0.5),
-        star=(255, 255, 255), star_halo=0.7, small=(255, 255, 255),
+        logo=[(0, (140, 252, 226)), (0.5, (30, 172, 222)), (1, (26, 92, 212))],
+        logo_glow=((60, 220, 230), 0.45),
+        window=(3, 34, 70),
         waves=3,
     ),
-    # Sakura: açık pembe zemin, uçuşan yapraklar, pembe balon.
+    # Sakura: açık pembe zemin, uçuşan yapraklar, pembe logo.
     "Sakura": dict(
         plate=[(0, (255, 243, 247)), (0.55, (252, 212, 226)), (1, (243, 174, 200))], angle=45,
         glow=((255, 255, 255), 0.55, (0.2, 0.1), 0.7),
-        bubble=[(0, (255, 166, 200)), (0.5, (241, 98, 154)), (1, (204, 62, 132))],
-        bubble_glow=((240, 110, 160), 0.35),
-        star=(255, 255, 255), star_halo=0.6, small=(230, 86, 146),
+        logo=[(0, (255, 166, 200)), (0.5, (241, 98, 154)), (1, (204, 62, 132))],
+        logo_glow=((240, 110, 160), 0.3),
+        window=(255, 240, 245),
         petals=True,
     ),
-    # Altın: sıcak siyah plaka, metalik altın balon, koyu parıltı.
+    # Altın: sıcak siyah zemin, metalik altın logo.
     "Gold": dict(
         plate=[(0, (24, 20, 14)), (1, (46, 36, 23))], angle=45,
         glow=((255, 200, 100), 0.22, (0.5, 1.0), 0.75),
-        bubble=[(0, (255, 244, 206)), (0.38, (236, 188, 90)), (0.62, (255, 226, 150)), (1, (174, 116, 40))],
-        bubble_glow=((255, 196, 90), 0.35),
-        star=(44, 32, 18), star_halo=0.0, small=(255, 222, 140),
+        logo=[(0, (255, 244, 206)), (0.38, (236, 188, 90)), (0.62, (255, 226, 150)), (1, (174, 116, 40))],
+        logo_glow=((255, 196, 90), 0.3),
+        window=(30, 25, 17),
     ),
 }
 
-# Sakura yaprakları: (x, y, boy, açı°); balonun ve küçük parıltının çevresinde.
+# Sakura yaprakları: (x, y, boy, açı°); yıldızın çevresinde.
 PETALS = [(0.14, 0.17, 1.0, 35), (0.09, 0.50, 0.8, -20), (0.19, 0.87, 1.1, 60), (0.52, 0.94, 0.7, 10),
           (0.85, 0.86, 0.95, -40), (0.92, 0.55, 0.75, 75), (0.60, 0.07, 0.7, -65), (0.36, 0.06, 0.6, 20)]
 
@@ -280,16 +294,13 @@ def draw_alternate(size, style):
             tone, alpha = ((255, 255, 255), 0.85) if i % 2 == 0 else ((250, 160, 192), 0.9)
             img = over(img, tone, blur(mask(petal(px, py, scale, angle, big), big), big * 0.0015) * alpha)
 
-    bubble_m = mask([(px * SS, py * SS) for px, py in bubble(size)], big)
-    star_m = mask(sparkle(big / 2, big / 2 - big * 0.04, big * 0.17), big)
-    small_m = mask(sparkle(big / 2 + big * 0.31, big / 2 - big * 0.31, big * 0.06), big)
-    glow_color, glow_alpha = style["bubble_glow"]
-    img = over(img, glow_color, blur(bubble_m, big * 0.025) * glow_alpha)  # balonun ışıltısı
-    img = over(img, linear((big, big), style["bubble"]), bubble_m)
-    if style.get("star_halo", 0) > 0:
-        img = over(img, style["star"], blur(star_m, big * 0.012) * style["star_halo"])
-    img = over(img, style["star"], star_m)
-    img = over(img, style["small"], small_m * 0.92)
+    star_m, window_m, core_m = logo_masks(big)
+    glow_color, glow_alpha = style["logo_glow"]
+    img = over(img, glow_color, blur(star_m, big * 0.025) * glow_alpha)  # yıldızın ışıltısı
+    logo = linear((big, big), style["logo"])
+    img = over(img, logo, star_m)
+    img = over(img, style["window"], window_m)
+    img = over(img, logo, core_m)
     rgb = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGB")
     return rgb.resize((size, size), Image.LANCZOS)
 
@@ -322,13 +333,38 @@ def write_alternates():
     return written
 
 
+def font(size, weight="Bold"):
+    """Inter (değişken) ya da Lato; ikisi de yoksa DejaVu. Araç yalnızca yerelde çalışır."""
+    if INTER.exists():
+        f = ImageFont.truetype(str(INTER), size)
+        try:
+            f.set_variation_by_name(weight)
+        except Exception:
+            pass
+        return f
+    lato = LATO / ("Lato-Bold.ttf" if weight == "Bold" else "Lato-Medium.ttf")
+    for path in [lato, Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")]:
+        if path.exists():
+            return ImageFont.truetype(str(path), size)
+    return ImageFont.load_default()
+
+
+def tracked(draw_, center, text, f, fill, tracking):
+    """Harf aralıklı, yatayda ortalanmış yazı (center: ortası, dikeyde orta çizgi)."""
+    widths = [draw_.textlength(ch, font=f) for ch in text]
+    x = center[0] - (sum(widths) + tracking * (len(text) - 1)) / 2
+    for ch, w in zip(text, widths):
+        draw_.text((x, center[1]), ch, font=f, fill=fill, anchor="lm")
+        x += w + tracking
+
+
 def og_image():
-    """Bağlantı önizlemesi: gece gradyanı, logo, ad ve slogan."""
+    """Bağlantı önizlemesi: gece gradyanı, ortada sade beyaz logo, altında ad ve açılımı."""
     w, h = 1200, 630
-    base = linear((w, h), [(0, (10, 12, 40)), (0.6, (23, 18, 66)), (1, (44, 22, 80))], angle_deg=30)
+    base = linear((w, h), [(0, PLATE[0]), (1, PLATE[1])], angle_deg=90)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    glow = np.clip(1 - np.sqrt((xx - 1000) ** 2 + (yy - 80) ** 2) / 520, 0, 1) * 0.35
-    base = over(base, VIOLET, glow)
+    halo = np.clip(1 - np.sqrt((xx - w / 2) ** 2 + (yy - 215) ** 2) / 420, 0, 1) ** 1.6 * 0.45
+    base = over(base, HALO, halo)
     img = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
     rng = np.random.default_rng(7)
     dots = ImageDraw.Draw(img)
@@ -337,24 +373,18 @@ def og_image():
         rr = rng.uniform(0.6, 1.8)
         a = int(rng.uniform(60, 200))
         dots.ellipse([px - rr, py - rr, px + rr, py + rr], fill=(255, 255, 255, a))
-    icon = draw(300, "clear")
-    img.alpha_composite(icon, (110, (h - 300) // 2))
+
+    # Sade logo: yıldız dolu, pencere boş (zemin görünür), yedigen dolu.
+    S = SS
+    star_m, window_m, core_m = (mask([(x * S, y * S) for x, y in pts], (w * S, h * S)) for pts in (
+        star_points(w / 2, 215, 125), window_points(w / 2, 215, 125), core_points(w / 2, 215, 125)))
+    alpha = np.clip(star_m - window_m + core_m, 0, 1)
+    logo = Image.fromarray((alpha * 255).astype(np.uint8), "L").resize((w, h), Image.LANCZOS)
+    img.paste(Image.new("RGBA", (w, h), (255, 255, 255, 255)), (0, 0), logo)
+
     text = ImageDraw.Draw(img)
-
-    def font(size, bold=True):
-        names = (["DejaVuSans-Bold.ttf"] if bold else ["DejaVuSans.ttf"])
-        for name in names:
-            for folder in ["/usr/share/fonts/truetype/dejavu", "/usr/share/fonts/TTF", "/Library/Fonts"]:
-                try:
-                    return ImageFont.truetype(f"{folder}/{name}", size)
-                except OSError:
-                    continue
-        return ImageFont.load_default()
-
-    text.text((470, 200), "LIDA", font=font(96), fill=(255, 255, 255, 255))
-    text.text((474, 322), "Her gün yeni bir kelime, 8 dilde.", font=font(38, False), fill=(235, 228, 255, 235))
-    text.text((474, 378), "Kilit ekranında öğren, yıldızlarını topla.",
-              font=font(28, False), fill=(210, 200, 245, 200))
+    tracked(text, (w / 2, 432), "LIDA", font(92, "Bold"), (255, 255, 255, 255), 10)
+    tracked(text, (w / 2, 516), "LEARN IT DAILY, ANYWHERE", font(26, "Medium"), (214, 210, 240, 255), 7)
     return img.convert("RGB")
 
 

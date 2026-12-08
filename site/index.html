@@ -49,7 +49,7 @@
   .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; position: relative; }
   header.top { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: .2px; color: var(--ink); text-decoration: none; }
-  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .brand .mark { width: 30px; height: 30px; flex: none; }
   .lang { color: var(--soft); text-decoration: none; font-size: 14px; border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; }
   .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 36px; align-items: center; padding: 34px 0 30px; }
   .hero h1 { font-size: clamp(38px, 6vw, 62px); line-height: 1.05; margin: 0 0 14px; letter-spacing: -.5px; }
@@ -82,7 +82,7 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="./"><img src="icon-512.png" alt="">LIDA</a>
+    <a class="brand" href="./"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 0Q61.34 36.5 92 50Q61.34 63.5 50 100Q38.66 63.5 8 50Q38.66 36.5 50 0ZM33.25 50a16.75 16.75 0 1 0 33.5 0a16.75 16.75 0 1 0 -33.5 0ZM48.16 39.13Q50 38.25 51.84 39.13L57.35 41.79Q59.19 42.67 59.64 44.66L61 50.63Q61.46 52.61 60.18 54.21L56.37 58.99Q55.1 60.59 53.06 60.59L46.94 60.59Q44.9 60.59 43.63 58.99L39.82 54.21Q38.54 52.61 39 50.63L40.36 44.66Q40.81 42.67 42.65 41.79Z"/></svg>LIDA</a>
     <a class="lang" href="#en" hreflang="en">English</a>
   </header>
 

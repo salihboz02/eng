@@ -286,7 +286,7 @@ private struct AppIconTile: View {
 
     var body: some View {
         if icon.isBrand {
-            PolyglowMark(size: size)
+            LidaAppIcon(size: size)
         } else {
             RoundedRectangle(cornerRadius: size * 0.235, style: .continuous)
                 .fill(LinearGradient(colors: icon.colors, startPoint: .top, endPoint: .bottom))

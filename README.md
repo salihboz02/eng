@@ -165,7 +165,7 @@ python3 tools/build_words.py --scriptable daily travel
 - [x] 8 dil, ana dil ve öğrenilecek dil seçimi (çok dilli sözlük: 1015 kavram)
 - [x] Görevler, seri, seviye, rozetler, gökyüzü, "Seri ve görevler" widget'ı, hatırlatma
 - [x] Pratik: aralıklı tekrar ve beş oyun
-- [x] Paylaşım stüdyosu, LIDA adı ve logosu
+- [x] Paylaşım stüdyosu, LIDA adı ve logosu (dört köşeli yıldız, ortasında daire pencere ve yedigen)
 - [x] Ayarlar: Apple/Google ile giriş ve bulut yedeği, geri bildirim, abonelik yönetimi
 - [x] "Seviyemi bul": 12 soruluk uyarlanır seviye testi (açılışta ve Ayarlar'da)
 - [x] Dersler sekmesi: her gün 5 kelimelik ders (kartlar ve mini test), haftalık ders takvimi

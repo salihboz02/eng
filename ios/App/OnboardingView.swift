@@ -811,7 +811,7 @@ private struct WelcomeIntro: View {
         VStack(alignment: .leading, spacing: 18) {
             Spacer()
             HStack(spacing: 14) {
-                PolyglowMark(size: 84)
+                LidaMark(size: 84, color: .white)
                     .shadow(color: onboardingGlow.opacity(0.6), radius: 24)
                 Text(Brand.name)
                     .font(.system(size: 34, weight: .heavy, design: .rounded))
