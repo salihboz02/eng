@@ -18,6 +18,8 @@ struct HomeView: View {
     @State private var showFavoritePaywall = false
     /// Favori eklenince artar; hafif titreşim bu değere bağlı.
     @State private var favoriteTick = 0
+    /// "Sonraki"ye her basışta artar; dokunma titreşimi bu değere bağlı.
+    @State private var nextTick = 0
 
     private var slot: Int { model.settings.slot() }
     private var word: Word? {
@@ -32,25 +34,31 @@ struct HomeView: View {
         VStack(spacing: 20) {
             topBar
 
-            if let word {
-                WordCard(word: word,
-                         theme: theme,
-                         onSpeak: { model.speak(word.text, language: word.language) },
-                         onPractice: { showCoach = true },
-                         isFavorite: model.isFavorite(word),
-                         onFavorite: { toggleFavorite(word) })
-                    .id(word.id)
-                    .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
-                                            removal: .move(edge: .leading).combined(with: .opacity)))
-            } else {
-                ContentUnavailableView("Kelime bulunamadı",
-                                       systemImage: "text.book.closed",
-                                       description: Text("Ayarlardan başka bir seviye ya da kategori seç."))
-                    .padding(.vertical, 24)
-                    .background(Material.ultraThinMaterial,
-                                in: RoundedRectangle(cornerRadius: 28, style: .continuous))
-                    .environment(\.colorScheme, glass)
+            // Kart değişince (.id) eski ve yeni kart bir an birlikte durur; tur işareti ikisini
+            // saran kutuda, çerçevesi kaybolmasın.
+            ZStack {
+                if let word {
+                    WordCard(word: word,
+                             theme: theme,
+                             onSpeak: { model.speak(word.text, language: word.language) },
+                             onPractice: { showCoach = true },
+                             isFavorite: model.isFavorite(word),
+                             onFavorite: { toggleFavorite(word) },
+                             marksCoach: true)
+                        .id(word.id)
+                        .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                                                removal: .move(edge: .leading).combined(with: .opacity)))
+                } else {
+                    ContentUnavailableView("Kelime bulunamadı",
+                                           systemImage: "text.book.closed",
+                                           description: Text("Ayarlardan başka bir seviye ya da kategori seç."))
+                        .padding(.vertical, 24)
+                        .background(Material.ultraThinMaterial,
+                                    in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+                        .environment(\.colorScheme, glass)
+                }
             }
+            .coachMark(.wordCard)
 
             HStack(spacing: 12) {
                 ActionButton(title: String(localized: "Biliyorum"), symbol: "checkmark", filled: false) {
@@ -61,12 +69,15 @@ struct HomeView: View {
                     }
                 }
                 ActionButton(title: String(localized: "Sonraki"), symbol: "arrow.right", filled: true) {
+                    nextTick += 1
                     withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) { model.next() }
                 }
+                .coachMark(.nextButton)
             }
             .environment(\.colorScheme, glass)
             .disabled(word == nil)
-            .sensoryFeedback(.success, trigger: knownTick)
+            .haptic(.success, trigger: knownTick)
+            .haptic(.tap, trigger: nextTick)
 
             Spacer(minLength: 0)
 
@@ -126,7 +137,7 @@ struct HomeView: View {
             PaywallView(highlight: favoriteLimitNote)
                 .environmentObject(premium)
         }
-        .sensoryFeedback(.success, trigger: favoriteTick)
+        .haptic(.success, trigger: favoriteTick)
         // Uygulamaya her dönüşte ve Premium değişince: widget ana ekrana eklendiyse hatırlatma
         // kalkar (ücretsizde kilitli orta/büyük ya da Seri widget'ı sayılmaz).
         .task(id: "\(scenePhase)-\(model.isPremium)") {
@@ -160,12 +171,14 @@ struct HomeView: View {
                 GlassIcon(symbol: "camera.viewfinder")
             }
             .buttonStyle(.plain)
+            .coachMark(.cameraButton)
             .accessibilityLabel("Kamerayla kelime avı")
 
             Button { showSearch = true } label: {
                 GlassIcon(symbol: "magnifyingglass")
             }
             .buttonStyle(.plain)
+            .coachMark(.searchButton)
             .accessibilityLabel("Kelime ara")
 
             Spacer(minLength: 0)
@@ -199,6 +212,8 @@ struct WordCard: View {
     let onPractice: () -> Void
     let isFavorite: Bool
     let onFavorite: () -> Void
+    /// Mikrofon düğmesi uygulama turunda gösterilsin mi? (Yalnız Bugün ekranındaki kart.)
+    var marksCoach: Bool = false
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
@@ -221,6 +236,7 @@ struct WordCard: View {
                 }
                 Spacer()
                 CircleButton(symbol: "mic.fill", label: String(localized: "Telaffuzunu dene"), action: onPractice)
+                    .coachMarkIf(marksCoach, .coachButton)
                 CircleButton(symbol: isFavorite ? "heart.fill" : "heart",
                              label: isFavorite ? String(localized: "Favorilerden çıkar") : String(localized: "Favorilere ekle"),
                              action: onFavorite)
@@ -381,5 +397,17 @@ struct ActionButton: View {
                         in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
         .buttonStyle(.plain)
+    }
+}
+
+private extension View {
+    /// `on` ise `.coachMark(id)`; değilse görünüm olduğu gibi kalır.
+    @ViewBuilder
+    func coachMarkIf(_ on: Bool, _ id: CoachMarkID) -> some View {
+        if on {
+            self.coachMark(id)
+        } else {
+            self
+        }
     }
 }

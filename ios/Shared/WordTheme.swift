@@ -1,70 +1,109 @@
 import SwiftUI
 import UIKit
 
-/// Tema aileleri; Ayarlar'daki galeri bu sırayla gösterilir.
+/// Tema kategorileri; Ayarlar'daki galeri bu sırayla gösterilir. Görünen kategoridir: temanın
+/// görselli mi renk (gradyan) mi olduğu ayrı bir özellikte (`WordTheme.isColor`).
 enum ThemeFamily: String, CaseIterable, Identifiable {
-    case landscape
+    case nature
+    case night
     case cute
-    case cool
+    case adventure
     case minimal
-    case color
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
-        case .landscape: return String(localized: "Manzaralar")
+        case .nature: return String(localized: "Doğa")
+        case .night: return String(localized: "Gece")
         case .cute: return String(localized: "Tatlı")
-        case .cool: return String(localized: "Havalı")
-        case .minimal: return String(localized: "Sade ve şık")
-        case .color: return String(localized: "Renkler")
+        case .adventure: return String(localized: "Macera")
+        case .minimal: return String(localized: "Sade")
         }
     }
 
     var symbol: String {
         switch self {
-        case .landscape: return "mountain.2.fill"
+        case .nature: return "mountain.2.fill"
+        case .night: return "moon.stars.fill"
         case .cute: return "heart.fill"
-        case .cool: return "bolt.fill"
+        case .adventure: return "bolt.fill"
         case .minimal: return "circle.lefthalf.filled"
-        case .color: return "paintpalette.fill"
         }
     }
 
+    /// Kategorinin temaları, galerideki sırayla.
     var themes: [WordTheme] { WordTheme.allCases.filter { $0.family == self } }
 }
 
 /// Widget'ın, uygulama arka planının ve paylaşım kartlarının teması.
-/// Görselli temaların gündüz ve gece hali vardır; telefon koyu moddayken gece görseli gelir.
+/// Çizilen (eski) görselli temaların gündüz ve gece hali vardır; telefon koyu moddayken gece görseli
+/// gelir. Fotoğraf temalarında (`isPhoto`) tek görsel var, gündüz ve gece aynı.
 /// Ham değerler kayıtlı ayarlarda ve widget seçeneklerinde kullanılır: değiştirme.
 enum WordTheme: String, CaseIterable, Identifiable {
-    // Manzaralar
+    // Doğa
     case lake
     case seaside
     case cappadocia
-    case bosphorus
-    case northern
     case desert
     case sakura
+    case mistlake
+    case kyoto
+    case tropical
+    case autumnwood
+    case cabin
+    case pastelsky
+    case eclipse
+    // Gece
+    case northern
+    case bosphorus
+    case neon
+    case galaxy
+    case storm
+    case polar
+    case nebula
+    case lighthouse
+    case istanbul
+    case neonstreet
     // Tatlı
     case blossom
     case kitten
     case teddy
     case bunny
     case candy
-    // Havalı
-    case neon
-    case carbon
-    case galaxy
+    case cloudcat
+    case butterflies
+    case meadowbunny
+    case galaxyjar
+    // Macera
     case nightdrive
-    case storm
-    // Sade ve şık
+    case rainycar
+    case flight
+    case steamtrain
+    case desertbike
+    case formula
+    case drift
+    case hypercar
+    case musclecar
+    case offroad
+    case supercar
+    case caferacer
+    case jet
+    case speedboat
+    case campsite
+    case summit
+    case stormship
+    case watch
+    case boxing
+    case setup
+    // Sade
     case paper
     case marble
     case mono
     case sand
     case sage
-    // Renkler (ilk sürümdeki temalar)
+    case carbon
+    // Sade: renk temaları (görselsiz gradyan; ilk sürümdeki temalar)
     case auto
     case violet
     case midnight
@@ -81,19 +120,47 @@ enum WordTheme: String, CaseIterable, Identifiable {
 
     var family: ThemeFamily {
         switch self {
-        case .lake, .seaside, .cappadocia, .bosphorus, .northern, .desert, .sakura: return .landscape
-        case .blossom, .kitten, .teddy, .bunny, .candy: return .cute
-        case .neon, .carbon, .galaxy, .nightdrive, .storm: return .cool
-        case .paper, .marble, .mono, .sand, .sage: return .minimal
-        case .auto, .violet, .midnight, .sunset, .ocean, .forest, .rose, .aurora: return .color
+        case .lake, .seaside, .cappadocia, .desert, .sakura, .mistlake, .kyoto, .tropical, .autumnwood,
+             .cabin, .pastelsky, .eclipse: return .nature
+        case .northern, .bosphorus, .neon, .galaxy, .storm, .polar, .nebula, .lighthouse, .istanbul,
+             .neonstreet: return .night
+        case .blossom, .kitten, .teddy, .bunny, .candy, .cloudcat, .butterflies, .meadowbunny,
+             .galaxyjar: return .cute
+        case .nightdrive, .rainycar, .flight, .steamtrain, .desertbike, .formula, .drift, .hypercar,
+             .musclecar, .offroad, .supercar, .caferacer, .jet, .speedboat, .campsite, .summit,
+             .stormship, .watch, .boxing, .setup: return .adventure
+        case .paper, .marble, .mono, .sand, .sage, .carbon, .auto, .violet, .midnight, .sunset, .ocean,
+             .forest, .rose, .aurora: return .minimal
         }
     }
 
     /// Ücretsiz sürümde açık mı? Diğer temalar Premium.
     var isFree: Bool {
         switch self {
-        case .lake, .blossom, .galaxy, .paper, .auto, .violet, .midnight: return true
+        case .lake, .sakura, .northern, .galaxy, .blossom, .bunny, .nightdrive, .paper, .auto, .violet: return true
         default: return false
+        }
+    }
+
+    /// Renk teması mı? Görseli yok, gradyan çizilir (görünen kategorisi Sade).
+    var isColor: Bool {
+        switch self {
+        case .auto, .violet, .midnight, .sunset, .ocean, .forest, .rose, .aurora: return true
+        default: return false
+        }
+    }
+
+    /// Kullanıcının getirdiği fotoğraf teması mı (tools/import_themes.py)? Tek görsel: gece sürümü yok.
+    var isPhoto: Bool {
+        switch self {
+        case .mistlake, .kyoto, .tropical, .autumnwood, .cabin, .pastelsky, .eclipse, .polar, .nebula,
+             .lighthouse, .istanbul, .neonstreet, .cloudcat, .butterflies, .meadowbunny, .galaxyjar,
+             .rainycar, .flight, .steamtrain, .desertbike, .formula, .drift, .hypercar, .musclecar,
+             .offroad, .supercar, .caferacer, .jet, .speedboat, .campsite, .summit, .stormship, .watch,
+             .boxing, .setup:
+            return true
+        default:
+            return false
         }
     }
 
@@ -102,28 +169,63 @@ enum WordTheme: String, CaseIterable, Identifiable {
         case .lake: return String(localized: "Dağ gölü")
         case .seaside: return String(localized: "Sahil")
         case .cappadocia: return String(localized: "Kapadokya")
-        case .bosphorus: return String(localized: "Boğaz")
-        case .northern: return String(localized: "Kuzey ışıkları")
         case .desert: return String(localized: "Çöl")
         case .sakura: return String(localized: "Sakura")
+        case .mistlake: return String(localized: "Sisli göl")
+        case .kyoto: return String(localized: "Kyoto")
+        case .tropical: return String(localized: "Tropikal sahil")
+        case .autumnwood: return String(localized: "Sonbahar ormanı")
+        case .cabin: return String(localized: "Karlı kulübe")
+        case .pastelsky: return String(localized: "Pastel bulutlar")
+        case .eclipse: return String(localized: "Güneş tutulması")
+        case .northern: return String(localized: "Kuzey ışıkları")
+        case .bosphorus: return String(localized: "Boğaz")
+        case .neon: return String(localized: "Neon şehir")
+        case .galaxy: return String(localized: "Galaksi")
+        case .storm: return String(localized: "Fırtına")
+        case .polar: return String(localized: "Kutup gecesi")
+        case .nebula: return String(localized: "Nebula")
+        case .lighthouse: return String(localized: "Deniz feneri")
+        case .istanbul: return String(localized: "İstanbul gecesi")
+        case .neonstreet: return String(localized: "Neon sokak")
         case .blossom: return String(localized: "Çiçek bahçesi")
         case .kitten: return String(localized: "Pamuk")
         case .teddy: return String(localized: "Ayıcık")
         case .bunny: return String(localized: "Tavşan ve bulutlar")
         case .candy: return String(localized: "Şeker")
-        case .neon: return String(localized: "Neon şehir")
-        case .carbon: return String(localized: "Karbon")
-        case .galaxy: return String(localized: "Galaksi")
+        case .cloudcat: return String(localized: "Bulutta kedi")
+        case .butterflies: return String(localized: "Kelebekler")
+        case .meadowbunny: return String(localized: "Çayırda tavşan")
+        case .galaxyjar: return String(localized: "Kavanozda galaksi")
         case .nightdrive: return String(localized: "Gece sürüşü")
-        case .storm: return String(localized: "Fırtına")
+        case .rainycar: return String(localized: "Yağmurda klasik")
+        case .flight: return String(localized: "Bulutların üstünde")
+        case .steamtrain: return String(localized: "Buharlı tren")
+        case .desertbike: return String(localized: "Çöl yolu")
+        case .formula: return String(localized: "Formula")
+        case .drift: return String(localized: "Drift")
+        case .hypercar: return String(localized: "Hiper araba")
+        case .musclecar: return String(localized: "Muscle")
+        case .offroad: return String(localized: "Off-road")
+        case .supercar: return String(localized: "Süper araba")
+        case .caferacer: return String(localized: "Cafe racer")
+        case .jet: return String(localized: "Savaş uçağı")
+        case .speedboat: return String(localized: "Sürat teknesi")
+        case .campsite: return String(localized: "Yıldızlı kamp")
+        case .summit: return String(localized: "Zirve")
+        case .stormship: return String(localized: "Fırtınada gemi")
+        case .watch: return String(localized: "Mekanik saat")
+        case .boxing: return String(localized: "Boks salonu")
+        case .setup: return String(localized: "Oyun masası")
         case .paper: return String(localized: "Kağıt")
         case .marble: return String(localized: "Mermer")
         case .mono: return String(localized: "Siyah beyaz")
         case .sand: return String(localized: "Kum")
         case .sage: return String(localized: "Adaçayı")
+        case .carbon: return String(localized: "Karbon")
         case .auto: return String(localized: "Kategoriye göre")
         case .violet: return String(localized: "Mor")
-        case .midnight: return String(localized: "Gece")
+        case .midnight: return String(localized: "Gece mavisi")
         case .sunset: return String(localized: "Gün batımı")
         case .ocean: return String(localized: "Okyanus")
         case .forest: return String(localized: "Orman")
@@ -135,7 +237,7 @@ enum WordTheme: String, CaseIterable, Identifiable {
     // MARK: - Görseller
 
     /// Kare görselin adı (Art.xcassets). Renk temalarında görsel yok, gradyan çizilir.
-    var artName: String? { family == .color ? nil : rawValue }
+    var artName: String? { isColor ? nil : rawValue }
     /// Tema seçicideki küçük resim.
     var thumbName: String? { artName.map { "\($0)-thumb" } }
     /// Dikey görsel (Scenes.xcassets): uygulama arka planı ve hikaye kartı. Sadece uygulamada var.
@@ -149,7 +251,7 @@ enum WordTheme: String, CaseIterable, Identifiable {
         }
     }
 
-    /// Gündüz görseli açık renkli mi? Öyleyse gündüz yazılar koyu renk olur.
+    /// Gündüz görseli açık renkli mi? Öyleyse gündüz yazılar koyu renk olur (çizilen temalar).
     var isLightByDay: Bool {
         switch self {
         case .paper, .marble, .mono, .sand, .sage, .blossom, .kitten, .teddy, .bunny, .candy,
@@ -160,9 +262,19 @@ enum WordTheme: String, CaseIterable, Identifiable {
         }
     }
 
-    /// Bu görünümde yazılar koyu mu? (açık renkli gündüz görseli)
+    /// Açık renkli fotoğraf teması: gündüz de gece de koyu yazı (fotoğrafın gece hali yok).
+    var isLightPhoto: Bool {
+        switch self {
+        case .pastelsky, .eclipse, .cloudcat, .tropical: return true
+        default: return false
+        }
+    }
+
+    /// Bu görünümde yazılar koyu mu? Çizilen temalarda açık renkli gündüz görseli; fotoğraf
+    /// temalarında görünümden bağımsız (tek görsel).
     func usesDarkInk(for scheme: ColorScheme) -> Bool {
-        scheme == .light && isLightByDay
+        if isPhoto { return isLightPhoto }
+        return scheme == .light && isLightByDay
     }
 
     /// Görselin üstündeki yazı rengi.
@@ -242,6 +354,41 @@ enum WordTheme: String, CaseIterable, Identifiable {
         case .mono: return [c(0.05, 0.05, 0.05), c(0.30, 0.30, 0.30), c(0.60, 0.60, 0.60)]
         case .sand: return [c(0.35, 0.28, 0.20), c(0.60, 0.50, 0.38), c(0.82, 0.72, 0.58)]
         case .sage: return [c(0.20, 0.28, 0.22), c(0.42, 0.52, 0.42), c(0.65, 0.74, 0.62)]
+        case .mistlake: return [c(0.20, 0.22, 0.17), c(0.47, 0.48, 0.48), c(0.88, 0.83, 0.81)]
+        case .kyoto: return [c(0.15, 0.11, 0.09), c(0.52, 0.36, 0.42), c(0.95, 0.72, 0.82)]
+        case .tropical: return [c(0.34, 0.26, 0.18), c(0.79, 0.56, 0.47), c(0.96, 0.72, 0.56)]
+        case .autumnwood: return [c(0.25, 0.18, 0.09), c(0.62, 0.38, 0.14), c(0.90, 0.66, 0.30)]
+        case .cabin: return [c(0.08, 0.10, 0.16), c(0.26, 0.28, 0.36), c(0.85, 0.62, 0.35)]
+        case .pastelsky: return [c(0.47, 0.41, 0.54), c(0.75, 0.52, 0.60), c(0.95, 0.75, 0.78)]
+        case .eclipse: return [c(0.40, 0.30, 0.22), c(0.75, 0.54, 0.36), c(0.98, 0.80, 0.52)]
+        case .polar: return [c(0.06, 0.10, 0.16), c(0.12, 0.35, 0.35), c(0.40, 0.90, 0.60)]
+        case .nebula: return [c(0.05, 0.04, 0.12), c(0.16, 0.11, 0.30), c(0.45, 0.32, 0.70)]
+        case .lighthouse: return [c(0.05, 0.08, 0.14), c(0.18, 0.27, 0.40), c(0.85, 0.82, 0.70)]
+        case .istanbul: return [c(0.04, 0.08, 0.15), c(0.14, 0.20, 0.32), c(0.90, 0.66, 0.35)]
+        case .neonstreet: return [c(0.08, 0.06, 0.12), c(0.40, 0.16, 0.45), c(0.95, 0.40, 0.75)]
+        case .cloudcat: return [c(0.40, 0.40, 0.62), c(0.62, 0.55, 0.78), c(0.98, 0.90, 0.85)]
+        case .butterflies: return [c(0.10, 0.18, 0.18), c(0.30, 0.40, 0.38), c(0.95, 0.78, 0.85)]
+        case .meadowbunny: return [c(0.30, 0.38, 0.25), c(0.62, 0.52, 0.70), c(0.95, 0.85, 0.72)]
+        case .galaxyjar: return [c(0.14, 0.10, 0.18), c(0.40, 0.25, 0.55), c(0.85, 0.65, 0.95)]
+        case .rainycar: return [c(0.05, 0.07, 0.08), c(0.18, 0.30, 0.34), c(0.75, 0.62, 0.45)]
+        case .flight: return [c(0.30, 0.30, 0.45), c(0.70, 0.52, 0.55), c(0.98, 0.72, 0.55)]
+        case .steamtrain: return [c(0.08, 0.12, 0.09), c(0.25, 0.33, 0.25), c(0.70, 0.72, 0.66)]
+        case .desertbike: return [c(0.23, 0.17, 0.12), c(0.62, 0.40, 0.25), c(0.98, 0.72, 0.40)]
+        case .formula: return [c(0.15, 0.12, 0.12), c(0.55, 0.15, 0.13), c(0.92, 0.85, 0.78)]
+        case .drift: return [c(0.04, 0.06, 0.06), c(0.20, 0.22, 0.22), c(0.90, 0.25, 0.20)]
+        case .hypercar: return [c(0.06, 0.07, 0.09), c(0.20, 0.26, 0.32), c(0.60, 0.72, 0.82)]
+        case .musclecar: return [c(0.10, 0.10, 0.08), c(0.38, 0.34, 0.28), c(0.85, 0.70, 0.45)]
+        case .offroad: return [c(0.10, 0.10, 0.07), c(0.35, 0.28, 0.20), c(0.95, 0.70, 0.35)]
+        case .supercar: return [c(0.06, 0.06, 0.12), c(0.35, 0.18, 0.50), c(0.30, 0.85, 0.95)]
+        case .caferacer: return [c(0.12, 0.10, 0.09), c(0.45, 0.25, 0.18), c(0.80, 0.72, 0.66)]
+        case .jet: return [c(0.12, 0.14, 0.18), c(0.32, 0.35, 0.42), c(0.95, 0.60, 0.35)]
+        case .speedboat: return [c(0.06, 0.10, 0.14), c(0.30, 0.36, 0.42), c(0.98, 0.70, 0.45)]
+        case .campsite: return [c(0.04, 0.06, 0.10), c(0.18, 0.22, 0.30), c(0.98, 0.60, 0.25)]
+        case .summit: return [c(0.12, 0.18, 0.28), c(0.38, 0.48, 0.62), c(0.95, 0.85, 0.72)]
+        case .stormship: return [c(0.06, 0.12, 0.14), c(0.22, 0.32, 0.36), c(0.70, 0.72, 0.74)]
+        case .watch: return [c(0.15, 0.13, 0.12), c(0.50, 0.46, 0.44), c(0.88, 0.70, 0.55)]
+        case .boxing: return [c(0.08, 0.06, 0.04), c(0.40, 0.24, 0.15), c(0.85, 0.70, 0.52)]
+        case .setup: return [c(0.02, 0.03, 0.05), c(0.12, 0.20, 0.28), c(0.35, 0.85, 0.95)]
         }
     }
 
@@ -298,6 +445,41 @@ enum WordTheme: String, CaseIterable, Identifiable {
         case .mono: return (0.16, 0.16, 0.18)
         case .sand: return (0.60, 0.45, 0.27)
         case .sage: return (0.32, 0.48, 0.36)
+        case .mistlake: return (0.12, 0.47, 0.52)
+        case .kyoto: return (0.82, 0.32, 0.52)
+        case .tropical: return (0.86, 0.38, 0.22)
+        case .autumnwood: return (0.78, 0.38, 0.10)
+        case .cabin: return (0.70, 0.40, 0.12)
+        case .pastelsky: return (0.72, 0.36, 0.56)
+        case .eclipse: return (0.72, 0.46, 0.10)
+        case .polar: return (0.05, 0.55, 0.38)
+        case .nebula: return (0.45, 0.30, 0.82)
+        case .lighthouse: return (0.18, 0.40, 0.66)
+        case .istanbul: return (0.70, 0.46, 0.14)
+        case .neonstreet: return (0.82, 0.18, 0.62)
+        case .cloudcat: return (0.52, 0.38, 0.82)
+        case .butterflies: return (0.78, 0.35, 0.55)
+        case .meadowbunny: return (0.55, 0.40, 0.78)
+        case .galaxyjar: return (0.62, 0.30, 0.78)
+        case .rainycar: return (0.05, 0.50, 0.58)
+        case .flight: return (0.85, 0.40, 0.30)
+        case .steamtrain: return (0.20, 0.45, 0.28)
+        case .desertbike: return (0.82, 0.42, 0.14)
+        case .formula: return (0.80, 0.12, 0.12)
+        case .drift: return (0.80, 0.16, 0.16)
+        case .hypercar: return (0.20, 0.42, 0.62)
+        case .musclecar: return (0.70, 0.42, 0.14)
+        case .offroad: return (0.72, 0.48, 0.06)
+        case .supercar: return (0.62, 0.22, 0.80)
+        case .caferacer: return (0.66, 0.30, 0.20)
+        case .jet: return (0.30, 0.38, 0.55)
+        case .speedboat: return (0.84, 0.42, 0.18)
+        case .campsite: return (0.86, 0.38, 0.10)
+        case .summit: return (0.18, 0.44, 0.72)
+        case .stormship: return (0.10, 0.42, 0.52)
+        case .watch: return (0.70, 0.42, 0.26)
+        case .boxing: return (0.64, 0.30, 0.18)
+        case .setup: return (0.04, 0.50, 0.66)
         }
     }
 

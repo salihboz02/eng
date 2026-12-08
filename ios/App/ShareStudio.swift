@@ -119,8 +119,8 @@ struct ShareStudioView: View {
         } message: {
             Text("Bir daha dene.")
         }
-        .sensoryFeedback(.success, trigger: sharedTick)
-        .sensoryFeedback(.success, trigger: linkCopied) { _, copied in copied }
+        .haptic(.success, trigger: sharedTick)
+        .haptic(.success, trigger: linkCopied) { _, copied in copied }
         .onAppear(perform: prepare)
     }
 
@@ -215,7 +215,7 @@ struct ShareStudioView: View {
             ScrollViewReader { proxy in
                 ScrollView(.horizontal) {
                     HStack(spacing: 10) {
-                        ForEach(WordTheme.allCases) { item in
+                        ForEach(stripThemes) { item in
                             StudioThemeChip(theme: item,
                                             selected: item == currentTheme,
                                             locked: !model.isPremium && !item.isFree,
@@ -232,6 +232,14 @@ struct ShareStudioView: View {
                 .onAppear { proxy.scrollTo(currentTheme, anchor: .center) }
             }
         }
+    }
+
+    /// Şeritteki temalar: Premium kullanıcıda kategori sırası; ücretsiz kullanıcıda önce ücretsiz
+    /// temalar, sonra kilitli olanlar (ikisi de kategori sırasıyla).
+    private var stripThemes: [WordTheme] {
+        let all = WordTheme.allCases
+        if model.isPremium { return all }
+        return all.filter(\.isFree) + all.filter { !$0.isFree }
     }
 
     private func pick(_ item: WordTheme) {

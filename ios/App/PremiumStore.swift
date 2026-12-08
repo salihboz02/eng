@@ -3,7 +3,8 @@ import StoreKit
 
 /// App Store satın alımları (StoreKit 2): ürünleri yükler, satın alır ve Premium hakkını takip eder.
 ///
-/// Ürünler App Store Connect'te aynı abonelik grubunda bu kimliklerle açılmalı (bkz. docs/PREMIUM.md):
+/// Ürün kimlikleri ve hak denetimi widget'la ortak: `PremiumEntitlement` (Shared). Ürünler App Store
+/// Connect'te aynı abonelik grubunda açılmalı (bkz. docs/PREMIUM.md):
 /// - `lida.premium.yearly`  — yıllık abonelik (1 hafta ücretsiz deneme: tanıtım teklifi)
 /// - `lida.premium.monthly` — aylık abonelik
 @MainActor
@@ -12,9 +13,9 @@ final class PremiumStore: ObservableObject {
         case idle, loading, loaded, failed
     }
 
-    nonisolated static let yearlyID = "lida.premium.yearly"
-    nonisolated static let monthlyID = "lida.premium.monthly"
-    nonisolated static let productIDs = [yearlyID, monthlyID]
+    nonisolated static let yearlyID = PremiumEntitlement.yearlyID
+    nonisolated static let monthlyID = PremiumEntitlement.monthlyID
+    nonisolated static let productIDs = PremiumEntitlement.productIDs
 
     @Published private(set) var products: [Product] = []
     @Published private(set) var loadState: LoadState = .idle
@@ -24,6 +25,10 @@ final class PremiumStore: ObservableObject {
     /// Yıllık abonelikteki ücretsiz denemeden yararlanabilir mi?
     @Published private(set) var trialEligible = false
     @Published private(set) var busy = false
+    /// App Store'daki haklara en az bir kez bakıldı mı? İlk `refreshEntitlements` bitince true olur
+    /// ve öyle kalır. O zamana kadar `isActive` yalnız önbellekten gelir; ödeme ekranı gibi
+    /// Premium'a göre karar verenler bunu bekler.
+    @Published private(set) var entitlementsChecked = false
     /// Kullanıcıya gösterilecek kısa bilgi (geri yükleme sonucu, hata).
     @Published var message: String?
 
@@ -80,22 +85,17 @@ final class PremiumStore: ObservableObject {
     }
 
     /// Geçerli satın alımlara bakıp Premium durumunu günceller.
+    /// Süre denetimi `currentEntitlements`'ın işi: süresi biten abonelikler gelmez, ek süredeki
+    /// (Billing Grace Period) aboneler gelir ve Premium'u korur.
     func refreshEntitlements() async {
-        var active: String?
-        for await result in StoreKit.Transaction.currentEntitlements {
-            guard case .verified(let transaction) = result,
-                  Self.productIDs.contains(transaction.productID),
-                  transaction.revocationDate == nil
-            else { continue }
-            if let expiration = transaction.expirationDate, expiration < Date() { continue }
-            if active == nil { active = transaction.productID }
-        }
+        let active = await PremiumEntitlement.activeProductID()
         activeProductID = active
         #if SIDELOAD
         isActive = active != nil || DevSwitch.premium
         #else
         isActive = active != nil
         #endif
+        if !entitlementsChecked { entitlementsChecked = true }
     }
 
     /// Satın alır; Premium açıldıysa true döner.

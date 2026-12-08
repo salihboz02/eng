@@ -33,6 +33,8 @@ final class AppModel: ObservableObject {
     /// Puan isteme penceresi gösterilsin (MainTabView gösterir).
     @Published var reviewRequested = false
     @Published private(set) var usage = DailyUsage.load()
+    /// Biten yol günü için kutlama ekranı; İlerleme sekmesindeki yol (PathView) gösterir ve temizler.
+    @Published var pathCelebration: PathCelebration?
 
     let store = WordStore.shared
     private let speech = AVSpeechSynthesizer()
@@ -57,6 +59,20 @@ final class AppModel: ObservableObject {
     func syncFromWidget() {
         let stored = AppSettings.load()
         if stored.shift != settings.shift { settings.shift = stored.shift }
+    }
+
+    /// Dinamik Ada'daki "Günün sorusu"nun cevabı (AnswerQuizIntent App Group'a yazar) burada alınır:
+    /// aynı gün cevaplandıysa tekrar kutusunu günceller ve günün ilk cevabına tekrar olayı gibi XP verir. Önceki günden kalan sonuç yalnızca silinir (bugünün serisine sayılmasın).
+    func syncLiveQuiz() {
+        guard let result = LiveQuizStore.takeResult(), result.day == Journey.day(Date()) else { return }
+        journey.grade(result.wordID, correct: result.correct)
+        // XP günde bir kez (deneme düğmesiyle sınırsız XP toplanmasın).
+        if LiveQuizStore.claimReward(day: result.day) { record(.review(correct: result.correct)) }
+    }
+
+    /// Kutlama dışındaki kısa bildirimler (ör. Ayarlar'daki uyarılar) için.
+    func showToast(_ toast: Toast) {
+        toasts = Array((toasts + [toast]).prefix(5))
     }
 
     // MARK: - Yedek (Ayarlar → Hesap)
@@ -159,6 +175,15 @@ final class AppModel: ObservableObject {
         celebrate(update)
     }
 
+    /// Yol haritasında sıradaki günü başlatır. `skipWait`: "Hemen devam et" (yalnızca Premium'da
+    /// beklemeyi atlar; ücretsizde takvim gününde en çok bir yeni gün). Başladıysa true.
+    @discardableResult
+    func startPathDay(skipWait: Bool = false) -> Bool {
+        let started = journey.startPathDay(force: skipWait && isPremium)
+        if started { journey.save() }
+        return started
+    }
+
     /// Tekrar cevabı: doğruysa kelime bir üst kutuya, yanlışsa 1. kutuya; XP ve görev işlenir.
     func review(_ word: Word, correct: Bool) {
         journey.grade(word.id, correct: correct)
@@ -194,6 +219,26 @@ final class AppModel: ObservableObject {
             queue.append(Toast(symbol: "star.circle.fill", title: String(localized: "Seviye \(level): \(Journey.rankName(level))"),
                                detail: String(localized: "Yeni bir seviyeye yükseldin"), share: .sky))
         }
+        for task in update.pathTasks {
+            let xp = PathPlan.taskXP
+            queue.append(Toast(symbol: task.kind.symbol, title: String(localized: "Yol görevi tamam · +\(xp) XP"),
+                               detail: task.title))
+        }
+        if let n = update.pathDayDone {
+            queue.append(Toast(symbol: "map.fill", title: String(localized: "\(n). gün tamam!"),
+                               detail: isPremium ? String(localized: "İstersen hemen \(n + 1). güne devam et.")
+                                                 : String(localized: "Yarın \(n + 1). gün açılır."),
+                               share: .sky))
+            let dayTotal = journey.pathTasksDone * PathPlan.taskXP + PathPlan.dayXP
+                + (update.pathChest ? PathPlan.chestXP : 0)
+            pathCelebration = PathCelebration(day: n, stars: journey.pathRecord(for: n)?.stars ?? 1,
+                                              xp: dayTotal, chest: update.pathChest)
+        }
+        if update.pathChest {
+            let xp = PathPlan.chestXP
+            queue.append(Toast(symbol: "gift.fill", title: String(localized: "Sandık açıldı · +\(xp) XP"),
+                               detail: String(localized: "Yedi günü bitirdin, ödülün hazır.")))
+        }
         for badge in update.badges {
             queue.append(Toast(symbol: badge.symbol, title: String(localized: "Yeni rozet: \(badge.title)"), detail: badge.detail,
                                share: .badge(badge)))
@@ -204,6 +249,7 @@ final class AppModel: ObservableObject {
         let happy = (update.allQuests && journey.currentStreak() >= 3)
             || (update.levelUp ?? 0) >= 3
             || update.badges.contains(.streak7)
+            || update.pathChest
         if happy { askForReviewOncePerVersion() }
     }
 

@@ -91,11 +91,7 @@
  "kısaltma": {"en": "abbreviation", "es": "abreviatura", "de": "Abkürzung", "fr": "abréviation", "it": "abbreviazione", "ja": "略語", "ko": "약어"},
  "dayanıklı, çabuk toparlanan": {"en": "tough, quick to recover", "es": "resiliente, que se recupera rápido", "de": "widerstandsfähig, erholt sich schnell", "fr": "résilient, qui se remet vite", "it": "resiliente, che si riprende in fretta", "ja": "回復力のある、立ち直りが早い", "ko": "회복력 있는, 금방 회복하는"},
 
- "Manzaralar": {"en": "Landscapes", "es": "Paisajes", "de": "Landschaften", "fr": "Paysages", "it": "Paesaggi", "ja": "風景", "ko": "풍경"},
  "Tatlı": {"en": "Cute", "es": "Tierno", "de": "Süß", "fr": "Mignon", "it": "Carino", "ja": "かわいい", "ko": "귀여운"},
- "Havalı": {"en": "Cool", "es": "Atrevido", "de": "Cool", "fr": "Stylé", "it": "Cool", "ja": "クール", "ko": "멋진"},
- "Sade ve şık": {"en": "Simple & chic", "es": "Sencillo y elegante", "de": "Schlicht & schick", "fr": "Simple & chic", "it": "Semplice ed elegante", "ja": "シンプル＆シック", "ko": "심플 & 시크"},
- "Renkler": {"en": "Colors", "es": "Colores", "de": "Farben", "fr": "Couleurs", "it": "Colori", "ja": "カラー", "ko": "컬러"},
  "Dağ gölü": {"en": "Mountain lake", "es": "Lago de montaña", "de": "Bergsee", "fr": "Lac de montagne", "it": "Lago di montagna", "ja": "山の湖", "ko": "산속 호수"},
  "Sahil": {"en": "Seaside", "es": "Costa", "de": "Küste", "fr": "Bord de mer", "it": "Mare", "ja": "海辺", "ko": "바닷가"},
  "Kapadokya": {"en": "Cappadocia", "es": "Capadocia", "de": "Kappadokien", "fr": "Cappadoce", "it": "Cappadocia", "ja": "カッパドキア", "ko": "카파도키아"},
@@ -134,12 +130,7 @@
  "Bu widget için bir tema seç.": {"en": "Choose a theme for this widget.", "es": "Elige un tema para este widget.", "de": "Wähle ein Design für dieses Widget.", "fr": "Choisis un thème pour ce widget.", "it": "Scegli un tema per questo widget.", "ja": "このウィジェットのテーマを選んでください。", "ko": "이 위젯의 테마를 선택하세요."},
  "Ayarlar'da seçtiğin tema": {"en": "The theme you chose in Settings", "es": "El tema que elegiste en Ajustes", "de": "Das Design aus den Einstellungen", "fr": "Le thème choisi dans Réglages", "it": "Il tema scelto in Impostazioni", "ja": "設定で選んだテーマ", "ko": "설정에서 고른 테마"},
  "Uygulamadaki tema": {"en": "App theme", "es": "Tema de la app", "de": "App-Design", "fr": "Thème de l'app", "it": "Tema dell'app", "ja": "アプリのテーマ", "ko": "앱 테마"},
- "Manzara": {"en": "Landscape", "es": "Paisaje", "de": "Landschaft", "fr": "Paysage", "it": "Paesaggio", "ja": "風景", "ko": "풍경"},
- "Manzara · Premium": {"en": "Landscape · Premium", "es": "Paisaje · Premium", "de": "Landschaft · Premium", "fr": "Paysage · Premium", "it": "Paesaggio · Premium", "ja": "風景・プレミアム", "ko": "풍경 · 프리미엄"},
  "Tatlı · Premium": {"en": "Cute · Premium", "es": "Tierno · Premium", "de": "Süß · Premium", "fr": "Mignon · Premium", "it": "Carino · Premium", "ja": "かわいい・プレミアム", "ko": "귀여운 · 프리미엄"},
- "Havalı · Premium": {"en": "Cool · Premium", "es": "Atrevido · Premium", "de": "Cool · Premium", "fr": "Stylé · Premium", "it": "Cool · Premium", "ja": "クール・プレミアム", "ko": "멋진 · 프리미엄"},
- "Sade ve şık · Premium": {"en": "Simple & chic · Premium", "es": "Sencillo y elegante · Premium", "de": "Schlicht & schick · Premium", "fr": "Simple & chic · Premium", "it": "Semplice ed elegante · Premium", "ja": "シンプル＆シック・プレミアム", "ko": "심플 & 시크 · 프리미엄"},
- "Renkler · Premium": {"en": "Colors · Premium", "es": "Colores · Premium", "de": "Farben · Premium", "fr": "Couleurs · Premium", "it": "Colori · Premium", "ja": "カラー・プレミアム", "ko": "컬러 · 프리미엄"},
  "Sonraki kelime": {"en": "Next word", "es": "Siguiente palabra", "de": "Nächstes Wort", "fr": "Mot suivant", "it": "Parola successiva", "ja": "次の単語", "ko": "다음 단어"},
  "Widget'ta sıradaki kelimeyi gösterir.": {"en": "Shows the next word on the widget.", "es": "Muestra la siguiente palabra en el widget.", "de": "Zeigt das nächste Wort im Widget.", "fr": "Affiche le mot suivant sur le widget.", "it": "Mostra la parola successiva nel widget.", "ja": "ウィジェットに次の単語を表示します。", "ko": "위젯에 다음 단어를 보여줘요."},
  "LIDA · her gün yeni bir kelime": {"en": "LIDA · a new word every day", "es": "LIDA · una palabra nueva cada día", "de": "LIDA · jeden Tag ein neues Wort", "fr": "LIDA · un nouveau mot chaque jour", "it": "LIDA · una parola nuova ogni giorno", "ja": "LIDA・毎日新しい単語", "ko": "LIDA · 매일 새로운 단어"},
@@ -164,5 +155,12 @@
  "Simgeyi değiştirince iOS kısa bir bilgi penceresi gösterir.": {"en": "When you change the icon, iOS shows a short confirmation.", "es": "Al cambiar el icono, iOS muestra un breve aviso.", "de": "Wenn du das Symbol änderst, zeigt iOS kurz einen Hinweis.", "fr": "Quand tu changes d'icône, iOS affiche un court message.", "it": "Quando cambi icona, iOS mostra un breve avviso.", "ja": "アイコンを変えると、iOSが短い確認メッセージを表示します。", "ko": "아이콘을 바꾸면 iOS가 짧은 안내 창을 보여줘요."},
  "Simge değiştirilemedi": {"en": "Couldn't change the icon", "es": "No se pudo cambiar el icono", "de": "Symbol konnte nicht geändert werden", "fr": "Impossible de changer l'icône", "it": "Impossibile cambiare l'icona", "ja": "アイコンを変更できませんでした", "ko": "아이콘을 바꾸지 못했어요"},
  "Biraz sonra tekrar dene.": {"en": "Please try again in a moment.", "es": "Inténtalo de nuevo en un momento.", "de": "Versuch es gleich noch einmal.", "fr": "Réessaie dans un instant.", "it": "Riprova tra poco.", "ja": "しばらくしてからもう一度お試しください。", "ko": "잠시 후 다시 시도해 주세요."},
- "%@ simgesi Premium'a özel": {"en": "The %@ icon is Premium", "es": "El icono %@ es de Premium", "de": "Das Symbol „%@“ gibt es nur mit Premium", "fr": "L'icône %@ est réservée à Premium", "it": "L'icona %@ è Premium", "ja": "アイコン「%@」はプレミアム限定です", "ko": "%@ 아이콘은 프리미엄 전용이에요"}
+ "%@ simgesi Premium'a özel": {"en": "The %@ icon is Premium", "es": "El icono %@ es de Premium", "de": "Das Symbol „%@“ gibt es nur mit Premium", "fr": "L'icône %@ est réservée à Premium", "it": "L'icona %@ è Premium", "ja": "アイコン「%@」はプレミアム限定です", "ko": "%@ 아이콘은 프리미엄 전용이에요"},
+ "Günün sorusu": {"en": "Question of the day", "es": "Pregunta del día", "de": "Frage des Tages", "fr": "Question du jour", "it": "Domanda del giorno", "ja": "今日の問題", "ko": "오늘의 문제"},
+ "ne demek?": {"en": "what does it mean?", "es": "¿qué significa?", "de": "was bedeutet das?", "fr": "ça veut dire quoi ?", "it": "cosa significa?", "ja": "どういう意味？", "ko": "무슨 뜻일까요?"},
+ "Doğru!": {"en": "Correct!", "es": "¡Correcto!", "de": "Richtig!", "fr": "Bonne réponse !", "it": "Giusto!", "ja": "正解！", "ko": "정답!"},
+ "Olmadı, doğrusu yeşil olan": {"en": "Not quite, the green one is right", "es": "Casi, la verde es la correcta", "de": "Knapp daneben, die grüne ist richtig", "fr": "Raté, la bonne est en vert", "it": "Quasi, quella verde è giusta", "ja": "残念、緑が正解", "ko": "아쉬워요, 초록색이 정답이에요"},
+ "Günün sorusunu cevapla": {"en": "Answer the question of the day", "es": "Responder la pregunta del día", "de": "Frage des Tages beantworten", "fr": "Répondre à la question du jour", "it": "Rispondi alla domanda del giorno", "ja": "今日の問題に答える", "ko": "오늘의 문제에 답하기"},
+ "Şık": {"en": "Choice", "es": "Opción", "de": "Antwort", "fr": "Choix", "it": "Opzione", "ja": "選択肢", "ko": "보기"},
+ "Etkinlik": {"en": "Activity", "es": "Actividad", "de": "Aktivität", "fr": "Activité", "it": "Attività", "ja": "アクティビティ", "ko": "활동"}
 }

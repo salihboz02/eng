@@ -4,6 +4,7 @@ import SwiftUI
 struct PracticeView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
+    @Environment(CoachTour.self) private var tour: CoachTour?
     @State private var active: PracticeMode?
     @State private var showPaywall = false
     @State private var favoritesRun = false
@@ -12,29 +13,44 @@ struct PracticeView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
-                    ReviewBanner(due: model.journey.dueReviews().count, boxes: boxCounts) {
-                        start(.review)
-                    }
-                    FavoritesRow(count: model.favoriteCount) {
-                        start(.quiz, favoritesOnly: true)
-                    }
-                    Text("Oyunlar")
-                        .font(.title3.weight(.bold))
-                        .padding(.top, 8)
-                    ForEach(PracticeMode.games) { mode in
-                        GameRow(mode: mode, locked: !premium.isActive && remaining == 0) {
-                            start(mode)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 14) {
+                        ReviewBanner(due: model.journey.dueReviews().count, boxes: boxCounts) {
+                            start(.review)
                         }
+                        FavoritesRow(count: model.favoriteCount) {
+                            start(.quiz, favoritesOnly: true)
+                        }
+                        // Tur yalnız başlığı ve ilk iki oyunu gösterir (bütün liste küçük ekrana sığmaz).
+                        VStack(alignment: .leading, spacing: 14) {
+                            Text("Oyunlar")
+                                .font(.title3.weight(.bold))
+                                .padding(.top, 8)
+                            ForEach(Array(PracticeMode.games.prefix(2))) { mode in
+                                gameRow(mode)
+                            }
+                        }
+                        .coachMark(.practiceGames)
+                        .id(CoachMarkID.practiceGames)
+                        ForEach(Array(PracticeMode.games.dropFirst(2))) { mode in
+                            gameRow(mode)
+                        }
+                        Text(footnote)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .padding(.top, 4)
                     }
-                    Text(footnote)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .padding(.top, 4)
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 24)
                 }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 24)
+                // Uygulama turu ekran dışındaki yeri isterse ortaya kaydırılır.
+                .onChange(of: tour?.scrollTarget, initial: true) { _, target in
+                    guard target == .practiceGames else { return }
+                    withAnimation(.easeInOut(duration: 0.35)) {
+                        proxy.scrollTo(CoachMarkID.practiceGames, anchor: .center)
+                    }
+                }
             }
             .background(Color(.systemGroupedBackground))
             .navigationTitle("Pratik")
@@ -52,6 +68,12 @@ struct PracticeView: View {
         .sheet(isPresented: $showPaywall) {
             PaywallView(highlight: String(localized: "Bugünkü \(DailyUsage.freeLimit) ücretsiz oyun turun bitti"))
                 .environmentObject(premium)
+        }
+    }
+
+    private func gameRow(_ mode: PracticeMode) -> some View {
+        GameRow(mode: mode, locked: !premium.isActive && remaining == 0) {
+            start(mode)
         }
     }
 
@@ -232,6 +254,8 @@ struct PracticeSessionView: View {
     let mode: PracticeMode
     /// Yalnızca favori kelimelerle oyna (Pratik → Favorilerim).
     var favoritesOnly = false
+    /// Sonuç bu oyun sayılsın (yol haritası: istenen oyuna kelime yetmeyince hızlı test açılır).
+    var creditAs: PracticeMode? = nil
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
     @Environment(\.dismiss) private var dismiss
@@ -241,6 +265,12 @@ struct PracticeSessionView: View {
     @State private var startXP = 0
     @State private var round = 0
     @State private var showPaywall = false
+
+    init(mode: PracticeMode, favoritesOnly: Bool = false, creditAs: PracticeMode? = nil) {
+        self.mode = mode
+        self.favoritesOnly = favoritesOnly
+        self.creditAs = creditAs
+    }
 
     var body: some View {
         NavigationStack {
@@ -301,7 +331,7 @@ struct PracticeSessionView: View {
     private func finish(_ result: PracticeOutcome) {
         // Tekrarda her cevap ayrı işlenir; oyunlarda tur sonunda.
         if mode != .review {
-            model.record(.practice(correct: result.correct, total: result.total))
+            model.record(.practice(correct: result.correct, total: result.total, mode: (creditAs ?? mode).rawValue))
         }
         gainedXP = max(0, model.journey.xp - startXP)
         outcome = result
@@ -361,7 +391,7 @@ private struct ChoiceGame: View {
             }
         }
         .padding(20)
-        .sensoryFeedback(trigger: tick) { _, _ in lastRight ? .success : .error }
+        .haptic(trigger: tick) { _, _ in lastRight ? HapticEvent.success : HapticEvent.error }
         .onAppear(perform: playIfNeeded)
         .onChange(of: index) { playIfNeeded() }
     }
@@ -637,7 +667,7 @@ private struct LetterGame: View {
             controls
         }
         .padding(20)
-        .sensoryFeedback(trigger: tick) { _, _ in phase == .solved ? .success : .error }
+        .haptic(trigger: tick) { _, _ in phase == .solved ? HapticEvent.success : HapticEvent.error }
     }
 
     private var slots: some View {
@@ -847,7 +877,8 @@ private struct MatchGame: View {
             right = words.shuffled()
             start = Date()
         }
-        .sensoryFeedback(trigger: tick) { _, _ in lastRight ? .success : .error }
+        // Doğru çift: .success; yanlış eşleşme: .error.
+        .haptic(trigger: tick) { _, _ in lastRight ? HapticEvent.success : HapticEvent.error }
     }
 
     private func tile(_ text: String, id: String, side: Side) -> some View {

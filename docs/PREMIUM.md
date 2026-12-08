@@ -11,24 +11,36 @@ kurulumu bitmiş olmalı.
 | Diller | 8 dilin hepsi, her yönde | aynı |
 | Kategoriler | Günlük Konuşma | hepsi (Aşk & Duygular, İş, Mühendislik, Akademik/YDS, Seyahat, Sağlık) |
 | Sınav paketleri (YDS/YÖKDİL, YDT, IELTS/TOEFL; İngilizce–Türkçe) | Her paketin ilk bölümü ve testleri | hepsi |
-| Temalar | Dağ gölü, Çiçek bahçesi, Galaksi, Kağıt, Kategoriye göre, Mor, Gece | yaklaşık 30 temanın hepsi |
+| Temalar | 10 tema: Dağ gölü, Sakura, Kuzey ışıkları, Galaksi, Çiçek bahçesi, Tavşan ve bulutlar, Gece sürüşü, Kağıt, Kategoriye göre, Mor | 65 temanın hepsi (30 eski + 35 fotoğraf) |
 | Günün Kelimesi widget'ı | Küçük boy ve kilit ekranı aksesuarları | + orta ve büyük boy |
 | "Seri ve görevler" widget'ı | Kilitli önizleme | Ana ekran ve kilit ekranı |
-| Uygulama simgesi | Varsayılan | + 5 alternatif simge (Gece, Gün batımı, Okyanus, Sakura, Altın) |
+| Uygulama simgesi | Klasik | 7 simgenin hepsi: Klasik + Gece, Gün batımı, Okyanus, Sakura, Altın, Kutup ışığı (Aurora) |
 | Dersler | Günde 1 ders | Sınırsız |
+| Yol haritası (İlerleme sekmesi) | Takvim gününde 1 yeni plan günü (ertesi gün kendiliğinden açılır) | Gün bitince "Hemen devam et" ile sıradaki gün |
 | Telaffuz koçu | Günde 3 deneme | Sınırsız |
 | Kelime avı | Günde 3 av | Sınırsız |
 | Pratik oyunları | Günde 3 tur (tekrar kutuları sınırsız) | Sınırsız |
 | Favoriler | En çok 20 kelime | Sınırsız |
-| Gün içi hatırlatmalar | Var (Ayarlar'dan kapanır) | Var |
+| Gün içi hatırlatmalar | Günlük hatırlatma açıkken gelir (ayrı düğmesi yok) | aynı |
 | Görevler, seri, rozetler, gökyüzü | Var | Var |
 | Paylaşım kartları | Var (Premium temalar kilitli) | Bütün temalarla |
 
-Ödeme ekranı şuralarda açılır: ilk açılış turunun sonunda Premium olmayan herkese (kapatılabilir),
-ana ekrandaki davet kartında, Ayarlar'daki kilitli kategori/temalarda ve Ayarlar → Uygulama
-simgesi'ndeki kilitli simgelerde, paylaşım stüdyosundaki kilitli temalarda, sınav ekranındaki
-kilitli bölümlerde, günlük hak (ders, pratik, av, koç) bitince, favori
-sınırı dolunca ve kilitli orta/büyük Günün Kelimesi ya da "Seri ve görevler" widget'ına dokununca.
+**Temalar beş kategoride:** Doğa, Gece, Tatlı, Macera, Sade (renk temaları Sade'de). Kullanıcının
+ürettiği **35 fotoğraf teması** (`art-src/temalar/themes.json`) hepsi Premium; gece hali yok.
+Ücretsiz 10 tema yukarıdaki tabloda; `midnight` (Gece mavisi) dahil geri kalan her şey Premium.
+
+**Ödeme ekranı ne sıklıkla kendiliğinden açılır** (uygulama öne gelince, Premium olmayanlara):
+kurulum gününde en çok 3 kez (ilki uygulama turu bitince ya da atlanınca, sonrakiler en az 60 dakika
+arayla), sonraki günlerde en çok 2 kez (günün ilk açılışı ve en az 4 saat sonra). Bu sürümden önce
+kurmuş olanlar doğrudan günde en çok 2 kuralına girer. Satın alma durumu App Store'dan öğrenilmeden,
+açılış ya da tur sürerken veya başka bir pencere açıkken açılmaz. Kapat düğmesi hemen görünür;
+ücretsiz sürüm tam kullanılabilir.
+
+Ödeme ekranı ayrıca şuralarda açılır: ana ekrandaki davet kartında, Ayarlar → Kişiselleştir'deki
+kilitli tema, kategori ve uygulama simgelerinde, paylaşım stüdyosundaki kilitli temalarda, sınav
+ekranındaki kilitli bölümlerde, günlük hak (ders, pratik, av, koç) bitince, favori sınırı dolunca,
+yol haritasında ücretsizken "Hemen devam et"e basınca ve kilitli orta/büyük Günün Kelimesi ya da
+"Seri ve görevler" widget'ına dokununca.
 
 ## 1. Sözleşme, banka, vergi
 
@@ -46,7 +58,8 @@ Yılda 1 milyon $'ın altında kazanıyorsan Apple'ın payı %30 yerine **%15** 
 
 ## 3. Ürünleri oluştur
 
-Kimlikler **birebir** aynı olmalı; kod bunları arıyor (`ios/App/PremiumStore.swift`).
+Kimlikler **birebir** aynı olmalı; kod bunları arıyor (`ios/Shared/PremiumEntitlement.swift`;
+uygulama ve widget aynı kimlikleri kullanır).
 Yalnızca iki abonelik var: yıllık ve aylık. Başka ürün açma.
 
 **Abonelikler** (App Store Connect → uygulaman → Para Kazanma → Abonelikler):
@@ -89,6 +102,10 @@ Yalnızca iki abonelik var: yıllık ve aylık. Başka ürün açma.
 | Korece | LIDA Premium 연간 | LIDA Premium 월간 | 모든 카테고리·테마, 무제한 연습 |
 
 Her ürüne inceleme için ödeme ekranının bir ekran görüntüsünü ekle.
+
+6. **Billing Grace Period (fatura ek süresi):** Abonelikler sayfasında aç (16 gün, bütün
+   yenilemeler). Kartı reddedilen abone ek sürede Premium'u kaybetmez; uygulama ve widget bu
+   aboneleri Premium sayar (`docs/GUVENLIK.md` A-4).
 
 ## 4. Uygulama sayfası
 

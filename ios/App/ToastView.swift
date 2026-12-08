@@ -15,13 +15,20 @@ struct Toast: Identifiable, Equatable {
 /// Sıradaki kutlamayı ekranın üstünde gösterir; birkaç saniye sonra ya da dokununca kapanır.
 /// Kök görünümde ve tam ekran açılan sayfalarda (koç, kamera, pratik) kullanılır.
 /// Paylaşılabilir kutlamalarda "Paylaş" düğmesi paylaşım stüdyosunu açar.
+/// Uygulama turu sürerken kutlamalar sırada bekler (karartmanın üstünde çıkmasın); tur bitince gösterilir.
 struct ToastOverlay: View {
     /// "Paylaş" düğmesi gösterilsin mi? (Paylaşım stüdyosunun kendisinde gösterilmez.)
     var allowsShare: Bool
 
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
+    @Environment(CoachTour.self) private var tour: CoachTour?
     @State private var studio: ShareRequest?
+
+    /// Şu an gösterilecek kutlama; tur sürerken yok (sıra korunur).
+    private var visibleToast: Toast? {
+        tour?.isActive == true ? nil : model.toasts.first
+    }
 
     init(allowsShare: Bool = true) {
         self.allowsShare = allowsShare
@@ -29,7 +36,7 @@ struct ToastOverlay: View {
 
     var body: some View {
         ZStack {
-            if let toast = model.toasts.first {
+            if let toast = visibleToast {
                 ToastBanner(toast: toast, onShare: shareAction(for: toast))
                     .id(toast.id)
                     .transition(.move(edge: .top).combined(with: .opacity))
@@ -50,8 +57,9 @@ struct ToastOverlay: View {
         }
         .padding(.horizontal, 16)
         .padding(.top, 4)
-        .animation(.spring(response: 0.45, dampingFraction: 0.85), value: model.toasts.first?.id)
-        .sensoryFeedback(.success, trigger: model.toasts.first?.id) { _, new in new != nil }
+        .animation(.spring(response: 0.45, dampingFraction: 0.85), value: visibleToast?.id)
+        // Kutlama bildirimi (görev, rozet, seviye) ödül titreşimiyle gelir.
+        .haptic(.reward, trigger: visibleToast?.id) { _, new in new != nil }
         .sheet(item: $studio) { request in
             ShareStudioView(request: request)
                 .environmentObject(model)

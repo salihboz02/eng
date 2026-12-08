@@ -1,8 +1,8 @@
 import SwiftUI
-import UIKit
 
-/// Harf harf yazılan metin (daktilo efekti). Her harfte (boşluklar hariç) yazıyla aynı anda hafif
-/// bir titreşim olur; metin çok hızlı yazılıyorsa titreşim seyrelir (iki titreşim arası en az 30 ms).
+/// Harf harf yazılan metin (daktilo efekti). Her harfte (boşluklar hariç) yazıyla aynı anda
+/// `Haptics.typed(_:)` titreşimi olur; metin çok hızlı yazılıyorsa titreşim seyrelir (iki titreşim
+/// arası en az `Haptics.minimumTypeGap`, 40 ms).
 ///
 /// - Metin önceden çevrilmiş verilir: `TypewriterText(String(localized: "Merhaba!"))`. Düz metin
 ///   çevrilmez (çeviri denetimi onu "String olarak kalmış metin" diye uyarır).
@@ -25,10 +25,6 @@ struct TypewriterText: View {
     /// Yazılmış harf (Character) sayısı.
     @State private var shown = 0
     @State private var finished = false
-
-    /// İki titreşim arasındaki en kısa süre: daha hızlı yazılan metinde her harf titremez.
-    private static let minimumHapticGap: Duration = .milliseconds(30)
-    private static let hapticIntensity: CGFloat = 0.5
 
     /// - Parameters:
     ///   - text: Çevrilmiş metin (`String(localized:)`).
@@ -88,26 +84,19 @@ struct TypewriterText: View {
             return
         }
         // Titreşim motoru önceden hazırlanır: ilk harf gecikmesiz titrer.
-        let generator = haptics ? UIImpactFeedbackGenerator(style: .light) : nil
-        generator?.prepare()
-        let clock = ContinuousClock()
-        var lastTap: ContinuousClock.Instant?
+        if haptics { Haptics.prepare(.type) }
         do {
             if shown == 0 && startDelay > 0 {
                 try await Task.sleep(for: .seconds(startDelay))
-                generator?.prepare()
+                if haptics { Haptics.prepare(.type) }
             }
             while shown < characters.count {
                 try await Task.sleep(for: .seconds(characterDelay))
                 if finished || Task.isCancelled { return }
                 let character = characters[shown]
                 shown += 1
-                guard let generator, !character.isWhitespace else { continue }
-                let now = clock.now
-                if let lastTap, lastTap.duration(to: now) < Self.minimumHapticGap { continue }
-                generator.impactOccurred(intensity: Self.hapticIntensity)
-                generator.prepare()
-                lastTap = now
+                // Harf ekrana geldiği anda titreşir (boşluk sessiz, aralık sınırı Haptics'te).
+                if haptics { Haptics.typed(character) }
             }
             finish()
         } catch {

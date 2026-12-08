@@ -68,16 +68,21 @@ struct StreakProvider: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<StreakEntry>) -> Void) {
         let journey = Journey.load()
         let settings = AppSettings.load()
-        let calendar = Calendar.current
-        let now = Date()
-        // Gece yarısı görevler yenilenir; ertesi gece de çalışılmadıysa seri sıfırlanır.
-        // Premium açılıp kapanınca uygulama widget'ları yeniler (AppModel.settings).
-        let tomorrow = calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: now) ?? now)
-        let dayAfter = calendar.date(byAdding: .day, value: 1, to: tomorrow) ?? tomorrow
-        let entries = [now, tomorrow, dayAfter].map {
-            StreakEntry(date: $0, journey: journey, seed: settings.seed, premium: settings.premium)
+        Task {
+            // Premium App Store'dan doğrulanır (önbellekteki bayrak elle değiştirilebilir); yalnız
+            // bu zaman çizelgesi için, önbelleğe yazılmaz. Cevap gecikirse önbellek kullanılır.
+            let premium = await PremiumEntitlement.widgetPremium(cached: settings.premium)
+            let calendar = Calendar.current
+            let now = Date()
+            // Gece yarısı görevler yenilenir; ertesi gece de çalışılmadıysa seri sıfırlanır.
+            // Premium açılıp kapanınca uygulama widget'ları yeniler (AppModel.settings).
+            let tomorrow = calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: now) ?? now)
+            let dayAfter = calendar.date(byAdding: .day, value: 1, to: tomorrow) ?? tomorrow
+            let entries = [now, tomorrow, dayAfter].map {
+                StreakEntry(date: $0, journey: journey, seed: settings.seed, premium: premium)
+            }
+            completion(Timeline(entries: entries, policy: .atEnd))
         }
-        completion(Timeline(entries: entries, policy: .atEnd))
     }
 }
 

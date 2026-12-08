@@ -25,13 +25,12 @@ struct AppSettings: Equatable {
     var reminderOn: Bool = false
     /// Hatırlatma saati, gece yarısından itibaren dakika (varsayılan 20.00).
     var reminderMinutes: Int = 20 * 60
-    /// Gün içi hatırlatmalar: günlük hatırlatma açıkken gün içinde rastgele bir saatte kısa bir
-    /// ipucu ya da test bildirimi (bkz. Reminders). Varsayılan açık; eski kurulumlarda da açık başlar.
-    var dayNudges: Bool = true
     /// Favori kelimeler (Word.id), en yenisi başta. Yedeğe girmez, widget okumaz.
     var favorites: [String] = []
     /// Seçilen sınav paketi (Dersler'deki sınav yolu); nil: sınav seçilmedi.
     var exam: ExamPack? = nil
+    /// Dinamik Ada'da günün sorusu (Live Activity, App/LiveQuiz.swift). Varsayılan açık.
+    var liveQuiz: Bool = true
 
     static let intervalOptions = [5, 15, 30, 60, 120, 240]
     /// Premium değilken en çok bu kadar favori eklenebilir.
@@ -51,8 +50,11 @@ struct AppSettings: Equatable {
     /// Gerçekte kullanılan tema: Premium yoksa Premium temalar yerine ücretsiz varsayılan.
     var activeTheme: WordTheme { usable(theme) }
 
-    /// Premium yoksa Premium temalar yerine ücretsiz varsayılan tema.
-    func usable(_ theme: WordTheme) -> WordTheme { premium || theme.isFree ? theme : .fallback }
+    /// Premium yoksa Premium temalar yerine ücretsiz varsayılan tema. (Kayıtta artık olmayan bir
+    /// tema adı varsa `WordTheme(rawValue:)` zaten nil döner ve yükleme varsayılanı kullanır.)
+    func usable(_ theme: WordTheme) -> WordTheme {
+        premium || theme.isFree ? theme : .fallback
+    }
 
     /// Gerçekte kullanılan sınav paketi: sınav kelimeleri İngilizce–Türkçe olduğu için yalnızca
     /// Türkçe → İngilizce çiftinde.
@@ -146,11 +148,13 @@ struct AppSettings: Equatable {
         static let reminderOn = "reminderOn"
         static let reminderMinutes = "reminderMinutes"
         static let favorites = "favorites"
-        static let dayNudges = "dayNudges"
+        /// Eski "Gün içi hatırlatmalar" düğmesi (kaldırıldı); yalnız eski değeri silmek için.
+        static let legacyDayNudges = "dayNudges"
         static let exam = "exam"
+        static let liveQuiz = "liveQuiz"
         static let all = [onboarded, level, topics, interval, seed, known, shift, theme, hunted, premium,
                           appearance, themeMigrated, nativeLanguage, targetLanguage,
-                          reminderOn, reminderMinutes, favorites, dayNudges, exam]
+                          reminderOn, reminderMinutes, favorites, exam, liveQuiz]
     }
 
     static func load() -> AppSettings {
@@ -203,9 +207,10 @@ struct AppSettings: Equatable {
             s.reminderMinutes = min(max(d.integer(forKey: Key.reminderMinutes), 0), 24 * 60 - 1)
         }
         s.favorites = d.stringArray(forKey: Key.favorites) ?? []
-        // Anahtar hiç yazılmamışsa (yeni ya da eski kurulum) açık.
-        s.dayNudges = d.object(forKey: Key.dayNudges) as? Bool ?? true
+        // Gün içi dürtmeler artık günlük hatırlatmayla birlikte gelir; eski düğmenin değeri bir kez silinir.
+        if d.object(forKey: Key.legacyDayNudges) != nil { d.removeObject(forKey: Key.legacyDayNudges) }
         s.exam = d.string(forKey: Key.exam).flatMap(ExamPack.init(rawValue:))
+        if d.object(forKey: Key.liveQuiz) != nil { s.liveQuiz = d.bool(forKey: Key.liveQuiz) }
         return s
     }
 
@@ -227,12 +232,12 @@ struct AppSettings: Equatable {
         d.set(reminderOn, forKey: Key.reminderOn)
         d.set(reminderMinutes, forKey: Key.reminderMinutes)
         d.set(favorites, forKey: Key.favorites)
-        d.set(dayNudges, forKey: Key.dayNudges)
         if let exam {
             d.set(exam.rawValue, forKey: Key.exam)
         } else {
             d.removeObject(forKey: Key.exam)
         }
+        d.set(liveQuiz, forKey: Key.liveQuiz)
     }
 
     // MARK: - Zaman dilimi

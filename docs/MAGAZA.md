@@ -98,8 +98,8 @@ uygulamalar) bu üç alanda yok.
 **Anahtar kelimeler** (97/100):
 `ingilizce,ispanyolca,almanca,fransızca,italyanca,japonca,korece,widget,sözlük,sınav,telaffuz,kart`
 
-**Tanıtım metni** (147/170):
-Her gün yeni bir kelime: gündüz/gece manzaralı widget'lar, günlük görevler, oyunlar ve her
+**Tanıtım metni** (135/170):
+Her gün yeni bir kelime: 65 temalı widget'lar, günlük görevler, oyunlar ve her
 öğrendiğin kelimenin bir yıldız olduğu kişisel gökyüzün.
 
 **Açıklama:**
@@ -111,10 +111,10 @@ Her gün yeni bir kelime: gündüz/gece manzaralı widget'lar, günlük görevle
 > Ana dilini ve öğrenmek istediğin dili sen seç: İngilizce, İspanyolca, Almanca, Fransızca,
 > İtalyanca, Japonca, Korece ve Türkçe. Japonca ve Korecede okunuşlar da yazılı.
 >
-> MANZARALI WIDGET'LAR
-> Dağ gölü, Kapadokya balonları, Boğaz, kuzey ışıkları, sakura, neon şehir, mermer… Telefon koyu
-> moddayken her manzaranın gece hali gelir. Her widget'ın temasını ayrı seç: tatlı, havalı ya da
-> sade ve şık.
+> TEMALI WIDGET'LAR
+> Doğa, Gece, Tatlı, Macera ve Sade kategorilerinde 65 tema: dağ gölü, Kapadokya balonları, Kyoto,
+> kuzey ışıkları, İstanbul gecesi, bulutta kedi, gece sürüşü, mermer… 35'i fotoğraf teması. Telefon
+> koyu moddayken çizilen manzaraların gece hali gelir. Her widget'ın temasını ayrı seç.
 >
 > GÖREVLER VE GÖKYÜZÜN
 > Her gün üç yeni görev, gün serisi, seviyeler ve rozetler. Öğrendiğin her kelime kişisel
@@ -147,7 +147,7 @@ Her gün yeni bir kelime: gündüz/gece manzaralı widget'lar, günlük görevle
 > LIDA PREMIUM
 > Bütün kategoriler (Aşk ve Duygular, İş, Seyahat, Sağlık, Mühendislik, Akademik/YDS), bütün
 > temalar, sınav paketlerinin bütün bölümleri, orta ve büyük Günün Kelimesi widget'ı, Seri ve
-> görevler widget'ı, 5 farklı uygulama simgesi; sınırsız ders, pratik, kelime avı, telaffuz koçu
+> görevler widget'ı, 6 farklı uygulama simgesi; sınırsız ders, pratik, kelime avı, telaffuz koçu
 > ve favori. Yıllık (1 hafta ücretsiz deneme) ya da aylık. Abonelik, dönem bitmeden en az 24 saat
 > önce iptal edilmezse kendiliğinden yenilenir; App Store hesap ayarlarından yönetilir.
 >
@@ -165,8 +165,8 @@ Her gün yeni bir kelime: gündüz/gece manzaralı widget'lar, günlük görevle
 **Keywords** (95/100):
 `vocabulary,spanish,german,french,italian,japanese,korean,turkish,flashcards,language,lockscreen`
 
-**Promotional text** (141/170):
-A new word every day: day and night landscape widgets, daily quests, mini games and a personal
+**Promotional text** (130/170):
+A new word every day: widgets in 65 themes, daily quests, mini games and a personal
 sky where every word you learn becomes a star.
 
 **Description:**
@@ -178,10 +178,11 @@ sky where every word you learn becomes a star.
 > Choose your native language and the one you want to learn: English, Spanish, German, French,
 > Italian, Japanese, Korean or Turkish. Japanese and Korean words come with readings.
 >
-> LANDSCAPE WIDGETS
-> Mountain lake, Cappadocia balloons, the Bosphorus, northern lights, sakura, neon city, marble…
-> Each scene switches to its night version in Dark Mode. Theme every widget on its own: cute,
-> cool or clean and elegant.
+> THEMED WIDGETS
+> 65 themes across Nature, Night, Cute, Adventure and Minimal: mountain lake, Cappadocia balloons,
+> Kyoto, northern lights, Istanbul at night, a cat on a cloud, night drive, marble… 35 of them are
+> photo themes. In Dark Mode the illustrated scenes switch to their night version. Theme every
+> widget on its own.
 >
 > QUESTS AND YOUR SKY
 > Three new quests every day, streaks, levels and badges. Every word you learn becomes a star in
@@ -213,7 +214,7 @@ sky where every word you learn becomes a star.
 >
 > LIDA PREMIUM
 > All categories, all themes, every section of the exam packs, medium and large Word of the Day
-> widgets, the Streak & quests widget, 5 alternate app icons, and unlimited lessons, practice,
+> widgets, the Streak & quests widget, 6 alternate app icons, and unlimited lessons, practice,
 > word hunt, coach and favorites.
 > Yearly (1-week free trial) or monthly. Subscriptions renew automatically unless cancelled at
 > least 24 hours before the end of the period; manage them in your App Store account settings.
@@ -229,13 +230,20 @@ iPhone için 6,9 inç (1320×2868) ekran görüntüleri yeterli; App Store küç
 küçültür. Önerilen sıra (her birinin üstünde kısa bir başlık):
 
 1. **"Kilit ekranında her gün yeni bir kelime"**: Dağ gölü teması, kilit ekranı widget'ları.
-2. **"Gündüz ve gece manzaraları"**: aynı ana ekran, açık ve koyu modda yan yana.
-3. **"Her widget'a ayrı tema"**: tatlı, havalı ve sade temalardan üç widget.
+2. **"Gündüz ve gece manzaraları"**: çizilen bir temayla aynı ana ekran, açık ve koyu modda yan yana
+   (fotoğraf temalarının gece hali yok).
+3. **"Her widget'a ayrı tema"**: Doğa, Tatlı ve Macera gibi farklı kategorilerden üç widget.
 4. **"8 dil, her yönde"**: açılış ekranının dil seçimi.
 5. **"Görevler, seri ve gökyüzün"**: İlerleme sekmesi.
 6. **"Oyunlarla pekiştir"**: Pratik sekmesi ve bir oyun.
 7. **"Kamerayla kelime avı"**: kameranın bir nesneyi tanıdığı an.
 8. **"Arkadaşlarınla paylaş"**: hikaye ve "bil bakalım" kartları.
+9. **"Gün gün yol haritası"**: İlerleme sekmesinin üstündeki yol; tamamlanan günler, nabız atan
+   aktif gün ve sandık düğümü.
+10. **"Uygulamayı gezdiren tur"**: tanıtım turunun bir adımı (karartılmış ekranda vurgulanan kelime
+    kartı ve balon).
+
+App Store en çok 10 ekran görüntüsü kabul eder; ilk üçü aramada görünür, en güçlüleri başa koy.
 
 Ekran görüntüleri için gerçek bir iPhone'da ekran görüntüsü al (yan tuş + ses açma). Başlıklar ve
 çerçeve sonra eklenebilir.
@@ -260,6 +268,7 @@ uyduğu için ayrıca beyan gerekmez. Aynı bilgiler `ios/Shared/PrivacyInfo.xcp
 
 > LIDA hesap gerektirmez. Ayarlar → Hesap'taki Apple ya da Google ile giriş isteğe bağlıdır
 > ve yalnızca ilerlemeyi yedekler; hesap aynı yerden "Hesabı sil" ile uygulamanın içinde silinir.
-> Premium özellikleri denemek için ödeme ekranındaki sandbox satın alma
-> kullanılabilir. Kamera kelime avı ve telaffuz koçu için izin istenir; görüntü ve ses telefon
-> dışına gönderilmez (konuşma tanıma Apple'ın hizmetini kullanabilir).
+> Premium özellikleri denemek için ödeme ekranındaki sandbox satın alma kullanılabilir.
+> Ödeme ekranı her zaman kapatılabilir; ücretsiz sürüm tam kullanılabilir. Kamera kelime avı ve
+> telaffuz koçu için izin istenir; görüntü ve ses telefon dışına gönderilmez (konuşma tanıma
+> Apple'ın hizmetini kullanabilir).

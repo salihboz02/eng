@@ -592,7 +592,7 @@ private struct PlanCard: View {
             .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
         .buttonStyle(.plain)
-        .sensoryFeedback(.selection, trigger: selected)
+        .haptic(.select, trigger: selected, when: { _, isOn in isOn })
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }

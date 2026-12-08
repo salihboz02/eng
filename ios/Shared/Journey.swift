@@ -29,6 +29,20 @@ struct Journey: Equatable {
     /// Gün → o gün bitirilen ders sayısı (Dersler sekmesi; son 120 gün).
     var lessons: [String: Int] = [:]
 
+    // Yol haritası (JourneyPath.swift). Kaçırılan gün kaybettirmez; plan günleri ardışıktır.
+    /// Sıradaki (ya da süren) plan günü, 1'den.
+    var pathDay = 1
+    /// Süren plan gününün başladığı takvim günü; nil ise gün başlamadı (ya da bitti).
+    var pathStarted: String?
+    /// Süren (ya da bugün biten) plan gününün görevleri; gün başlarken çözülüp kaydedilir.
+    var pathTasks: [PathTask] = []
+    /// Görev sırası ("0", "1"…) → ilerleme; "right"/"asked": günün doğru ve soru sayısı.
+    var pathProgress: [String: Int] = [:]
+    /// Sıradaki plan gününün en erken başlayabileceği gün; nil ise hemen.
+    var pathUnlock: String?
+    /// Plan günü ("1", "2"…) → bittiği gün ve yıldızı.
+    var pathLog: [String: PathDayRecord] = [:]
+
     /// Seri widget'ının türü; uygulama ilerleme değişince bu widget'ı yeniler.
     static let widgetKind = "StreakWidget"
 
@@ -145,7 +159,7 @@ struct Journey: Equatable {
         case .hunt:
             steps[.hunt] = 1
             counters["hunt", default: 0] += 1
-        case .practice(let correct, let total):
+        case .practice(let correct, let total, _):
             counters["practice", default: 0] += 1
             if total > 0 && correct * 5 >= total * 4 { steps[.practice] = 1 }
             if total > 0 && correct == total { counters["perfect", default: 0] += 1 }
@@ -178,6 +192,9 @@ struct Journey: Equatable {
             update.allQuests = true
             counters["allQuests", default: 0] += 1
         }
+
+        // Yol haritası: gün kendiliğinden başlar, görev ilerler, gün biter (XP olayınkine eklenir).
+        gained += advancePath(event, now: now, update: &update)
 
         if gained > 0 {
             xp += gained
@@ -285,6 +302,7 @@ extension Journey: Codable {
     private enum CodingKeys: String, CodingKey {
         case xp, streak, bestStreak, lastActiveDay, history, stars, badges
         case questDay, questProgress, questsDone, bonusDone, todayCounts, counters, review, lessons
+        case pathDay, pathStarted, pathTasks, pathProgress, pathUnlock, pathLog
     }
 
     /// Yeni alanlar eklendikçe eski kayıtlar da okunabilsin diye her alan isteğe bağlı.
@@ -305,6 +323,14 @@ extension Journey: Codable {
         counters = try c.decodeIfPresent([String: Int].self, forKey: .counters) ?? [:]
         review = try c.decodeIfPresent([String: ReviewCard].self, forKey: .review) ?? [:]
         lessons = try c.decodeIfPresent([String: Int].self, forKey: .lessons) ?? [:]
+        let storedPathDay = try c.decodeIfPresent(Int.self, forKey: .pathDay) ?? 1
+        pathDay = max(1, storedPathDay)
+        pathStarted = try c.decodeIfPresent(String.self, forKey: .pathStarted)
+        // Tanınmayan görev türü (daha yeni bir sürümden) bütün kaydı bozmasın.
+        pathTasks = (try? c.decodeIfPresent([PathTask].self, forKey: .pathTasks)) ?? []
+        pathProgress = try c.decodeIfPresent([String: Int].self, forKey: .pathProgress) ?? [:]
+        pathUnlock = try c.decodeIfPresent(String.self, forKey: .pathUnlock)
+        pathLog = (try? c.decodeIfPresent([String: PathDayRecord].self, forKey: .pathLog)) ?? [:]
     }
 }
 
@@ -316,7 +342,8 @@ enum JourneyEvent {
     case review(correct: Bool)
     case coach(Int)
     case hunt
-    case practice(correct: Int, total: Int)
+    /// Pratik turu bitti. `mode`: oyunun ham değeri (PracticeMode.rawValue); ders içi test nil.
+    case practice(correct: Int, total: Int, mode: String? = nil)
     case share
     /// Dersler sekmesinde bir ders bitti.
     case lesson
@@ -342,7 +369,7 @@ enum JourneyEvent {
         case .review(let correct): return correct ? 2 : 1
         case .coach(let score): return score >= 70 ? 5 : 1
         case .hunt, .share: return 10
-        case .practice(let correct, _): return correct * 2
+        case .practice(let correct, _, _): return correct * 2
         case .lesson: return 15
         }
     }
@@ -368,6 +395,12 @@ struct JourneyUpdate {
     var allQuests = false
     var badges: [Badge] = []
     var levelUp: Int?
+    /// Bu olayla biten yol görevleri.
+    var pathTasks: [PathTask] = []
+    /// Bu olayla biten plan günü.
+    var pathDayDone: Int?
+    /// Biten gün sandık günüydü (her 7. gün).
+    var pathChest = false
 }
 
 /// Günlük görev türleri.
@@ -438,6 +471,9 @@ enum Badge: String, CaseIterable, Identifiable {
     case athlete
     case flawless
     case polyglot
+    // Yeni rozetler hep sona eklenir (ham değerler kayıtlarda anahtar).
+    case pathWeek
+    case pathMonth
 
     var id: String { rawValue }
 
@@ -458,6 +494,8 @@ enum Badge: String, CaseIterable, Identifiable {
         case .athlete: return String(localized: "Antrenman")
         case .flawless: return String(localized: "Kusursuz")
         case .polyglot: return String(localized: "Poliglot")
+        case .pathWeek: return String(localized: "Yolcu")
+        case .pathMonth: return String(localized: "Uzun yol")
         }
     }
 
@@ -478,6 +516,8 @@ enum Badge: String, CaseIterable, Identifiable {
         case .athlete: return String(localized: "10 pratik turu bitirdin")
         case .flawless: return String(localized: "Bir pratik turunda hepsini bildin")
         case .polyglot: return String(localized: "İki ayrı dilde kelime öğrendin")
+        case .pathWeek: return String(localized: "Yol haritasında 7 gün bitirdin")
+        case .pathMonth: return String(localized: "Yol haritasında 30 gün bitirdin")
         }
     }
 
@@ -498,6 +538,8 @@ enum Badge: String, CaseIterable, Identifiable {
         case .athlete: return "figure.run"
         case .flawless: return "crown.fill"
         case .polyglot: return "globe.europe.africa.fill"
+        case .pathWeek: return "map.fill"
+        case .pathMonth: return "flag.checkered"
         }
     }
 
@@ -518,6 +560,8 @@ enum Badge: String, CaseIterable, Identifiable {
         case .athlete: return (j.counters["practice"] ?? 0) >= 10
         case .flawless: return (j.counters["perfect"] ?? 0) >= 1
         case .polyglot: return Set(j.stars.map(Self.language(of:))).count >= 2
+        case .pathWeek: return (j.counters["pathDays"] ?? 0) >= 7
+        case .pathMonth: return (j.counters["pathDays"] ?? 0) >= 30
         }
     }
 

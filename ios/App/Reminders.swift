@@ -3,7 +3,7 @@ import UserNotifications
 
 /// Yerel bildirimler; hiçbir sunucu yok, hepsi telefonda kurulur.
 /// - Günlük hatırlatma: seçilen saatte, o günün kelimesiyle.
-/// - Gün içi hatırlatmalar (`AppSettings.dayNudges`, günlük hatırlatma açıkken): 11.00–20.30
+/// - Gün içi hatırlatmalar (günlük hatırlatma açıkken her zaman; ayrı düğmesi yok): 11.00–20.30
 ///   arasında rastgele bir saatte kısa, merak uyandıran bir bildirim (sıradaki kelimeden ipucu,
 ///   seri, tekrar kutusu, kısa test…). Çoğu gün bir tane, bazı günler iki; sessiz gelir.
 /// Uygulama her arka plana geçtiğinde önümüzdeki günler yeniden kurulur, böylece o gün zaten
@@ -85,10 +85,9 @@ enum Reminders {
             scheduled += 1
         }
 
-        if settings.dayNudges {
-            scheduleNudges(settings: settings, journey: journey, store: store, now: now,
-                           budget: pendingLimit - scheduled)
-        }
+        // Gün içi dürtmeler günlük hatırlatmaya bağlı: hatırlatma açıksa (yukarıdaki guard) kurulur.
+        scheduleNudges(settings: settings, journey: journey, store: store, now: now,
+                       budget: pendingLimit - scheduled)
     }
 
     // MARK: - Gün içi hatırlatmalar

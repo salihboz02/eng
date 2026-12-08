@@ -1,8 +1,19 @@
-# Polyglow (eski adı eng) — proje notları
+# Yönetici kuralları (Orchestrator)
+
+Bu bölüm ana oturum içindir; `.claude/agents/` altındaki bir alt ajansan bu bölümü atla ve kendi talimatına uy.
+
+- Sen baş yöneticisin (Orchestrator). Büyük kod bloklarını doğrudan yazma; işi alt ajanlara dağıt.
+- Kalite token tasarrufundan önce gelir: işin gerektirdiği her uzmanı kullan. Kod değiştiren her işten sonra `tester` ve `reviewer` çalışır.
+- Büyük işte sıra: `researcher` → `architect` (plan) → `db-specialist` / `backend-dev` / `frontend-dev` → `tester` → `reviewer`. Hesap, satın alma, gizlilik ya da CI değiştiyse `security-auditor`; hata çıkarsa `debugger`.
+- Ajana eksiksiz iş ver: hedef, ilgili dosyalar, kısıtlar, bitti ölçütü.
+
+# LIDA (eski adları Polyglow, eng) — proje notları
 
 iPhone için 8 dilde kelime öğreten widget uygulaması. Kullanıcıyla Türkçe konuşulur;
 proje adım adım büyütülüyor (README'deki yol haritası). Android sürümü kullanıcının isteğiyle silindi.
-Görünen ad Polyglow; klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği ve Eng.ipa adı eski kaldı.
+Görünen ad LIDA (Learn It Daily, Anywhere; mağaza: tr "LIDA: Kelime Öğren", diğer diller docs/MAGAZA.md);
+klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği, Keychain servisi (`polyglow.account`), site adresi
+(`salihboz02.github.io/polyglow`) ve Eng.ipa adı eski kaldı.
 
 - Kelimeler iki kaynaktan gelir:
   - İngilizce→Türkçe: `words/<kategori>/*.txt`, satır `kelime|tür|türkçe|örnek`. Seviye dosya adından
@@ -40,22 +51,44 @@ Görünen ad Polyglow; klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği
     uygulamayı açmadan "Sonraki" düğmesi (`NextWordIntent`; sırayı `shift`'te ilerletir, uygulama
     açılınca `AppModel.syncFromWidget()` alır). iOS widget'ı tek dokunuşla ekletmez: rehber
     `App/WidgetGuideView.swift`; widget ana ekranda yoksa Bugün ekranında hatırlatma çıkar.
+  - Ayarlar: ana liste `SettingsView` (Premium · Hesap · Öğrenme · Hatırlatma (+ Günün sorusu) · Kişiselleştir →
+    · Widget ekle · Destek ve hakkında →); alt sayfalar `SettingsPersonalizeView` (tema, görünüm, simge, kelime
+    aralığı, kategoriler, bildiklerim) ve `SettingsAboutView` (geri bildirim, gizlilik, sürüm, turu tekrar izle).
+    Uygulama simgesi 7 seçenek (Klasik ücretsiz + 6 Premium, Aurora dahil).
+  - Uygulama turu: ayrı ekran değil, uygulamanın içinde gerçek yerleri vurgular (`CoachMarks.swift`:
+    `CoachMarkID`, `CoachTour`, `.coachMark(_:)`; görünüm `CoachTourView.swift`). Onboarding bitince bir kez
+    (`coachTourDone`), tekrar izleme ödeme ekranı açmaz. Ödeme ekranı sıklığı `PaywallGate.swift`
+    (kurulum günü ≤3, sonra günde ≤2).
   - Paylaşım: `ShareStudio.swift` (stüdyo, paylaşım penceresi), `ShareCards.swift` (kartlar, QR).
-  - Marka: `Shared/Brand.swift` (ad, vektör logo, QR bağlantısı `shareURL`, `appStoreID`).
-  - Bağlantı adresi `polyglow://journey|premium`; eski `eng://` da kabul edilir.
+  - Marka: `Shared/Brand.swift` (ad, QR bağlantısı `shareURL`, `appStoreID`). Logo: dört köşeli yıldız, ortada
+    daire pencere ve yedigen; uygulama içinde sade tek renk `LidaMark`, simge taklidi `LidaAppIcon`.
+    Uygulama simgesi ve Premium alternatif simgeler (`AppIconPicker.swift`, `AppIconManager.enforce`)
+    `tools/make_icon.py` ile üretilir; simgede yıldız ve yedigen ışıltı renginde (beyaz değil).
+  - Bağlantı adresi `lida://journey|premium`; eski `polyglow://` ve `eng://` da kabul edilir.
+  - Sınav paketleri: `words/exam/{yds,ydt,ielts}/*.txt` → `exam-*.json`; `Shared/Exam.swift`, `ExamPlan.swift`,
+    `App/ExamView.swift` (Dersler → Sınavım; her paketin ilk bölümü ücretsiz). Hedef `AppSettings.exam`.
+  - Bildirimler `Reminders.swift`: günlük hatırlatma; hatırlatma açıkken (`reminderOn`) gün içi kısa dürtmeler de
+    kurulur (ayrı düğme yok; eski `dayNudges` anahtarı yalnızca temizlenir).
+  - Live Activity "Günün sorusu" (Dinamik Ada'da iki şıklı test): model ve cevap niyeti
+    `Shared/QuizActivity.swift` (`QuizActivityAttributes`, `AnswerQuizIntent`, `LiveQuizStore`),
+    başlatma `App/LiveQuiz.swift`, görünüm `Widget/QuizLiveActivity.swift`. Otomatik akış
+    (`AppSettings.liveQuiz`, varsayılan açık): uygulama öne gelince günde bir kez başlar, arka plana
+    geçince günde bir kez uyarıyla Ada'da açılır; cevap App Group'a yazılır, `AppModel.syncLiveQuiz()`
+    aynı gün ise tekrar kutusunu günceller, günün ilk cevabına XP verir (`claimReward`). Ayarlar → "3 saniye sonra dene" herkese açık test düğmesi.
 - Derleme: bu makine Linux (Xcode, Swift, node yok). Swift kodu yalnızca GitHub Actions'ta
-  (`.github/workflows/ios.yml`, Xcode 16) derlenir — dikkatli yaz, CI loguna göre düzelt.
+  (`.github/workflows/ios.yml`, macos-26, en yeni kararlı Xcode ≥ 26) derlenir — dikkatli yaz, CI loguna göre düzelt.
   Her push'ta imzasız Eng.ipa artifact'i üretilir (ücretsiz deneme: `docs/TELEFONDA_DENE.md`);
   TestFlight sadece elle tetiklenir (`docs/BULUT_MAC.md`). Kullanıcı şimdilik ücretsiz yolu seçti.
 - Premium: StoreKit 2 (`ios/App/PremiumStore.swift`, ödeme ekranı `PaywallView.swift`); ürün
-  kimlikleri `polyglow.premium.yearly/monthly/lifetime` (App Store Connect adımları: `docs/PREMIUM.md`).
+  kimlikleri `lida.premium.yearly/monthly` (yalnızca iki abonelik, yıllıkta 1 hafta deneme) (App Store Connect adımları: `docs/PREMIUM.md`).
   Ücretsiz/Premium kuralı `AppSettings.activeTopics/activeTheme` + `premium` bayrağında (widget da
-  okur); günlük haklar `DailyUsage` (koç, av, pratik). Diller ve paylaşım herkese ücretsiz.
+  okur); orta/büyük Günün Kelimesi ve Seri widget'ı Premium; günlük haklar `DailyUsage` (koç, av, pratik).
+  Diller ve paylaşım herkese ücretsiz.
   İmzasız CI derlemesi `SIDELOAD` derleme bayrağıyla gelir: satın alma çalışmadığı için Premium
-  Ayarlar → Geliştirici'den açılır/kapanır; TestFlight/App Store derlemesinde bu kod yok.
+  Ayarlar → Destek ve hakkında → Geliştirici'den açılır/kapanır; TestFlight/App Store derlemesinde bu kod yok.
 - Hesap (isteğe bağlı): `App/Account.swift` (Firebase Auth + Firestore REST, SDK yok; Apple ve Google
   ile giriş, yedek `users/{uid}` belgesinde), arayüz `App/AccountSection.swift` (Ayarlar → Hesap; geri
-  bildirim penceresi de orada). Firebase ayarı `ios/App/GoogleService-Info.plist` commit edilmez; CI
+  bildirim penceresi Ayarlar → Destek ve hakkında'da). Firebase ayarı `ios/App/GoogleService-Info.plist` commit edilmez; CI
   `FIREBASE_PLIST_B64` secret'ından yazar, yoksa giriş kapalı derlenir. SIDELOAD'da Apple ile giriş
   gizli. Kurulum: `docs/GIRIS.md`. Geri bildirim adresi `Brand.feedbackEmail`.
 - Mağaza: metinler `docs/MAGAZA.md`, gizlilik `docs/GIZLILIK.md` (kopyası `site/gizlilik.html`,
@@ -67,3 +100,8 @@ Görünen ad Polyglow; klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği
   http.server üzerinden sahte Scriptable API ile test et.
 - Görseller: `python3 tools/make_backgrounds.py` (tema manzaraları), `python3 tools/make_icon.py`
   (simge: normal, koyu, tinted; site görselleri).
+  35 fotoğraf teması kullanıcıdan gelir (Claude tema görseli üretmez): `art-src/temalar/themes.json` (+ commit
+  edilmeyen jpg'ler) → `python3 tools/import_themes.py` (tek görsel, gece hali yok; `WordTheme.isPhoto/isLightPhoto`,
+  kare kırpma `focusY`); make_backgrounds.py bunlara dokunmaz. Temalar 5 kategoride (`ThemeFamily`: Doğa, Gece,
+  Tatlı, Macera, Sade; renk temaları `isColor`, Sade'de). Ücretsiz 10 tema: lake, sakura, northern, galaxy,
+  blossom, bunny, nightdrive, paper, auto, violet; fotoğraf temalarının hepsi Premium.

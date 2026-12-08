@@ -424,8 +424,8 @@ struct CameraHuntView: View {
                 camera.start()
             }
             .onDisappear { camera.stop() }
-            // Nesne kararlı biçimde tanınınca hafif bir titreşim: "buldum".
-            .sensoryFeedback(.success, trigger: camera.steady) { _, found in found != nil }
+            // Nesne kararlı biçimde tanınınca güçlü bir titreşim: "buldum".
+            .haptic(.reward, trigger: camera.steady) { _, found in found != nil }
             .sheet(isPresented: $showPaywall) {
                 PaywallView(highlight: String(localized: "Bugünkü \(DailyUsage.freeLimit) ücretsiz kelime avı hakkın doldu"))
                     .environmentObject(premium)
@@ -684,7 +684,7 @@ private struct HuntResultCard: View {
         }
         .padding(20)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .sensoryFeedback(.success, trigger: added)
+        .haptic(.success, trigger: added) { _, isAdded in isAdded }
     }
 }
 

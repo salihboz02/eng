@@ -36,7 +36,7 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         # Premium'a özel alternatif simgeler (App/AppIconPicker.swift; görseller tools/make_icon.py).
         # actool bunları Info.plist'e CFBundleAlternateIcons olarak yazar. Adlar AppIcon enum'uyla aynı.
-        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: [AppIcon-Night, AppIcon-Sunset, AppIcon-Ocean, AppIcon-Sakura, AppIcon-Gold]
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: [AppIcon-Night, AppIcon-Sunset, AppIcon-Ocean, AppIcon-Sakura, AppIcon-Gold, AppIcon-Aurora]
         # Translation iOS 17.4+; daha eski iOS'ta da açılabilsin diye zayıf bağla.
         OTHER_LDFLAGS: ["$(inherited)", "-weak_framework", "Translation"]
     info:
@@ -54,6 +54,9 @@ targets:
         NSSpeechRecognitionUsageDescription: Söylediğin kelimeyi yazıya çevirip telaffuzunu puanlamak için.
         # Paylaşım penceresindeki "Görseli Kaydet" için (yalnızca ekleme izni; fotoğraflar okunmaz).
         NSPhotoLibraryAddUsageDescription: Paylaşım kartlarını fotoğraflarına kaydedebilmen için.
+        # Dinamik Ada'da "Günün sorusu" (Live Activity): App/LiveQuiz.swift başlatır,
+        # Widget/QuizLiveActivity.swift çizer. Bu anahtar olmadan Activity.request hata verir.
+        NSSupportsLiveActivities: true
         # Widget bağlantıları: lida://premium (kilitli orta/büyük ve seri widget'ı), lida://journey (seri).
         # Eski polyglow:// ve eng:// adresleri de çalışmaya devam eder.
         CFBundleURLTypes:

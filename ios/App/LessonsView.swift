@@ -38,6 +38,7 @@ struct LessonsView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
     @Environment(\.accentInk) private var ink
+    @Environment(CoachTour.self) private var tour: CoachTour?
     @State private var lesson: [Word] = []
     @State private var running: LessonRun?
     @State private var showPaywall = false
@@ -64,23 +65,35 @@ struct LessonsView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(spacing: 18) {
-                    weekStrip
-                    if let exam = model.settings.activeExam, model.store.hasExam(exam) {
-                        examCard(exam)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(spacing: 18) {
+                        weekStrip
+                        if let exam = model.settings.activeExam, model.store.hasExam(exam) {
+                            examCard(exam)
+                                .coachMark(.examCard)
+                                .id(CoachMarkID.examCard)
+                        }
+                        todayCard
+                            .coachMark(.lessonsToday)
+                            .id(CoachMarkID.lessonsToday)
+                        if !model.journey.dueReviews().isEmpty {
+                            reviewCard
+                        }
+                        steps
+                        // Sınav paketleri yalnızca İngilizce–Türkçe çiftinde (AppSettings.activeExam).
+                        // Davet turda gösterilmez; tur adımı yalnız seçili sınavın kartı için.
+                        if model.settings.activeExam == nil && model.settings.pair.isClassic {
+                            examInvite
+                        }
                     }
-                    todayCard
-                    if !model.journey.dueReviews().isEmpty {
-                        reviewCard
-                    }
-                    steps
-                    // Sınav paketleri yalnızca İngilizce–Türkçe çiftinde (AppSettings.activeExam).
-                    if model.settings.activeExam == nil && model.settings.pair.isClassic {
-                        examInvite
-                    }
+                    .padding(20)
                 }
-                .padding(20)
+                // Uygulama turu ekran dışındaki yeri isterse ortaya kaydırılır.
+                .onChange(of: tour?.scrollTarget, initial: true) { _, target in
+                    guard let target, target == .examCard || target == .lessonsToday else { return }
+                    withAnimation(.easeInOut(duration: 0.35)) { proxy.scrollTo(target, anchor: .center) }
+                }
             }
             .background(Color(.systemGroupedBackground))
             .navigationTitle("Dersler")
@@ -514,7 +527,9 @@ struct LessonSessionView: View {
             }
         }
         .themeAccent(model.settings.activeTheme)
-        .sensoryFeedback(trigger: tick) { _, _ in lastRight ? .success : .error }
+        .haptic(trigger: tick) { _, _ in lastRight ? HapticEvent.success : HapticEvent.error }
+        // Kart çevirme (sonraki/önceki kart).
+        .haptic(.tap, trigger: card)
         .onAppear {
             // Mini test yalnızca günlük derste burada kurulur. Sınavdaki çalışma (.study) ve test soruları
             // hazır gelir (ExamPlan, izinli bölümlerin şıkları); boş gelse de paketin tamamından kurulmaz.

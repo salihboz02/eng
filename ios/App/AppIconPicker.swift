@@ -15,6 +15,7 @@ enum AppIcon: String, CaseIterable, Identifiable {
     case ocean = "Ocean"  // l10n-ignore
     case sakura = "Sakura"  // l10n-ignore
     case gold = "Gold"  // l10n-ignore
+    case aurora = "Aurora"  // l10n-ignore
 
     var id: String { rawValue }
 
@@ -32,6 +33,7 @@ enum AppIcon: String, CaseIterable, Identifiable {
         case .ocean: return String(localized: "Okyanus")
         case .sakura: return String(localized: "Sakura")
         case .gold: return String(localized: "Altın")
+        case .aurora: return String(localized: "Kuzey ışıkları")
         }
     }
 
@@ -213,7 +215,8 @@ private struct AppIconTile: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .sensoryFeedback(.selection, trigger: selected)
+        // Yalnız seçilen kutucuk titreşir (seçimi bırakan sessiz).
+        .haptic(.select, trigger: selected, when: { _, isSelected in isSelected })
         .accessibilityLabel(icon.title)
         .accessibilityValue(stateText)
         .accessibilityAddTraits(selected ? .isSelected : [])

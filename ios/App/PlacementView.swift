@@ -124,7 +124,10 @@ struct PlacementView: View {
             }
         }
         .themeAccent(model.settings.activeTheme)
-        .sensoryFeedback(trigger: tick) { _, _ in lastRight ? .success : .error }
+        // Doğru güçlü başarı, yanlış belirgin hata; "Bilmiyorum" yalnız hafif dokunuş.
+        .haptic(trigger: tick) { _, _ in lastRight ? HapticEvent.success : (skipped ? HapticEvent.tap : HapticEvent.error) }
+        // Test bitip sonuç açılınca kutlama.
+        .haptic(.celebrate, trigger: showsResult) { old, new in !old && new }
     }
 
     private var backdrop: some View {
@@ -222,6 +225,12 @@ struct PlacementView: View {
         if i == question.answer { return .right }
         if i == picked { return .wrong }
         return .dimmed
+    }
+
+    /// Sonuç ekranı görünüyor mu (en az bir cevapla bitmiş test)?
+    private var showsResult: Bool {
+        guard let test else { return false }
+        return test.isFinished && !test.answers.isEmpty
     }
 
     private func choose(_ pick: Int?) {

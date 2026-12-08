@@ -568,6 +568,15 @@ struct PronunciationView: View {
                     model.useFeature(.coach)
                     model.record(.coach(score))
                 }
+                // Sonuç titreşimi: mükemmel telaffuz ödül gibi güçlü, yakın olan başarı, uzak olan uyarı.
+                switch phase {
+                case .result(_, let score):
+                    Haptics.play(score >= 90 ? .reward : score >= 70 ? .success : .warning)
+                case .failed:
+                    Haptics.play(.warning)
+                default:
+                    break
+                }
             }
             .overlay(alignment: .top) { ToastOverlay() }
             .sheet(isPresented: $showPaywall) {
@@ -618,7 +627,6 @@ struct PronunciationView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
-            .sensoryFeedback(score >= 90 ? .success : .warning, trigger: score)
         case .failed(let message):
             Label(message, systemImage: "exclamationmark.bubble")
                 .foregroundStyle(.secondary)
@@ -638,6 +646,7 @@ struct PronunciationView: View {
 
     private var micButton: some View {
         Button {
+            Haptics.play(.tap)
             if coach.isListening {
                 coach.finish()
             } else if locked {

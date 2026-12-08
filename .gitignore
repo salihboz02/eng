@@ -2,3 +2,7 @@
 __pycache__/
 # Firebase ayarı: hiçbir yerde commit edilmez (CI secret'tan yazar, docs/GIRIS.md)
 GoogleService-Info.plist
+# Kullanıcının tema kaynak görselleri (büyük; uygulamaya import_themes.py ile girer)
+art-src/temalar/*.png
+art-src/temalar/*.jpg
+art-src/temalar/*.jpeg

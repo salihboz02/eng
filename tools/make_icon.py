@@ -178,69 +178,103 @@ def draw(size, variant="normal"):
 
 # MARK: - Alternatif simgeler (Premium)
 
-# Logo aynı (yıldız, pencere, yedigen); zemin, ışıma, süs ve logo rengi farklı.
+# Logo aynı (yıldız, pencere, yedigen); zemin, ışıma, süs ve logo rengi farklı. Hepsinde aynı
+# işçilik: logonun altında yumuşak gölge, çevresinde renkli hale, yıldızda iç gölge, sol üstte
+# parlama ve ince kenar ışığı, pencerede iç gölge, yedigen logonun gradyanıyla dolu (beyaz değil).
 # Ad; Assets.xcassets'teki AppIcon-<Ad>.appiconset ve IconPreview-<Ad>.imageset adlarında,
 # ios/App/AppIconPicker.swift'teki AppIcon enum'unda ve ios/project.yml'deki
 # ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES listesinde geçer: dördü aynı kalmalı.
 #   plate: zemin gradyanı (konum, renk), angle: gradyan açısı (45° sol üstten sağ alta, 90° yukarıdan aşağı)
 #   glow: (renk, güç, merkez (x, y) 0–1, erim) yumuşak ışıma
-#   logo: yıldız ve yedigenin gradyanı, logo_glow: (renk, güç) yıldızın çevresindeki ışıltı
+#   vignette: köşeleri koyulaştırma gücü (0–1)
+#   logo: yıldız ve yedigenin gradyanı, logo_angle: gradyan açısı
+#   halo: (renk, güç) yıldızın çevresindeki renkli hale
+#   shade: iç gölgenin rengi, shine: parlamanın gücü
 #   window: penceredeki zemin tonu
-#   dust / waves / petals: süs (yıldız tozu, dalga, sakura yaprağı)
+#   dust / waves / petals / sun / rays / aurora / sparkles: süs
 ALTERNATES = {
-    # Gece: kömür lacivert gökyüzü, yıldız tozu, buz mavisinden mora logo.
+    # Gece: grafit siyahı zemin, soğuk gümüş ay ışığı, yıldız tozu, parlak gümüş logo.
     "Night": dict(
-        plate=[(0, (3, 5, 16)), (0.6, (10, 15, 40)), (1, (26, 32, 76))], angle=60,
-        glow=((86, 128, 255), 0.26, (0.5, 1.0), 0.75),
-        logo=[(0, (168, 238, 255)), (0.3, (118, 186, 255)), (0.55, (100, 118, 255)), (0.8, (156, 96, 244)),
-              (1, (176, 92, 236))],
-        logo_glow=((110, 150, 255), 0.45),
-        window=(6, 9, 26),
-        dust=80,
+        plate=[(0, (30, 32, 38)), (0.55, (12, 13, 16)), (1, (3, 3, 5))], angle=90,
+        glow=((200, 214, 235), 0.16, (0.5, 0.42), 0.62),
+        vignette=0.55,
+        logo=[(0, (255, 255, 255)), (0.22, (236, 240, 246)), (0.42, (146, 152, 166)), (0.5, (118, 124, 138)),
+              (0.62, (222, 227, 236)), (0.8, (168, 174, 188)), (1, (92, 98, 112))], logo_angle=60,
+        halo=((190, 205, 230), 0.32),
+        shade=(40, 44, 56), shine=0.55,
+        window=(8, 8, 11),
+        dust=110,
     ),
-    # Gün batımı: altından mora gökyüzü, logonun arkasında güneş ışıltısı, fildişi logo.
+    # Gün batımı: altından mora gökyüzü, logonun arkasında güneş, ufukta sıcak ışık, fildişi logo.
     "Sunset": dict(
-        plate=[(0, (255, 196, 108)), (0.5, (245, 112, 102)), (1, (116, 38, 112))], angle=90,
-        glow=((255, 236, 186), 0.42, (0.5, 0.5), 0.6),
-        logo=[(0, (255, 252, 244)), (1, (255, 218, 190))],
-        logo_glow=((255, 140, 100), 0.45),
-        window=(176, 58, 108),
+        plate=[(0, (255, 200, 112)), (0.45, (248, 120, 104)), (0.8, (170, 56, 118)), (1, (92, 30, 104))],
+        angle=90,
+        glow=((255, 238, 190), 0.40, (0.5, 0.5), 0.6),
+        vignette=0.25,
+        sun=((255, 244, 214), 0.85),
+        logo=[(0, (255, 253, 247)), (0.6, (255, 232, 210)), (1, (255, 204, 178))],
+        halo=((255, 150, 110), 0.5),
+        shade=(214, 112, 112), shine=0.5,
+        window=(150, 46, 102),
     ),
-    # Okyanus: lacivertten turkuaza, alttan su ışıltısı ve dalgalar.
+    # Okyanus: lacivertten turkuaza, yukarıdan süzülen ışık, su pırıltıları ve dalgalar.
     "Ocean": dict(
-        plate=[(0, (3, 28, 64)), (1, (0, 124, 148))], angle=45,
+        plate=[(0, (2, 22, 56)), (0.55, (0, 82, 120)), (1, (0, 138, 156))], angle=60,
         glow=((64, 232, 214), 0.30, (0.5, 1.0), 0.75),
-        logo=[(0, (140, 252, 226)), (0.5, (30, 172, 222)), (1, (26, 92, 212))],
-        logo_glow=((60, 220, 230), 0.45),
-        window=(3, 34, 70),
-        waves=3,
+        vignette=0.35,
+        rays=((150, 240, 255), 0.10, (0.5, -0.15)),
+        logo=[(0, (170, 255, 236)), (0.45, (40, 190, 228)), (1, (22, 86, 210))],
+        halo=((70, 226, 236), 0.45),
+        shade=(10, 50, 130), shine=0.5,
+        window=(2, 26, 60),
+        waves=4, sparkles=46,
     ),
     # Sakura: açık pembe zemin, uçuşan yapraklar, pembe logo.
     "Sakura": dict(
-        plate=[(0, (255, 243, 247)), (0.55, (252, 212, 226)), (1, (243, 174, 200))], angle=45,
-        glow=((255, 255, 255), 0.55, (0.2, 0.1), 0.7),
-        logo=[(0, (255, 166, 200)), (0.5, (241, 98, 154)), (1, (204, 62, 132))],
-        logo_glow=((240, 110, 160), 0.3),
-        window=(255, 240, 245),
+        plate=[(0, (255, 245, 248)), (0.55, (252, 214, 228)), (1, (240, 168, 196))], angle=45,
+        glow=((255, 255, 255), 0.6, (0.22, 0.12), 0.7),
+        vignette=0.0,
+        logo=[(0, (255, 178, 208)), (0.5, (242, 100, 156)), (1, (200, 56, 126))],
+        halo=((246, 120, 170), 0.32),
+        shade=(150, 30, 90), shine=0.55,
+        window=(255, 238, 244),
         petals=True,
     ),
-    # Altın: sıcak siyah zemin, metalik altın logo.
+    # Altın: sıcak siyah zemin, hafif ışın demeti, bantlı metalik altın logo.
     "Gold": dict(
-        plate=[(0, (24, 20, 14)), (1, (46, 36, 23))], angle=45,
-        glow=((255, 200, 100), 0.22, (0.5, 1.0), 0.75),
-        logo=[(0, (255, 244, 206)), (0.38, (236, 188, 90)), (0.62, (255, 226, 150)), (1, (174, 116, 40))],
-        logo_glow=((255, 196, 90), 0.3),
-        window=(30, 25, 17),
+        plate=[(0, (34, 27, 18)), (0.6, (16, 13, 9)), (1, (8, 6, 4))], angle=90,
+        glow=((255, 200, 100), 0.22, (0.5, 0.5), 0.7),
+        vignette=0.5,
+        sunburst=((255, 214, 130), 0.07),
+        logo=[(0, (255, 246, 210)), (0.3, (238, 190, 92)), (0.5, (255, 232, 160)), (0.72, (200, 140, 52)),
+              (1, (150, 96, 30))], logo_angle=60,
+        halo=((255, 190, 80), 0.36),
+        shade=(110, 64, 14), shine=0.6,
+        window=(22, 17, 11),
+    ),
+    # Kuzey ışıkları: koyu kutup gecesi, yeşilden mora dalgalanan perdeler, yıldız tozu.
+    "Aurora": dict(
+        plate=[(0, (22, 12, 50)), (0.45, (8, 18, 42)), (1, (4, 30, 40))], angle=90,
+        glow=((40, 200, 150), 0.18, (0.5, 0.95), 0.7),
+        vignette=0.45,
+        aurora=True,
+        logo=[(0, (190, 255, 214)), (0.4, (80, 232, 190)), (0.7, (110, 150, 255)), (1, (176, 100, 250))],
+        logo_angle=60,
+        halo=((90, 240, 190), 0.38),
+        shade=(30, 40, 120), shine=0.5,
+        window=(5, 14, 32),
+        dust=70,
     ),
 }
 
 # Sakura yaprakları: (x, y, boy, açı°); yıldızın çevresinde.
 PETALS = [(0.14, 0.17, 1.0, 35), (0.09, 0.50, 0.8, -20), (0.19, 0.87, 1.1, 60), (0.52, 0.94, 0.7, 10),
-          (0.85, 0.86, 0.95, -40), (0.92, 0.55, 0.75, 75), (0.60, 0.07, 0.7, -65), (0.36, 0.06, 0.6, 20)]
+          (0.85, 0.86, 0.95, -40), (0.92, 0.55, 0.75, 75), (0.60, 0.07, 0.7, -65), (0.36, 0.06, 0.6, 20),
+          (0.80, 0.16, 0.55, 15), (0.07, 0.75, 0.5, -55)]
 
 
 def star_dust(big, count, seed=11):
-    """Gökyüzüne serpiştirilmiş küçük yıldızlar (alfa maskesi)."""
+    """Gökyüzüne serpiştirilmiş küçük yıldızlar (alfa maskesi); birkaçı ışıltılı."""
     layer = Image.new("L", (big, big), 0)
     dots = ImageDraw.Draw(layer)
     rng = np.random.default_rng(seed)
@@ -248,18 +282,76 @@ def star_dust(big, count, seed=11):
         px, py = rng.uniform(0, big), rng.uniform(0, big)
         r = rng.uniform(0.0011, 0.0032) * big
         dots.ellipse([px - r, py - r, px + r, py + r], fill=int(rng.uniform(70, 230)))
-    return np.asarray(layer, np.float32) / 255
+    out = np.asarray(layer, np.float32) / 255
+    return np.maximum(out, blur(out, big * 0.004) * 1.6).clip(0, 1)
 
 
 def wave_bands(x, y, big, count):
     """Altta yumuşak dalga çizgileri (alfa maskesi)."""
     out = np.zeros((big, big), np.float32)
     for i in range(count):
-        line = big * (0.80 + 0.06 * i) + big * (0.010 + 0.003 * i) * np.sin(
+        line = big * (0.78 + 0.055 * i) + big * (0.010 + 0.003 * i) * np.sin(
             2 * np.pi * x / (big * (0.30 + 0.06 * i)) + i * 1.7)
         d = np.abs(y - line) / (big * 0.0045)
-        out = np.maximum(out, np.clip(1 - d, 0, 1) * (0.16 - 0.035 * i))
+        out = np.maximum(out, np.clip(1 - d, 0, 1) * (0.20 - 0.035 * i))
     return blur(out, big * 0.002)
+
+
+def sparkles(big, count, seed=5, top=0.62):
+    """Su yüzeyindeki küçük pırıltılar: yatay, ince parıltılar (alfa maskesi), alt bölgede."""
+    layer = Image.new("L", (big, big), 0)
+    dots = ImageDraw.Draw(layer)
+    rng = np.random.default_rng(seed)
+    for _ in range(count):
+        px, py = rng.uniform(0, big), rng.uniform(top, 1) * big
+        w, h = rng.uniform(0.006, 0.016) * big, rng.uniform(0.0012, 0.0025) * big
+        dots.ellipse([px - w, py - h, px + w, py + h], fill=int(rng.uniform(80, 200)))
+    return blur(np.asarray(layer, np.float32) / 255, big * 0.0012)
+
+
+def light_rays(x, y, big, origin, count=7, seed=3):
+    """Bir noktadan yayılan yumuşak ışık hüzmeleri (alfa maskesi)."""
+    ox, oy = origin[0] * big, origin[1] * big
+    ang = np.arctan2(y - oy, x - ox)
+    rng = np.random.default_rng(seed)
+    out = np.zeros((big, big), np.float32)
+    for _ in range(count):
+        a0 = math.radians(rng.uniform(60, 120))
+        width = math.radians(rng.uniform(2.5, 6))
+        out = np.maximum(out, np.clip(1 - np.abs(ang - a0) / width, 0, 1) * rng.uniform(0.5, 1))
+    dist = np.sqrt((x - ox) ** 2 + (y - oy) ** 2) / big
+    return blur(out * np.clip(1.25 - dist, 0, 1), big * 0.01)
+
+
+def sunburst(x, y, big, rays=24):
+    """Merkezden yayılan ince, sönük ışınlar (alfa maskesi)."""
+    ang = np.arctan2(y - big / 2, x - big / 2)
+    band = (0.5 + 0.5 * np.cos(ang * rays)) ** 10
+    dist = np.sqrt((x - big / 2) ** 2 + (y - big / 2) ** 2) / (big * 0.75)
+    return blur(band * np.clip(1 - dist, 0, 1), big * 0.004)
+
+
+def aurora_layer(x, y, big):
+    """Kuzey ışıkları: dalgalı alt kenardan yukarı sönen, dikey çizgili perdeler. (renk, alfa) döndürür."""
+    green, teal, violet = np.array([70, 255, 170.0]), np.array([60, 220, 230.0]), np.array([180, 100, 255.0])
+    color = np.zeros((big, big, 3), np.float32)
+    alpha = np.zeros((big, big), np.float32)
+    # (alt kenar yüksekliği, genlik, dalga boyu, faz, perde boyu, güç)
+    ribbons = [(0.56, 0.10, 1.10, 0.3, 0.46, 0.9), (0.32, 0.06, 0.75, 2.1, 0.30, 0.55)]
+    for base, amp, wl, phase, height, power in ribbons:
+        edge = big * (base + amp * np.sin(2 * np.pi * x / (big * wl) + phase)
+                      + 0.02 * np.sin(2 * np.pi * x / (big * 0.23) + phase * 2))
+        up = (edge - y) / (big * height)            # 0: alt kenar, 1: perdenin tepesi
+        below = (y - edge) / (big * 0.045)
+        a = np.where(up >= 0, np.exp(-up * 1.4), np.exp(-below ** 2))
+        wobble = sum(np.sin(2 * np.pi * x / (big * wl_) + phase * k) for k, wl_ in enumerate((0.031, 0.047, 0.083), 1))
+        streak = 0.62 + 0.38 * (wobble / 3 + 1) / 2
+        a = a * streak * power
+        t = np.clip(up, 0, 1)[..., None]
+        c = np.where(t < 0.3, green + (teal - green) * (t / 0.3), teal + (violet - teal) * np.clip((t - 0.3) / 0.4, 0, 1))
+        color = color * (alpha / np.maximum(alpha + a, 1e-6))[..., None] + c * (a / np.maximum(alpha + a, 1e-6))[..., None]
+        alpha = 1 - (1 - alpha) * (1 - np.clip(a, 0, 1))
+    return color, blur(alpha, big * 0.006)
 
 
 def petal(cx, cy, scale, angle_deg, big):
@@ -276,6 +368,28 @@ def petal(cx, cy, scale, angle_deg, big):
     return pts
 
 
+def shift(m, dx, dy):
+    """Maskeyi (dx, dy) piksel kaydırır; açılan kenar boş kalır."""
+    out = np.zeros_like(m)
+    h, w = m.shape
+    xs, xd = (slice(0, w - dx), slice(dx, w)) if dx >= 0 else (slice(-dx, w), slice(0, w + dx))
+    ys, yd = (slice(0, h - dy), slice(dy, h)) if dy >= 0 else (slice(-dy, h), slice(0, h + dy))
+    out[yd, xd] = m[ys, xs]
+    return out
+
+
+def bevel(img, m, big, shade, shine, depth=0.012):
+    """Şekle iç gölge (sağ alt kenar), sol üstte parlama ve ince kenar ışığı verir."""
+    d = int(big * depth)
+    inner = m * blur(1 - shift(m, -d, -d), big * depth * 1.4)             # sağ alt kenar içte koyu
+    img = over(img, shade, np.clip(inner, 0, 1) * 0.42)
+    rim = m * blur(1 - shift(m, d // 3, d // 3), big * 0.0025)              # sol üst kenar ışığı
+    img = over(img, (255, 255, 255), np.clip(rim, 0, 1) * 0.65 * shine)
+    sheen = linear((big, big), [(0, (1, 1, 1)), (0.42, (0.25, 0.25, 0.25)), (0.55, (0, 0, 0)), (1, (0, 0, 0))])
+    img = over(img, (255, 255, 255), m * sheen[..., 0] * shine * 0.45)     # sol üst yarıda parlama
+    return img
+
+
 def draw_alternate(size, style):
     """ALTERNATES'teki bir stille simge: köşesiz, opak (iOS köşeleri kendisi yuvarlar)."""
     big = size * SS
@@ -283,24 +397,63 @@ def draw_alternate(size, style):
     img = linear((big, big), style["plate"], angle_deg=style.get("angle", 45))
     color, strength, (gx, gy), reach = style["glow"]
     d = np.sqrt((x - big * gx) ** 2 + (y - big * gy) ** 2) / (big * reach)
-    img = over(img, color, np.clip(1 - d, 0, 1) * strength)
+    img = over(img, color, np.clip(1 - d, 0, 1) ** 1.4 * strength)
 
+    # Süsler (logonun arkasında).
+    if style.get("aurora"):
+        tone, alpha = aurora_layer(x, y, big)
+        img = over(img, tone, alpha * 0.75)
+    if style.get("sunburst"):
+        tone, alpha = style["sunburst"]
+        img = over(img, tone, sunburst(x, y, big) * alpha * 1.5)
+    if style.get("rays"):
+        tone, alpha, origin = style["rays"]
+        img = over(img, tone, light_rays(x, y, big, origin) * alpha * 2.5)
+    if style.get("sun"):
+        tone, alpha = style["sun"]
+        r = np.sqrt((x - big / 2) ** 2 + (y - big * 0.5) ** 2) / big
+        img = over(img, tone, np.clip(1 - r / 0.36, 0, 1) ** 2.2 * alpha)
+        # Ufuk: ortanın biraz altında ince, sıcak bir ışık çizgisi.
+        line = np.exp(-((y - big * 0.70) / (big * 0.012)) ** 2) * np.clip(1 - np.abs(x - big / 2) / (big * 0.6), 0, 1)
+        img = over(img, (255, 226, 180), line * 0.35)
     if style.get("dust"):
         img = over(img, (255, 255, 255), star_dust(big, style["dust"]))
     if style.get("waves"):
         img = over(img, (255, 255, 255), wave_bands(x, y, big, style["waves"]))
+    if style.get("sparkles"):
+        img = over(img, (230, 255, 255), sparkles(big, style["sparkles"]))
     if style.get("petals"):
         for i, (px, py, scale, angle) in enumerate(PETALS):
-            tone, alpha = ((255, 255, 255), 0.85) if i % 2 == 0 else ((250, 160, 192), 0.9)
-            img = over(img, tone, blur(mask(petal(px, py, scale, angle, big), big), big * 0.0015) * alpha)
+            pm = mask(petal(px, py, scale, angle, big), big)
+            img = over(img, (200, 90, 130), blur(shift(pm, 0, int(big * 0.006)), big * 0.005) * 0.18)
+            tone, alpha = ((255, 255, 255), 0.88) if i % 2 == 0 else ((250, 160, 192), 0.92)
+            img = over(img, tone, blur(pm, big * 0.0015) * alpha)
+    if style.get("vignette"):
+        r = np.sqrt((x - big / 2) ** 2 + (y - big / 2) ** 2) / (big * 0.72)
+        img = over(img, (0, 0, 0), np.clip(r - 0.55, 0, 1) ** 1.5 * style["vignette"] * 1.6)
 
     star_m, window_m, core_m = logo_masks(big)
-    glow_color, glow_alpha = style["logo_glow"]
-    img = over(img, glow_color, blur(star_m, big * 0.025) * glow_alpha)  # yıldızın ışıltısı
-    logo = linear((big, big), style["logo"])
+    halo_color, halo_alpha = style["halo"]
+    # Renkli hale: geniş ve yakın iki katman.
+    img = over(img, halo_color, blur(star_m, big * 0.07) * halo_alpha)
+    img = over(img, halo_color, blur(star_m, big * 0.02) * halo_alpha * 0.9)
+    # Yumuşak gölge (biraz aşağıda).
+    img = over(img, (0, 0, 0), blur(shift(star_m, 0, int(big * 0.018)), big * 0.02) * 0.32)
+
+    logo = linear((big, big), style["logo"], angle_deg=style.get("logo_angle", 45))
     img = over(img, logo, star_m)
+    img = bevel(img, star_m, big, style["shade"], style["shine"])
+
+    # Pencere: zemin tonu, üst kenarda iç gölge.
     img = over(img, style["window"], window_m)
+    w_in = window_m * blur(1 - shift(window_m, 0, int(big * 0.012)), big * 0.012)
+    img = over(img, (0, 0, 0), np.clip(w_in, 0, 1) * 0.45)
+
+    # Yedigen: pencereye düşen gölgesi, logonun gradyanı ve kendi ışığı.
+    img = over(img, (0, 0, 0), window_m * blur(shift(core_m, 0, int(big * 0.008)), big * 0.008) * 0.4)
     img = over(img, logo, core_m)
+    img = bevel(img, core_m, big, style["shade"], style["shine"], depth=0.006)
+
     rgb = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8), "RGB")
     return rgb.resize((size, size), Image.LANCZOS)
 

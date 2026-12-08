@@ -15,15 +15,20 @@ seçersin; kelimeler buna göre gelir. (Projenin eski adları **Polyglow** ve **
 - **Diller:** İngilizce, İspanyolca, Almanca, Fransızca, İtalyanca, Japonca, Korece ve Türkçe;
   her ana dil / öğrenilecek dil çifti seçilebilir. Japonca ve Korecede okunuş da gösterilir.
 - **Açılış:** gece manzaralı karşılama; ana dil → öğrenilecek dil → seviye → hedef → tema →
-  hatırlatma → ilk kelime.
+  hatırlatma → ilk kelime. Sonra **uygulama turu**: ekran kararır, gerçek yerler (kelime kartı,
+  "Sonraki", telaffuz koçu, kamera, arama, günün dersi, sınav kartı, oyunlar, yol haritası) sırayla
+  vurgulanır; Ayarlar → Destek ve hakkında'dan tekrar izlenebilir.
 - **Sekmeler:** Bugün · Dersler · Pratik · İlerleme · Ayarlar.
   - **Bugün:** tam ekran manzara üstünde cam kelime kartı, sesli okunuş, "Biliyorum", "Sonraki".
   - **Pratik:** aralıklı tekrar (Leitner, 5 kutu) ve beş oyun: hızlı test, dinle ve bul,
     boşluk doldur, harfleri diz, süreli eşleştir.
-  - **İlerleme:** XP ve seviye, gün serisi, günde 3 görev, rozetler, her kelimenin bir yıldız
-    olduğu kişisel gökyüzü, son haftaların etkinliği.
-- **Temalar:** yaklaşık 30 tema, beş ailede (manzaralar, tatlı, havalı, sade ve şık, renkler);
-  her manzaranın gündüz ve gece hali var, telefon koyu moddayken gece hali gelir. Her widget'ın
+  - **İlerleme:** en üstte gün gün **yol haritası** (her plan gününde ders ve oyun görevleri,
+    yıldızlar, haftada bir sandık; ücretsizde günde 1 plan günü, Premium'da "Hemen devam et"),
+    XP ve seviye, gün serisi, günde 3 görev, rozetler, her kelimenin bir yıldız olduğu kişisel
+    gökyüzü, son haftaların etkinliği.
+- **Temalar:** 65 tema, beş kategoride: Doğa, Gece, Tatlı, Macera, Sade (renk temaları Sade'de).
+  10'u ücretsiz, gerisi Premium. Kodla çizilen 22 manzaranın gündüz ve gece hali var (telefon koyu
+  moddayken gece hali gelir); kullanıcının ürettiği 35 fotoğraf temasında tek görsel var. Her widget'ın
   teması ayrı seçilebilir (widget'a basılı tut → Widget'ı Düzenle).
 - **Widget'lar:** "Günün Kelimesi" (kilit ekranı: dikdörtgen, tek satır, yuvarlak; ana ekran:
   küçük, orta, büyük) ve "Seri ve görevler" (ana ekran küçük ve kilit ekranı).
@@ -32,20 +37,21 @@ seçersin; kelimeler buna göre gelir. (Projenin eski adları **Polyglow** ve **
   (sözlükte yoksa iOS 18+ Apple çevirisi).
 - **Paylaşım stüdyosu:** günün kelimesi, "bil bakalım" sorusu, gökyüzü, rozet ve av fotoğrafı
   kartları; hikaye (9:16) ya da kare, gündüz/gece, tema seçimi. Kartlarda logo ve QR kod var.
-- **Hatırlatma:** seçilen saatte günün kelimesiyle yerel bildirim; ayrıca herkese gün içi
-  hatırlatmalar (Ayarlar'dan kapanır).
+- **Hatırlatma:** seçilen saatte günün kelimesiyle yerel bildirim; hatırlatma açıkken gün içinde de
+  kısa dürtmeler gelir (ayrı düğmesi yok; hatırlatmayı kapatınca ikisi de durur).
 - **LIDA Premium:** bütün kategoriler ve temalar, sınav paketlerinin bütün bölümleri (her paketin
   ilk bölümü ve testleri ücretsiz), orta ve büyük Günün Kelimesi widget'ı,
-  "Seri ve görevler" widget'ı (ana ekran ve kilit ekranı), 5 alternatif uygulama simgesi, sınırsız
+  "Seri ve görevler" widget'ı (ana ekran ve kilit ekranı), 6 alternatif uygulama simgesi, sınırsız
   ders, pratik, av, koç ve favori (ücretsizde 20). Ücretsizde küçük Günün Kelimesi widget'ı ve kilit
-  ekranı aksesuarları var. Yıllık (1 hafta ücretsiz deneme) ya da aylık abonelik; ödeme ekranı ilk
-  açılış turunun sonunda da çıkar (kapatılabilir). Diller ve paylaşım herkese ücretsiz.
+  ekranı aksesuarları var. Yıllık (1 hafta ücretsiz deneme) ya da aylık abonelik; ödeme ekranı
+  turun sonunda, kurulum gününde en çok 3, sonra günde en çok 2 kez kendiliğinden de çıkar (hemen
+  kapatılabilir). Diller ve paylaşım herkese ücretsiz.
   → **[docs/PREMIUM.md](docs/PREMIUM.md)**
 
 Linux'ta derlenemez; **GitHub Actions'taki macOS** derler.
 - **Ücretsiz deneme (99 $ gerekmez):** her push'ta imzasız `Eng.ipa` üretilir; ücretsiz Apple ID
   ve iloader ile telefona kurulur (7 günde bir yenilenir) → **[docs/TELEFONDA_DENE.md](docs/TELEFONDA_DENE.md)**
-- **TestFlight (ücretli hesap):** → **[docs/BULUT_MAC.md](docs/BULUT_MAC.md)**
+- **TestFlight ve App Store (ücretli hesap):** → **[docs/BULUT_MAC.md](docs/BULUT_MAC.md)**
 - **Giriş ve bulut yedeği (isteğe bağlı, Firebase):** → [docs/GIRIS.md](docs/GIRIS.md)
 - **Mağaza sayfası metinleri:** → [docs/MAGAZA.md](docs/MAGAZA.md) ·
   gizlilik → [docs/GIZLILIK.md](docs/GIZLILIK.md) · güvenlik → [docs/GUVENLIK.md](docs/GUVENLIK.md)
@@ -107,7 +113,8 @@ Betik Swift dosyalarındaki arayüz metinlerini bulur, her birinin 8 dilde çevi
 ## Görseller
 
 ```bash
-python3 tools/make_backgrounds.py   # tema manzaraları (gündüz/gece)
+python3 tools/make_backgrounds.py   # çizilen 22 temanın manzaraları (gündüz/gece; fotoğraf temalarını atlar)
+python3 tools/import_themes.py      # art-src/temalar/themes.json'daki 35 fotoğraf temasını assetlere al
 python3 tools/make_icon.py          # uygulama simgesi (normal, koyu, tinted) ve site görselleri
 ```
 
@@ -179,3 +186,8 @@ python3 tools/build_words.py --scriptable daily travel
 - [x] İlk açılış turu, Premium widget'lar (orta/büyük Günün Kelimesi, "Seri ve görevler")
 - [x] 5 alternatif uygulama simgesi, gün içi hatırlatmalar, telaffuz koçu düzeltmesi
 - [x] Sınav paketleri: YDS/YÖKDİL, YDT, IELTS/TOEFL (1540 kelime)
+- [x] Gerçek yerleri gösteren animasyonlu uygulama turu, daha güçlü ve sık titreşim
+- [x] Gün gün yol haritası (İlerleme sekmesi): plan günleri, yıldızlar, sandıklar
+- [x] 35 fotoğraf teması, 5 tema kategorisi (Doğa, Gece, Tatlı, Macera, Sade), 7 uygulama simgesi, sadeleşen Ayarlar
+- [x] 35 fotoğraf teması (kullanıcının görselleri), temalar beş kategoride (Doğa, Gece, Tatlı, Macera, Sade)
+- [x] Widget Premium'u App Store'dan doğruluyor; App Store'a gönderim hazırlığı

@@ -13,7 +13,8 @@ Yöntem: otomatik tarama + statik inceleme. Cihaz üzerinde dinamik test yapıla
   2. Depo ve CI'ın ürettiği IPA'lar herkese açık; son iki IPA'da Premium'u açan geliştirici anahtarı
      var (G-2, G-3).
   3. Widget, Premium bilgisini süresiz bir önbellekten okuyor: deneme ya da abonelik bitse de
-     uygulama açılmadıkça Premium açık kalıyor (A-1).
+     uygulama açılmadıkça Premium açık kalıyor (A-1). **Düzeltildi (8 Aralık 2026):** widget
+     Premium'u artık App Store'dan kendisi doğruluyor.
 - **CI sertleştirildi** (§3): en az yetkili token, commit SHA'sına sabitlenmiş eylemler, yalnızca
   `main`'den TestFlight, `.p8` anahtarının güvenli işlenmesi, geliştirici anahtarı sürüme girerse
   ya da gizlilik bildirimi eksikse yüklemeyi durduran kontroller, sabit XcodeGen, gizli bilgi taraması.
@@ -48,12 +49,12 @@ Yöntem: otomatik tarama + statik inceleme. Cihaz üzerinde dinamik test yapıla
 | G-10 | XcodeGen sürümü sabit değildi; Homebrew her derlemede en yenisini kurardı | Düşük | düzeltildi |
 | G-11 | Başkasının fork'undan gelen PR da `Eng-ipa` adıyla IPA yayımlayabilirdi | Düşük | düzeltildi |
 | G-12 | Otomatik gizli bilgi taraması yoktu | Düşük | düzeltildi |
-| A-1 | Widget Premium'u süresiz önbellekten okuyor (deneme, abonelik sonu, iade sonrası açık kalıyor) | Orta | ana oturumda düzeltilecek |
-| A-2 | `PrivacyInfo.xcprivacy` yok (UserDefaults gerekçeli API bildirimi) | Yüksek (yayın engeli) | ana oturumda düzeltilecek |
-| A-3 | Gizlilik politikası ve destek bağlantısı bu depoya bağlı; depo özel olunca 404 olur | Orta (depo özel olursa yayın engeli) | ana oturumda düzeltilecek |
-| A-4 | Fatura ek süresindeki (grace period) aboneler Premium'u erken kaybediyor | Düşük | düzeltildi (`lida://`, 8 Aralık 2026) |
-| A-5 | `eng://` şeması çok genel; başka bir uygulamayla çakışabilir | Düşük | ana oturumda düzeltilecek |
-| A-6 | Mikrofon biçimi geçersizken `installTap` uygulamayı çökertebilir | Düşük | ana oturumda düzeltilecek |
+| A-1 | Widget Premium'u süresiz önbellekten okuyor (deneme, abonelik sonu, iade sonrası açık kalıyor) | Orta | düzeltildi (widget StoreKit'e soruyor, 8 Aralık 2026) |
+| A-2 | `PrivacyInfo.xcprivacy` yok (UserDefaults gerekçeli API bildirimi) | Yüksek (yayın engeli) | düzeltildi (`ios/Shared/PrivacyInfo.xcprivacy`) |
+| A-3 | Gizlilik politikası ve destek bağlantısı bu depoya bağlı; depo özel olunca 404 olur | Orta (depo özel olursa yayın engeli) | düzeltildi (ayrı public site, GitHub Pages) |
+| A-4 | Fatura ek süresindeki (grace period) aboneler Premium'u erken kaybediyor | Düşük | düzeltildi (8 Aralık 2026) |
+| A-5 | `eng://` şeması çok genel; başka bir uygulamayla çakışabilir | Düşük | düzeltildi (`lida://`, 8 Aralık 2026) |
+| A-6 | Mikrofon biçimi geçersizken `installTap` uygulamayı çökertebilir | Düşük | düzeltildi (biçim denetimi `begin()`'de) |
 | A-7 | Kelime avı koleksiyonu sınırsız büyüyor; widget her güncellemede hepsini yüklüyor | Düşük | ana oturumda düzeltilecek |
 | A-8 | Günlük ücretsiz haklar cihazda tutuluyor; tarih değiştirerek sıfırlanabilir | Düşük | kullanıcı kararı |
 | D-1 | Belge, bütün depolarına tam yetki veren klasik token (`repo` + `workflow`) öneriyor | Düşük | ana oturumda düzeltilecek |
@@ -122,6 +123,19 @@ Ayrıntılar ve gerekçeler §3'te.
      `expirationDate`'i; yalnızca yıllık ve aylık abonelik var, ömür boyu ürün yok). Widget Premium'u yalnızca
      `Date() < premiumUntil` iken açık saysın ve zaman çizelgesini o tarihte yenilesin
      (`policy: .after(premiumUntil)`).
+- **Durum (8 Aralık 2026): düzeltildi, 1. yol.** Ürün kimlikleri ve hak denetimi iki hedefin ortak
+  dosyasında: `ios/Shared/PremiumEntitlement.swift` (`hasActiveEntitlement()`:
+  `Transaction.currentEntitlements`, yalnız `.verified`, kimliği bizim ürünlerimizden biri ve
+  `revocationDate == nil` olanlar). İki widget da (`EngWidget.swift` → `timeline`,
+  `StreakWidget.swift` → `getTimeline`) zaman çizelgesini kurarken bunu soruyor ve sonucu yalnız o
+  zaman çizelgesindeki `settings.premium` üzerine yazıyor; App Group'taki önbelleğe **yazmıyor**
+  (önbelleği yalnız uygulama yazar). StoreKit 1,5 saniyede cevap vermezse önbellek kullanılır; bu
+  yalnız zaman aşımı içindir, StoreKit "hak yok" derse Premium kapalı sayılır. `getSnapshot` (widget
+  galerisi önizlemesi) önbellekten okumaya devam ediyor; o yalnızca önizleme. İmzasız deneme
+  derlemesinde (`SIDELOAD`) satın alma olmadığı için widget önbelleği (Ayarlar → Geliştirici) okur.
+  Kalan boşluk: iOS widget zaman çizelgesini hemen yenilemeyebilir; deneme bittikten sonra widget,
+  mevcut zaman çizelgesi bitene kadar (en çok birkaç saat) eski hâliyle kalabilir. Cihazda denenmedi
+  (§7).
 
 ### A-2 · Gizlilik bildirimi yok
 
@@ -155,6 +169,10 @@ korumalıdır. Bu bir güvenlik açığı değil, doğruluk hatası; App Store C
 açılırsa ödeyen kullanıcı Premium'u erken kaybeder. **Düzeltme:** bu satırı kaldırıp
 `currentEntitlements`'a güven (süresi bitenleri zaten döndürmez). Ya da
 `Product.SubscriptionInfo.Status` ile `.inGracePeriod` durumuna izin ver.
+**Durum (8 Aralık 2026): düzeltildi.** Satır kaldırıldı; `PremiumStore.refreshEntitlements()` artık
+`PremiumEntitlement.activeProductID()`'ye soruyor ve süre denetimini `currentEntitlements`'a
+bırakıyor (doğrulanmış, kimliği eşleşen, iade edilmemiş haklar sayılır). Ek süredeki aboneler
+Premium'u korur. App Store Connect'te Billing Grace Period'u açmak `docs/BULUT_MAC.md`'de.
 
 ### A-5 · URL şeması
 
@@ -342,8 +360,8 @@ derlemeyi atla; derlemeyi yalnızca elle tetikle; ya da küçük bir bütçeyle 
 - Şu ana kadar herkese açık olan her şey (kod, kelime listeleri, IPA'lar, e-posta) kopyalanmış ya da
   arşivlenmiş olabilir. Depoyu özel yapmak bunları geri almaz.
 - Jailbreak'li bir cihazda App Group'taki bayraklar (Premium önbelleği, günlük haklar) elle
-  değiştirilebilir. Uygulamada Premium her açılışta StoreKit'ten yeniden doğrulanıyor; widget A-1
-  düzelince o da doğrulayacak. Sunucu olmadığı için bundan ötesi yok.
+  değiştirilebilir. Uygulamada Premium her açılışta StoreKit'ten yeniden doğrulanıyor; widget da A-1
+  düzeltmesinden beri zaman çizelgesini kurarken doğruluyor (yalnız StoreKit geç kalırsa önbelleğe düşer). Sunucu olmadığı için bundan ötesi yok.
 - iloader / SideStore gibi araçlar Apple ID bilgisini işler. `docs/TELEFONDA_DENE.md` zaten ayrı bir
   yan Apple ID öneriyor; buna uy.
 - Sabit SHA'lar ve XcodeGen sürümü güncellenmezse güvenlik düzeltmelerini kaçırırsın (Dependabot öner).

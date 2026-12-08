@@ -1,34 +1,47 @@
 import SwiftUI
 
-/// İlerleme sekmesi: seviye, gün serisi, bugünün görevleri, gökyüzün, rozetler ve son haftalar.
+/// İlerleme sekmesi: gün gün yol haritası, seviye, gün serisi, bugünün görevleri, gökyüzün, rozetler ve son haftalar.
 /// Telefonun açık/koyu ayarından bağımsız olarak hep gece gökyüzü görünümündedir.
 struct JourneyView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
+    @Environment(CoachTour.self) private var tour: CoachTour?
     @State private var shareRequest: ShareRequest?
 
     private var journey: Journey { model.journey }
     private var seed: UInt64 { model.settings.seed }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("İlerleme")
-                    .font(.system(size: 34, weight: .bold))
-                    .padding(.top, 8)
-                LevelCard(journey: journey)
-                StreakCard(journey: journey)
-                QuestsCard(journey: journey, seed: seed)
-                SkyCard(stars: journey.stars, seed: seed) {
-                    shareRequest = ShareRequest(subject: .sky)
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("İlerleme")
+                        .font(.system(size: 34, weight: .bold))
+                        .padding(.top, 8)
+                    // Gün gün yol haritası en üstte; mevcut kartlar altında.
+                    PathView()
+                        .id(CoachMarkID.journeyPath)
+                    LevelCard(journey: journey)
+                    StreakCard(journey: journey)
+                    QuestsCard(journey: journey, seed: seed)
+                    SkyCard(stars: journey.stars, seed: seed) {
+                        shareRequest = ShareRequest(subject: .sky)
+                    }
+                    BadgesCard(journey: journey) { badge in
+                        shareRequest = ShareRequest(subject: .badge(badge))
+                    }
+                    ActivityCard(history: journey.history)
                 }
-                BadgesCard(journey: journey) { badge in
-                    shareRequest = ShareRequest(subject: .badge(badge))
-                }
-                ActivityCard(history: journey.history)
+                .padding(.horizontal, 20)
+                .padding(.bottom, 28)
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 28)
+            // Uygulama turu yol haritasını isterse en üste kaydırılır (başlık ve bugünkü gün görünsün).
+            .onChange(of: tour?.scrollTarget, initial: true) { _, target in
+                guard target == .journeyPath else { return }
+                withAnimation(.easeInOut(duration: 0.35)) {
+                    proxy.scrollTo(CoachMarkID.journeyPath, anchor: .top)
+                }
+            }
         }
         .scrollIndicators(.hidden)
         .foregroundStyle(.white)

@@ -3,7 +3,7 @@
 
 Her tema için gündüz ve gece görünümü üretir:
   ios/Shared/Art.xcassets/<id>.imageset          640×640   widget'lar (WidgetKit ~0,7 MP üstünü çizmiyor)
-  ios/Shared/Art.xcassets/<id>-thumb.imageset    256×256   tema seçicideki küçük resim
+  ios/App/Scenes.xcassets/<id>-thumb.imageset    256×256   tema seçicideki küçük resim (yalnız uygulama)
   ios/App/Scenes.xcassets/<id>-tall.imageset    1080×1920  uygulama arka planı, hikaye kartı
 Gece görseli asset catalog'a "dark" görünüm olarak yazılır; telefon koyu moddayken
 iOS onu kendisi seçer. Gündüz ve gece aynı tohumla çizilir, yani aynı manzaradır.
@@ -11,7 +11,7 @@ iOS onu kendisi seçer. Gündüz ve gece aynı tohumla çizilir, yani aynı manz
 Kullanım:
   python3 tools/make_backgrounds.py                    # hepsini üret, assetlere yaz
   python3 tools/make_backgrounds.py lake seaside       # sadece bu temalar
-  python3 tools/make_backgrounds.py --preview /tmp/p   # assetlere dokunmadan önizleme
+  python3 tools/make_backgrounds.py --preview /tmp/p.png --fast   # tek pafta önizleme
   python3 tools/make_backgrounds.py --list             # tema listesini yaz
 """
 import argparse
@@ -38,6 +38,8 @@ WIDGET = (640, 640)
 
 
 def rgb(h):
+    if not isinstance(h, str):
+        return np.asarray(h, np.float32)
     h = h.lstrip("#")
     return np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], np.float32) / 255.0
 
@@ -435,7 +437,7 @@ def theme(theme_id, family):
 
 # ---- Manzara ---------------------------------------------------------------
 
-@theme("lake", "landscape")
+@theme("lake", "nature")
 def lake(c):
     n = c.night
     hz = c.y(c.pick(0.60, 0.64))
@@ -481,7 +483,7 @@ def lake(c):
     c.screen(c.arr(img, blur=SS), "#ffffff", 0.25 if not n else 0.12)
 
 
-@theme("seaside", "landscape")
+@theme("seaside", "nature")
 def seaside(c):
     n = c.night
     hz = c.y(c.pick(0.53, 0.58))
@@ -537,7 +539,7 @@ def seaside(c):
     c.paint(zone * np.clip((lace - 0.55) * 6, 0, 1), "#7f95cc" if n else "#ffffff", 0.35 if n else 0.6)
 
 
-@theme("cappadocia", "landscape")
+@theme("cappadocia", "nature")
 def cappadocia(c):
     n = c.night
     hz = c.y(c.pick(0.70, 0.74))
@@ -659,7 +661,7 @@ def cappadocia(c):
             c.glow(bx, by + r * 1.25, r * 0.25, "#ffcf6b", 0.9)
 
 
-@theme("bosphorus", "landscape")
+@theme("bosphorus", "night")
 def bosphorus(c):
     n = c.night
     hz = c.y(c.pick(0.64, 0.68))
@@ -788,7 +790,7 @@ def bosphorus(c):
     c.ripples(hz, c.H, 300, "#ffffff" if not n else "#8c9be0", 0.18)
 
 
-@theme("northern", "landscape")
+@theme("northern", "night")
 def northern(c):
     n = c.night
     hz = c.y(c.pick(0.70, 0.74))
@@ -894,7 +896,7 @@ def dune(c, base, amp, freq, lit_stops, shadow, phase):
     return r
 
 
-@theme("desert", "landscape")
+@theme("desert", "nature")
 def desert(c):
     n = c.night
     hz = c.y(c.pick(0.62, 0.66))
@@ -941,7 +943,7 @@ def desert(c):
     c.paint(c.arr(img, SS * 0.6), "#3d3a66" if n else "#ffe2b8", 0.35)
 
 
-@theme("sakura", "landscape")
+@theme("sakura", "nature")
 def sakura(c):
     n = c.night
     hz = c.y(c.pick(0.70, 0.74))
@@ -1540,7 +1542,7 @@ def candy(c):
 
 # ---- Havalı ------------------------------------------------------------------
 
-@theme("neon", "cool")
+@theme("neon", "night")
 def neon(c):
     n = c.night
     hz = c.y(c.pick(0.60, 0.62))
@@ -1617,7 +1619,7 @@ def neon(c):
     c.screen(hline, "#ffb3f5" if not n else "#9ff6ff", 0.8)
 
 
-@theme("carbon", "cool")
+@theme("carbon", "minimal")
 def carbon(c):
     n = c.night
     cell = c.u(0.022)
@@ -1647,7 +1649,7 @@ def carbon(c):
     c.paint(np.clip(vign, 0, 1), "#000000", 0.45)
 
 
-@theme("galaxy", "cool")
+@theme("galaxy", "night")
 def galaxy(c):
     n = c.night
     if n:
@@ -1703,7 +1705,7 @@ def galaxy(c):
     c.paint(ring * front, ring_col, 0.8)
 
 
-@theme("nightdrive", "cool")
+@theme("nightdrive", "adventure")
 def nightdrive(c):
     n = c.night
     hz = c.y(c.pick(0.5, 0.55))
@@ -1813,7 +1815,7 @@ def lightning(c, x0, y0, x1, y1, rough, depth, d, width, rng):
         lightning(c, mx, my, mx + math.cos(ang) * L, my + math.sin(ang) * L, rough / 2, depth - 2, d, width * 0.55, rng)
 
 
-@theme("storm", "cool")
+@theme("storm", "night")
 def storm(c):
     n = c.night
     hz = c.y(c.pick(0.66, 0.7))
@@ -2058,13 +2060,19 @@ def contact_sheet(items, path, cell=300):
             t.thumbnail((cell * 2, cell))
             sheet.paste(t, (10 + j * (cell * 2 + 10), y + 20))
         d.text((10, y + 4), label, fill=(230, 230, 230))
-    sheet.save(path, quality=85)
+    sheet.save(path)
+
+
+# Fotoğraf temaları: görselleri kullanıcıdan gelir (tools/import_themes.py, art-src/temalar/themes.json).
+# Bu betik onları çizmez ve silmez.
+USER_THEMES = {t["id"] for t in json.loads((ROOT / "art-src/temalar/themes.json").read_text())}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("themes", nargs="*", help="sadece bu temalar (boşsa hepsi)")
-    ap.add_argument("--preview", metavar="DIR", help="assetlere yazmadan önizleme üret")
+    ap.add_argument("--preview", metavar="PNG",
+                    help="assetlere yazmadan tek pafta PNG önizleme üret (her tema: gündüz/gece, kare + dikey)")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--fast", action="store_true", help="önizlemede küçük boy (hızlı)")
     args = ap.parse_args()
@@ -2073,47 +2081,58 @@ def main():
         for tid, (fam, _) in THEMES.items():
             print(f"{tid:<12} {fam}")
         return
-    ids = args.themes or list(THEMES)
+    ids = list(args.themes) or list(THEMES)
+    # Fotoğraf temalarının görselleri kullanıcıdan gelir (tools/import_themes.py): atla, hata verme.
+    skipped = [t for t in ids if t in USER_THEMES]
+    if skipped:
+        print("atlandı (görseli import_themes.py'den gelir):", ", ".join(skipped))
+    ids = [t for t in ids if t not in USER_THEMES]
     unknown = [t for t in ids if t not in THEMES]
     if unknown:
         sys.exit(f"bilinmeyen tema: {', '.join(unknown)}")
+    if not ids:
+        return
 
     if args.preview:
         out = Path(args.preview)
-        out.mkdir(parents=True, exist_ok=True)
+        if out.suffix.lower() != ".png":
+            out = out / "preview.png"
+        out.parent.mkdir(parents=True, exist_ok=True)
         sq = (512, 512) if args.fast else SQUARE
         tl = (540, 960) if args.fast else TALL
         items = []
         for tid in ids:
             day, night = render(tid, sq, False), render(tid, sq, True)
             tday, tnight = render(tid, tl, False), render(tid, tl, True)
-            for nm, im in (("day", day), ("night", night), ("tall-day", tday), ("tall-night", tnight)):
-                im.save(out / f"{tid}-{nm}.jpg", quality=88)
             # kare ve dikeyi yan yana koy
             pair_d = Image.new("RGB", (sq[0] + tl[0] * sq[1] // tl[1] + 8, sq[1]), (30, 30, 34))
             pair_d.paste(day, (0, 0))
-            pair_d.paste(tday.resize((tl[0] * sq[1] // tl[1], sq[1])), (sq[0] + 8, 0))
+            pair_d.paste(tday.resize((tl[0] * sq[1] // tl[1], sq[1]), Image.LANCZOS), (sq[0] + 8, 0))
             pair_n = Image.new("RGB", pair_d.size, (30, 30, 34))
             pair_n.paste(night, (0, 0))
-            pair_n.paste(tnight.resize((tl[0] * sq[1] // tl[1], sq[1])), (sq[0] + 8, 0))
+            pair_n.paste(tnight.resize((tl[0] * sq[1] // tl[1], sq[1]), Image.LANCZOS), (sq[0] + 8, 0))
             items.append((tid, pair_d, pair_n))
             print("çizildi:", tid, flush=True)
-        for i in range(0, len(items), 4):
-            contact_sheet(items[i:i + 4], out / f"sheet-{i // 4 + 1}.jpg", cell=260)
+        contact_sheet(items, out, cell=260)
         print("önizleme:", out)
         return
 
     ensure_catalog(ART)
     ensure_catalog(SCENES)
     if not args.themes:
-        # eski temaları temizle
+        # eski temaları temizle (kullanıcı temalarına dokunmadan)
         for folder in (ART, SCENES):
             for p in folder.glob("*.imageset"):
-                shutil.rmtree(p)
+                base = p.stem.removesuffix("-thumb").removesuffix("-tall")
+                if base not in USER_THEMES:
+                    shutil.rmtree(p)
     for tid in ids:
+        # eski düzende küçük resim Art'taydı; iki katalogda aynı ad kalmasın
+        shutil.rmtree(ART / f"{tid}-thumb.imageset", ignore_errors=True)
         day, night = render(tid, SQUARE, False), render(tid, SQUARE, True)
+        # Widget görseli Art'ta (uygulama + widget); küçük resim ve dikey görsel yalnızca uygulamada.
         write_imageset(ART, tid, day.resize(WIDGET, Image.LANCZOS), night.resize(WIDGET, Image.LANCZOS), 86)
-        write_imageset(ART, f"{tid}-thumb", day.resize(THUMB, Image.LANCZOS), night.resize(THUMB, Image.LANCZOS), 82)
+        write_imageset(SCENES, f"{tid}-thumb", day.resize(THUMB, Image.LANCZOS), night.resize(THUMB, Image.LANCZOS), 82)
         tday, tnight = render(tid, TALL, False), render(tid, TALL, True)
         write_imageset(SCENES, f"{tid}-tall", tday, tnight, 82)
         print("yazıldı:", tid, flush=True)

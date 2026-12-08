@@ -14,8 +14,8 @@ struct PaywallDemoView: View {
     let target: Language
     /// Ana dil: kelimenin altındaki küçük anlam.
     let native: Language
-    /// Widget'ın teması (Premium temalardan biri).
-    var widgetTheme: WordTheme = .sakura
+    /// Widget'ın teması (Premium bir fotoğraf teması).
+    var widgetTheme: WordTheme = .kyoto
     /// Ana ekranın duvar kağıdı.
     var wallpaper: WordTheme = .lake
 

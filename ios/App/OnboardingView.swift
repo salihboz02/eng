@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Açılış ekranlarındaki vurgu rengi (gece manzarası üstünde parlayan mor). Tanıtım turu da kullanır.
+/// Açılış ekranlarındaki vurgu rengi (gece manzarası üstünde parlayan mor). Uygulama turu da kullanır.
 let onboardingGlow = Color(red: 0.66, green: 0.58, blue: 1.0)
 let onboardingGradient = LinearGradient(
     colors: [Color(red: 0.45, green: 0.38, blue: 0.98), Color(red: 0.86, green: 0.42, blue: 0.92)],
@@ -8,11 +8,10 @@ let onboardingGradient = LinearGradient(
 
 /// İlk açılış: gece manzaraları üstünde kısa sorular. Önce ana dil, sonra öğrenilecek dil sorulur.
 /// Merhaba → ana dil → öğrenilecek dil → hedef (sınav; yalnızca İngilizce–Türkçe çiftinde) → seviye →
-/// amaç (kategoriler) → hız → manzara → hatırlatma → ilk kelime → tanıtım turu (FeatureTourView) →
-/// ödeme ekranı → ana ekran.
+/// amaç (kategoriler) → hız → manzara → hatırlatma → ilk kelime → ana ekran.
 /// Her adımda arkadaki gece manzarası değişir; başlıklar harf harf yazılır (dokununca tamamlanır).
-/// Ödeme ekranı yalnızca turun sonunda, Premium değilse her zaman açılır; kapatınca ya da satın
-/// alınca seçimler kaydedilir ve ana ekrana geçilir.
+/// "Başla" seçimleri kaydeder; ana ekranda uygulama turu (CoachTourView) gerçek yerleri gösterir,
+/// tur bitince ödeme ekranı kapısı (PaywallGate) denenir.
 struct OnboardingView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
@@ -31,10 +30,9 @@ struct OnboardingView: View {
     @State private var firstWord: Word?
     /// Son adımda ilk kelimenin kartı başlık yazılınca belirir.
     @State private var wordShown = false
-    /// Sorular bitti, tanıtım turu gösteriliyor.
-    @State private var touring = false
-    @State private var showPaywall = false
     @State private var showPlacement = false
+    /// Alttaki düğmeye her basışta artar; hafif titreşim bu değere bağlı.
+    @State private var advanceTick = 0
 
     private enum Step: Int, CaseIterable {
         case welcome, native, target, exam, level, topics, pace, scenery, reminder, ready
@@ -74,47 +72,33 @@ struct OnboardingView: View {
 
     var body: some View {
         ZStack {
-            if touring {
-                FeatureTourView(word: firstWord, pair: pair, theme: theme, onFinish: tourFinished)
-                    .transition(.opacity)
-            } else {
-                ZStack {
-                    backdrop
-                    VStack(spacing: 0) {
-                        header
-                        Group {
-                            switch step {
-                            case .welcome: WelcomeIntro()
-                            case .native: nativeStep
-                            case .target: targetStep
-                            case .exam: examStep
-                            case .level: levelStep
-                            case .topics: topicStep
-                            case .pace: paceStep
-                            case .scenery: sceneryStep
-                            case .reminder: reminderStep
-                            case .ready: readyStep
-                            }
-                        }
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-                        .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
-                                                removal: .move(edge: .leading).combined(with: .opacity)))
-                        footer
+            backdrop
+            VStack(spacing: 0) {
+                header
+                Group {
+                    switch step {
+                    case .welcome: WelcomeIntro()
+                    case .native: nativeStep
+                    case .target: targetStep
+                    case .exam: examStep
+                    case .level: levelStep
+                    case .topics: topicStep
+                    case .pace: paceStep
+                    case .scenery: sceneryStep
+                    case .reminder: reminderStep
+                    case .ready: readyStep
                     }
-                    // Gece manzarası üstünde her şey koyu görünümde: beyaz yazı, koyu cam.
-                    .environment(\.colorScheme, .dark)
                 }
-                .transition(.opacity)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                                        removal: .move(edge: .leading).combined(with: .opacity)))
+                footer
             }
+            // Gece manzarası üstünde her şey koyu görünümde: beyaz yazı, koyu cam.
+            .environment(\.colorScheme, .dark)
         }
         .animation(.spring(response: 0.45, dampingFraction: 0.9), value: step)
         .onAppear(perform: chooseDefaults)
-        // Turun sonunda; kapatınca da satın alınca da seçimler kaydedilip ana ekrana geçilir.
-        .sheet(isPresented: $showPaywall, onDismiss: finish) {
-            PaywallView(highlight: paywallNote)
-                .environmentObject(premium)
-                .environmentObject(model)
-        }
     }
 
     // MARK: - Parçalar
@@ -332,7 +316,7 @@ struct OnboardingView: View {
                         }
                     }
                 }
-                // Ödeme ekranı burada açılmaz (turun sonunda bir kez açılır); seçimin saklandığını söyle.
+                // Ödeme ekranı burada açılmaz (uygulama turundan sonra gelir); seçimin saklandığını söyle.
                 if !premium.isActive && topics.contains(where: { !$0.isFree }) {
                     Label("Premium kategoriler Premium'la açılır; seçimin saklanır.", systemImage: "crown.fill")
                         .font(.footnote)
@@ -485,7 +469,7 @@ struct OnboardingView: View {
             .padding(.horizontal, 20)
             .padding(.bottom, 20)
         }
-        .sensoryFeedback(.impact(weight: .light), trigger: wordShown) { _, shown in shown }
+        .haptic(.success, trigger: wordShown, when: { _, shown in shown })
         .onAppear {
             firstWord = previewWord
             wordShown = false
@@ -505,6 +489,7 @@ struct OnboardingView: View {
                     .shadow(color: canAdvance ? onboardingGlow.opacity(0.45) : Color.clear, radius: 16, y: 6)
             }
             .disabled(!canAdvance)
+            .haptic(.tap, trigger: advanceTick)
             if step == .reminder {
                 Button("Şimdilik değil") {
                     reminderOn = false
@@ -586,6 +571,7 @@ struct OnboardingView: View {
     }
 
     private func advance() {
+        advanceTick += 1
         switch step {
         case .reminder:
             Task { @MainActor in
@@ -593,33 +579,11 @@ struct OnboardingView: View {
                 go(1)
             }
         case .ready:
-            // Ana ekrana geçmeden önce kısa tanıtım turu; turun sonunda ödeme ekranı.
-            withAnimation(.easeInOut(duration: 0.45)) { touring = true }
+            // Seçimler kaydedilir; ana ekranda uygulama turu başlar (MainTabView).
+            finish()
         default:
             go(1)
         }
-    }
-
-    /// Tur bitti ya da geçildi: Premium değilse ödeme ekranı her zaman açılır (kapatma düğmesiyle);
-    /// kapanınca `finish`. Premium zaten açıksa (ör. geri yüklenen abonelik) doğrudan ana ekran.
-    private func tourFinished() {
-        if premium.isActive {
-            finish()
-        } else {
-            showPaywall = true
-        }
-    }
-
-    /// Ödeme ekranındaki not: Premium bir kategori ya da sınav paketi seçildiyse onu hatırlatır.
-    private var paywallNote: String? {
-        guard !premium.isActive else { return nil }
-        if topics.contains(where: { !$0.isFree }) {
-            return String(localized: "Seçtiğin kategorilerin bazıları Premium'a özel")
-        }
-        if let exam, pair.isClassic {
-            return String(localized: "\(exam.title) paketinin tamamı Premium'a özel")
-        }
-        return nil
     }
 
     private func finish() {
@@ -635,10 +599,12 @@ struct OnboardingView: View {
         let parts = Calendar.current.dateComponents([.hour, .minute], from: reminderTime)
         s.reminderMinutes = (parts.hour ?? 20) * 60 + (parts.minute ?? 0)
         s.onboarded = true
+        // Bugün kurulum günü: ödeme ekranı kuralı buna göre (PaywallSchedule).
+        PaywallSchedule.markNewInstall()
         model.settings = s
-        // Turdaki "ilk kelimeni öğrendin" anı gerçek olsun: kelime gökyüzüne ilk yıldız olarak ve
-        // tekrar kutusuna girer (dersteki gibi; "Biliyorum" listesine girmez, sırada kalır).
-        // Kutlama (ilk rozet) ana ekranda görünür.
+        // "Hazırsın" adımında gösterilen ilk kelime gerçekten öğrenilmiş sayılsın: gökyüzüne ilk yıldız
+        // olarak ve tekrar kutusuna girer (dersteki gibi; "Biliyorum" listesine girmez, sırada kalır).
+        // Kutlama (ilk rozet) uygulama turu sürerken sırada bekler, tur bitince görünür (ToastOverlay).
         if let word = firstWord {
             model.record(.learn(word.id))
         }
@@ -703,7 +669,7 @@ struct SelectCard<Content: View>: View {
             )
         }
         .buttonStyle(.plain)
-        .sensoryFeedback(.selection, trigger: selected)
+        .haptic(.select, trigger: selected, when: { _, isOn in isOn })
     }
 }
 
@@ -753,7 +719,7 @@ struct TopicTile: View {
             )
         }
         .buttonStyle(.plain)
-        .sensoryFeedback(.selection, trigger: selected)
+        .haptic(.select, trigger: selected, when: { _, isOn in isOn })
     }
 }
 
@@ -795,7 +761,7 @@ private struct SceneTile: View {
             )
         }
         .buttonStyle(.plain)
-        .sensoryFeedback(.selection, trigger: selected)
+        .haptic(.select, trigger: selected, when: { _, isOn in isOn })
         .accessibilityLabel(theme.title)
     }
 }

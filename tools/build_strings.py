@@ -82,7 +82,7 @@ AUTO = {
     "IntentDescription": {None}, "Parameter": {"title", "description"},
     "DisplayRepresentation": {"title", "subtitle"},
     # Projenin LocalizedStringKey alan kendi bileşenleri ("#n": n'inci etiketsiz argüman, 0'dan)
-    "HelpRow": {"text"}, "Step": {"text"},
+    "Step": {"text"},
     "stepRow": {"#1", "#2"},  # LessonsView.stepRow(_ symbol:, _ title:, _ detail:)
     "stat": {"#1"},           # LessonsView.stat(_ value:, _ label:, _ symbol:)
 }

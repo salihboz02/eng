@@ -512,7 +512,7 @@ private struct ExamSetView: View {
         .background(Color(.systemGroupedBackground).ignoresSafeArea())
         .navigationTitle(String(localized: "Bölüm \(n)"))
         .navigationBarTitleDisplayMode(.inline)
-        .sensoryFeedback(.success, trigger: cheerTick)
+        .haptic(.celebrate, trigger: cheerTick)
         .fullScreenCover(item: $run, onDismiss: checkFinished) { item in
             LessonSessionView(words: item.words, kind: item.kind, questions: item.questions)
                 .environmentObject(model)

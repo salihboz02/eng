@@ -1,6 +1,6 @@
 # LIDA — Gizlilik Politikası
 
-*Son güncelleme: 7 Aralık 2026*
+*Son güncelleme: 8 Aralık 2026*
 
 LIDA, kilit ekranında, ana ekranda ve uygulamada her gün yeni bir kelime gösteren bir iPhone
 uygulamasıdır (eski adları: Polyglow, eng). LIDA'yı hesap açmadan kullanabilirsin; **giriş yapmazsan LIDA
@@ -24,7 +24,7 @@ Uygulamayı silince bunlar da silinir.
 ## Bildirimler
 
 Hatırlatmayı açarsan, seçtiğin saatte günün kelimesiyle bir bildirim gelir; gün içinde de kısa
-hatırlatmalar gelebilir (bunları Ayarlar'dan kapatabilirsin). Bildirimler telefonun kendisinde
+hatırlatmalar gelebilir (hepsi hatırlatmayla birlikte Ayarlar'dan kapanır). Bildirimler telefonun kendisinde
 zamanlanır; bir sunucudan gönderilmez.
 
 ## Kamera (kelime avı)
@@ -87,8 +87,9 @@ Soru, istek ve geri bildirim için: <eng.feedback@gmail.com>
 LIDA (formerly Polyglow, eng) can be used without an account; if you don't sign in, it does not collect any
 personal data. There are no ads, analytics or tracking. Your settings (including your exam goal)
 and progress (XP, streak, quests, badges, stars, review boxes) stay on your device and are
-shared only with the app's own widgets. Reminders (a daily one and, unless you turn them off
-in Settings, short ones during the day) are local notifications scheduled on your iPhone.
+shared only with the app's own widgets. Reminders (a daily one and, while it is on, short ones
+during the day; turning off the reminder in Settings stops both) are local notifications
+scheduled on your iPhone.
 Camera frames are processed on-device with Apple's Vision framework and are never stored or sent;
 if you share a hunt, that frame is used on-device only to draw the share card. Share cards are
 drawn on your iPhone and contain only what you see; saving one asks for add-only access to Photos.

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "mistlake",
+    "file": "mistlake.jpg",
+    "category": "nature",
+    "title": "Sisli göl",
+    "focusY": 0.4,
+    "source": "01_sisli_dag_golu_gun_dogumu.jpg"
+  },
+  {
+    "id": "kyoto",
+    "file": "kyoto.jpg",
+    "category": "nature",
+    "title": "Kyoto",
+    "focusY": 0.45,
+    "source": "02_kyoto_kiraz_cicekleri.jpg"
+  },
+  {
+    "id": "tropical",
+    "file": "tropical.jpg",
+    "category": "nature",
+    "title": "Tropikal sahil",
+    "focusY": 0.45,
+    "source": "11_tropikal_sahil_gun_batimi.jpg"
+  },
+  {
+    "id": "autumnwood",
+    "file": "autumnwood.jpg",
+    "category": "nature",
+    "title": "Sonbahar ormanı",
+    "focusY": 0.5,
+    "source": "12_sonbahar_ormani_ahsap_kopru.jpg"
+  },
+  {
+    "id": "cabin",
+    "file": "cabin.jpg",
+    "category": "nature",
+    "title": "Karlı kulübe",
+    "focusY": 0.55,
+    "source": "20_karli_dag_kulubesi_ve_yildizlar.jpg"
+  },
+  {
+    "id": "pastelsky",
+    "file": "pastelsky.jpg",
+    "category": "nature",
+    "title": "Pastel bulutlar",
+    "focusY": 0.4,
+    "source": "06_pastel_pamuk_bulutlar_hilal.jpg"
+  },
+  {
+    "id": "eclipse",
+    "file": "eclipse.jpg",
+    "category": "nature",
+    "title": "Güneş tutulması",
+    "focusY": 0.35,
+    "source": "15_okyanus_uzerinde_gunes_tutulmasi.jpg"
+  },
+  {
+    "id": "polar",
+    "file": "polar.jpg",
+    "category": "night",
+    "title": "Kutup gecesi",
+    "focusY": 0.4,
+    "source": "05_kuzey_isiklari_samanyolu.jpg"
+  },
+  {
+    "id": "nebula",
+    "file": "nebula.jpg",
+    "category": "night",
+    "title": "Nebula",
+    "focusY": 0.4,
+    "source": "10_yildiz_tozu_nebulasi.jpg"
+  },
+  {
+    "id": "lighthouse",
+    "file": "lighthouse.jpg",
+    "category": "night",
+    "title": "Deniz feneri",
+    "focusY": 0.42,
+    "source": "16_dolunay_ve_deniz_feneri.jpg"
+  },
+  {
+    "id": "istanbul",
+    "file": "istanbul.jpg",
+    "category": "night",
+    "title": "İstanbul gecesi",
+    "focusY": 0.5,
+    "source": "09_istanbul_bogazi_gece_silueti.jpg"
+  },
+  {
+    "id": "neonstreet",
+    "file": "neonstreet.jpg",
+    "category": "night",
+    "title": "Neon sokak",
+    "focusY": 0.5,
+    "source": "19_yagmurlu_neon_sokak.jpg"
+  },
+  {
+    "id": "cloudcat",
+    "file": "cloudcat.jpg",
+    "category": "cute",
+    "title": "Bulutta kedi",
+    "focusY": 0.5,
+    "source": "07_bulut_ustunde_uyuyan_kedi.jpg"
+  },
+  {
+    "id": "butterflies",
+    "file": "butterflies.jpg",
+    "category": "cute",
+    "title": "Kelebekler",
+    "focusY": 0.5,
+    "source": "08_parlayan_kristal_kelebekler.jpg"
+  },
+  {
+    "id": "meadowbunny",
+    "file": "meadowbunny.jpg",
+    "category": "cute",
+    "title": "Çayırda tavşan",
+    "focusY": 0.6,
+    "source": "17_cicekli_cayirda_sevimli_tavsan.jpg"
+  },
+  {
+    "id": "galaxyjar",
+    "file": "galaxyjar.jpg",
+    "category": "cute",
+    "title": "Kavanozda galaksi",
+    "focusY": 0.55,
+    "source": "18_kavanozda_galaksi.jpg"
+  },
+  {
+    "id": "rainycar",
+    "file": "rainycar.jpg",
+    "category": "adventure",
+    "title": "Yağmurda klasik",
+    "focusY": 0.55,
+    "source": "03_gece_yagmurda_klasik_spor_araba.jpg"
+  },
+  {
+    "id": "flight",
+    "file": "flight.jpg",
+    "category": "adventure",
+    "title": "Bulutların üstünde",
+    "focusY": 0.5,
+    "source": "04_bulutlarin_ustunde_gun_batimi_ucusu.jpg"
+  },
+  {
+    "id": "steamtrain",
+    "file": "steamtrain.jpg",
+    "category": "adventure",
+    "title": "Buharlı tren",
+    "focusY": 0.72,
+    "source": "13_ormanda_buharli_tren.jpg"
+  },
+  {
+    "id": "desertbike",
+    "file": "desertbike.jpg",
+    "category": "adventure",
+    "title": "Çöl yolu",
+    "focusY": 0.72,
+    "source": "14_col_yolunda_klasik_motosiklet.jpg"
+  },
+  {
+    "id": "formula",
+    "file": "formula.jpg",
+    "category": "adventure",
+    "title": "Formula",
+    "focusY": 0.55,
+    "source": "21_klasik_formula_yaris_arabasi.jpg"
+  },
+  {
+    "id": "drift",
+    "file": "drift.jpg",
+    "category": "adventure",
+    "title": "Drift",
+    "focusY": 0.55,
+    "source": "22_gece_dag_yolunda_jdm_drift.jpg"
+  },
+  {
+    "id": "hypercar",
+    "file": "hypercar.jpg",
+    "category": "adventure",
+    "title": "Hiper araba",
+    "focusY": 0.6,
+    "source": "23_gece_kopru_alti_hiper_araba.jpg"
+  },
+  {
+    "id": "musclecar",
+    "file": "musclecar.jpg",
+    "category": "adventure",
+    "title": "Muscle",
+    "focusY": 0.6,
+    "source": "24_garajda_klasik_amerikan_muscle.jpg"
+  },
+  {
+    "id": "offroad",
+    "file": "offroad.jpg",
+    "category": "adventure",
+    "title": "Off-road",
+    "focusY": 0.65,
+    "source": "25_dag_yolunda_offroad_4x4.jpg"
+  },
+  {
+    "id": "supercar",
+    "file": "supercar.jpg",
+    "category": "adventure",
+    "title": "Süper araba",
+    "focusY": 0.65,
+    "source": "26_neon_sehirde_super_araba.jpg"
+  },
+  {
+    "id": "caferacer",
+    "file": "caferacer.jpg",
+    "category": "adventure",
+    "title": "Cafe racer",
+    "focusY": 0.7,
+    "source": "27_tugla_sokakta_cafe_racer_motosiklet.jpg"
+  },
+  {
+    "id": "jet",
+    "file": "jet.jpg",
+    "category": "adventure",
+    "title": "Savaş uçağı",
+    "focusY": 0.5,
+    "source": "28_firtina_bulutlarinda_savas_ucagi.jpg"
+  },
+  {
+    "id": "speedboat",
+    "file": "speedboat.jpg",
+    "category": "adventure",
+    "title": "Sürat teknesi",
+    "focusY": 0.5,
+    "source": "29_gun_batiminda_surat_teknesi.jpg"
+  },
+  {
+    "id": "campsite",
+    "file": "campsite.jpg",
+    "category": "adventure",
+    "title": "Yıldızlı kamp",
+    "focusY": 0.6,
+    "source": "30_samanyolu_altinda_kamp_ve_4x4.jpg"
+  },
+  {
+    "id": "summit",
+    "file": "summit.jpg",
+    "category": "adventure",
+    "title": "Zirve",
+    "focusY": 0.55,
+    "source": "31_karli_zirvede_dagci.jpg"
+  },
+  {
+    "id": "stormship",
+    "file": "stormship.jpg",
+    "category": "adventure",
+    "title": "Fırtınada gemi",
+    "focusY": 0.6,
+    "source": "32_firtinali_denizde_acik_deniz_gemisi.jpg"
+  },
+  {
+    "id": "watch",
+    "file": "watch.jpg",
+    "category": "adventure",
+    "title": "Mekanik saat",
+    "focusY": 0.5,
+    "source": "33_mekanik_saat_mekanizmasi.jpg"
+  },
+  {
+    "id": "boxing",
+    "file": "boxing.jpg",
+    "category": "adventure",
+    "title": "Boks salonu",
+    "focusY": 0.55,
+    "source": "34_klasik_boks_salonu.jpg"
+  },
+  {
+    "id": "setup",
+    "file": "setup.jpg",
+    "category": "adventure",
+    "title": "Oyun masası",
+    "focusY": 0.65,
+    "source": "35_oyun_ve_yazilim_masasi.jpg"
+  }
+]

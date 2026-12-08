@@ -26,6 +26,10 @@ struct EngApp: App {
             case .active:
                 // Widget'taki "Sonraki" sırayı ilerletmiş olabilir; uygulama aynı kelimeyi göstersin.
                 model.syncFromWidget()
+                // Dinamik Ada'daki günün sorusu cevaplandıysa XP'si alınır; bugünün sorusu yoksa
+                // başlatılır (Live Activity yalnızca uygulama öndeyken başlatılabilir; LiveQuiz.swift).
+                model.syncLiveQuiz()
+                Task { @MainActor in LiveQuiz.shared.appBecameActive() }
                 // Uygulamaya her dönüşte widget'ları tazele.
                 WidgetCenter.shared.reloadAllTimelines()
             case .background:
@@ -33,6 +37,8 @@ struct EngApp: App {
                 model.refreshReminders()
                 // Giriş yapılmışsa ilerleme değiştiyse buluta yedeklenir.
                 Task { await account.backupIfChanged(model: model) }
+                // Günün sorusu bugün henüz açılmadıysa Dinamik Ada'da açılır (günde bir kez).
+                Task { @MainActor in LiveQuiz.shared.appEnteredBackground() }
             default:
                 break
             }
@@ -94,6 +100,10 @@ struct MainTabView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(CoachTour.self) private var tour: CoachTour?
+    /// Kendiliğinden açılan ödeme ekranının kapısı (sıklık kuralı: PaywallSchedule).
+    @State private var gate = PaywallGate()
 
     var body: some View {
         TabView(selection: $model.tab) {
@@ -116,10 +126,35 @@ struct MainTabView: View {
                 .tag(AppTab.settings)
         }
         .minimizesTabBarOnScroll()
-        .sheet(isPresented: $model.paywallRequested) {
-            PaywallView()
+        // Uygulama turu: gerçek yerleri gösteren kaplama (CoachTourView); sekme çubuğunu da örter.
+        .overlay {
+            if let tour, tour.isActive {
+                CoachTourView(tour: tour, onFinish: tourEnded)
+                    .transition(.opacity)
+            }
+        }
+        .animation(.easeInOut(duration: 0.3), value: tour?.isActive ?? false)
+        // Sekme değişince hafif titreşim (turun kendisi sekme değiştirirken değil).
+        .haptic(.tap, trigger: model.tab, when: { _, _ in tour?.isActive != true })
+        .sheet(isPresented: $model.paywallRequested, onDismiss: { gate.sheetDismissed() }) {
+            PaywallView(highlight: gate.note)
                 .environmentObject(premium)
                 .environmentObject(model)
+                .onAppear { gate.sheetAppeared() }
+        }
+        // Tur bir kez: açılış bitince (yeni kullanıcı) ya da güncellemeden sonraki ilk açılışta.
+        .task {
+            await startTourIfNeeded()
+        }
+        // Uygulama öne gelince (ve Premium durumu ilk kez okununca) ödeme ekranı kapısı denenir.
+        .task(id: "\(scenePhase)-\(premium.entitlementsChecked)") {
+            guard scenePhase == .active else { return }
+            do {
+                try await Task.sleep(for: .seconds(0.8))
+            } catch {
+                return
+            }
+            gate.present(.launch, model: model, premium: premium, tour: tour)
         }
         // Premium kapanınca (abonelik bitti, iade) seçili uygulama simgesi ücretsiz kurala göre
         // düzeltilir (AppIconManager, AppIconPicker.swift). Açılışta da bakılır: Premium kapalıyken
@@ -138,6 +173,31 @@ struct MainTabView: View {
             }
             model.reviewRequested = false
             requestReview()
+        }
+    }
+
+    /// Tur hiç izlenmediyse kısa bir bekleyişten sonra Bugün sekmesinde başlar.
+    private func startTourIfNeeded() async {
+        guard let tour, !tour.isActive,
+              !UserDefaults.standard.bool(forKey: CoachTourView.doneKey) else { return }
+        do {
+            try await Task.sleep(for: .seconds(0.8))
+        } catch {
+            return
+        }
+        guard !tour.isActive, !model.paywallRequested else { return }
+        model.tab = .today
+        tour.start()
+    }
+
+    /// Tur bitti ya da atlandı: biraz sonra ödeme ekranı kapısı denenir (kural izin verirse açılır).
+    /// Ayarlar'dan tekrar izlenen turdan sonra denenmez.
+    private func tourEnded(_ replay: Bool) {
+        guard !replay else { return }
+        Task { @MainActor in
+            // Tur sırasında bekleyen ilk rozet/yıldız bildirimi önce görünsün, ödeme ekranı onu örtmesin.
+            try? await Task.sleep(for: .seconds(3))
+            gate.present(.tourEnd, model: model, premium: premium, tour: tour)
         }
     }
 }
