@@ -72,7 +72,7 @@ Linux'ta derlenemez; **GitHub Actions'taki macOS** derler.
 | Akademik & Sınav (YDS/YÖKDİL/IELTS) | `words/academic/` |
 | Seyahat | `words/travel/` |
 | Sağlık & Tıp | `words/health/` |
-| Aşk & Duygular (~275 seçme, şiirsel kelime) | `words/love/` |
+| Duygular ve ilişkiler (~275 seçme, şiirsel kelime) | `words/love/` |
 | Sınav paketleri: YDS/YÖKDİL 580, YDT 380, IELTS/TOEFL 580 (1540 kelime; kategori değil, Dersler → Sınavım) | `words/exam/<yds\|ydt\|ielts>/` |
 
 Her satır: `kelime|tür|türkçe|örnek cümle`. Dosya adı (`1.txt`, `2.txt`, `3.txt`) seviyeyi
@@ -182,7 +182,7 @@ python3 tools/build_words.py --scriptable daily travel
 - [x] Kelime avı: asıl nesneye odaklı tarama, kesinliğe göre ağırlık, makro, "buldum" işareti
 - [x] Her kategoride duygusal, paylaşılası kelimeler (159 İngilizce–Türkçe, 29 kavram × 8 dil)
 - [x] Arayüz çevirileri: 8 dil, telefonun diline göre (izin metinleri dahil)
-- [x] Çok dilli sözlüğe Seyahat (186), Aşk ve Duygular (135), İş (115), Sağlık (105) kavramları
+- [x] Çok dilli sözlüğe Seyahat (186), Duygular ve ilişkiler (135), İş (115), Sağlık (105) kavramları
 - [x] Kelime arama ve favoriler (ücretsizde 20 favori)
 - [x] Liquid Glass görünümü (Xcode 26), yeni ödeme ekranı (yıllık + aylık, yıllıkta 1 hafta deneme)
 - [x] İlk açılış turu, Premium widget'lar (orta/büyük Günün Kelimesi, "Seri ve görevler")

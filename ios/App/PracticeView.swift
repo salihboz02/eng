@@ -14,6 +14,13 @@ struct PracticeView: View {
     private var remaining: Int { model.remainingUses(.practice) }
     private var locked: Bool { !premium.isActive && remaining == 0 }
     private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+    /// Arka planın kategorisi ("Kategoriye göre" temada): Bugün ekranındaki kelimeninki, sekmeler aynı görünsün.
+    /// Yalnız "Kategoriye göre" temada hesaplanır; diğer temalarda kategori arka planı değiştirmez.
+    private var screenTopic: Topic {
+        let s = model.settings
+        guard s.activeTheme == .auto else { return .daily }
+        return model.store.word(at: s.wordIndex(forSlot: s.slot()), settings: s)?.topic ?? .daily
+    }
 
     var body: some View {
         let pick = dailyPick
@@ -36,6 +43,9 @@ struct PracticeView: View {
                             }
                             Text("Oyunlar")
                                 .font(.title3.weight(.bold))
+                                .padding(.horizontal, 14)
+                                .padding(.vertical, 6)
+                                .screenGlass(Capsule())
                                 .padding(.top, 6)
                             LazyVGrid(columns: columns, spacing: 12) {
                                 ForEach(Array(games.prefix(2))) { mode in
@@ -57,9 +67,13 @@ struct PracticeView: View {
                         Text(footnote)
                             .font(.footnote)
                             .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(12)
+                            .screenGlass(RoundedRectangle(cornerRadius: 16, style: .continuous))
                             .padding(.top, 2)
                     }
                     .padding(.horizontal, 20)
+                    .padding(.top, 8)
                     .padding(.bottom, 24)
                 }
                 // Uygulama turu ekran dışındaki yeri isterse ortaya kaydırılır.
@@ -70,18 +84,14 @@ struct PracticeView: View {
                     }
                 }
             }
-            .background {
-                ZStack {
-                    Color(.systemGroupedBackground)
-                    RadialGradient(colors: [Glow.violet.opacity(0.14), .clear], center: .topTrailing,
-                                   startRadius: 10, endRadius: 420)
-                    RadialGradient(colors: [Glow.pink.opacity(0.08), .clear], center: .topLeading,
-                                   startRadius: 10, endRadius: 320)
-                }
-                .ignoresSafeArea()
-            }
+            // Seçili tema arka planda (Bugün ekranındaki gibi); kartlar cam zeminde.
+            .themedScreen(model.settings.activeTheme, topic: screenTopic)
             .navigationTitle("Pratik")
+            // Başlık ve durum çubuğu temanın cam görünümünde (açık fotoğrafta koyu, diğerlerinde beyaz).
+            // Çubuk zemini sistemde kalır: en üstte saydam, kaydırınca iOS 17-18'de cam, iOS 26'da kenar bulanıklığı.
+            .themedNavigationBar(model.settings.activeTheme)
         }
+        .solidTabBarOverTheme()
         .fullScreenCover(item: $run) { run in
             PracticeSessionView(mode: run.mode, creditAs: run.creditAs)
                 .environmentObject(model)
@@ -121,7 +131,8 @@ struct PracticeView: View {
             .buttonStyle(PressScaleStyle())
             .disabled(premium.isActive)
         }
-        .padding(.top, 4)
+        .padding(14)
+        .screenGlass(RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 
     private var usesChip: some View {
@@ -456,8 +467,7 @@ private struct FavoritesRow: View {
                     .foregroundStyle(.tertiary)
             }
             .padding(14)
-            .background(Color(.secondarySystemGroupedBackground),
-                        in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .screenGlass(RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
         .buttonStyle(.plain)
     }

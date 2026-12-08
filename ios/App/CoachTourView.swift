@@ -1,13 +1,20 @@
 import SwiftUI
+import UIKit
 
 /// Uygulama turu: ekranı karartır, gerçek yeri (`.coachMark(_:)` ile işaretli görünüm) yuvarlak bir
 /// ışıkla açar ve yanına oklu bir balon koyar. Işık adımdan adıma yaylanarak (spring) kayar; Hareketi
 /// Azalt açıksa hiçbir şey kaymaz, yalnızca solar.
 ///
-/// - Adım başka sekmedeyse önce `model.tab` değişir (eski ışık küçülerek kaybolur); yerin çerçevesi en
-///   çok 1 sn beklenir. Yer ekran dışındaysa kaydırma alanından ortaya getirilmesi istenir
-///   (`CoachTour.scrollTarget`) ve 1 sn daha beklenir. Bulunamayan adım listeden çıkar; noktalar ve
-///   "Adım n / toplam" kalan adımlara göre.
+/// - Konum: işaretlerin ve kaplamanın çerçevesi UIKit'ten pencere koordinatlarında okunur
+///   (`CoachTour.windowFrame(of:)`, `CoachSpaceProbe`); ikisi aynı uzayda olduğundan ışık cihaz modeli,
+///   güvenli alan, kaydırma ve yazı boyundan bağımsız olarak yerin üstüne oturur. Adım görünürken çerçeve
+///   saniyede ~30 kez yeniden okunur; yer kayarsa (kaydırma, başlık, sekme çubuğu) ışık ve balon izler.
+/// - Adım başka sekmedeyse önce `model.tab` değişir (eski ışık küçülerek kaybolur). Yer tam görünmüyorsa
+///   kaydırma alanından ortaya getirilmesi istenir (`CoachTour.scrollTarget`). Yer art arda üç ölçümde
+///   (~0,1 sn) yerinden oynamayınca gösterilir (sabit bekleme yok; en çok ~1,2 sn, kaydırmadan sonra
+///   ~1,2 sn daha). Bulunamayan adım listeden çıkar; noktalar ve "Adım n / toplam" kalan adımlara göre.
+/// - Balon ölçülen boyuyla güvenli alana (Dinamik Ada / çentik, ana ekran çubuğu) sığdırılır: yerin
+///   altına sığarsa altta, değilse üstte; ikisine de sığmazsa oksuz, güvenli alanın içinde.
 /// - Boş bir yere dokununca sonraki adım; balondaki "Atla" turu kapatır. Son adım Kişiselleştir
 ///   sekmesi (düğmesi "Tamam"). Kişiselleştir adımı bulunamazsa son adım yol haritası olur; düğmesi
 ///   "N. günü başlat" (gün başlatılabiliyorsa, tekrar izlemede değil) ya da "Yol haritama git".
@@ -27,8 +34,17 @@ struct CoachTourView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var steps: [CoachStep] = []
-    /// Kaplamanın global çerçevesi (işaretlerin global çerçeveleri buna göre yerelleşir).
-    @State private var bounds: CGRect = .zero
+    /// Kaplamanın boyu (yerel).
+    @State private var size: CGSize = .zero
+    /// Kaplamanın pencere koordinatlarındaki başlangıcı (işaretlerin pencere çerçeveleri buna göre yerelleşir).
+    @State private var origin: CGPoint = .zero
+    /// Kaplamanın üstünde ve altında güvenli olmayan alan (Dinamik Ada / çentik, ana ekran çubuğu).
+    @State private var safeTop: CGFloat = 0
+    @State private var safeBottom: CGFloat = 0
+    /// Kaplamanın UIKit ölçeri.
+    @State private var space = CoachSpaceRef()
+    /// Balonun ölçülen yüksekliği (oku hariç); 0: henüz ölçülmedi.
+    @State private var bubbleHeight: CGFloat = 0
     /// Işığın yerel çerçevesi; boyutu sıfırsa ekranın tamamı karanlık.
     @State private var hole: CGRect = .zero
     /// Balonu görünen adım; yer aranırken nil.
@@ -58,7 +74,7 @@ struct CoachTourView: View {
 
                 bubbleLayer(steps[index], index: index)
                     .id(index)
-                    .transition(bubbleTransition)
+                    .transition(bubbleTransition(anchor: bubbleAnchor))
             }
 
             if let confettiStart {
@@ -66,22 +82,28 @@ struct CoachTourView: View {
             }
         }
         .ignoresSafeArea()
-        .onGeometryChange(for: CGRect.self) { proxy in
-            proxy.frame(in: .global)
-        } action: { rect in
-            bounds = rect
+        // Kaplamanın pencere çerçevesi ve güvenli alanı UIKit'ten (işaretlerle aynı yoldan) okunur.
+        .background {
+            CoachSpaceProbe(ref: space)
+                .ignoresSafeArea()
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+        .onGeometryChange(for: CGSize.self) { proxy in
+            proxy.size
+        } action: { newSize in
+            size = newSize
             // İlk çizimde ışık bütün ekranı kaplar; ilk adımda yere doğru daralır.
             if hole == .zero && shown == nil && !reduceMotion {
-                hole = CGRect(origin: .zero, size: rect.size)
+                hole = CGRect(origin: .zero, size: newSize)
             }
         }
         .task(id: tour.step) {
             await resolve(tour.step)
         }
-        .onChange(of: liveFrame) { _, frame in
-            // Yer kayarsa (düzen değişti, kaydırıldı) ışık da onu izler.
-            guard let frame, shown != nil else { return }
-            withAnimation(holeAnimation) { hole = localHole(frame) }
+        // Yer kayarsa (kaydırma, büyük başlık, sekme çubuğu, yazı boyu) ışık ve balon onu izler.
+        .task {
+            await track()
         }
         .task(id: confettiStart) {
             guard confettiStart != nil else { return }
@@ -104,56 +126,85 @@ struct CoachTourView: View {
 
     private enum Placement { case below, above, inside }
 
-    /// Balon ışığın altına mı üstüne mi? İkisinde de yer yoksa (çok büyük yer) ekranın altına.
-    private var placement: Placement {
-        let below = bounds.height - hole.maxY
-        let above = hole.minY
-        if below >= 230 && below >= above { return .below }
-        if above >= 230 { return .above }
-        return below >= above ? (below >= 180 ? .below : .inside) : (above >= 180 ? .above : .inside)
+    /// Ok ile ışık arasındaki boşluk ve okun boyu.
+    private static let arrowGap: CGFloat = 4
+    private static let arrowSize = CGSize(width: 22, height: 11)
+    /// Sekme çubuğu için alttan bırakılan pay (yer bunun üstünde görünmeli).
+    private static let tabBarAllowance: CGFloat = 49
+
+    /// Balonun sığacağı alan: güvenli alanın 8 pt içi (yerel koordinatlar).
+    private var bubbleArea: CGRect {
+        let top = safeTop + 8
+        let bottom = size.height - safeBottom - 8
+        return CGRect(x: 0, y: top, width: size.width, height: max(0, bottom - top))
+    }
+
+    /// Balon ışığın altına mı üstüne mi, üst kenarı nerede? Ölçülen boyuyla karar verilir; ikisine de
+    /// sığmazsa (yer çok büyük ya da yazı çok iri) balon güvenli alanın içinde, yerin üstünde durur (oksuz).
+    private func bubbleLayout() -> (place: Placement, top: CGFloat) {
+        let height = bubbleHeight > 0 ? bubbleHeight : 220
+        let area = bubbleArea
+        let gap = Self.arrowGap + Self.arrowSize.height
+        let below = area.maxY - (hole.maxY + gap)
+        let above = (hole.minY - gap) - area.minY
+        let place: Placement
+        if below >= height && (below >= above || above < height) {
+            place = .below
+        } else if above >= height {
+            place = .above
+        } else {
+            place = .inside
+        }
+        var top: CGFloat
+        switch place {
+        case .below: top = hole.maxY + gap
+        case .above: top = hole.minY - gap - height
+        case .inside: top = below >= above ? area.maxY - height : area.minY
+        }
+        // Güvenli alana sığdır; balon alandan uzunsa üst kenarı (başlık) görünsün.
+        top = min(top, area.maxY - height)
+        top = max(top, area.minY)
+        return (place, top)
     }
 
     private var bubbleWidth: CGFloat {
-        let available = bounds.width > 0 ? bounds.width - 32 : 340
+        let available = size.width > 0 ? size.width - 32 : 340
         return max(240, min(available, 380))
     }
 
     @ViewBuilder
     private func bubbleLayer(_ step: CoachStep, index: Int) -> some View {
-        let place = placement
-        VStack(spacing: 0) {
-            if place == .below {
-                arrow(up: true)
-            }
-            bubble(step, index: index)
-            if place == .above {
-                arrow(up: false)
-            }
-        }
-        .frame(width: bubbleWidth)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: place == .below ? .top : .bottom)
-        .padding(.top, place == .below ? hole.maxY + 4 : 0)
-        .padding(.bottom, bottomPadding(place))
-    }
-
-    private func bottomPadding(_ place: Placement) -> CGFloat {
-        switch place {
-        case .below: return 0
-        case .above: return max(0, bounds.height - hole.minY + 4)
-        case .inside: return 110
-        }
-    }
-
-    /// Balonun ucu: ışığın ortasını gösterir (balonun kenarlarına taşmaz).
-    private func arrow(up: Bool) -> some View {
+        let layout = bubbleLayout()
         let width = bubbleWidth
-        let left = (bounds.width - width) / 2
-        let x = min(max(hole.midX - left, 28), width - 28)
+        let left = max(0, (size.width - width) / 2)
+        ZStack(alignment: .topLeading) {
+            bubble(step, index: index)
+                .frame(width: width)
+                .fixedSize(horizontal: false, vertical: true)
+                .onGeometryChange(for: CGFloat.self) { proxy in
+                    proxy.size.height
+                } action: { height in
+                    bubbleHeight = height
+                }
+                .offset(x: left, y: layout.top)
+            if layout.place != .inside {
+                arrow(up: layout.place == .below, left: left, width: width)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        // İlk ölçümden önce (tek kare) balon yanlış yerde görünmesin.
+        .opacity(bubbleHeight > 0 ? 1 : 0)
+    }
+
+    /// Balonun ucu: ışığın ortasını gösterir (balonun kenarlarına taşmaz), ışığın kenarına yapışık.
+    private func arrow(up: Bool, left: CGFloat, width: CGFloat) -> some View {
+        let tip = Self.arrowSize
+        let x = min(max(hole.midX, left + 28), left + width - 28) - tip.width / 2
+        let y = up ? hole.maxY + Self.arrowGap : hole.minY - Self.arrowGap - tip.height
         return BubbleArrow(up: up)
             .fill(Self.bubbleFill)
-            .frame(width: 22, height: 11)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.leading, max(0, x - 11))
+            .frame(width: tip.width, height: tip.height)
+            .offset(x: x, y: y)
             .accessibilityHidden(true)
     }
 
@@ -212,14 +263,31 @@ struct CoachTourView: View {
         .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         // Balonun boş yerine dokunmak adımı geçirmez; başlığı tamamlar.
         .onTapGesture { titleSkip += 1 }
+        // Çok iri yazıda balon küçük ekranı aşmasın (Dynamic Type yine büyük ölçüde geçerli).
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
 
-    private var bubbleTransition: AnyTransition {
-        reduceMotion ? AnyTransition.opacity : AnyTransition.opacity.combined(with: .scale(scale: 0.94))
+    /// Balonun giriş/çıkışı: hafif büyüyerek belirir; ölçek balonun kendi ortasından (ekranın ortasından değil).
+    private func bubbleTransition(anchor: UnitPoint) -> AnyTransition {
+        reduceMotion ? AnyTransition.opacity
+            : AnyTransition.opacity.combined(with: .scale(scale: 0.94, anchor: anchor))
+    }
+
+    /// Balonun ortası, tam ekran balon katmanında birim nokta olarak (ölçek geçişinin merkezi).
+    private var bubbleAnchor: UnitPoint {
+        guard size.width > 0, size.height > 0 else { return .center }
+        let height = bubbleHeight > 0 ? bubbleHeight : 220
+        let mid = bubbleLayout().top + height / 2
+        return UnitPoint(x: 0.5, y: min(max(mid / size.height, 0), 1))
     }
 
     private var holeAnimation: Animation? {
         reduceMotion ? nil : Animation.spring(response: 0.55, dampingFraction: 0.82)
+    }
+
+    /// Yer kayınca ışığın onu izlemesi: kısa, yaylanmasız (kaydırmayla birlikte gider).
+    private var trackAnimation: Animation? {
+        reduceMotion ? nil : Animation.interactiveSpring(response: 0.25, dampingFraction: 0.95)
     }
 
     private var bubbleAnimation: Animation {
@@ -270,14 +338,8 @@ struct CoachTourView: View {
 
     // MARK: - Akış
 
-    /// Şu anki adımın yerinin canlı çerçevesi (global).
-    private var liveFrame: CGRect? {
-        guard let index = shown, steps.indices.contains(index) else { return nil }
-        return tour.frames[steps[index].mark]
-    }
-
-    /// Adımı hazırlar: gerekirse sekmeyi değiştirir, yerin çerçevesini en çok 1 sn bekler (ekran
-    /// dışındaysa kaydırılmasını isteyip 1 sn daha). Bulunamayan adım listeden çıkar ve aynı sıradaki
+    /// Adımı hazırlar: gerekirse sekmeyi değiştirir, yerin çerçevesi oturana dek bekler (en çok ~1,2 sn;
+    /// tam görünmüyorsa kaydırılmasını isteyip ~1,2 sn daha). Bulunamayan adım listeden çıkar ve aynı sıradaki
     /// (bir sonraki) adım denenir; adım kalmazsa tur biter.
     private func resolve(_ index: Int) async {
         if steps.isEmpty {
@@ -307,12 +369,14 @@ struct CoachTourView: View {
         }
     }
 
-    /// Adımın yerini bulur: sekmeyi değiştirir, çerçeveyi bekler, gerekirse kaydırma ister.
-    /// Bulunamazsa ya da görev iptal olursa nil.
+    /// Adımın yerini bulur: sekmeyi değiştirir, gerekirse kaydırma ister, çerçeve art arda üç ölçümde
+    /// aynı kalana dek bekler. Dönen çerçeve pencere koordinatlarında. Bulunamazsa ya da görev iptal olursa nil.
     private func locate(_ step: CoachStep, index: Int) async -> CGRect? {
         if shown != nil {
             withAnimation(.easeOut(duration: 0.15)) { shown = nil }
         }
+        // Yeni adımın balonu ölçülene dek saydam beklesin (eski boyla bir kare yanlış yerde görünmesin).
+        bubbleHeight = 0
         tour.scrollTarget = nil
         if model.tab != step.tab {
             // Sekme değişiyor: eski ışık yerinde kalmasın; küçülerek kaybolur (Hareketi Azalt: tam karanlık).
@@ -331,46 +395,77 @@ struct CoachTourView: View {
         }
         let clock = ContinuousClock()
         let begin = clock.now
-        var deadline = begin.advanced(by: .seconds(1))
+        var deadline = begin.advanced(by: .milliseconds(1200))
         var scrolled = false
-        var found: CGRect?
+        var last: CGRect?
+        var stable = 0
         while clock.now < deadline {
             if Task.isCancelled { return nil }
-            let frame = tour.frames[step.mark]
-            if let frame, isOnScreen(frame) {
-                found = frame
-                break
-            }
-            // Yer var ama ekran dışında (ya da 0,3 sn'dir gelmedi): kaydırma alanı onu ortaya getirsin.
-            if !scrolled && (frame != nil || clock.now >= begin.advanced(by: .milliseconds(300))) {
+            sampleSpace()
+            if let frame = tour.windowFrame(of: step.mark) {
+                // Kaydırma yalnız çerçeve iki ölçümde aynı kaldıysa istenir (sekme geçişinin ortasında değil).
+                let settled = last.map { Self.same(frame, $0) } ?? false
+                if !scrolled && settled && !isFullyVisible(frame) {
+                    // Yer ekran dışında ya da bir kısmı görünüyor: kaydırma alanı onu ortaya getirsin.
+                    scrolled = true
+                    tour.scrollTarget = step.mark
+                    deadline = clock.now.advanced(by: .milliseconds(1200))
+                    stable = 0
+                } else if let previous = last, Self.same(frame, previous) {
+                    stable += 1
+                    // Art arda üç ölçüm (~0,1 sn) aynı: sekme geçişi, kaydırma ve başlık oturdu.
+                    if stable >= 3 && isOnScreen(frame) { return frame }
+                } else {
+                    stable = 0
+                }
+                last = frame
+            } else if !scrolled && clock.now >= begin.advanced(by: .milliseconds(300)) {
+                // 0,3 sn'dir yer yok: tembel bir listede ekran dışında olabilir; kaydırma istenir.
                 scrolled = true
                 tour.scrollTarget = step.mark
-                deadline = clock.now.advanced(by: .seconds(1))
+                deadline = clock.now.advanced(by: .milliseconds(1200))
             }
-            try? await Task.sleep(for: .milliseconds(50))
+            try? await Task.sleep(for: .milliseconds(33))
         }
-        if Task.isCancelled || found == nil { return nil }
-        // Sekme yeni açıldıysa ya da kaydırıldıysa düzen otursun.
-        try? await Task.sleep(for: .milliseconds(scrolled ? 350 : 120))
         if Task.isCancelled { return nil }
-        // Işık eski bir çerçeveye gitmesin: işaretler o anki düzenden yeniden ölçer (geçişle yeniden
-        // yaratılan görünüm, ör. `.id` ile değişen kelime kartındaki mikrofon düğmesi, değişmeyen
-        // bir çerçeveyi bir daha yazmayabilir). Çerçeve iki okumada aynı kalana dek (en çok ~0,5 sn)
-        // beklenir.
-        tour.measureTick &+= 1
-        var last = tour.frames[step.mark] ?? found
-        for _ in 0..<8 {
-            try? await Task.sleep(for: .milliseconds(60))
-            if Task.isCancelled { return nil }
-            let now = tour.frames[step.mark]
-            if let now, let previous = last, Self.same(now, previous) {
-                last = now
-                break
+        // Süre doldu ama yer görünüyor (ör. sürekli kıpırdıyor): son ölçüm; canlı izleme gerisini düzeltir.
+        if let last, isOnScreen(last) { return last }
+        return nil
+    }
+
+    /// Adım görünürken yerin çerçevesini ~30 kez/sn (durgunken ~10 kez/sn) yeniden okur; kaydıysa ışık (ve ona bağlı balon) izler.
+    /// Değişmeyen çerçevede hiçbir durum yazılmaz (gereksiz çizim yok). Kaplama kalkınca görev biter.
+    private func track() async {
+        // Çerçeve ~10 ölçümdür kıpırdamıyorsa aralık 100 ms'ye çıkar; değişince yeniden 33 ms.
+        var quiet = 0
+        while !Task.isCancelled {
+            sampleSpace()
+            var moved = false
+            if let index = shown, steps.indices.contains(index),
+               let frame = tour.windowFrame(of: steps[index].mark) {
+                let target = localHole(frame)
+                if !Self.same(target, hole) {
+                    moved = true
+                    withAnimation(trackAnimation) { hole = target }
+                }
             }
-            last = now ?? last
+            quiet = moved ? 0 : min(quiet + 1, 10)
+            try? await Task.sleep(for: .milliseconds(quiet >= 10 ? 100 : 33))
         }
-        guard let frame = last, isOnScreen(frame) else { return nil }
-        return frame
+    }
+
+    /// Kaplamanın pencere başlangıcını ve güvenli alanını UIKit'ten okur (değiştiyse yazar).
+    private func sampleSpace() {
+        guard let view = space.view, let window = view.window else { return }
+        let rect = view.convert(view.bounds, to: window)
+        let insets = window.safeAreaInsets
+        let top = max(0, insets.top - rect.minY)
+        let bottom = max(0, rect.maxY - (window.bounds.height - insets.bottom))
+        if abs(rect.minX - origin.x) > 0.25 || abs(rect.minY - origin.y) > 0.25 {
+            origin = rect.origin
+        }
+        if abs(top - safeTop) > 0.25 { safeTop = top }
+        if abs(bottom - safeBottom) > 0.25 { safeBottom = bottom }
     }
 
     /// Bugün sınav kartı görünür mü? (Dersler'de yalnız seçili ve yüklü sınav paketi varken.)
@@ -419,11 +514,16 @@ struct CoachTourView: View {
 
     // MARK: - Geometri
 
-    /// Global çerçeveyi yerel ışık çerçevesine çevirir: biraz pay bırakılır, ekrana sığdırılır.
+    /// Pencere çerçevesini kaplamanın yerel koordinatlarına çevirir.
+    private func localRect(_ frame: CGRect) -> CGRect {
+        frame.offsetBy(dx: -origin.x, dy: -origin.y)
+    }
+
+    /// Pencere çerçevesini yerel ışık çerçevesine çevirir: biraz pay bırakılır, ekrana sığdırılır.
     private func localHole(_ frame: CGRect) -> CGRect {
-        let local = frame.offsetBy(dx: -bounds.minX, dy: -bounds.minY).insetBy(dx: -8, dy: -8)
-        guard bounds.width > 0 else { return local }
-        let screen = CGRect(origin: .zero, size: bounds.size).insetBy(dx: 4, dy: 4)
+        let local = localRect(frame).insetBy(dx: -8, dy: -8)
+        guard size.width > 0 else { return local }
+        let screen = CGRect(origin: .zero, size: size).insetBy(dx: 4, dy: 4)
         let clipped = local.intersection(screen)
         return clipped.isNull ? local : clipped
     }
@@ -434,13 +534,29 @@ struct CoachTourView: View {
             && abs(a.width - b.width) < 0.5 && abs(a.height - b.height) < 0.5
     }
 
-    /// Yer görünür mü? Boyutu olmalı, ortası ekranda ve sekme çubuğunun üstünde olmalı.
+    /// Yerin görünebileceği alan (yerel): güvenli alan, altta sekme çubuğu payı.
+    private var visibleArea: CGRect {
+        let top = safeTop
+        let bottom = size.height - safeBottom - Self.tabBarAllowance
+        return CGRect(x: 0, y: top, width: size.width, height: max(0, bottom - top))
+    }
+
+    /// Yer görünür mü? Boyutu olmalı, ortası görünür alanda olmalı.
     private func isOnScreen(_ frame: CGRect) -> Bool {
         guard frame.width > 1, frame.height > 1 else { return false }
-        guard bounds.width > 0 else { return true }
-        let local = frame.offsetBy(dx: -bounds.minX, dy: -bounds.minY)
-        return local.midX > 0 && local.midX < bounds.width
-            && local.midY > 40 && local.midY < bounds.height - 70
+        guard size.width > 0 else { return true }
+        let local = localRect(frame)
+        return visibleArea.contains(CGPoint(x: local.midX, y: local.midY))
+    }
+
+    /// Yer bütünüyle görünür alanda mı? (Değilse bir kez kaydırma istenir; ekrandan uzun yer için
+    /// kaydırmadan sonra ortasının görünmesi yeter.)
+    private func isFullyVisible(_ frame: CGRect) -> Bool {
+        guard size.width > 0 else { return true }
+        let local = localRect(frame)
+        let area = visibleArea
+        return local.minY >= area.minY - 1 && local.maxY <= area.maxY + 1
+            && local.minX >= -1 && local.maxX <= size.width + 1
     }
 
     // MARK: - Adımlar
@@ -543,5 +659,29 @@ private struct BubbleArrow: Shape {
         }
         path.closeSubpath()
         return path
+    }
+}
+
+/// Kaplamanın UIKit ölçerine başvuru (zayıf). Yalnız ana iş parçacığından okunur.
+private final class CoachSpaceRef {
+    weak var view: UIView?
+}
+
+/// Kaplamanın arkasındaki görünmez UIKit görünümü: kaplamanın pencere çerçevesi bununla okunur.
+private struct CoachSpaceProbe: UIViewRepresentable {
+    let ref: CoachSpaceRef
+
+    func makeUIView(context: Context) -> UIView {
+        let view = UIView(frame: .zero)
+        view.isUserInteractionEnabled = false
+        view.isAccessibilityElement = false
+        view.accessibilityElementsHidden = true
+        view.backgroundColor = .clear
+        ref.view = view
+        return view
+    }
+
+    func updateUIView(_ uiView: UIView, context: Context) {
+        ref.view = uiView
     }
 }

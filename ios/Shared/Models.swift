@@ -56,7 +56,7 @@ enum Topic: String, CaseIterable, Identifiable, Codable {
         case .academic: return String(localized: "Akademik & Sınav")
         case .travel: return String(localized: "Seyahat")
         case .health: return String(localized: "Sağlık & Tıp")
-        case .love: return String(localized: "Aşk & Duygular")
+        case .love: return String(localized: "Duygular ve ilişkiler")
         }
     }
 
@@ -68,7 +68,7 @@ enum Topic: String, CaseIterable, Identifiable, Codable {
         case .academic: return String(localized: "Akademik")
         case .travel: return String(localized: "Seyahat")
         case .health: return String(localized: "Sağlık")
-        case .love: return String(localized: "Aşk")
+        case .love: return String(localized: "Duygular")
         }
     }
 

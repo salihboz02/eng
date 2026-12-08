@@ -80,10 +80,14 @@ struct WidgetTip: View {
 }
 
 /// "Widget ekle" rehberi: ana ekran ve kilit ekranı için adımlar, önizleme ve kurulu mu bilgisi.
+/// `onboarding`: açılıştan hemen sonra (ödeme ekranından sonra, uygulama turundan önce) açıldı;
+/// üstte kısa bir giriş, sol üstte "Sonra", altta "Tamam, ekledim" düğmesi görünür (MainTabView).
 struct WidgetGuideView: View {
+    var onboarding: Bool = false
     @EnvironmentObject private var model: AppModel
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.scenePhase) private var scenePhase
     @State private var place: Place = .home
     @State private var presence = WidgetPresence()
 
@@ -100,6 +104,10 @@ struct WidgetGuideView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
+                    if onboarding {
+                        onboardingIntro
+                    }
+
                     Picker("Yer", selection: $place) {
                         Text("Ana ekran").tag(Place.home)
                         Text("Kilit ekranı").tag(Place.lock)
@@ -140,6 +148,17 @@ struct WidgetGuideView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
+
+                    if onboarding {
+                        Button {
+                            dismiss()
+                        } label: {
+                            // "Ekledim" yalnız widget gerçekten ana ekrandaysa.
+                            (presence.home ? Text("Tamam, ekledim") : Text("Tamam"))
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.accent)
+                    }
                 }
                 .padding(20)
             }
@@ -147,13 +166,52 @@ struct WidgetGuideView: View {
             .navigationTitle("Widget ekle")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Tamam") { dismiss() }
+                if onboarding {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Sonra") { dismiss() }
+                    }
+                } else {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Tamam") { dismiss() }
+                    }
                 }
             }
         }
         .themeAccent(model.settings.activeTheme)
-        .task { presence = await WidgetPresence.current(premium: model.isPremium) }
+        // Widget'ı eklemek için uygulamadan çıkılır; geri dönünce kurulu mu bilgisi tazelenir.
+        // Açılış rehberinde widget eklenmişse onay bir an görünür, rehber kendiliğinden kapanır (tur başlar).
+        .task(id: scenePhase) {
+            guard scenePhase == .active else { return }
+            presence = await WidgetPresence.current(premium: model.isPremium)
+            guard onboarding, presence.home else { return }
+            do {
+                try await Task.sleep(for: .seconds(1.5))
+            } catch {
+                return
+            }
+            dismiss()
+        }
+    }
+
+    /// Açılıştan sonraki rehberin üstündeki kısa giriş.
+    private var onboardingIntro: some View {
+        VStack(spacing: 8) {
+            Image(systemName: "apps.iphone.badge.plus")
+                .font(.system(size: 40, weight: .semibold))
+                .foregroundStyle(.tint)
+                .accessibilityHidden(true)
+            Text("Kelimeler ana ekranında da dursun")
+                .font(.title2.weight(.bold))
+                .multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
+            Text("Widget'ı ekle, telefonuna her baktığında yeni bir kelime gör. Bu rehbere sonra Ayarlar → Widget ekle'den de ulaşabilirsin.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 4)
     }
 
     // MARK: Adımlar

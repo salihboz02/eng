@@ -43,6 +43,8 @@ klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği, Keychain servisi (`po
     kartlar → mini test; kelimeleri `LessonPlan` seçer, ücretsizde günde bir ders), Pratik (`PracticeView`
     + motor `Practice.swift`), İlerleme (`JourneyView`, `StarSkyView`), Kişiselleştir
     (`SettingsPersonalizeView`, `AppTab.personalize`). Ayarlar sekme değil: Kişiselleştir'in sağ üstündeki dişli.
+    Dersler ve Pratik ana ekranları da Bugün'ün tema arka planını kullanır (`ThemedScreenBackdrop`, `.themedScreen`,
+    `.themedNavigationBar`, kartlar `.screenGlass`; hepsi `HomeView.swift` sonunda).
   - İlerleme verisi `Shared/Journey.swift`: XP, seviye, seri, görevler, rozetler, yıldızlar, tekrar
     kutuları, ders günleri (`lessons`); App Group'ta "journey" anahtarında JSON. Olaylar `AppModel.record(_:)` ile işlenir.
   - Seviye testi "Seviyemi bul": `App/PlacementView.swift` (12 soruluk uyarlanır test; Ayarlar → Seviye
@@ -60,9 +62,10 @@ klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği, Keychain servisi (`po
   - Uygulama turu: ayrı ekran değil, uygulamanın içinde gerçek yerleri vurgular (`CoachMarks.swift`:
     `CoachMarkID`, `CoachTour`, `.coachMark(_:)`; görünüm `CoachTourView.swift`). Adımlar: kelime kartı,
     Sonraki, telaffuz koçu, kamera, arama, günün dersi, (sınav kartı), oyunlar, yol haritası, son adım
-    Kişiselleştir'deki tema seçici (`.personalize`). Her adımdan önce `measureTick` ile işaretler çerçevelerini
-    yeniden ölçer. Onboarding bitince bir kez (`coachTourDone`). Açılış soruları bitince önce ödeme ekranı açılır
-    (`PaywallGate`, `.onboarding`; `AppModel.paywallAfterOnboarding`), kapanınca tur başlar; tur sonunda ödeme ekranı yok.
+    Kişiselleştir'deki tema seçici (`.personalize`). İşaretler UIKit ölçerle (`CoachProbeView`) pencere koordinatında
+    okunur, adım görünürken canlı izlenir; balon ölçülen boyuyla güvenli alana sığdırılır. Onboarding bitince bir kez (`coachTourDone`). Açılış soruları bitince önce ödeme ekranı açılır
+    (`PaywallGate`, `.onboarding`; `AppModel.paywallAfterOnboarding`), sonra widget yoksa widget rehberi
+    (`WidgetGuideView(onboarding: true)`), kapanınca tur başlar; tur sonunda ödeme ekranı yok.
     Uygulama içinde ders ya da oyun turu bitip ekranı kapanınca da denenir (`.milestone`, `AppModel.notePaywallMoment`),
     öne gelince `.launch`. Hepsi aynı sıklık kuralına bağlı `PaywallGate.swift` (kurulum günü ≤3 ve ≥60 dk ara,
     sonra günde ≤2 ve ≥4 sa ara); tur sürerken, başka sayfa ya da giriş daveti açıkken açılmaz.

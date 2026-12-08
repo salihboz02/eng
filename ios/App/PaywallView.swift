@@ -66,7 +66,7 @@ struct PaywallView: View {
             .map(\.shortTitle).joined(separator: ", ")
     }
 
-    /// Tanıtımdaki widget'ın kelimesi: Aşk & Duygular'dan "soulmate" (ruh eşi), öğrenilen dilde.
+    /// Tanıtımdaki widget'ın kelimesi: Duygular ve ilişkiler kategorisinden "soulmate" (ruh eşi), öğrenilen dilde.
     /// Bulunamazsa o kategoriden duygusal bir kelime, o da yoksa şu anki kelime.
     private var demoWord: Word {
         let s = model.settings
@@ -196,9 +196,9 @@ struct PaywallView: View {
 
             Group {
                 if isClassic {
-                    Text("Aşk & Duygular dahil 7 kategori, bütün temalar ve sınırsız pratik.")
+                    Text("Duygular ve ilişkiler dahil 7 kategori, bütün temalar ve sınırsız pratik.")
                 } else {
-                    Text("Aşk & Duygular dahil bütün kategoriler, bütün temalar ve sınırsız pratik.")
+                    Text("Duygular ve ilişkiler dahil bütün kategoriler, bütün temalar ve sınırsız pratik.")
                 }
             }
             .font(.subheadline)
@@ -428,7 +428,7 @@ struct PaywallView: View {
             Feature(symbol: "books.vertical.fill", tint: .pink,
                     title: isClassic ? String(localized: "7 kategori, 6.000+ kelime")
                                      : String(localized: "Bütün kategoriler"),
-                    detail: isClassic ? String(localized: "Aşk & Duygular, İş, Mühendislik, Akademik/YDS, Seyahat, Sağlık")
+                    detail: isClassic ? String(localized: "Duygular ve ilişkiler, İş, Mühendislik, Akademik/YDS, Seyahat, Sağlık")
                                       : premiumTopics),
             Feature(symbol: "infinity", tint: .purple,
                     title: String(localized: "Sınırsız ders, pratik ve kelime avı"),
@@ -750,10 +750,10 @@ struct PremiumNudge: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("LIDA Premium")
                         .font(.subheadline.weight(.bold))
-                    Text("Aşk & Duygular, tüm temalar, sınırsız pratik")
+                    Text("Duygular ve ilişkiler, tüm temalar, sınırsız pratik")
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                        .lineLimit(1)
+                        .lineLimit(2)
                         .minimumScaleFactor(0.8)
                 }
                 Spacer(minLength: 0)

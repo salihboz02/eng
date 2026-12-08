@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import WidgetKit
 import AVFoundation
 import StoreKit
@@ -112,6 +113,10 @@ struct MainTabView: View {
     @State private var accountGate = AccountPromptGate()
     /// İşlenen son ders/oyun anı (`model.paywallMoment`); nil: görünüm yeni kuruldu, eski an yeniden işlenmez.
     @State private var handledMoment: Int?
+    /// Açılıştan sonraki widget rehberi (ödeme ekranından sonra, turdan önce; `presentOnboardingWidgetGuide`).
+    @State private var showWidgetGuide = false
+    /// Açılış rehberi ekranda göründü mü? (Görünmezse istek bırakılır, tur beklemez.)
+    @State private var widgetGuideAppeared = false
 
     var body: some View {
         TabView(selection: $model.tab) {
@@ -149,6 +154,11 @@ struct MainTabView: View {
                 .environmentObject(premium)
                 .environmentObject(model)
                 .onAppear { gate.sheetAppeared() }
+        }
+        .sheet(isPresented: $showWidgetGuide) {
+            WidgetGuideView(onboarding: true)
+                .environmentObject(model)
+                .onAppear { widgetGuideAppeared = true }
         }
         // Açılış yeni bittiyse önce ödeme ekranı; sonra tur bir kez: açılış bitince (yeni kullanıcı) ya da
         // güncellemeden sonraki ilk açılışta.
@@ -223,7 +233,8 @@ struct MainTabView: View {
 
     /// Açılış yeni bittiyse önce ödeme ekranı denenir (kapı: Premium değilse; kurulum gününün ilk
     /// gösterimi). Ekran kapanınca (satın almadan sonraki giriş daveti ekranın içinde akar) ya da hiç
-    /// açılmadıysa hemen, tur hiç izlenmediyse Bugün sekmesinde başlar. Tur bitince ödeme ekranı açılmaz.
+    /// açılmadıysa hemen, widget rehberi gelir (widget ana ekranda yoksa); o da kapanınca tur hiç
+    /// izlenmediyse Bugün sekmesinde başlar. Tur bitince ödeme ekranı açılmaz.
     private func startTourIfNeeded() async {
         let paywallFirst = model.paywallAfterOnboarding
         // Tur başlayana dek kutlamalar sırada bekler (ToastOverlay); her durumda en sonda bırakılır.
@@ -240,8 +251,9 @@ struct MainTabView: View {
         }
         if paywallFirst {
             await presentOnboardingPaywall()
+            await presentOnboardingWidgetGuide()
         }
-        guard tourPending, !Task.isCancelled, !tour.isActive, !model.paywallRequested else { return }
+        guard tourPending, !Task.isCancelled, !tour.isActive, !model.paywallRequested, !showWidgetGuide else { return }
         model.tab = .today
         tour.start()
     }
@@ -262,6 +274,36 @@ struct MainTabView: View {
             if !gate.sheetVisible && clock.now >= appearBy {
                 model.paywallRequested = false
                 gate.sheetDismissed()
+                break
+            }
+            try? await Task.sleep(for: .milliseconds(300))
+        }
+        try? await Task.sleep(for: .milliseconds(500))
+    }
+
+    /// Açılıştan sonra (ödeme ekranı kapandıktan ya da hiç açılmadıktan sonra) widget rehberi bir kez:
+    /// ana ekranda LIDA widget'ı zaten varsa ya da başka bir sayfa açıksa açılmaz. Rehber açıkken
+    /// ödeme ekranı ve giriş daveti açılmaz (tur henüz izlenmedi; `PresentationProbe`), kutlamalar
+    /// `paywallAfterOnboarding` sürdükçe bekler. Kapanana ve kapanma animasyonu bitene dek beklenir;
+    /// sayfa (uygulama öndeyken geçen) 4 sn içinde görünmezse istek bırakılır (tur başlasın).
+    private func presentOnboardingWidgetGuide() async {
+        guard !Task.isCancelled, !model.paywallRequested, !showWidgetGuide,
+              tour?.isActive != true, !PresentationProbe.somethingPresented else { return }
+        let presence = await WidgetPresence.current(premium: model.isPremium)
+        guard !presence.home, !Task.isCancelled, !model.paywallRequested,
+              !PresentationProbe.somethingPresented else { return }
+        let clock = ContinuousClock()
+        // 4 sn üst süre yalnız uygulama öndeyken sayılır: arka plana geçişte rehber görünmeden kapanmasın.
+        var waited: Duration = .zero
+        var last = clock.now
+        widgetGuideAppeared = false
+        showWidgetGuide = true
+        while showWidgetGuide && !Task.isCancelled {
+            let now = clock.now
+            if UIApplication.shared.applicationState == .active { waited += last.duration(to: now) }
+            last = now
+            if !widgetGuideAppeared && waited >= .seconds(4) {
+                showWidgetGuide = false
                 break
             }
             try? await Task.sleep(for: .milliseconds(300))

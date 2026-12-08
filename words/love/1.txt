@@ -1,4 +1,4 @@
-# Aşk & Duygular — Başlangıç (A1–A2)
+# Duygular ve ilişkiler — Başlangıç (A1–A2)
 # biçim: kelime|tür|türkçe|örnek cümle
 love|n|aşk, sevgi|Love is the quiet light that stays on for you.
 heart|n|kalp, gönül|My heart knew your name before I did.

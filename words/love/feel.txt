@@ -1,4 +1,4 @@
-# Aşk & Duygular — kalbe dokunan, paylaşılası kelimeler (widget'ta kalp çıkartmasıyla görünür)
+# Duygular ve ilişkiler — kalbe dokunan, paylaşılası kelimeler (widget'ta kalp çıkartmasıyla görünür)
 # Kategoride zaten olan kelimeler tekrar eklenmez, yalnızca duygusal diye işaretlenir.
 # biçim: kelime|tür|türkçe|örnek cümle
 @1

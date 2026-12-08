@@ -150,7 +150,7 @@ Her gün yeni bir kelime: 48 temalı widget'lar, günlük görevler, oyunlar ve 
 > Google ile girip buluta yedeklersin.
 >
 > LIDA PREMIUM
-> Bütün kategoriler (Aşk ve Duygular, İş, Seyahat, Sağlık, Mühendislik, Akademik/YDS), bütün
+> Bütün kategoriler (Duygular ve ilişkiler, İş, Seyahat, Sağlık, Mühendislik, Akademik/YDS), bütün
 > temalar, sınav paketlerinin bütün bölümleri, yol haritasının 11–50. günleri, orta ve büyük
 > Günün Kelimesi widget'ı, Seri ve görevler widget'ı, 6 farklı uygulama simgesi; sınırsız ders,
 > pratik, kelime avı, telaffuz koçu ve favori. Yıllık (1 hafta ücretsiz deneme) ya da aylık. Abonelik, dönem bitmeden en az 24 saat

@@ -9,7 +9,7 @@ kurulumu bitmiş olmalı.
 | | Ücretsiz | Premium |
 |---|---|---|
 | Diller | 8 dilin hepsi, her yönde | aynı |
-| Kategoriler | Günlük Konuşma | hepsi (Aşk & Duygular, İş, Mühendislik, Akademik/YDS, Seyahat, Sağlık) |
+| Kategoriler | Günlük Konuşma | hepsi (Duygular ve ilişkiler, İş, Mühendislik, Akademik/YDS, Seyahat, Sağlık) |
 | Sınav paketleri (YDS/YÖKDİL, YDT, IELTS/TOEFL; İngilizce–Türkçe) | Her paketin ilk bölümü ve testleri | hepsi |
 | Temalar | 8 tema: Dağ gölü, Sakura, Boğaz, Neon şehir, Pamuk (kedi), Yağmurda klasik, Sisli göl, Kategoriye göre | 48 temanın hepsi (5 çizim + 35 fotoğraf + 8 renk) |
 | Günün Kelimesi widget'ı | Küçük boy ve kilit ekranı aksesuarları | + orta ve büyük boy |

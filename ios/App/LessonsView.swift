@@ -53,6 +53,13 @@ struct LessonsView: View {
     }
 
     private var doneToday: Int { model.journey.lessonsDone() }
+    /// Arka planın kategorisi ("Kategoriye göre" temada): Bugün ekranındaki kelimeninki, sekmeler aynı görünsün.
+    /// Yalnız "Kategoriye göre" temada hesaplanır; diğer temalarda kategori arka planı değiştirmez.
+    private var screenTopic: Topic {
+        let s = model.settings
+        guard s.activeTheme == .auto else { return .daily }
+        return model.store.word(at: s.wordIndex(forSlot: s.slot()), settings: s)?.topic ?? .daily
+    }
     /// Ücretsiz sürümde günde bir ders; Premium'da sınırsız.
     private var locked: Bool { doneToday >= 1 && !premium.isActive }
 
@@ -87,7 +94,9 @@ struct LessonsView: View {
                             examInvite
                         }
                     }
-                    .padding(20)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 8)
+                    .padding(.bottom, 24)
                 }
                 // Uygulama turu ekran dışındaki yeri isterse ortaya kaydırılır.
                 .onChange(of: tour?.scrollTarget, initial: true) { _, target in
@@ -95,9 +104,14 @@ struct LessonsView: View {
                     withAnimation(.easeInOut(duration: 0.35)) { proxy.scrollTo(target, anchor: .center) }
                 }
             }
-            .background(Color(.systemGroupedBackground))
+            // Seçili tema arka planda (Bugün ekranındaki gibi); kartlar cam zeminde.
+            .themedScreen(model.settings.activeTheme, topic: screenTopic)
             .navigationTitle("Dersler")
+            // Başlık ve durum çubuğu temanın cam görünümünde (açık fotoğrafta koyu, diğerlerinde beyaz).
+            // Çubuk zemini sistemde kalır: en üstte saydam, kaydırınca iOS 17-18'de cam, iOS 26'da kenar bulanıklığı.
+            .themedNavigationBar(model.settings.activeTheme)
         }
+        .solidTabBarOverTheme()
         .task(id: planKey) {
             lesson = LessonPlan.words(settings: model.settings, journey: model.journey, store: model.store)
         }
@@ -215,7 +229,7 @@ struct LessonsView: View {
                     .foregroundStyle(.tertiary)
             }
             .padding(12)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .screenGlass(RoundedRectangle(cornerRadius: 18, style: .continuous))
         }
         .buttonStyle(.plain)
     }
@@ -259,7 +273,7 @@ struct LessonsView: View {
                 .foregroundStyle(.secondary)
         }
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .screenGlass(RoundedRectangle(cornerRadius: 20, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 
@@ -274,9 +288,18 @@ struct LessonsView: View {
 
     private var todayCard: some View {
         let topic = lesson.first?.topic ?? .daily
+        let accent = model.settings.activeTheme.accent(for: topic)
+        // Arka plandaki manzara kartta tekrarlanmaz: temanın renginde gradyan ve kategorinin simgesi.
         return ZStack(alignment: .bottomLeading) {
-            ThemedBackground(theme: model.settings.activeTheme, topic: topic, symbolSize: 120, scrim: 0.25)
-            LinearGradient(colors: [.black.opacity(0.05), .black.opacity(0.65)], startPoint: .top, endPoint: .bottom)
+            accent
+            LinearGradient(colors: [.white.opacity(0.18), .black.opacity(0.45)], startPoint: .topTrailing, endPoint: .bottomLeading)
+            Image(systemName: topic.symbol)
+                .font(.system(size: 150, weight: .bold))
+                .foregroundStyle(.white.opacity(0.10))
+                .rotationEffect(.degrees(-14))
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                .offset(x: 30, y: -20)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 12) {
                 (doneToday == 0 ? Text("Bugünün dersi") : Text("Ders \(doneToday + 1)"))
                     .font(.caption.weight(.bold))
@@ -292,13 +315,21 @@ struct LessonsView: View {
                 if !lesson.isEmpty {
                     wordChips
                 }
+                // Kart zaten tema renginde: düğme beyaz, yazısı tema renginde.
                 startButton
+                    .tint(.white)
+                    .environment(\.accentInk, accent)
             }
             .foregroundStyle(.white)
             .padding(20)
         }
         .frame(minHeight: 300)
         .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 26, style: .continuous)
+                .strokeBorder(Color.white.opacity(0.25), lineWidth: 1)
+        }
+        .shadow(color: .black.opacity(0.25), radius: 16, y: 8)
         .environment(\.colorScheme, .dark)
     }
 
@@ -389,7 +420,7 @@ struct LessonsView: View {
                     .foregroundStyle(.tertiary)
             }
             .padding(16)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .screenGlass(RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
         .buttonStyle(.plain)
     }
@@ -404,7 +435,7 @@ struct LessonsView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .screenGlass(RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 
     private func stepRow(_ symbol: String, _ title: LocalizedStringKey, _ detail: LocalizedStringKey) -> some View {

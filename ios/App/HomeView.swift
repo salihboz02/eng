@@ -105,8 +105,8 @@ struct HomeView: View {
         .themeAccent(theme, topic: word?.topic ?? .daily)
         .background {
             // Tam ekran manzara; yazıların hepsi cam yüzeylerde olduğu için karartma gerekmiyor.
-            ThemedBackground(theme: theme, topic: word?.topic ?? .daily, symbolSize: 260, tall: true, scrim: 0)
-                .ignoresSafeArea()
+            // Dersler ve Pratik de aynı arka planı kullanır (`themedScreen`).
+            ThemedScreenBackdrop(theme: theme, topic: word?.topic ?? .daily)
         }
         .sheet(item: $shareRequest) { request in
             ShareStudioView(request: request)
@@ -399,5 +399,88 @@ struct ActionButton: View {
                         in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
         .buttonStyle(.plain)
+    }
+}
+
+// MARK: - Sekmelerin tema arka planı
+
+/// Sekmelerin ana ekranlarındaki (Bugün, Dersler, Pratik) tam ekran tema arka planı: fotoğraf ya da
+/// çizim temasında dikey manzara (gündüz/gece görseli telefonun görünümünü izler), renk temasında
+/// gradyan. Tema `AppSettings.activeTheme`'den gelir (Premium kuralı orada).
+struct ThemedScreenBackdrop: View {
+    let theme: WordTheme
+    var topic: Topic = .daily
+    /// Üstte başlığı ve durum çubuğunu okutan yumuşak gölge (karartma ya da açık temada aydınlatma).
+    var titleShade = false
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        ThemedBackground(theme: theme, topic: topic, symbolSize: 260, tall: true, scrim: 0)
+            .overlay(alignment: .top) {
+                if titleShade {
+                    let tone: Color = theme.glassScheme(for: scheme) == .dark ? .black : .white
+                    LinearGradient(colors: [tone.opacity(0.45), tone.opacity(0)],
+                                   startPoint: .top, endPoint: .bottom)
+                        .frame(height: 240)
+                        .allowsHitTesting(false)
+                }
+            }
+            .ignoresSafeArea()
+    }
+}
+
+/// Sekme ekranını temanın arka planına oturtur (Dersler, Pratik). İçerik temanın cam görünümünü
+/// alır (`glassScheme`: açık fotoğrafta açık cam + koyu yazı, diğerlerinde koyu cam + beyaz yazı);
+/// arka plan telefonun gerçek görünümüyle çizilir. Kartlar `screenGlass` ile cam zemine oturur.
+struct ThemedScreen: ViewModifier {
+    let theme: WordTheme
+    let topic: Topic
+    @Environment(\.colorScheme) private var scheme
+
+    func body(content: Content) -> some View {
+        content
+            .environment(\.colorScheme, theme.glassScheme(for: scheme))
+            .background {
+                ThemedScreenBackdrop(theme: theme, topic: topic, titleShade: true)
+            }
+    }
+}
+
+/// Gezinme çubuğunun (büyük başlık, durum çubuğu) görünümü temanın camına uyar. Zemin sistemde kalır.
+struct ThemedNavigationBar: ViewModifier {
+    let theme: WordTheme
+    @Environment(\.colorScheme) private var scheme
+
+    func body(content: Content) -> some View {
+        content.toolbarColorScheme(theme.glassScheme(for: scheme), for: .navigationBar)
+    }
+}
+
+extension View {
+    /// Gezinme çubuğu temanın cam görünümünde (`themedScreen` ile birlikte, aynı kök görünüme).
+    func themedNavigationBar(_ theme: WordTheme) -> some View {
+        modifier(ThemedNavigationBar(theme: theme))
+    }
+
+    /// Tema arka planı ve cam görünümü (NavigationStack'in içindeki kök görünüme uygulanır).
+    func themedScreen(_ theme: WordTheme, topic: Topic = .daily) -> some View {
+        modifier(ThemedScreen(theme: theme, topic: topic))
+    }
+
+    /// Manzaranın üstündeki cam kart zemini: yazılar fotoğraf üstünde de okunur kalır.
+    func screenGlass<S: InsettableShape>(_ shape: S) -> some View {
+        background(.regularMaterial, in: shape)
+            .overlay { shape.strokeBorder(Color.white.opacity(0.18), lineWidth: 1) }
+    }
+
+    /// iOS 17-18: sekme çubuğunun zemini dolu, manzara üstünde simgeler okunsun (Bugün'deki gibi).
+    /// iOS 26'da sistemin cam sekme çubuğu kendini ayarlar; dokunulmaz.
+    @ViewBuilder
+    func solidTabBarOverTheme() -> some View {
+        if #available(iOS 26, *) {
+            self
+        } else {
+            self.toolbarBackground(.visible, for: .tabBar)
+        }
     }
 }
