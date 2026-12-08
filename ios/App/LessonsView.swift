@@ -108,6 +108,8 @@ struct LessonsView: View {
         .sheet(isPresented: $showPaywall) {
             PaywallView(highlight: String(localized: "Günde bir ders ücretsiz; ek dersler Premium'a özel"))
                 .environmentObject(premium)
+                // Sıklık sayacına sayılır (PaywallSchedule): kısa süre içinde kendiliğinden bir daha açılmasın.
+                .onAppear { PaywallSchedule.recordShown() }
         }
         .fullScreenCover(isPresented: $showExam) {
             ExamView(pack: model.settings.activeExam)
@@ -530,6 +532,11 @@ struct LessonSessionView: View {
         .haptic(trigger: tick) { _, _ in lastRight ? HapticEvent.success : HapticEvent.error }
         // Kart çevirme (sonraki/önceki kart).
         .haptic(.tap, trigger: card)
+        // Oturum bitmiş olarak kapandıysa ödeme ekranı için uygun an (MainTabView, PaywallGate .milestone).
+        // Oturumun içinde ödeme ekranı yok; o yüzden ayrı bir "gösterildi" denetimi gerekmez.
+        .onDisappear {
+            if phase == .done { model.notePaywallMoment() }
+        }
         .onAppear {
             // Mini test yalnızca günlük derste burada kurulur. Sınavdaki çalışma (.study) ve test soruları
             // hazır gelir (ExamPlan, izinli bölümlerin şıkları); boş gelse de paketin tamamından kurulmaz.

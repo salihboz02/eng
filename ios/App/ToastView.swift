@@ -16,6 +16,8 @@ struct Toast: Identifiable, Equatable {
 /// Kök görünümde ve tam ekran açılan sayfalarda (koç, kamera, pratik) kullanılır.
 /// Paylaşılabilir kutlamalarda "Paylaş" düğmesi paylaşım stüdyosunu açar.
 /// Uygulama turu sürerken kutlamalar sırada bekler (karartmanın üstünde çıkmasın); tur bitince gösterilir.
+/// Ana ekranın ödeme ekranı açıkken (ve açılıştan sonra o ekran denenip tur başlayana dek) de bekler:
+/// sayfanın arkasında görülmeden kapanmasınlar.
 struct ToastOverlay: View {
     /// "Paylaş" düğmesi gösterilsin mi? (Paylaşım stüdyosunun kendisinde gösterilmez.)
     var allowsShare: Bool
@@ -25,9 +27,10 @@ struct ToastOverlay: View {
     @Environment(CoachTour.self) private var tour: CoachTour?
     @State private var studio: ShareRequest?
 
-    /// Şu an gösterilecek kutlama; tur sürerken yok (sıra korunur).
+    /// Şu an gösterilecek kutlama; tur sürerken ya da ana ekranın ödeme ekranı açıkken yok (sıra korunur).
     private var visibleToast: Toast? {
-        tour?.isActive == true ? nil : model.toasts.first
+        if tour?.isActive == true || model.paywallRequested || model.paywallAfterOnboarding { return nil }
+        return model.toasts.first
     }
 
     init(allowsShare: Bool = true) {

@@ -3,13 +3,13 @@
 Uygulamadaki ve widget'taki tema görsellerinin nereden geldiği. Mağaza incelemesinde ya da bir
 hak sahibi sorduğunda bu tabloya bakılır; yeni görsel eklenince aynı gün güncellenir.
 
-## 1. Kodla çizilen temalar (22 görselli + 8 renk teması)
+## 1. Kodla çizilen temalar (5 görselli + 8 renk teması)
 
-İlk 30 temanın (lake, seaside, cappadocia, bosphorus, northern, desert, sakura, blossom, kitten,
-teddy, bunny, candy, neon, carbon, galaxy, nightdrive, storm, paper, marble, mono, sand, sage)
-bütün görselleri `tools/make_backgrounds.py` ile prosedürel
-üretildi. Dış kaynak, fotoğraf, yazı tipi ya da hazır çizim yok; karakterler (Pamuk, Ayıcık, Tavşan)
-özgündür. Renk temaları (auto, violet, midnight, sunset, ocean, forest, rose, aurora) görsel
+Çizilen 5 temanın (lake, sakura, bosphorus, neon, kitten) bütün görselleri
+`tools/make_backgrounds.py` ile prosedürel üretildi. Dış kaynak, fotoğraf, yazı tipi ya da hazır
+çizim yok; karakter (Pamuk) özgündür. Önceki 17 çizim teması (seaside, cappadocia, desert, northern,
+galaxy, storm, blossom, teddy, bunny, candy, nightdrive, paper, marble, mono, sand, sage, carbon)
+kaldırıldı. Renk temaları (auto, violet, midnight, sunset, ocean, forest, rose, aurora) görsel
 kullanmaz, gradyandır. Uygulama simgeleri `tools/make_icon.py` ile üretilir.
 
 ## 2. Kullanıcıdan gelen fotoğraf temaları (35 tema)
@@ -17,7 +17,8 @@ kullanmaz, gradyandır. Uygulama simgeleri `tools/make_icon.py` ile üretilir.
 35 dikey görselin (1530×2720, 9:16) hepsini proje sahibi (kullanıcı) kendisi üretti; görseller
 kullanıcıya aittir. Liste, kategori ve kare kırpma odağı `art-src/temalar/themes.json`'da;
 `python3 tools/import_themes.py` küçültüp asset kataloglarına yazar (ayrıntı: `art-src/temalar/OKU.md`).
-Görsellere çizim eklenmedi; yalnız kırpıldı ve küçültüldü (gece hali yok). Hepsi Premium.
+Görsellere çizim eklenmedi; yalnız kırpıldı ve küçültüldü (gece hali yok). İkisi (rainycar, mistlake)
+ücretsiz, gerisi Premium.
 
 | Tema | Dosya | Hazırlayan | Lisans | Kaynak | Tarih |
 |---|---|---|---|---|---|

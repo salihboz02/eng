@@ -183,7 +183,12 @@ final class WordStore {
     }
 
     /// n. sıradaki kelime. Havuz her turda farklı karıştırılır; bir tur bitmeden tekrar yok.
+    /// Açılış yeni bittiyse ilk kelime "welcome" (`AppSettings.showsWelcome`); kategori ve seviyeye bakılmaz.
     func word(at index: Int, settings: AppSettings) -> Word? {
+        if settings.showsWelcome(atIndex: index), let welcome = welcomeWord(settings: settings),
+           !settings.known.contains(welcome.id) {
+            return welcome
+        }
         let pool = pool(for: settings)
         guard !pool.isEmpty else { return nil }
         let n = max(index, 0)
@@ -191,6 +196,14 @@ final class WordStore {
         var rng = SplitMix64(seed: settings.seed &+ UInt64(round) &* 0x9E37_79B9_7F4A_7C15)
         let order = Array(pool.indices).shuffled(using: &rng)
         return pool[order[n % pool.count]]
+    }
+
+    /// Açılıştan sonraki ilk kelime "welcome": İngilizce–Türkçe listesinde `travel:welcome`, çok dilli
+    /// sözlükte `d0377` kavramının öğrenilen dildeki karşılığı. Sözlükte yoksa nil (normal sıra).
+    func welcomeWord(settings: AppSettings) -> Word? {
+        let pair = effectivePair(settings)
+        let id = pair.isClassic ? "travel:welcome" : "\(pair.target.rawValue):d0377"  // l10n-ignore
+        return word(id: id, native: pair.native)
     }
 
     // MARK: - Sınav paketleri

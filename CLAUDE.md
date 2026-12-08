@@ -61,9 +61,14 @@ klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği, Keychain servisi (`po
     `CoachMarkID`, `CoachTour`, `.coachMark(_:)`; görünüm `CoachTourView.swift`). Adımlar: kelime kartı,
     Sonraki, telaffuz koçu, kamera, arama, günün dersi, (sınav kartı), oyunlar, yol haritası, son adım
     Kişiselleştir'deki tema seçici (`.personalize`). Her adımdan önce `measureTick` ile işaretler çerçevelerini
-    yeniden ölçer. Onboarding bitince bir kez (`coachTourDone`); tur bitince ya da atlanınca ödeme ekranı hemen
-    açılır (bekleyen bildirimler bitene dek, en çok ~6 sn; `PaywallGate`, `.tourEnd`), tekrar izleme açmaz. Ödeme ekranı sıklığı `PaywallGate.swift`
-    (kurulum günü ≤3, sonra günde ≤2).
+    yeniden ölçer. Onboarding bitince bir kez (`coachTourDone`). Açılış soruları bitince önce ödeme ekranı açılır
+    (`PaywallGate`, `.onboarding`; `AppModel.paywallAfterOnboarding`), kapanınca tur başlar; tur sonunda ödeme ekranı yok.
+    Uygulama içinde ders ya da oyun turu bitip ekranı kapanınca da denenir (`.milestone`, `AppModel.notePaywallMoment`),
+    öne gelince `.launch`. Hepsi aynı sıklık kuralına bağlı `PaywallGate.swift` (kurulum günü ≤3 ve ≥60 dk ara,
+    sonra günde ≤2 ve ≥4 sa ara); tur sürerken, başka sayfa ya da giriş daveti açıkken açılmaz.
+  - İlk kelime: açılışın bittiği dilim boyunca (en az ~15 dk; bu sürede başlayan dilimler de) Bugün'de ve widget'ta
+    ilk kelime "welcome" (`travel:welcome` / `<dil>:d0377`); "Sonraki"ye basınca normal sıra
+    (`AppSettings.pinWelcome`/`showsWelcome`, `WordStore.welcomeWord`).
   - Paylaşım: `ShareStudio.swift` (stüdyo, paylaşım penceresi), `ShareCards.swift` (kartlar, QR).
   - Pratik oyunları: motor `Practice.swift`, ekranlar `PracticeView.swift` + `PracticeGames.swift` (Doğru mu yanlış mı,
     Dikte, Kelime yağmuru, Hafıza kartları); en iyi skor `journey.counters["best.<mode>"]` (`AppModel.noteBest`).
@@ -117,5 +122,7 @@ klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği, Keychain servisi (`po
   35 fotoğraf teması kullanıcıdan gelir (Claude tema görseli üretmez): `art-src/temalar/themes.json` (+ commit
   edilmeyen jpg'ler) → `python3 tools/import_themes.py` (tek görsel, gece hali yok; `WordTheme.isPhoto/isLightPhoto`,
   kare kırpma `focusY`); make_backgrounds.py bunlara dokunmaz. Temalar 5 kategoride (`ThemeFamily`: Doğa, Gece,
-  Tatlı, Macera, Sade; renk temaları `isColor`, Sade'de). Ücretsiz 10 tema: lake, sakura, northern, galaxy,
-  blossom, bunny, nightdrive, paper, auto, violet; fotoğraf temalarının hepsi Premium.
+  Tatlı, Macera, Sade; renk temaları `isColor`, Sade'de). Eski çizim temalarından yalnız 5'i kaldı (lake, sakura,
+  bosphorus, neon, kitten; gündüz/gece görselli, make_backgrounds.py yalnız bunları çizer). Ücretsiz 8 tema: lake,
+  sakura, bosphorus, neon, kitten, rainycar, mistlake, auto; geri kalan her şey (violet dahil) Premium.
+  Kayıtta artık olmayan tema adı `.fallback`'e (lake) düşer.

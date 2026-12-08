@@ -99,7 +99,7 @@ uygulamalar) bu üç alanda yok.
 `ingilizce,ispanyolca,almanca,fransızca,italyanca,japonca,korece,widget,sözlük,sınav,telaffuz,kart`
 
 **Tanıtım metni** (135/170):
-Her gün yeni bir kelime: 65 temalı widget'lar, günlük görevler, oyunlar ve her
+Her gün yeni bir kelime: 48 temalı widget'lar, günlük görevler, oyunlar ve her
 öğrendiğin kelimenin bir yıldız olduğu kişisel gökyüzün.
 
 **Açıklama:**
@@ -112,8 +112,8 @@ Her gün yeni bir kelime: 65 temalı widget'lar, günlük görevler, oyunlar ve 
 > İtalyanca, Japonca, Korece ve Türkçe. Japonca ve Korecede okunuşlar da yazılı.
 >
 > TEMALI WIDGET'LAR
-> Doğa, Gece, Tatlı, Macera ve Sade kategorilerinde 65 tema: dağ gölü, Kapadokya balonları, Kyoto,
-> kuzey ışıkları, İstanbul gecesi, bulutta kedi, gece sürüşü, mermer… 35'i fotoğraf teması. Telefon
+> Doğa, Gece, Tatlı, Macera ve Sade kategorilerinde 48 tema: dağ gölü, Boğaz, Kyoto, sisli göl,
+> İstanbul gecesi, bulutta kedi, yağmurda klasik araba, neon şehir… 35'i fotoğraf teması. Telefon
 > koyu moddayken çizilen manzaraların gece hali gelir. Her widget'ın temasını ayrı seç.
 >
 > GÖREVLER VE GÖKYÜZÜN
@@ -171,7 +171,7 @@ Her gün yeni bir kelime: 65 temalı widget'lar, günlük görevler, oyunlar ve 
 `vocabulary,spanish,german,french,italian,japanese,korean,turkish,flashcards,language,lockscreen`
 
 **Promotional text** (130/170):
-A new word every day: widgets in 65 themes, daily quests, mini games and a personal
+A new word every day: widgets in 48 themes, daily quests, mini games and a personal
 sky where every word you learn becomes a star.
 
 **Description:**
@@ -184,8 +184,8 @@ sky where every word you learn becomes a star.
 > Italian, Japanese, Korean or Turkish. Japanese and Korean words come with readings.
 >
 > THEMED WIDGETS
-> 65 themes across Nature, Night, Cute, Adventure and Minimal: mountain lake, Cappadocia balloons,
-> Kyoto, northern lights, Istanbul at night, a cat on a cloud, night drive, marble… 35 of them are
+> 48 themes across Nature, Night, Cute, Adventure and Minimal: mountain lake, the Bosphorus,
+> Kyoto, a misty lake, Istanbul at night, a cat on a cloud, a classic car in the rain, neon city… 35 of them are
 > photo themes. In Dark Mode the illustrated scenes switch to their night version. Theme every
 > widget on its own.
 >

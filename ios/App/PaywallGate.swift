@@ -2,11 +2,13 @@ import SwiftUI
 import UIKit
 import Observation
 
-/// Açılışta kendiliğinden açılan ödeme ekranının sıklık kuralı. Sayaçlar `UserDefaults.standard`'da
-/// (yalnız bu cihazda; widget okumaz).
+/// Kendiliğinden açılan ödeme ekranının sıklık kuralı. Sayaçlar `UserDefaults.standard`'da
+/// (yalnız bu cihazda; widget okumaz). Ne zaman denendiği: açılış soruları biter bitmez (uygulama
+/// turundan önce; ekran kapanınca tur başlar), uygulama öne gelince ve bir ders ya da oyun turu bitip
+/// ekranı kapanınca. Hepsi aynı sayaca sayılır; toplam gösterim artmaz.
 ///
-/// - Kurulum günü en çok 3 kez: ilki uygulama turu bitince (ya da atlanınca), sonrakiler en az 60 dakika arayla.
-/// - Sonraki günler en çok 2 kez: günün ilk açılışında, ikincisi en az 4 saat sonra.
+/// - Kurulum günü en çok 3 kez: ilki açılış soruları bitince, sonrakiler en az 60 dakika arayla.
+/// - Sonraki günler en çok 2 kez: ilki günün ilk uygun anında, ikincisi en az 4 saat sonra.
 /// - Güncellemeyle gelen (açılışı bu sürümden önce bitirmiş) kullanıcı "legacy": kurulum günü kuralı
 ///   yok, ilk günden günde en çok 2.
 ///
@@ -14,10 +16,12 @@ import Observation
 enum PaywallSchedule {
     /// Ödeme ekranını ne açmak istiyor?
     enum Trigger {
+        /// Açılış soruları bitti (yeni kurulum); uygulama turu ekran kapanınca başlar.
+        case onboarding
         /// Uygulama öne geldi (açılış ya da geri dönüş).
         case launch
-        /// Uygulama turu bitti ya da atlandı.
-        case tourEnd
+        /// Bir ders ya da oyun turu bitti ve ekranı kapandı (kullanıcının işini bölmeyen an).
+        case milestone
     }
 
     private enum Key {
@@ -95,8 +99,10 @@ enum PaywallSchedule {
     }
 }
 
-/// Kendiliğinden açılan ödeme ekranının kapısı: engellere bakar, kurala uyuyorsa mevcut
-/// `model.paywallRequested` sayfasını açar ve nedenini anlatan notu verir. MainTabView'da bir tane.
+/// Kendiliğinden açılan ödeme ekranının kapısı: engellere bakar (Premium, uygulama turu, açık başka
+/// bir sayfa ya da giriş daveti), kurala uyuyorsa mevcut `model.paywallRequested` sayfasını açar ve
+/// nedenini anlatan notu verir. MainTabView'da bir tane. Tur henüz izlenmediyse yalnızca `.onboarding`
+/// açabilir (tur ondan sonra başlar).
 @Observable
 @MainActor
 final class PaywallGate {
@@ -105,6 +111,8 @@ final class PaywallGate {
     /// Şu an açık ödeme ekranını kapı mı açtı? (Sayaç yalnız bunlarda artar.)
     private var opened = false
     private var counted = false
+    /// Ana ekranın ödeme ekranı şu an görünüyor mu? (Açılıştan sonraki bekleyiş buna bakar.)
+    private(set) var sheetVisible = false
 
     init() {}
 
@@ -114,7 +122,7 @@ final class PaywallGate {
         guard premium.entitlementsChecked,
               !premium.isActive, !model.isPremium,
               model.settings.onboarded,
-              UserDefaults.standard.bool(forKey: CoachTourView.doneKey),
+              trigger == .onboarding || UserDefaults.standard.bool(forKey: CoachTourView.doneKey),
               tour?.isActive != true,
               !model.paywallRequested,
               !PresentationProbe.somethingPresented
@@ -129,6 +137,7 @@ final class PaywallGate {
 
     /// Ödeme ekranı göründü: kapı açtıysa sayaç bir kez artar.
     func sheetAppeared() {
+        sheetVisible = true
         guard opened, !counted else { return }
         counted = true
         PaywallSchedule.recordShown()
@@ -136,6 +145,7 @@ final class PaywallGate {
 
     /// Ödeme ekranı kapandı: not temizlenir (başka yerden açılan ekranda görünmesin).
     func sheetDismissed() {
+        sheetVisible = false
         opened = false
         counted = false
         note = nil

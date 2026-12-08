@@ -13,8 +13,8 @@ import SwiftUI
 ///   "N. günü başlat" (gün başlatılabiliyorsa, tekrar izlemede değil) ya da "Yol haritama git".
 /// - VoiceOver: kaplama tek öğe; adımın başlığı ve açıklaması okunur ve her adımda duyurulur, Devam ve
 ///   Atla eylemleri var.
-/// - Tur bitince ya da atlanınca `coachTourDone` yazılır ve `onFinish(replay)` çağrılır (MainTabView
-///   tekrar izleme değilse ödeme ekranını hemen açar).
+/// - Tur bitince ya da atlanınca `coachTourDone` yazılır ve `onFinish(replay)` çağrılır. Ödeme ekranı
+///   turdan sonra açılmaz: açılış soruları bitince turdan önce gelir (MainTabView).
 struct CoachTourView: View {
     /// Tur bir kez izlendi mi? (`UserDefaults.standard`)
     static let doneKey = "coachTourDone"  // l10n-ignore
@@ -479,8 +479,7 @@ struct CoachTourView: View {
         list.append(CoachStep(mark: .journeyPath, tab: .journey,
                               title: String(localized: "Gün gün yol haritan"),
                               detail: String(localized: "Her gün birkaç kısa görev seni bekliyor. Bitirdikçe yıldız ve XP kazanırsın.")))
-        // Son adım: Kişiselleştir sekmesi (tema seçici). Tur bitince (tekrar izleme değilse)
-        // MainTabView ödeme ekranını açar.
+        // Son adım: Kişiselleştir sekmesi (tema seçici).
         list.append(CoachStep(mark: .personalize, tab: .personalize,
                               title: String(localized: "Kendine göre yap"),
                               detail: String(localized: "Widget temasını, uygulama simgesini ve görünümü buradan değiştir.")))

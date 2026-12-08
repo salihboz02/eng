@@ -11,8 +11,8 @@ let onboardingGradient = LinearGradient(
 /// amaç (kategoriler) → manzara (tema) → hatırlatma → ilk kelime → ana ekran.
 /// Kelime değişim aralığı sorulmaz: yeni kurulumda 5 dakika (AppSettings), Kişiselleştir'den değişir.
 /// Her adımda arkadaki manzara fotoğrafı değişir; başlıklar harf harf yazılır (dokununca tamamlanır).
-/// "Başla" seçimleri kaydeder; ana ekranda uygulama turu (CoachTourView) gerçek yerleri gösterir,
-/// tur bitince ödeme ekranı kapısı (PaywallGate) denenir.
+/// "Başla" seçimleri kaydeder; ana ekranda önce ödeme ekranı kapısı (PaywallGate, `.onboarding`)
+/// denenir, ekran kapanınca uygulama turu (CoachTourView) gerçek yerleri gösterir.
 struct OnboardingView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
@@ -47,14 +47,15 @@ struct OnboardingView: View {
         Step.allCases.filter { $0 != .exam || pair.isClassic }
     }
 
-    /// Açılışta seçilebilen ücretsiz manzaralar: görselli ücretsiz temalar.
+    /// Açılışta seçilebilen ücretsiz manzaralar: görselli ücretsiz temalar (çizimler ve iki ücretsiz fotoğraf).
     private static let freeScenes: [WordTheme] = WordTheme.allCases.filter { $0.isFree && $0.artName != nil }
-    /// Fotoğraf teması (hepsi Premium) olan kategoriler, galerideki sırayla.
+    /// Premium fotoğraf teması olan kategoriler, galerideki sırayla.
     private static let photoFamilies: [ThemeFamily] =
-        ThemeFamily.allCases.filter { family in family.themes.contains(where: { $0.isPhoto }) }
+        ThemeFamily.allCases.filter { family in !OnboardingView.photoThemes(in: family).isEmpty }
 
+    /// Kategorideki Premium fotoğraf temaları (ücretsiz olanlar üstteki "Ücretsiz" bölümünde).
     private static func photoThemes(in family: ThemeFamily) -> [WordTheme] {
-        family.themes.filter { $0.isPhoto }
+        family.themes.filter { $0.isPhoto && !$0.isFree }
     }
 
     private var store: WordStore { model.store }
@@ -336,7 +337,7 @@ struct OnboardingView: View {
                         }
                     }
                 }
-                // Ödeme ekranı burada açılmaz (uygulama turundan sonra gelir); seçimin saklandığını söyle.
+                // Ödeme ekranı burada açılmaz (sorular bitince gelir); seçimin saklandığını söyle.
                 if !premium.isActive && topics.contains(where: { !$0.isFree }) {
                     Label("Premium kategoriler Premium'la açılır; seçimin saklanır.", systemImage: "crown.fill")
                         .font(.footnote)
@@ -349,7 +350,7 @@ struct OnboardingView: View {
         }
     }
 
-    /// Tema: önce ücretsiz manzaralar, sonra kategorilere ayrılmış fotoğraf temaları (Premium).
+    /// Tema: önce ücretsiz manzaralar, sonra kategorilere ayrılmış Premium fotoğraf temaları.
     /// Kilitli temaya dokununca seçilmez, ödeme ekranı açılır; Premium açılınca seçilebilir.
     private var sceneryStep: some View {
         ScrollView {
@@ -581,14 +582,14 @@ struct OnboardingView: View {
         return chosen
     }
 
-    /// Seçimlere göre ilk kelime (son adımda gösterilir).
+    /// İlk kelime (son adımda gösterilir): seçilen dilde "welcome"; sözlükte yoksa seçimlere göre sıradaki.
     private var previewWord: Word? {
         var s = model.settings
         s.nativeLanguage = native
         s.targetLanguage = target
         s.level = level
         s.topics = chosenTopics
-        return store.word(at: s.wordIndex(forSlot: s.slot()), settings: s)
+        return store.welcomeWord(settings: s) ?? store.word(at: s.wordIndex(forSlot: s.slot()), settings: s)
     }
 
     /// Bir adım ileri ya da geri; görünmeyen adım (sınav, İngilizce–Türkçe dışında) atlanır.
@@ -625,7 +626,7 @@ struct OnboardingView: View {
                 go(1)
             }
         case .ready:
-            // Seçimler kaydedilir; ana ekranda uygulama turu başlar (MainTabView).
+            // Seçimler kaydedilir; ana ekranda ödeme ekranı, sonra uygulama turu (MainTabView).
             finish()
         default:
             go(1)
@@ -646,8 +647,15 @@ struct OnboardingView: View {
         let parts = Calendar.current.dateComponents([.hour, .minute], from: reminderTime)
         s.reminderMinutes = (parts.hour ?? 20) * 60 + (parts.minute ?? 0)
         s.onboarded = true
+        // İlk kelime "welcome": Bugün ekranında ve widget'ta da ilk o görünsün (AppSettings.pinWelcome);
+        // sözlükte yoksa normal sıra.
+        if store.welcomeWord(settings: s) != nil {
+            s.pinWelcome()
+        }
         // Bugün kurulum günü: ödeme ekranı kuralı buna göre (PaywallSchedule).
         PaywallSchedule.markNewInstall()
+        // Ana ekranda önce ödeme ekranı denenir, kapanınca uygulama turu başlar (MainTabView).
+        model.paywallAfterOnboarding = true
         model.settings = s
         // "Hazırsın" adımında gösterilen ilk kelime gerçekten öğrenilmiş sayılsın: gökyüzüne ilk yıldız
         // olarak ve tekrar kutusuna girer (dersteki gibi; "Biliyorum" listesine girmez, sırada kalır).

@@ -95,6 +95,8 @@ struct PracticeView: View {
         .sheet(isPresented: $showPaywall) {
             PaywallView(highlight: String(localized: "Bugünkü \(DailyUsage.freeLimit) ücretsiz oyun turun bitti"))
                 .environmentObject(premium)
+                // Sıklık sayacına sayılır (PaywallSchedule): kısa süre içinde kendiliğinden bir daha açılmasın.
+                .onAppear { PaywallSchedule.recordShown() }
         }
     }
 
@@ -545,6 +547,10 @@ struct PracticeSessionView: View {
     /// Bu turda en iyi skor geçildi mi (Doğru mu yanlış mı, Kelime yağmuru) ve güncel en iyi skor.
     @State private var newRecord = false
     @State private var best: Int?
+    /// En az bir tur bitti: ekran kapanınca ödeme ekranı için uygun an (PaywallGate .milestone).
+    @State private var finishedRound = false
+    /// Oturumda (günlük hak bitince) ödeme ekranı gösterildi: kapanınca bir daha denenmez.
+    @State private var paywallShown = false
     @AppStorage(PracticePlayed.key) private var played = ""
 
     init(mode: PracticeMode, favoritesOnly: Bool = false, creditAs: PracticeMode? = nil) {
@@ -582,9 +588,17 @@ struct PracticeSessionView: View {
         }
         .overlay(alignment: .top) { ToastOverlay() }
         .task(id: round) { prepare() }
+        .onDisappear {
+            if finishedRound && !paywallShown { model.notePaywallMoment() }
+        }
         .sheet(isPresented: $showPaywall) {
             PaywallView(highlight: String(localized: "Bugünkü \(DailyUsage.freeLimit) ücretsiz oyun turun bitti"))
                 .environmentObject(premium)
+                // Sıklık sayacına sayılır: kısa süre içinde kendiliğinden bir daha açılmasın.
+                .onAppear {
+                    paywallShown = true
+                    PaywallSchedule.recordShown()
+                }
         }
     }
 
@@ -633,6 +647,7 @@ struct PracticeSessionView: View {
         played = PracticePlayed.adding(mode, to: played)
         gainedXP = max(0, model.journey.xp - startXP)
         outcome = result
+        finishedRound = true
     }
 
     private func again() {

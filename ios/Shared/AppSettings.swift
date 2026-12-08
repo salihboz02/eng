@@ -32,10 +32,17 @@ struct AppSettings: Equatable {
     var exam: ExamPack? = nil
     /// Dinamik Ada'da günün sorusu (Live Activity, App/LiveQuiz.swift). Varsayılan açık.
     var liveQuiz: Bool = true
+    /// Açılıştan sonraki ilk kelime "welcome" (`pinWelcome`): bu andan önce başlayan dilimlerde, sıra
+    /// sayacı `welcomeShift`'teyken sıradaki kelime yerine o gösterilir. nil: sabitleme yok.
+    var welcomeUntil: Date? = nil
+    var welcomeShift: Int = 0
 
     static let intervalOptions = [5, 15, 30, 60, 120, 240]
     /// Premium değilken en çok bu kadar favori eklenebilir.
     static let freeFavoriteLimit = 20
+    /// İlk kelime ("welcome") açılış bittikten sonra en az bu kadar başlayan dilimlerde kalır; ödeme
+    /// ekranı ve uygulama turundan sonra Bugün ekranında ve widget'ta da görülsün.
+    static let welcomeHold: TimeInterval = 15 * 60
 
     var pair: LanguagePair { LanguagePair(native: nativeLanguage, target: targetLanguage) }
 
@@ -153,9 +160,11 @@ struct AppSettings: Equatable {
         static let legacyDayNudges = "dayNudges"
         static let exam = "exam"
         static let liveQuiz = "liveQuiz"
+        static let welcomeUntil = "welcomeUntil"
+        static let welcomeShift = "welcomeShift"
         static let all = [onboarded, level, topics, interval, seed, known, shift, theme, hunted, premium,
                           appearance, themeMigrated, nativeLanguage, targetLanguage,
-                          reminderOn, reminderMinutes, favorites, exam, liveQuiz]
+                          reminderOn, reminderMinutes, favorites, exam, liveQuiz, welcomeUntil, welcomeShift]
     }
 
     static func load() -> AppSettings {
@@ -212,6 +221,10 @@ struct AppSettings: Equatable {
         if d.object(forKey: Key.legacyDayNudges) != nil { d.removeObject(forKey: Key.legacyDayNudges) }
         s.exam = d.string(forKey: Key.exam).flatMap(ExamPack.init(rawValue:))
         if d.object(forKey: Key.liveQuiz) != nil { s.liveQuiz = d.bool(forKey: Key.liveQuiz) }
+        if d.object(forKey: Key.welcomeUntil) != nil {
+            s.welcomeUntil = Date(timeIntervalSince1970: d.double(forKey: Key.welcomeUntil))
+            s.welcomeShift = d.integer(forKey: Key.welcomeShift)
+        }
         return s
     }
 
@@ -239,6 +252,13 @@ struct AppSettings: Equatable {
             d.removeObject(forKey: Key.exam)
         }
         d.set(liveQuiz, forKey: Key.liveQuiz)
+        if let welcomeUntil {
+            d.set(welcomeUntil.timeIntervalSince1970, forKey: Key.welcomeUntil)
+            d.set(welcomeShift, forKey: Key.welcomeShift)
+        } else {
+            d.removeObject(forKey: Key.welcomeUntil)
+            d.removeObject(forKey: Key.welcomeShift)
+        }
     }
 
     /// Widget'taki "Sonraki" (NextWordIntent): yalnızca sıra sayacını (shift) diskte bir ilerletir.
@@ -259,6 +279,19 @@ struct AppSettings: Equatable {
 
     /// Verilen dilimde gösterilecek kelimenin sırası.
     func wordIndex(forSlot slot: Int) -> Int { slot + shift }
+
+    /// Açılış bitti: ilk kelime "welcome" olsun. O anki dilim ve `welcomeHold` içinde başlayan dilimler
+    /// sabitlenir; "Sonraki" (shift değişir) ya da süre dolunca normal sıra devam eder.
+    mutating func pinWelcome(now: Date = Date()) {
+        welcomeShift = shift
+        welcomeUntil = now.addingTimeInterval(Self.welcomeHold)
+    }
+
+    /// Bu sıradaki (`wordIndex(forSlot:)`) kelimenin yerine "welcome" mı gösterilmeli?
+    func showsWelcome(atIndex index: Int) -> Bool {
+        guard let welcomeUntil, shift == welcomeShift else { return false }
+        return slotStart(index - shift) < welcomeUntil
+    }
 
     func slotStart(_ slot: Int) -> Date {
         Date(timeIntervalSince1970: Double(slot) * Double(max(intervalMinutes, 1) * 60))

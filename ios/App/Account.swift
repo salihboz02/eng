@@ -160,6 +160,7 @@ struct Backup: Codable {
         if let restoredSeed = UInt64(seed) { s.seed = restoredSeed }
         s.known = Set(known)
         s.shift = shift
+        // Bilinmeyen tema adı (kaldırılan eski çizim teması ya da daha yeni sürüm) yerel temayı değiştirmez.
         if let restoredTheme = WordTheme(rawValue: theme) { s.theme = restoredTheme }
         s.hunted = hunted
         if let restoredAppearance = Appearance(rawValue: appearance) { s.appearance = restoredAppearance }

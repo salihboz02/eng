@@ -110,6 +110,8 @@ struct MainTabView: View {
     @State private var gate = PaywallGate()
     /// Premium'dan sonra giriş yapılmadıysa açılışlarda gelen giriş daveti (AccountPrompt.swift).
     @State private var accountGate = AccountPromptGate()
+    /// İşlenen son ders/oyun anı (`model.paywallMoment`); nil: görünüm yeni kuruldu, eski an yeniden işlenmez.
+    @State private var handledMoment: Int?
 
     var body: some View {
         TabView(selection: $model.tab) {
@@ -135,7 +137,7 @@ struct MainTabView: View {
         // Uygulama turu: gerçek yerleri gösteren kaplama (CoachTourView); sekme çubuğunu da örter.
         .overlay {
             if let tour, tour.isActive {
-                CoachTourView(tour: tour, onFinish: tourEnded)
+                CoachTourView(tour: tour, onFinish: { _ in })
                     .transition(.opacity)
             }
         }
@@ -148,9 +150,30 @@ struct MainTabView: View {
                 .environmentObject(model)
                 .onAppear { gate.sheetAppeared() }
         }
-        // Tur bir kez: açılış bitince (yeni kullanıcı) ya da güncellemeden sonraki ilk açılışta.
+        // Açılış yeni bittiyse önce ödeme ekranı; sonra tur bir kez: açılış bitince (yeni kullanıcı) ya da
+        // güncellemeden sonraki ilk açılışta.
         .task {
             await startTourIfNeeded()
+        }
+        // Ders ya da oyun turu bitip ekranı kapanınca ödeme ekranı kapısı denenir (sıklık: PaywallSchedule).
+        // Kapanan sayfanın animasyonu ve sonuçtaki kutlamalar (rozet, görev) önce biter.
+        // Yalnız yeni bir an (son işlenenden büyük) denenir; puan isteme penceresi bekliyorsa denenmez.
+        .task(id: model.paywallMoment) {
+            let moment = model.paywallMoment
+            guard let handled = handledMoment else {
+                handledMoment = moment
+                return
+            }
+            guard moment > handled else { return }
+            handledMoment = moment
+            do {
+                try await Task.sleep(for: .seconds(1.2))
+            } catch {
+                return
+            }
+            await waitForToasts()
+            guard !Task.isCancelled, !model.reviewRequested else { return }
+            gate.present(.milestone, model: model, premium: premium, tour: tour)
         }
         // Uygulama öne gelince (ve Premium durumu ilk kez okununca) ödeme ekranı kapısı denenir.
         .task(id: "\(scenePhase)-\(premium.entitlementsChecked)") {
@@ -198,35 +221,61 @@ struct MainTabView: View {
         }
     }
 
-    /// Tur hiç izlenmediyse kısa bir bekleyişten sonra Bugün sekmesinde başlar.
+    /// Açılış yeni bittiyse önce ödeme ekranı denenir (kapı: Premium değilse; kurulum gününün ilk
+    /// gösterimi). Ekran kapanınca (satın almadan sonraki giriş daveti ekranın içinde akar) ya da hiç
+    /// açılmadıysa hemen, tur hiç izlenmediyse Bugün sekmesinde başlar. Tur bitince ödeme ekranı açılmaz.
     private func startTourIfNeeded() async {
-        guard let tour, !tour.isActive,
-              !UserDefaults.standard.bool(forKey: CoachTourView.doneKey) else { return }
+        let paywallFirst = model.paywallAfterOnboarding
+        // Tur başlayana dek kutlamalar sırada bekler (ToastOverlay); her durumda en sonda bırakılır.
+        defer {
+            if model.paywallAfterOnboarding { model.paywallAfterOnboarding = false }
+        }
+        guard let tour, !tour.isActive else { return }
+        let tourPending = !UserDefaults.standard.bool(forKey: CoachTourView.doneKey)
+        guard paywallFirst || tourPending else { return }
         do {
             try await Task.sleep(for: .seconds(0.8))
         } catch {
             return
         }
-        guard !tour.isActive, !model.paywallRequested else { return }
+        if paywallFirst {
+            await presentOnboardingPaywall()
+        }
+        guard tourPending, !Task.isCancelled, !tour.isActive, !model.paywallRequested else { return }
         model.tab = .today
         tour.start()
     }
 
-    /// Tur bitti ya da atlandı: ödeme ekranı hemen açılır (kapı: Premium değilse, sıklık kuralı
-    /// izin veriyorsa; ilk turda kurulum gününün ilk gösterimi olduğu için açılır). Kaplamanın solması
-    /// (0,35 sn) beklenir; tur sırasında biriken bildirim (rozet, yıldız) varsa ekranın arkasında kalıp
-    /// görülmeden silinmesin diye onlar bitene dek, en çok 6 sn daha beklenir. Ayarlar'dan tekrar
-    /// izlenen turdan sonra açılmaz.
-    private func tourEnded(_ replay: Bool) {
-        guard !replay else { return }
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(350))
-            let clock = ContinuousClock()
-            let deadline = clock.now.advanced(by: .seconds(6))
-            while !model.toasts.isEmpty && clock.now < deadline {
-                try? await Task.sleep(for: .milliseconds(200))
+    /// Açılıştan hemen sonraki ödeme ekranı: Premium durumu henüz okunmadıysa en çok 3 sn beklenir;
+    /// ekran açıldıysa kapanana ve kapanma animasyonu bitene dek beklenir. Sayfa 4 sn içinde görünmezse
+    /// istek bırakılır (tur başlasın, kutlamalar süresiz beklemesin).
+    private func presentOnboardingPaywall() async {
+        let clock = ContinuousClock()
+        let deadline = clock.now.advanced(by: .seconds(3))
+        while !premium.entitlementsChecked && clock.now < deadline && !Task.isCancelled {
+            try? await Task.sleep(for: .milliseconds(200))
+        }
+        guard !Task.isCancelled,
+              gate.present(.onboarding, model: model, premium: premium, tour: tour) else { return }
+        let appearBy = clock.now.advanced(by: .seconds(4))
+        while model.paywallRequested && !Task.isCancelled {
+            if !gate.sheetVisible && clock.now >= appearBy {
+                model.paywallRequested = false
+                gate.sheetDismissed()
+                break
             }
-            gate.present(.tourEnd, model: model, premium: premium, tour: tour)
+            try? await Task.sleep(for: .milliseconds(300))
+        }
+        try? await Task.sleep(for: .milliseconds(500))
+    }
+
+    /// Ekrandaki kutlamalar (rozet, görev) bitene dek, en çok 6 sn bekler; ödeme ekranının
+    /// arkasında kalıp görülmeden silinmesinler.
+    private func waitForToasts() async {
+        let clock = ContinuousClock()
+        let deadline = clock.now.advanced(by: .seconds(6))
+        while !model.toasts.isEmpty && clock.now < deadline && !Task.isCancelled {
+            try? await Task.sleep(for: .milliseconds(200))
         }
     }
 }
@@ -260,8 +309,7 @@ private extension View {
     }
 }
 
-/// Tema rengiyle dolu büyük düğme (.borderedProminent yerine). Yazı rengi temadan gelir:
-/// Siyah beyaz temanın gece halinde düğme beyaz, yazısı koyu olur.
+/// Tema rengiyle dolu büyük düğme (.borderedProminent yerine). Yazı rengi temadan gelir (`accentInk`).
 struct AccentButtonStyle: ButtonStyle {
     @Environment(\.accentInk) private var ink
     @Environment(\.isEnabled) private var isEnabled

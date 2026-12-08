@@ -11,7 +11,7 @@ kurulumu bitmiş olmalı.
 | Diller | 8 dilin hepsi, her yönde | aynı |
 | Kategoriler | Günlük Konuşma | hepsi (Aşk & Duygular, İş, Mühendislik, Akademik/YDS, Seyahat, Sağlık) |
 | Sınav paketleri (YDS/YÖKDİL, YDT, IELTS/TOEFL; İngilizce–Türkçe) | Her paketin ilk bölümü ve testleri | hepsi |
-| Temalar | 10 tema: Dağ gölü, Sakura, Kuzey ışıkları, Galaksi, Çiçek bahçesi, Tavşan ve bulutlar, Gece sürüşü, Kağıt, Kategoriye göre, Mor | 65 temanın hepsi (30 eski + 35 fotoğraf) |
+| Temalar | 8 tema: Dağ gölü, Sakura, Boğaz, Neon şehir, Pamuk (kedi), Yağmurda klasik, Sisli göl, Kategoriye göre | 48 temanın hepsi (5 çizim + 35 fotoğraf + 8 renk) |
 | Günün Kelimesi widget'ı | Küçük boy ve kilit ekranı aksesuarları | + orta ve büyük boy |
 | "Seri ve görevler" widget'ı | Kilitli önizleme | Ana ekran ve kilit ekranı |
 | Uygulama simgesi | Klasik | 7 simgenin hepsi: Klasik + Gece, Gün batımı, Okyanus, Sakura, Altın, Kutup ışığı (Aurora) |
@@ -26,12 +26,15 @@ kurulumu bitmiş olmalı.
 | Paylaşım kartları | Var (Premium temalar kilitli) | Bütün temalarla |
 
 **Temalar beş kategoride:** Doğa, Gece, Tatlı, Macera, Sade (renk temaları Sade'de). Kullanıcının
-ürettiği **35 fotoğraf teması** (`art-src/temalar/themes.json`) hepsi Premium; gece hali yok.
-Ücretsiz 10 tema yukarıdaki tabloda; `midnight` (Gece mavisi) dahil geri kalan her şey Premium.
+ürettiği **35 fotoğraf teması** (`art-src/temalar/themes.json`); gece hali yok, ikisi (rainycar, mistlake)
+ücretsiz, gerisi Premium. Ücretsiz 8 tema (`WordTheme.isFree`: lake, sakura, bosphorus, neon, kitten,
+rainycar, mistlake, auto) yukarıdaki tabloda; Mor (`violet`) ve Gece mavisi dahil geri kalan her şey Premium.
 
-**Ödeme ekranı ne sıklıkla kendiliğinden açılır** (uygulama öne gelince, Premium olmayanlara):
-kurulum gününde en çok 3 kez (ilki uygulama turu bitince ya da atlanınca, sonrakiler en az 60 dakika
-arayla), sonraki günlerde en çok 2 kez (günün ilk açılışı ve en az 4 saat sonra). Bu sürümden önce
+**Ödeme ekranı ne sıklıkla kendiliğinden açılır** (Premium olmayanlara; açılış soruları bitince turdan
+önce, uygulama öne gelince ve bir ders ya da oyun turu bitip ekranı kapanınca denenir):
+kurulum gününde en çok 3 kez (ilki açılış soruları bitince, sonrakiler en az 60 dakika
+arayla), sonraki günlerde en çok 2 kez (en az 4 saat arayla). Ders ya da oyun içinde günlük hak
+bitince açılan ödeme ekranı da bu sayaca sayılır. Bu sürümden önce
 kurmuş olanlar doğrudan günde en çok 2 kuralına girer. Satın alma durumu App Store'dan öğrenilmeden,
 açılış ya da tur sürerken veya başka bir pencere açıkken açılmaz. Kapat düğmesi hemen görünür;
 ücretsiz sürüm tam kullanılabilir.

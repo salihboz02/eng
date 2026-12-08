@@ -25,7 +25,7 @@ final class CoachTour {
     var isActive = false
     /// Şu anki adımın sırası (0'dan).
     var step: Int = 0
-    /// Ayarlar'dan "tekrar izle" ile mi açıldı? (Bitince ödeme ekranı denenmez, yol günü başlatılmaz.)
+    /// Ayarlar'dan "tekrar izle" ile mi açıldı? (Bitince yol günü başlatılmaz.)
     /// `finish()` bunu sıfırlamaz; bir sonraki `start` yazar.
     var isReplay = false
     /// İşaretli yerlerin global koordinatlardaki çerçeveleri; görünmeyen yer listede olmaz.

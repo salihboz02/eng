@@ -47,20 +47,19 @@ struct WordWidgetIntent: WidgetConfigurationIntent {
 /// Widget'ın tema seçenekleri: "Uygulamadaki tema" ve tüm temalar.
 /// Ham değerler WordTheme ile aynıdır. App Intents bu listeyi derleme sırasında okuduğu için
 /// başlıklar düz metin yazılır (WordTheme.title'dan hesaplanamaz).
+/// Kaldırılan eski çizim temaları (sahil, galaksi, kağıt…) burada da yok; onlardan biri seçili kalmış
+/// widget'ta sistem değeri çözemez ve varsayılana ("Uygulamadaki tema") döner.
 enum WidgetThemeOption: String, AppEnum {
     case app
     // Doğa
-    case lake, seaside, cappadocia, desert, sakura, mistlake, kyoto, tropical, autumnwood, cabin,
-         pastelsky, eclipse
+    case lake, sakura, mistlake, kyoto, tropical, autumnwood, cabin, pastelsky, eclipse
     // Gece
-    case northern, bosphorus, neon, galaxy, storm, polar, nebula, lighthouse, istanbul, neonstreet
+    case bosphorus, neon, polar, nebula, lighthouse, istanbul, neonstreet
     // Tatlı
-    case blossom, kitten, teddy, bunny, candy, cloudcat, butterflies, meadowbunny, galaxyjar
+    case kitten, cloudcat, butterflies, meadowbunny, galaxyjar
     // Macera
-    case nightdrive, rainycar, flight, steamtrain, desertbike, formula, drift, hypercar, musclecar,
+    case rainycar, flight, steamtrain, desertbike, formula, drift, hypercar, musclecar,
          offroad, supercar, caferacer, jet, speedboat, campsite, summit, stormship, watch, boxing, setup
-    // Sade
-    case paper, marble, mono, sand, sage, carbon
     // Sade: renk temaları (görselsiz gradyan; ilk sürümdeki temalar)
     case auto, violet, midnight, sunset, ocean, forest, rose, aurora
 
@@ -69,38 +68,27 @@ enum WidgetThemeOption: String, AppEnum {
     static var caseDisplayRepresentations: [WidgetThemeOption: DisplayRepresentation] = [
         .app: DisplayRepresentation(title: "Uygulamadaki tema", subtitle: "Kişiselleştir'de seçtiğin tema"),
         .lake: DisplayRepresentation(title: "Dağ gölü", subtitle: "Doğa"),
-        .seaside: DisplayRepresentation(title: "Sahil", subtitle: "Doğa · Premium"),
-        .cappadocia: DisplayRepresentation(title: "Kapadokya", subtitle: "Doğa · Premium"),
-        .desert: DisplayRepresentation(title: "Çöl", subtitle: "Doğa · Premium"),
         .sakura: DisplayRepresentation(title: "Sakura", subtitle: "Doğa"),
-        .mistlake: DisplayRepresentation(title: "Sisli göl", subtitle: "Doğa · Premium"),
+        .mistlake: DisplayRepresentation(title: "Sisli göl", subtitle: "Doğa"),
         .kyoto: DisplayRepresentation(title: "Kyoto", subtitle: "Doğa · Premium"),
         .tropical: DisplayRepresentation(title: "Tropikal sahil", subtitle: "Doğa · Premium"),
         .autumnwood: DisplayRepresentation(title: "Sonbahar ormanı", subtitle: "Doğa · Premium"),
         .cabin: DisplayRepresentation(title: "Karlı kulübe", subtitle: "Doğa · Premium"),
         .pastelsky: DisplayRepresentation(title: "Pastel bulutlar", subtitle: "Doğa · Premium"),
         .eclipse: DisplayRepresentation(title: "Güneş tutulması", subtitle: "Doğa · Premium"),
-        .northern: DisplayRepresentation(title: "Kuzey ışıkları", subtitle: "Gece"),
-        .bosphorus: DisplayRepresentation(title: "Boğaz", subtitle: "Gece · Premium"),
-        .neon: DisplayRepresentation(title: "Neon şehir", subtitle: "Gece · Premium"),
-        .galaxy: DisplayRepresentation(title: "Galaksi", subtitle: "Gece"),
-        .storm: DisplayRepresentation(title: "Fırtına", subtitle: "Gece · Premium"),
+        .bosphorus: DisplayRepresentation(title: "Boğaz", subtitle: "Gece"),
+        .neon: DisplayRepresentation(title: "Neon şehir", subtitle: "Gece"),
         .polar: DisplayRepresentation(title: "Kutup gecesi", subtitle: "Gece · Premium"),
         .nebula: DisplayRepresentation(title: "Nebula", subtitle: "Gece · Premium"),
         .lighthouse: DisplayRepresentation(title: "Deniz feneri", subtitle: "Gece · Premium"),
         .istanbul: DisplayRepresentation(title: "İstanbul gecesi", subtitle: "Gece · Premium"),
         .neonstreet: DisplayRepresentation(title: "Neon sokak", subtitle: "Gece · Premium"),
-        .blossom: DisplayRepresentation(title: "Çiçek bahçesi", subtitle: "Tatlı"),
-        .kitten: DisplayRepresentation(title: "Pamuk", subtitle: "Tatlı · Premium"),
-        .teddy: DisplayRepresentation(title: "Ayıcık", subtitle: "Tatlı · Premium"),
-        .bunny: DisplayRepresentation(title: "Tavşan ve bulutlar", subtitle: "Tatlı"),
-        .candy: DisplayRepresentation(title: "Şeker", subtitle: "Tatlı · Premium"),
+        .kitten: DisplayRepresentation(title: "Pamuk", subtitle: "Tatlı"),
         .cloudcat: DisplayRepresentation(title: "Bulutta kedi", subtitle: "Tatlı · Premium"),
         .butterflies: DisplayRepresentation(title: "Kelebekler", subtitle: "Tatlı · Premium"),
         .meadowbunny: DisplayRepresentation(title: "Çayırda tavşan", subtitle: "Tatlı · Premium"),
         .galaxyjar: DisplayRepresentation(title: "Kavanozda galaksi", subtitle: "Tatlı · Premium"),
-        .nightdrive: DisplayRepresentation(title: "Gece sürüşü", subtitle: "Macera"),
-        .rainycar: DisplayRepresentation(title: "Yağmurda klasik", subtitle: "Macera · Premium"),
+        .rainycar: DisplayRepresentation(title: "Yağmurda klasik", subtitle: "Macera"),
         .flight: DisplayRepresentation(title: "Bulutların üstünde", subtitle: "Macera · Premium"),
         .steamtrain: DisplayRepresentation(title: "Buharlı tren", subtitle: "Macera · Premium"),
         .desertbike: DisplayRepresentation(title: "Çöl yolu", subtitle: "Macera · Premium"),
@@ -119,14 +107,8 @@ enum WidgetThemeOption: String, AppEnum {
         .watch: DisplayRepresentation(title: "Mekanik saat", subtitle: "Macera · Premium"),
         .boxing: DisplayRepresentation(title: "Boks salonu", subtitle: "Macera · Premium"),
         .setup: DisplayRepresentation(title: "Oyun masası", subtitle: "Macera · Premium"),
-        .paper: DisplayRepresentation(title: "Kağıt", subtitle: "Sade"),
-        .marble: DisplayRepresentation(title: "Mermer", subtitle: "Sade · Premium"),
-        .mono: DisplayRepresentation(title: "Siyah beyaz", subtitle: "Sade · Premium"),
-        .sand: DisplayRepresentation(title: "Kum", subtitle: "Sade · Premium"),
-        .sage: DisplayRepresentation(title: "Adaçayı", subtitle: "Sade · Premium"),
-        .carbon: DisplayRepresentation(title: "Karbon", subtitle: "Sade · Premium"),
         .auto: DisplayRepresentation(title: "Kategoriye göre", subtitle: "Sade"),
-        .violet: DisplayRepresentation(title: "Mor", subtitle: "Sade"),
+        .violet: DisplayRepresentation(title: "Mor", subtitle: "Sade · Premium"),
         .midnight: DisplayRepresentation(title: "Gece mavisi", subtitle: "Sade · Premium"),
         .sunset: DisplayRepresentation(title: "Gün batımı", subtitle: "Sade · Premium"),
         .ocean: DisplayRepresentation(title: "Okyanus", subtitle: "Sade · Premium"),

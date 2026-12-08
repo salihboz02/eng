@@ -32,6 +32,12 @@ final class AppModel: ObservableObject {
     @Published var paywallRequested = false
     /// Puan isteme penceresi gösterilsin (MainTabView gösterir).
     @Published var reviewRequested = false
+    /// Ödeme ekranı için uygun an (ders ya da oyun turu bitti); her seferinde artar, MainTabView
+    /// kapıyı (`PaywallGate`, `.milestone`) dener. Sıklık kuralı PaywallSchedule'da.
+    @Published private(set) var paywallMoment = 0
+    /// Açılış az önce bitti: ana ekranda tur başlamadan önce ödeme ekranı denenir (MainTabView alır,
+    /// tur başlayınca sıfırlar; o zamana dek kutlamalar sırada bekler). Kalıcı değil.
+    @Published var paywallAfterOnboarding = false
     @Published private(set) var usage = DailyUsage.load()
     /// Biten yol günü için kutlama ekranı; İlerleme sekmesindeki yol (PathView) gösterir ve temizler.
     @Published var pathCelebration: PathCelebration?
@@ -189,6 +195,11 @@ final class AppModel: ObservableObject {
         let started = journey.startPathDay(now: Date(), force: skipWait && isPremium, premium: isPremium)
         if started { journey.save() }
         return started
+    }
+
+    /// Ders ya da oyun turu bitti ve ekranı kapandı: ödeme ekranı için uygun an (MainTabView dener).
+    func notePaywallMoment() {
+        paywallMoment += 1
     }
 
     /// Oyunun en iyi skoru (journey.counters["best.<mode>"]); hiç oynanmadıysa nil.
