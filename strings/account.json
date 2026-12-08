@@ -37,5 +37,5 @@
  "Silmeyi onayla": {"en": "Confirm deletion", "es": "Confirmar eliminación", "de": "Löschen bestätigen", "fr": "Confirmer la suppression", "it": "Conferma eliminazione", "ja": "削除を確認", "ko": "삭제 확인"},
  "Hesabını silmek için Apple ile bir kez daha giriş yap.": {"en": "To delete your account, sign in with Apple once more.", "es": "Para eliminar tu cuenta, inicia sesión con Apple una vez más.", "de": "Melde dich zum Löschen deines Kontos noch einmal mit Apple an.", "fr": "Pour supprimer ton compte, connecte-toi encore une fois avec Apple.", "it": "Per eliminare l'account, accedi ancora una volta con Apple.", "ja": "アカウントを削除するには、もう一度Appleでサインインしてください。", "ko": "계정을 삭제하려면 Apple로 한 번 더 로그인하세요."},
  "Vazgeç": {"en": "Cancel", "es": "Cancelar", "de": "Abbrechen", "fr": "Annuler", "it": "Annulla", "ja": "キャンセル", "ko": "취소"},
- "Polyglow geri bildirim": {"en": "Polyglow feedback", "es": "Comentarios sobre Polyglow", "de": "Polyglow-Feedback", "fr": "Avis sur Polyglow", "it": "Feedback su Polyglow", "ja": "Polyglow フィードバック", "ko": "Polyglow 피드백"}
+ "LIDA geri bildirim": {"en": "LIDA feedback", "es": "Comentarios sobre LIDA", "de": "LIDA-Feedback", "fr": "Avis sur LIDA", "it": "Feedback su LIDA", "ja": "LIDA フィードバック", "ko": "LIDA 피드백"}
 }

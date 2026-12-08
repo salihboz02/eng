@@ -203,13 +203,13 @@ struct AccountSection: View {
 enum Feedback {
     static var canCompose: Bool { MFMailComposeViewController.canSendMail() }
 
-    static var subject: String { String(localized: "Polyglow geri bildirim") }
+    static var subject: String { String(localized: "LIDA geri bildirim") }
 
     static func body(settings: AppSettings) -> String {
         let version = Brand.version
         let system = UIDevice.current.systemVersion
         let pair = "\(settings.nativeLanguage.rawValue) → \(settings.targetLanguage.rawValue)"
-        return "\n\n\n—\nPolyglow \(version) · iOS \(system) · \(pair)"  // l10n-ignore
+        return "\n\n\n—\nLIDA \(version) · iOS \(system) · \(pair)"  // l10n-ignore
     }
 
     static func mailtoURL(settings: AppSettings) -> URL? {

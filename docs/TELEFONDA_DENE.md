@@ -12,7 +12,7 @@ Linux'ta iloader ücretsiz Apple ID ile imzalar → USB ile iPhone'a kurar
 - Uygulama **7 gün** çalışır, sonra açılmaz. Aynı kurulumu tekrarlayınca yine 7 gün
   çalışır; ayarların ve "bildiğin" kelimeler kaybolmaz.
 - Aynı anda en fazla **3** böyle uygulama kurulu olabilir.
-- Bir Apple ID haftada en fazla 10 "uygulama kimliği" oluşturabilir; Polyglow 2 tane kullanır
+- Bir Apple ID haftada en fazla 10 "uygulama kimliği" oluşturabilir; LIDA 2 tane kullanır
   (uygulama + widget).
 
 ---
@@ -73,9 +73,9 @@ Sonraki her `git push`'ta yeni bir Eng.ipa otomatik oluşur.
    başlar → açılınca **Aç**'a dokun.
    (Bu seçenek, ilk geliştirici uygulaması kurulduktan sonra görünür.)
 4. **Ayarlar → Genel → VPN ve Aygıt Yönetimi** → Apple ID'ne dokun → **Güven**.
-5. **Polyglow**'u aç (eski adıyla eng): ana dilini, öğrenmek istediğin dili ve seviyeni seç.
+5. **LIDA**'yı aç (eski adlarıyla Polyglow ve eng): ana dilini, öğrenmek istediğin dili ve seviyeni seç.
 6. Widget: kilit ekranına basılı tut → **Özelleştir** → saatin altındaki alana dokun →
-   **Polyglow**.
+   **LIDA**.
 
 ## 7 gün dolunca
 

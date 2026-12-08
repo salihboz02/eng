@@ -1,4 +1,4 @@
-# Polyglow — App Store sayfası
+# LIDA — App Store sayfası
 
 App Store Connect'te uygulama kaydını açarken ve ilk sürümü gönderirken buradaki metinleri kullan.
 Karakter sınırları App Store Connect'inkiler; parantez içindeki sayılar metnin uzunluğu.
@@ -7,17 +7,19 @@ Karakter sınırları App Store Connect'inkiler; parantez içindeki sayılar met
 
 | | Değer | Not |
 |---|---|---|
-| Ad | Polyglow | Ana ekranda görünen ad (`CFBundleDisplayName`) |
+| Görünen ad | LIDA | Ana ekranda görünen ad (`CFBundleDisplayName`); açılımı Learn It Daily, Anywhere; eski adı Polyglow |
+| Mağaza adı | dile göre | Aşağıdaki "Ad, alt başlık ve anahtar kelimeler" bölümü |
 | Paket kimliği | `com.example.eng` → hesap açılınca `<senin-önekin>.eng` | CI'da `BUNDLE_PREFIX` secret'ı ile değişir; sonradan değiştirilemez |
-| Ürünler | `polyglow.premium.yearly`, `polyglow.premium.monthly` (iki abonelik, ömür boyu ürün yok) | Adımlar: [PREMIUM.md](PREMIUM.md) |
-| Bağlantı adresi | `polyglow://` (eski `eng://` da çalışır) | Widget'lar kullanır |
+| Ürünler | `lida.premium.yearly`, `lida.premium.monthly` (iki abonelik) | Adımlar: [PREMIUM.md](PREMIUM.md) |
+| Bağlantı adresi | `lida://` (eski `polyglow://` ve `eng://` da çalışır) | Widget'lar kullanır |
 | Kategori | Eğitim (birincil), Başvuru (ikincil) | |
 | Yaş derecesi | 4+ | Reklam, sohbet, kullanıcılar arası içerik yok. YDT seçimi lise öğrencisi kullanıcıları ima eder; uygulama 4+ kalır ve veri toplamaz (yedek isteğe bağlı) |
 | Fiyat | Ücretsiz, uygulama içi satın alma var | |
 | Uygulama gizliliği | Giriş açıksa e-posta, kullanıcı kimliği, ilerleme yedeği; takip yok | [Aşağıda](#uygulama-gizliliği-app-privacy) · [GIZLILIK.md](GIZLILIK.md) |
 
 **Ad müsait mi?** App Store'da aynı ad başka uygulamadaysa kayıt açılmaz. Kayıt açarken
-"Polyglow: Günün Kelimesi" dene; olmazsa "Polyglow – Kelime Widget'ı" ya da "Polyglow Words".
+aşağıdaki "LIDA: Kelime Öğren" adını dene; olmazsa "LIDA – Kelime Widget'ı" ya da "LIDA Words".
+LIDA, "Learn It Daily, Anywhere" sözünün baş harfleri.
 
 **Sınav adları (marka):** YDS, YÖKDİL, YDT (ÖSYM), TOEFL (ETS), IELTS (British Council, IDP,
 Cambridge) başkalarının markasıdır. Bu adlar mağaza **adında, alt başlıkta ve anahtar kelimelerde
@@ -40,14 +42,61 @@ Uygulama yayınlanınca `ios/Shared/Brand.swift` içindeki `shareURL`, App Store
 (`https://apps.apple.com/app/id<numara>`) değiştirilir. Kartlardaki QR kod o zaman doğrudan
 mağazayı açar.
 
+## Ad, alt başlık ve anahtar kelimeler (8 dil)
+
+App Store Connect → uygulama bilgileri → her yerelleştirme. Ad ve alt başlık en çok 30, anahtar
+kelimeler en çok 100 karakter (virgülle, boşluksuz). Ad ve alt başlıktaki kelimeler anahtar
+kelimelerde tekrarlanmaz (Apple hepsini birlikte arar). Başka markalar (sınav adları, rakip
+uygulamalar) bu üç alanda yok.
+
+**Türkçe** (`tr`)
+- Ad (18/30): LIDA: Kelime Öğren
+- Alt başlık (28/30): Her gün yeni kelime, 8 dilde
+- Anahtar kelimeler (97/100): `ingilizce,ispanyolca,almanca,fransızca,italyanca,japonca,korece,widget,sözlük,sınav,telaffuz,kart`
+
+**İngilizce** (`en`)
+- Ad (23/30): LIDA: Daily Word Widget
+- Alt başlık (24/30): Learn It Daily, Anywhere
+- Anahtar kelimeler (95/100): `vocabulary,spanish,german,french,italian,japanese,korean,turkish,flashcards,language,lockscreen`
+
+**İspanyolca** (`es`)
+- Ad (24/30): LIDA: Widget de palabras
+- Alt başlık (24/30): Aprende idiomas cada día
+- Anahtar kelimeler (99/100): `vocabulario,inglés,alemán,francés,italiano,japonés,coreano,turco,diccionario,tarjetas,pronunciación`
+
+**Almanca** (`de`)
+- Ad (20/30): LIDA: Vokabel-Widget
+- Alt başlık (28/30): Jeden Tag neue Wörter lernen
+- Anahtar kelimeler (96/100): `englisch,spanisch,französisch,italienisch,japanisch,koreanisch,türkisch,sprachen,wortschatz,quiz`
+
+**Fransızca** (`fr`)
+- Ad (28/30): LIDA : Widget de vocabulaire
+- Alt başlık (24/30): Un mot par jour, partout
+- Anahtar kelimeler (99/100): `anglais,espagnol,allemand,italien,japonais,coréen,turc,langues,apprendre,dictionnaire,prononciation`
+
+**İtalyanca** (`it`)
+- Ad (22/30): LIDA: Widget di parole
+- Alt başlık (25/30): Impara parole ogni giorno
+- Anahtar kelimeler (98/100): `inglese,spagnolo,tedesco,francese,giapponese,coreano,turco,lingue,vocabolario,dizionario,pronuncia`
+
+**Japonca** (`ja`)
+- Ad (13/30): LIDA：単語ウィジェット
+- Alt başlık (13/30): 毎日どこでも単語を覚えよう
+- Anahtar kelimeler (72/100): `英語,スペイン語,ドイツ語,フランス語,イタリア語,韓国語,トルコ語,外国語,語学,辞書,暗記,発音,フラッシュカード,ロック画面,クイズ,勉強`
+
+**Korece** (`ko`)
+- Ad (11/30): LIDA: 단어 위젯
+- Alt başlık (13/30): 매일 어디서나 단어 학습
+- Anahtar kelimeler (63/100): `영어,스페인어,독일어,프랑스어,이탈리아어,일본어,터키어,외국어,어휘,암기,발음,플래시카드,잠금화면,퀴즈,사전,공부`
+
 ## Türkçe
 
-**Ad** (24/30): Polyglow: Günün Kelimesi
+**Ad** (18/30): LIDA: Kelime Öğren
 
-**Alt başlık** (27/30): Kilit ekranında 8 dil öğren
+**Alt başlık** (28/30): Her gün yeni kelime, 8 dilde
 
 **Anahtar kelimeler** (97/100):
-`ingilizce,kelime,widget,kilit ekranı,ispanyolca,almanca,fransızca,japonca,korece,sınav,sözlük,dil`
+`ingilizce,ispanyolca,almanca,fransızca,italyanca,japonca,korece,widget,sözlük,sınav,telaffuz,kart`
 
 **Tanıtım metni** (147/170):
 Her gün yeni bir kelime: gündüz/gece manzaralı widget'lar, günlük görevler, oyunlar ve her
@@ -55,7 +104,7 @@ Her gün yeni bir kelime: gündüz/gece manzaralı widget'lar, günlük görevle
 
 **Açıklama:**
 
-> Polyglow, telefonu her açışında sana yeni bir kelime öğretir. Kilit ekranında, ana ekranda ve
+> LIDA, telefonu her açışında sana yeni bir kelime öğretir. Kilit ekranında, ana ekranda ve
 > uygulamada; kelime, okunuşu, anlamı ve örnek cümlesiyle.
 >
 > 8 DİL, HER YÖNDE
@@ -95,7 +144,7 @@ Her gün yeni bir kelime: gündüz/gece manzaralı widget'lar, günlük görevle
 > Hesap gerekmez, reklam yok, takip yok. İlerlemen telefonunda durur; istersen Apple ya da
 > Google ile girip buluta yedeklersin.
 >
-> POLYGLOW PREMIUM
+> LIDA PREMIUM
 > Bütün kategoriler (Aşk ve Duygular, İş, Seyahat, Sağlık, Mühendislik, Akademik/YDS), bütün
 > temalar, sınav paketlerinin bütün bölümleri, orta ve büyük Günün Kelimesi widget'ı, Seri ve
 > görevler widget'ı, 5 farklı uygulama simgesi; sınırsız ders, pratik, kelime avı, telaffuz koçu
@@ -109,12 +158,12 @@ Her gün yeni bir kelime: gündüz/gece manzaralı widget'lar, günlük görevle
 
 ## English
 
-**Name** (25/30): Polyglow: Word of the Day
+**Name** (23/30): LIDA: Daily Word Widget
 
-**Subtitle** (29/30): New words on your Lock Screen
+**Subtitle** (24/30): Learn It Daily, Anywhere
 
 **Keywords** (95/100):
-`vocabulary,widget,lock screen,spanish,german,french,japanese,korean,italian,flashcards,language`
+`vocabulary,spanish,german,french,italian,japanese,korean,turkish,flashcards,language,lockscreen`
 
 **Promotional text** (141/170):
 A new word every day: day and night landscape widgets, daily quests, mini games and a personal
@@ -122,7 +171,7 @@ sky where every word you learn becomes a star.
 
 **Description:**
 
-> Polyglow teaches you a new word every time you pick up your phone: on your Lock Screen, Home
+> LIDA teaches you a new word every time you pick up your phone: on your Lock Screen, Home
 > Screen and in the app, with pronunciation, meaning and an example sentence.
 >
 > 8 LANGUAGES, ANY DIRECTION
@@ -162,7 +211,7 @@ sky where every word you learn becomes a star.
 > No account needed, no ads, no tracking. Your progress stays on your iPhone, or sign in with
 > Apple or Google to back it up.
 >
-> POLYGLOW PREMIUM
+> LIDA PREMIUM
 > All categories, all themes, every section of the exam packs, medium and large Word of the Day
 > widgets, the Streak & quests widget, 5 alternate app icons, and unlimited lessons, practice,
 > word hunt, coach and favorites.
@@ -209,7 +258,7 @@ uyduğu için ayrıca beyan gerekmez. Aynı bilgiler `ios/Shared/PrivacyInfo.xcp
 
 ## İnceleme notu (App Review)
 
-> Polyglow hesap gerektirmez. Ayarlar → Hesap'taki Apple ya da Google ile giriş isteğe bağlıdır
+> LIDA hesap gerektirmez. Ayarlar → Hesap'taki Apple ya da Google ile giriş isteğe bağlıdır
 > ve yalnızca ilerlemeyi yedekler; hesap aynı yerden "Hesabı sil" ile uygulamanın içinde silinir.
 > Premium özellikleri denemek için ödeme ekranındaki sandbox satın alma
 > kullanılabilir. Kamera kelime avı ve telaffuz koçu için izin istenir; görüntü ve ses telefon

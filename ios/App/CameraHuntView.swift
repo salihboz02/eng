@@ -29,7 +29,7 @@ final class CameraModel: NSObject, ObservableObject, AVCaptureVideoDataOutputSam
     @Published private(set) var steady: String?
 
     let session = AVCaptureSession()
-    private let queue = DispatchQueue(label: "polyglow.camera")
+    private let queue = DispatchQueue(label: "lida.camera")
     /// Son kare (paylaşım kartındaki av fotoğrafı için). Duraklatılınca seçilen andaki kare kalır.
     /// Yalnızca bir kare tutulur; kameranın kare havuzu tükenmesin.
     private var latestFrame: CVPixelBuffer?
@@ -365,7 +365,7 @@ struct CameraHuntView: View {
                 if camera.denied {
                     ContentUnavailableView("Kamera izni yok",
                                            systemImage: "camera.fill",
-                                           description: Text("Ayarlar → Polyglow → Kamera'yı aç."))
+                                           description: Text("Ayarlar → LIDA → Kamera'yı aç."))
                 } else {
                     CameraPreview(session: camera.session) { viewPoint, devicePoint in
                         camera.focus(at: devicePoint)

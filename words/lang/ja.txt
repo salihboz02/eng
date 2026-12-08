@@ -1,4 +1,4 @@
-# Polyglow — ja: kimlik|kelime|anlam|okunuş|örnek
+# LIDA — ja: kimlik|kelime|anlam|okunuş|örnek
 d0001|母|母、お母さん|はは · haha|母は毎週日曜日に電話をくれます。
 d0002|父|父、お父さん|ちち · chichi|父は金曜日に夕食を作ります。
 d0003|兄弟|兄弟、兄、弟|きょうだい · kyōdai|その兄弟は一緒にサッカーをします。

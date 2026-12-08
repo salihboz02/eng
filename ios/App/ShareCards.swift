@@ -34,7 +34,7 @@ enum ShareFormat: String, CaseIterable, Identifiable {
 
 // MARK: - Ortak parçalar
 
-/// Kartın altı: Polyglow logosu, kısa bir çağrı, indirme bağlantısı ve sayfanın QR kodu.
+/// Kartın altı: LIDA logosu, kısa bir çağrı, indirme bağlantısı ve sayfanın QR kodu.
 struct ShareCardFooter: View {
     let line: String
     let ink: Color
@@ -109,7 +109,7 @@ struct QRCodeView: View {
                     .padding(5)
             }
         }
-        .accessibilityLabel("Polyglow'u indirme sayfasının QR kodu")
+        .accessibilityLabel("LIDA'yı indirme sayfasının QR kodu")
     }
 }
 
@@ -273,13 +273,13 @@ struct QuizShareCard: View {
                     }
                 }
                 if !compact {
-                    Text("Cevabını yaz, sonra Polyglow'da öğren")
+                    Text("Cevabını yaz, sonra LIDA'da öğren")
                         .font(.system(size: 15, weight: .medium))
                         .foregroundStyle(ink.opacity(0.75))
                         .padding(.top, 14)
                 }
                 Spacer(minLength: compact ? 8 : 16)
-                ShareCardFooter(line: String(localized: "Cevap Polyglow'da · kodu okut"), ink: ink, compact: compact)
+                ShareCardFooter(line: String(localized: "Cevap LIDA'da · kodu okut"), ink: ink, compact: compact)
             }
             .foregroundStyle(ink)
             .padding(.horizontal, compact ? 22 : 28)
@@ -437,7 +437,7 @@ struct BadgeShareCard: View {
                     .lineLimit(2)
                     .padding(.top, compact ? 4 : 14)
                 Spacer(minLength: compact ? 8 : 16)
-                ShareCardFooter(line: String(localized: "Polyglow'da kazandım · sen de başla"), ink: .white, compact: compact)
+                ShareCardFooter(line: String(localized: "LIDA'da kazandım · sen de başla"), ink: .white, compact: compact)
             }
             .foregroundStyle(.white)
             .padding(.horizontal, compact ? 22 : 28)

@@ -443,7 +443,7 @@ struct FeatureTourView: View {
             if Self.hasAlternateIcons {
                 list.append(TourFeature.premium(symbol: "app.fill",
                                                 title: String(localized: "Uygulama simgeni seç"),
-                                                detail: String(localized: "Ana ekranındaki Polyglow simgesi bile sana özel olsun.")))
+                                                detail: String(localized: "Ana ekranındaki LIDA simgesi bile sana özel olsun.")))
             }
             return list
         }
@@ -455,7 +455,7 @@ struct FeatureTourView: View {
             Image(systemName: premium.isActive ? "checkmark.seal.fill" : "hand.raised.fill")
                 .foregroundStyle(Glow.gold)
             Text(premium.isActive ? String(localized: "Premium'un açık: bunların hepsi zaten senin!")
-                                  : String(localized: "Reklam yok, takip yok. Premium, Polyglow'un büyümesine destek olur."))
+                                  : String(localized: "Reklam yok, takip yok. Premium, LIDA'nın büyümesine destek olur."))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -536,7 +536,7 @@ private struct TourFeatureRow: View {
     }
 }
 
-/// Kısa konfeti patlaması: Polyglow'un ışıltı renklerinde şeritler ve parıltılar (✦). Ekranın üst
+/// Kısa konfeti patlaması: LIDA'nın ışıltı renklerinde şeritler ve parıltılar (✦). Ekranın üst
 /// ortasından yukarı ve yanlara saçılır, sonra düşerek kaybolur. Hareketi Azalt açıksa gösterilmez.
 private struct TourConfetti: View {
     let start: Date

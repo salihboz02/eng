@@ -1,7 +1,7 @@
 import SwiftUI
 import StoreKit
 
-/// Polyglow Premium ödeme ekranı: gece zemini, başta 4 saniyelik tanıtım (PaywallDemoView),
+/// LIDA Premium ödeme ekranı: gece zemini, başta 4 saniyelik tanıtım (PaywallDemoView),
 /// yıllık (varsayılan, "En avantajlı") ve aylık plan, altta hep görünen satın alma düğmesi.
 ///
 /// Fiyat, aylığa vurulmuş tutar, yüzde ve yıllık kazanç ürünlerin gerçek fiyatlarından
@@ -87,7 +87,7 @@ struct PaywallView: View {
         .onChange(of: premium.isActive) { _, active in
             if active { dismiss() }
         }
-        .alert("Polyglow Premium", isPresented: $premium.showsMessage) {
+        .alert("LIDA Premium", isPresented: $premium.showsMessage) {
             Button("Tamam", role: .cancel) {}
         } message: {
             Text(premium.message ?? "")
@@ -118,7 +118,7 @@ struct PaywallView: View {
         VStack(spacing: 12) {
             HStack(spacing: 6) {
                 Image(systemName: "crown.fill")
-                Text("POLYGLOW PREMIUM")
+                Text("LIDA PREMIUM")
                     .tracking(1.4)
             }
             .font(.caption.weight(.heavy))
@@ -670,7 +670,7 @@ struct PremiumNudge: View {
                     .background(WordTheme.rose.gradient(for: .love),
                                 in: RoundedRectangle(cornerRadius: 11, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Polyglow Premium")
+                    Text("LIDA Premium")
                         .font(.subheadline.weight(.bold))
                     Text("Aşk & Duygular, tüm temalar, sınırsız pratik")
                         .font(.caption)

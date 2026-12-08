@@ -11,7 +11,7 @@ struct HomeView: View {
     @Environment(\.scenePhase) private var scenePhase
     /// "Widget ekle" hatırlatması kapatıldı mı?
     @AppStorage("widgetTipHidden") private var widgetTipHidden = false
-    /// Ana ekranda Polyglow widget'ı var mı (öğrenilene kadar var sayılır; hatırlatma yanıp sönmez).
+    /// Ana ekranda LIDA widget'ı var mı (öğrenilene kadar var sayılır; hatırlatma yanıp sönmez).
     @State private var widgetOnHome = true
     @State private var showWidgetGuide = false
     @State private var showSearch = false

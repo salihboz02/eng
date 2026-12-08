@@ -475,7 +475,7 @@ struct OnboardingView: View {
                 }
                 VStack(alignment: .leading, spacing: 8) {
                     Label("Kilit ekranı: basılı tut → Özelleştir → widget ekle", systemImage: "lock.fill")
-                    Label("Ana ekran: boş bir yere basılı tut → + → Polyglow", systemImage: "apps.iphone")
+                    Label("Ana ekran: boş bir yere basılı tut → + → LIDA", systemImage: "apps.iphone")
                 }
                 .font(.footnote)
                 .foregroundStyle(.secondary)

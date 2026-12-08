@@ -5,7 +5,7 @@ import WidgetKit
 // Bu yüzden: kurulu widget'ları WidgetCenter'dan öğrenip, yoksa Bugün ekranında küçük bir
 // hatırlatma ve adım adım, önizlemeli bir rehber gösteriyoruz.
 
-/// Polyglow widget'larının nerede kurulu olduğu. Yalnızca gerçekten çalışan widget'lar sayılır:
+/// LIDA widget'larının nerede kurulu olduğu. Yalnızca gerçekten çalışan widget'lar sayılır:
 /// ücretsizde kilitli önizleme gösteren widget'lar (Günün Kelimesi orta/büyük, Seri ve görevler)
 /// kurulu sayılmaz, yoksa Bugün'deki hatırlatma hiç çıkmazdı.
 struct WidgetPresence: Equatable {
@@ -115,8 +115,8 @@ struct WidgetGuideView: View {
                     .accessibilityHidden(true)
 
                     if (place == .home ? presence.home : presence.lock) {
-                        Label(place == .home ? "Ana ekranında Polyglow widget'ı var"
-                                             : "Kilit ekranında Polyglow widget'ı var",
+                        Label(place == .home ? "Ana ekranında LIDA widget'ı var"
+                                             : "Kilit ekranında LIDA widget'ı var",
                               systemImage: "checkmark.circle.fill")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(.green)
@@ -172,7 +172,7 @@ struct WidgetGuideView: View {
             return [
                 Step(symbol: "hand.tap.fill", text: "Ana ekranda boş bir yere basılı tut; simgeler sallanmaya başlar."),
                 Step(symbol: "plus.circle.fill", text: "Sol üstteki **Düzenle**'ye, sonra **Widget Ekle**'ye dokun (iOS 17'de sol üstteki **+**)."),
-                Step(symbol: "magnifyingglass", text: "Listede **Polyglow**'u bul ya da arama kutusuna yaz."),
+                Step(symbol: "magnifyingglass", text: "Listede **LIDA**'yı bul ya da arama kutusuna yaz."),
                 premium
                     ? Step(symbol: "square.grid.2x2.fill", text: "Küçük, orta ya da büyük boyutu seç ve **Widget Ekle**'ye dokun.")
                     : Step(symbol: "square.grid.2x2.fill", text: "**Küçük** boyutu seç ve **Widget Ekle**'ye dokun. Orta ve büyük boy Premium'a özel."),
@@ -183,8 +183,8 @@ struct WidgetGuideView: View {
                 Step(symbol: "hand.tap.fill", text: "Kilit ekranında basılı tut, **Özelleştir**'e dokun."),
                 Step(symbol: "lock.fill", text: "**Kilit Ekranı**'nı seç, saatin altındaki widget alanına dokun."),
                 premium
-                    ? Step(symbol: "plus.circle.fill", text: "Listeden **Polyglow**'u seç: Günün Kelimesi ya da Seri ve görevler.")
-                    : Step(symbol: "plus.circle.fill", text: "Listeden **Polyglow**'u seç ve **Günün Kelimesi**'ni ekle. Seri ve görevler Premium'a özel."),
+                    ? Step(symbol: "plus.circle.fill", text: "Listeden **LIDA**'yı seç: Günün Kelimesi ya da Seri ve görevler.")
+                    : Step(symbol: "plus.circle.fill", text: "Listeden **LIDA**'yı seç ve **Günün Kelimesi**'ni ekle. Seri ve görevler Premium'a özel."),
                 Step(symbol: "checkmark.circle.fill", text: "Sağ üstteki **Bitti**'ye dokun. Kelime her açışında karşında."),
             ]
         }

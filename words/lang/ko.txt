@@ -1,4 +1,4 @@
-# Polyglow — ko: kimlik|kelime|anlam|okunuş|örnek
+# LIDA — ko: kimlik|kelime|anlam|okunuş|örnek
 d0001|어머니|어머니, 엄마|eomeoni|어머니는 일요일마다 저한테 전화하세요.
 d0002|아버지|아버지, 아빠|abeoji|아버지는 금요일마다 저녁을 만드세요.
 d0003|형제|형제, 형, 남동생|hyeongje|그 형제는 같이 축구를 해요.

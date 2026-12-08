@@ -2,7 +2,7 @@
  "//": "Arayüz çevirileri: kelime avı (CameraHuntView.swift).",
 
  "Kamera izni yok": {"en": "No camera access", "es": "Sin acceso a la cámara", "de": "Kein Kamerazugriff", "fr": "Pas d'accès à la caméra", "it": "Nessun accesso alla fotocamera", "ja": "カメラへのアクセスがありません", "ko": "카메라 접근 권한 없음"},
- "Ayarlar → Polyglow → Kamera'yı aç.": {"en": "Turn on Settings → Polyglow → Camera.", "es": "Activa Ajustes → Polyglow → Cámara.", "de": "Aktiviere Einstellungen → Polyglow → Kamera.", "fr": "Active Réglages → Polyglow → Appareil photo.", "it": "Attiva Impostazioni → Polyglow → Fotocamera.", "ja": "設定 → Polyglow → カメラ をオンにしてください。", "ko": "설정 → Polyglow → 카메라를 켜세요."},
+ "Ayarlar → LIDA → Kamera'yı aç.": {"en": "Turn on Settings → LIDA → Camera.", "es": "Activa Ajustes → LIDA → Cámara.", "de": "Aktiviere Einstellungen → LIDA → Kamera.", "fr": "Active Réglages → LIDA → Appareil photo.", "it": "Attiva Impostazioni → LIDA → Fotocamera.", "ja": "設定 → LIDA → カメラ をオンにしてください。", "ko": "설정 → LIDA → 카메라를 켜세요."},
  "Kelime avı": {"en": "Word Hunt", "es": "Caza de palabras", "de": "Wortjagd", "fr": "Chasse aux mots", "it": "Caccia alle parole", "ja": "単語ハント", "ko": "단어 사냥"},
  "Kapat": {"en": "Close", "es": "Cerrar", "de": "Schließen", "fr": "Fermer", "it": "Chiudi", "ja": "閉じる", "ko": "닫기"},
  "Koleksiyon (%lld)": {"en": "Collection (%lld)", "es": "Colección (%lld)", "de": "Sammlung (%lld)", "fr": "Collection (%lld)", "it": "Collezione (%lld)", "ja": "コレクション（%lld）", "ko": "컬렉션 (%lld)"},

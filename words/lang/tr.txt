@@ -1,4 +1,4 @@
-# Polyglow — tr: kimlik|kelime|anlam|okunuş|örnek
+# LIDA — tr: kimlik|kelime|anlam|okunuş|örnek
 d0001|anne|||Annem beni her pazar arar.
 d0002|baba|||Babam cuma günleri akşam yemeği yapar.
 d0003|erkek kardeş|erkek kardeş, ağabey||İki erkek kardeş birlikte futbol oynuyor.

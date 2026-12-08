@@ -1,4 +1,4 @@
-# Polyglow Premium — App Store'da satışa açmak
+# LIDA Premium — App Store'da satışa açmak
 
 Kod hazır. App Store'dan para almak için App Store Connect'te aşağıdakileri **bir kez**
 yapman gerekiyor. Önce [BULUT_MAC.md](BULUT_MAC.md)'deki geliştirici hesabı ve TestFlight
@@ -47,17 +47,17 @@ Yılda 1 milyon $'ın altında kazanıyorsan Apple'ın payı %30 yerine **%15** 
 ## 3. Ürünleri oluştur
 
 Kimlikler **birebir** aynı olmalı; kod bunları arıyor (`ios/App/PremiumStore.swift`).
-Yalnızca iki abonelik var: yıllık ve aylık. Ömür boyu (tek seferlik) ürün **yok**; açma.
+Yalnızca iki abonelik var: yıllık ve aylık. Başka ürün açma.
 
 **Abonelikler** (App Store Connect → uygulaman → Para Kazanma → Abonelikler):
-1. Abonelik grubu oluştur: `Polyglow Premium`. İki abonelik **aynı grupta** olmalı; böylece
+1. Abonelik grubu oluştur: `LIDA Premium`. İki abonelik **aynı grupta** olmalı; böylece
    aylıktan yıllığa geçen kullanıcının eski aboneliğini Apple kendisi bitirir.
 2. Gruba iki abonelik ekle:
 
 | Referans adı | Ürün kimliği | Süre | Fiyat (Türkiye) |
 |---|---|---|---|
-| Yıllık | `polyglow.premium.yearly` | 1 yıl | 359,99 TL (ya da 359 TL'ye en yakın basamak) |
-| Aylık | `polyglow.premium.monthly` | 1 ay | 59,99 TL |
+| Yıllık | `lida.premium.yearly` | 1 yıl | 359,99 TL (ya da 359 TL'ye en yakın basamak) |
+| Aylık | `lida.premium.monthly` | 1 ay | 59,99 TL |
 
 3. **Fiyat:** Abonelik Fiyatları → temel ülke/bölge olarak **Türkiye**'yi seç ve fiyatı TL
    olarak seç; diğer ülkelerin fiyatını Apple kendisi hesaplar. Apple yalnızca hazır fiyat
@@ -73,20 +73,20 @@ Yalnızca iki abonelik var: yıllık ve aylık. Ömür boyu (tek seferlik) ürü
 5. **Ürün adlarını 8 dilde yerelleştir:** her abonelikte Yerelleştirmeler (Localizations) →
    Türkçe, İngilizce (ABD), İspanyolca (İspanya), Almanca, Fransızca, İtalyanca, Japonca,
    Korece. İstersen İngilizce (BK) ve İspanyolca (Meksika) da aynı metinle eklenir. Abonelik
-   grubunun görünen adı da her dilde `Polyglow Premium`. Bu adlar satın alma onay penceresinde
+   grubunun görünen adı da her dilde `LIDA Premium`. Bu adlar satın alma onay penceresinde
    ve iPhone'daki abonelik yönetiminde görünür. Önerilen metinler (görünen ad en çok 30,
    açıklama en çok 45 karakter):
 
 | Dil | Yıllık görünen ad | Aylık görünen ad | Açıklama (ikisinde de) |
 |---|---|---|---|
-| Türkçe | Polyglow Premium · Yıllık | Polyglow Premium · Aylık | Tüm kategoriler, temalar, sınırsız pratik |
-| İngilizce | Polyglow Premium · Yearly | Polyglow Premium · Monthly | All categories, themes, unlimited practice |
-| İspanyolca | Polyglow Premium · Anual | Polyglow Premium · Mensual | Categorías, temas y práctica ilimitada |
-| Almanca | Polyglow Premium · Jährlich | Polyglow Premium · Monatlich | Alle Kategorien, Designs, unbegrenztes Üben |
-| Fransızca | Polyglow Premium · Annuel | Polyglow Premium · Mensuel | Catégories, thèmes et pratique illimitée |
-| İtalyanca | Polyglow Premium · Annuale | Polyglow Premium · Mensile | Categorie, temi e pratica illimitata |
-| Japonca | Polyglow Premium（年額） | Polyglow Premium（月額） | 全カテゴリー・全テーマ・練習し放題 |
-| Korece | Polyglow Premium 연간 | Polyglow Premium 월간 | 모든 카테고리·테마, 무제한 연습 |
+| Türkçe | LIDA Premium · Yıllık | LIDA Premium · Aylık | Tüm kategoriler, temalar, sınırsız pratik |
+| İngilizce | LIDA Premium · Yearly | LIDA Premium · Monthly | All categories, themes, unlimited practice |
+| İspanyolca | LIDA Premium · Anual | LIDA Premium · Mensual | Categorías, temas y práctica ilimitada |
+| Almanca | LIDA Premium · Jährlich | LIDA Premium · Monatlich | Alle Kategorien, Designs, unbegrenztes Üben |
+| Fransızca | LIDA Premium · Annuel | LIDA Premium · Mensuel | Catégories, thèmes et pratique illimitée |
+| İtalyanca | LIDA Premium · Annuale | LIDA Premium · Mensile | Categorie, temi e pratica illimitata |
+| Japonca | LIDA Premium（年額） | LIDA Premium（月額） | 全カテゴリー・全テーマ・練習し放題 |
+| Korece | LIDA Premium 연간 | LIDA Premium 월간 | 모든 카테고리·테마, 무제한 연습 |
 
 Her ürüne inceleme için ödeme ekranının bir ekran görüntüsünü ekle.
 

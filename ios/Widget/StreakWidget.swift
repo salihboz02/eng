@@ -94,7 +94,7 @@ struct StreakWidgetView: View {
             }
         }
         .containerBackground(for: .widget) { background }
-        .widgetURL(URL(string: entry.premium ? "polyglow://journey" : "polyglow://premium"))
+        .widgetURL(URL(string: entry.premium ? "lida://journey" : "lida://premium"))
     }
 
     // MARK: Ücretsiz sürüm (kilitli)

@@ -1,8 +1,10 @@
 import SwiftUI
 
-/// Polyglow'un adı, bağlantısı ve logosu. Uygulama, widget ve paylaşım kartları buradan okur.
+/// LIDA'nın adı, bağlantısı ve logosu. Uygulama, widget ve paylaşım kartları buradan okur.
 enum Brand {
-    static let name = "Polyglow"  // l10n-ignore
+    static let name = "LIDA"  // l10n-ignore
+    /// Adın açılımı; her dilde aynı kalır.
+    static let expansion = "Learn It Daily, Anywhere"  // l10n-ignore
 
     /// Paylaşım kartlarındaki QR kodun açtığı sayfa (tanıtım sayfası). Uygulama mağazaya
     /// çıkınca App Store bağlantısıyla değiştirilecek. nil olursa kartlarda QR kod çıkmaz.
@@ -40,7 +42,7 @@ enum Brand {
                                       startPoint: .topLeading, endPoint: .bottomTrailing)
 }
 
-/// Polyglow logosu: gece plakasının üstünde, içinde parlayan bir yıldız olan konuşma balonu.
+/// LIDA logosu: gece plakasının üstünde, içinde parlayan bir yıldız olan konuşma balonu.
 /// Vektör çizildiği için her boyutta keskin; uygulama simgesi (tools/make_icon.py) aynı ölçüleri kullanır.
 struct PolyglowMark: View {
     var size: CGFloat = 40
@@ -76,7 +78,7 @@ struct PolyglowMark: View {
     }
 }
 
-/// Logo ve yanında "Polyglow" yazısı.
+/// Logo ve yanında "LIDA" yazısı.
 struct PolyglowWordmark: View {
     var size: CGFloat = 28
 

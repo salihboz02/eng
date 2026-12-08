@@ -103,8 +103,8 @@ struct SettingsView: View {
                 Section("Widget nasıl eklenir?") {
                     HelpRow(number: 1, text: "Kilit ekranına basılı tut, **Özelleştir**'e dokun.")
                     HelpRow(number: 2, text: "**Kilit Ekranı**'nı seç, saatin altındaki alana dokun.")
-                    HelpRow(number: 3, text: "Listeden **Polyglow**'u bul, istediğin boyutu ekle.")
-                    HelpRow(number: 4, text: "Ana ekran için: boş bir yere basılı tut → **+** → **Polyglow**.")
+                    HelpRow(number: 3, text: "Listeden **LIDA**'yı bul, istediğin boyutu ekle.")
+                    HelpRow(number: 4, text: "Ana ekran için: boş bir yere basılı tut → **+** → **LIDA**.")
                 }
 
                 Section("Bildiklerim") {
@@ -166,7 +166,7 @@ struct SettingsView: View {
                 }
                 .ignoresSafeArea()
             }
-            .alert("Polyglow Premium", isPresented: $premium.showsMessage) {
+            .alert("LIDA Premium", isPresented: $premium.showsMessage) {
                 Button("Tamam", role: .cancel) {}
             } message: {
                 Text(premium.message ?? "")
@@ -189,6 +189,9 @@ struct SettingsView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(Brand.name)
                         .font(.headline)
+                    Text(verbatim: Brand.expansion)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                     Text("Sürüm \(Brand.version)")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -199,7 +202,7 @@ struct SettingsView: View {
             if let url = Brand.shareURL {
                 ShareLink(item: url,
                           message: Text("Kilit ekranında her gün yeni bir kelime öğreniyorum. Sen de dene:")) {
-                    Label("Polyglow'u arkadaşına öner", systemImage: "heart.fill")
+                    Label("LIDA'yı arkadaşına öner", systemImage: "heart.fill")
                 }
             }
             if let review = Brand.reviewURL {
@@ -247,7 +250,7 @@ struct SettingsView: View {
             if premium.isActive {
                 Label {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Polyglow Premium açık")
+                        Text("LIDA Premium açık")
                             .font(.headline)
                         Text("Tüm kategoriler ve temalar senin")
                             .font(.caption)

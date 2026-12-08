@@ -1,4 +1,4 @@
-# Polyglow — en: kimlik|kelime|anlam|okunuş|örnek
+# LIDA — en: kimlik|kelime|anlam|okunuş|örnek
 d0001|mother|mother, mom||My mother calls me every Sunday.
 d0002|father|father, dad||My father cooks dinner on Fridays.
 d0003|brother|||The two brothers play football together.

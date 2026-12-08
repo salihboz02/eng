@@ -352,7 +352,7 @@ struct PlacementView: View {
         let language = pair.target.nameInSentence
         let title = level.title
         let cefr = level.cefr
-        var text = String(localized: "Polyglow'daki testte \(language) seviyem: \(title) (\(cefr)). Sen de seviyeni bul!")
+        var text = String(localized: "LIDA'daki testte \(language) seviyem: \(title) (\(cefr)). Sen de seviyeni bul!")
         if let link = Brand.shareURL?.absoluteString { text += " " + link }
         return text
     }

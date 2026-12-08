@@ -31,7 +31,7 @@ final class SpeechCoach: ObservableObject {
     private static let finalWait: TimeInterval = 2.5
 
     static let permissionMessage =
-        String(localized: "Mikrofon ve konuşma tanıma izni gerekli. Ayarlar → Polyglow'dan açabilirsin.")
+        String(localized: "Mikrofon ve konuşma tanıma izni gerekli. Ayarlar → LIDA'dan açabilirsin.")
     private static let notHeardMessage =
         String(localized: "Bir şey duyamadım. Telefonu biraz yaklaştırıp tekrar dene.")
     private static let unavailableMessage =

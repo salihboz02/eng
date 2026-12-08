@@ -5,7 +5,7 @@ girişsiz derlenir ve geri kalan her şey aynen çalışır. Bütün adımlar ü
 
 ## 1. Firebase projesi
 
-1. <https://console.firebase.google.com> → **Proje ekle** → ad: `Polyglow`.
+1. <https://console.firebase.google.com> → **Proje ekle** → ad: `LIDA`.
 2. Google Analytics'i **kapat**. Gerek yok, veri toplamayalım.
 
 ## 2. Giriş yöntemleri

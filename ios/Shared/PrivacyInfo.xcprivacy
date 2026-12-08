@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  Polyglow gizlilik bildirimi. Shared/ hem uygulamaya hem widget'a girdiği için bu tek dosya
+  LIDA gizlilik bildirimi. Shared/ hem uygulamaya hem widget'a girdiği için bu tek dosya
   iki pakete de kopyalanır (App Store ikisinde de ister).
   - Takip yok. Giriş yapılmazsa veri toplanmaz; Ayarlar → Hesap'tan giriş yapılırsa e-posta,
     kullanıcı kimliği ve ilerleme yedeği (uygulamanın işlevi için) Firebase'e gider.

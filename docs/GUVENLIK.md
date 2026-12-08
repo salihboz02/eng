@@ -1,4 +1,4 @@
-# Polyglow — Güvenlik denetimi
+# LIDA — Güvenlik denetimi
 
 *Tarih: 6 Aralık 2026 · Kapsam: depo ve tüm git geçmişi, GitHub Actions (CI), iOS uygulama kodu ·
 Yöntem: otomatik tarama + statik inceleme. Cihaz üzerinde dinamik test yapılamadı (bkz. §7).*
@@ -51,7 +51,7 @@ Yöntem: otomatik tarama + statik inceleme. Cihaz üzerinde dinamik test yapıla
 | A-1 | Widget Premium'u süresiz önbellekten okuyor (deneme, abonelik sonu, iade sonrası açık kalıyor) | Orta | ana oturumda düzeltilecek |
 | A-2 | `PrivacyInfo.xcprivacy` yok (UserDefaults gerekçeli API bildirimi) | Yüksek (yayın engeli) | ana oturumda düzeltilecek |
 | A-3 | Gizlilik politikası ve destek bağlantısı bu depoya bağlı; depo özel olunca 404 olur | Orta (depo özel olursa yayın engeli) | ana oturumda düzeltilecek |
-| A-4 | Fatura ek süresindeki (grace period) aboneler Premium'u erken kaybediyor | Düşük | ana oturumda düzeltilecek |
+| A-4 | Fatura ek süresindeki (grace period) aboneler Premium'u erken kaybediyor | Düşük | düzeltildi (`lida://`, 8 Aralık 2026) |
 | A-5 | `eng://` şeması çok genel; başka bir uygulamayla çakışabilir | Düşük | ana oturumda düzeltilecek |
 | A-6 | Mikrofon biçimi geçersizken `installTap` uygulamayı çökertebilir | Düşük | ana oturumda düzeltilecek |
 | A-7 | Kelime avı koleksiyonu sınırsız büyüyor; widget her güncellemede hepsini yüklüyor | Düşük | ana oturumda düzeltilecek |
@@ -163,6 +163,11 @@ ekranını açıyor, hiçbir parametre okumuyor. Ama `eng` kısa ve genel bir ş
 bir uygulama widget'taki bağlantıyı yakalayabilir. **Düzeltme:** yeni adla benzersiz bir şemaya geç
 (ör. `polyglow://premium`). `project.yml`'deki `CFBundleURLSchemes`, `EngWidget.swift`'teki
 `.widgetURL` ve `EngApp.swift`'teki kontrol birlikte değişmeli.
+**Durum (8 Aralık 2026):** yapıldı; uygulamanın yeni adıyla widget'lar `lida://` üretiyor. İşleyici
+`lida`, `polyglow` ve `eng` şemalarını kabul ediyor ama yalnızca `premium` ve `journey` adreslerini
+işliyor, parametre okumuyor; bilinmeyen şema ve adresler yok sayılıyor. `lida` da kısa bir şema, ama
+`widgetURL` her zaman widget'ın ait olduğu uygulamayı açar. Eski `polyglow` ve `eng` şemaları mağaza
+sürümünden sonraki bir güncellemede kaldırılabilir.
 
 ### A-6 · Mikrofon biçimi
 

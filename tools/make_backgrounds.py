@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Polyglow tema görselleri: kodla çizilen, özgün gündüz/gece arka planları.
+"""LIDA tema görselleri: kodla çizilen, özgün gündüz/gece arka planları.
 
 Her tema için gündüz ve gece görünümü üretir:
   ios/Shared/Art.xcassets/<id>.imageset          640×640   widget'lar (WidgetKit ~0,7 MP üstünü çizmiyor)

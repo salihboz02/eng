@@ -300,7 +300,7 @@ private struct AppIconTile: View {
     }
 }
 
-/// Tanıtımdaki uygulama simgeleri: genel semboller ve aralarında Polyglow'un kendi simgesi.
+/// Tanıtımdaki uygulama simgeleri: genel semboller ve aralarında LIDA'nın kendi simgesi.
 private struct DemoIcon: Identifiable {
     let symbol: String
     let colors: [Color]
@@ -308,7 +308,7 @@ private struct DemoIcon: Identifiable {
     var id: String { symbol }
     var isBrand: Bool { symbol == DemoIcon.brandSymbol }
 
-    static let brandSymbol = "polyglow"
+    static let brandSymbol = "lida"
 
     static let top: [DemoIcon] = [
         DemoIcon(symbol: "message.fill", colors: [Color(red: 0.42, green: 0.88, blue: 0.47), Color(red: 0.16, green: 0.68, blue: 0.29)]),

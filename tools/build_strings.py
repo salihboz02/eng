@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Polyglow arayüz çevirileri (8 dil).
+"""LIDA arayüz çevirileri (8 dil).
 
 Kaynak dil Türkçe: Swift kodundaki Türkçe metinlerin kendisi anahtardır. Çeviriler
 strings/*.json dosyalarında durur; her anahtar için yedi dil (en, es, de, fr, it, ja, ko):

@@ -70,6 +70,7 @@ struct AccountUser: Codable, Equatable {
 
 /// Anahtar zinciri: yenileme anahtarı yalnızca bu cihazda, kilit ilk açıldıktan sonra okunur.
 enum Keychain {
+    // Eski adla (Polyglow) kalır: değişirse kayıtlı girişler okunamaz.
     private static let service = "polyglow.account"
 
     static func read(_ account: String) -> Data? {

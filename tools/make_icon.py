@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Polyglow uygulama simgesini ve tanıtım sayfasının görsellerini üretir.
+"""LIDA uygulama simgesini ve tanıtım sayfasının görsellerini üretir.
 
 Logo: gece plakasının üstünde, içinde parlayan dört köşeli bir yıldız olan konuşma balonu.
 Ölçüler uygulamadaki vektör logoyla (ios/Shared/Brand.swift: PolyglowMark) aynıdır.
@@ -351,7 +351,7 @@ def og_image():
                     continue
         return ImageFont.load_default()
 
-    text.text((470, 200), "Polyglow", font=font(96), fill=(255, 255, 255, 255))
+    text.text((470, 200), "LIDA", font=font(96), fill=(255, 255, 255, 255))
     text.text((474, 322), "Her gün yeni bir kelime, 8 dilde.", font=font(38, False), fill=(235, 228, 255, 235))
     text.text((474, 378), "Kilit ekranında öğren, yıldızlarını topla.",
               font=font(28, False), fill=(210, 200, 245, 200))
@@ -359,7 +359,7 @@ def og_image():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Polyglow simgeleri ve site görselleri")
+    ap = argparse.ArgumentParser(description="LIDA simgeleri ve site görselleri")
     ap.add_argument("--alternates", action="store_true",
                     help="yalnızca alternatif simgeleri ve önizlemeleri üret (ana simge ve site değişmez)")
     args = ap.parse_args()

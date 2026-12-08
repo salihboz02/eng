@@ -1,8 +1,8 @@
-# Polyglow — iPhone'da her gün yeni bir kelime, 8 dilde
+# LIDA — iPhone'da her gün yeni bir kelime, 8 dilde
 
 Kilit ekranında, ana ekranda ve uygulamada sürekli yeni bir kelime gösterir: kelime, okunuşu,
 anlamı ve örnek cümlesi. İlk açılışta ana dilini, öğrenmek istediğin dili, seviyeni ve hedefini
-seçersin; kelimeler buna göre gelir. (Projenin eski adı **eng**; klasör ve hedef adları öyle kaldı.)
+seçersin; kelimeler buna göre gelir. (Projenin eski adları **Polyglow** ve **eng**; klasör ve hedef adları öyle kaldı.)
 
 > iOS'ta uygulamalar duvar kağıdını kendileri değiştiremez ve "ekran açıldı" olayını
 > yakalayamaz. Bu yüzden kelimeler **widget** ile gösterilir (kendini belirli aralıklarla yeniler).
@@ -34,7 +34,7 @@ seçersin; kelimeler buna göre gelir. (Projenin eski adı **eng**; klasör ve h
   kartları; hikaye (9:16) ya da kare, gündüz/gece, tema seçimi. Kartlarda logo ve QR kod var.
 - **Hatırlatma:** seçilen saatte günün kelimesiyle yerel bildirim; ayrıca herkese gün içi
   hatırlatmalar (Ayarlar'dan kapanır).
-- **Polyglow Premium:** bütün kategoriler ve temalar, sınav paketlerinin bütün bölümleri (her paketin
+- **LIDA Premium:** bütün kategoriler ve temalar, sınav paketlerinin bütün bölümleri (her paketin
   ilk bölümü ve testleri ücretsiz), orta ve büyük Günün Kelimesi widget'ı,
   "Seri ve görevler" widget'ı (ana ekran ve kilit ekranı), 5 alternatif uygulama simgesi, sınırsız
   ders, pratik, av, koç ve favori (ücretsizde 20). Ücretsizde küçük Günün Kelimesi widget'ı ve kilit
@@ -160,12 +160,12 @@ python3 tools/build_words.py --scriptable daily travel
 - [x] Seviye ve kategori seçimi, ~6300 İngilizce kelime
 - [x] Swift/WidgetKit uygulaması, sesli okunuş, "Biliyorum" işaretleme
 - [x] Renk temaları, büyük widget, telaffuz koçu, kamerayla kelime avı
-- [x] Polyglow Premium (StoreKit 2): ücretsiz/Premium ayrımı, ödeme ekranı
+- [x] LIDA Premium (StoreKit 2): ücretsiz/Premium ayrımı, ödeme ekranı
 - [x] Manzaralı temalar, gündüz/gece görünümü, widget başına tema
 - [x] 8 dil, ana dil ve öğrenilecek dil seçimi (çok dilli sözlük: 1015 kavram)
 - [x] Görevler, seri, seviye, rozetler, gökyüzü, "Seri ve görevler" widget'ı, hatırlatma
 - [x] Pratik: aralıklı tekrar ve beş oyun
-- [x] Paylaşım stüdyosu, Polyglow adı ve logosu
+- [x] Paylaşım stüdyosu, LIDA adı ve logosu
 - [x] Ayarlar: Apple/Google ile giriş ve bulut yedeği, geri bildirim, abonelik yönetimi
 - [x] "Seviyemi bul": 12 soruluk uyarlanır seviye testi (açılışta ve Ayarlar'da)
 - [x] Dersler sekmesi: her gün 5 kelimelik ders (kartlar ve mini test), haftalık ders takvimi

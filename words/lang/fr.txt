@@ -1,4 +1,4 @@
-# Polyglow — fr: kimlik|kelime|anlam|okunuş|örnek
+# LIDA — fr: kimlik|kelime|anlam|okunuş|örnek
 d0001|la mère|mère, maman||Ma mère m'appelle tous les dimanches.
 d0002|le père|père, papa||Mon père prépare le dîner le vendredi.
 d0003|le frère|||Les deux frères jouent au foot ensemble.

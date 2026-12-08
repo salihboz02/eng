@@ -1,9 +1,9 @@
-# Polyglow — Gizlilik Politikası
+# LIDA — Gizlilik Politikası
 
 *Son güncelleme: 7 Aralık 2026*
 
-Polyglow, kilit ekranında, ana ekranda ve uygulamada her gün yeni bir kelime gösteren bir iPhone
-uygulamasıdır (eski adı: eng). Polyglow'u hesap açmadan kullanabilirsin; **giriş yapmazsan Polyglow
+LIDA, kilit ekranında, ana ekranda ve uygulamada her gün yeni bir kelime gösteren bir iPhone
+uygulamasıdır (eski adları: Polyglow, eng). LIDA'yı hesap açmadan kullanabilirsin; **giriş yapmazsan LIDA
 hiçbir kişisel veri toplamaz.** Reklam göstermez, analiz veya takip aracı kullanmaz. İstersen Apple
 ya da Google ile giriş yapıp ilerlemeni yedekleyebilirsin; o zaman "Hesap ve yedekleme" bölümü geçerlidir.
 
@@ -38,19 +38,19 @@ paylaşım kartını hazırlamak için telefonda kullanılır.
 Paylaşım kartları telefonunda çizilir. Kartta yalnızca ekranda gördüklerin bulunur (kelime,
 yıldız sayısı, seviye, seri, rozet ya da paylaşmayı seçtiğin av fotoğrafı); konum veya başka bir
 bilgi eklenmez. Kartı nereye göndereceğine sen karar verirsin. "Görseli Kaydet"i seçersen
-Polyglow yalnızca fotoğraflarına ekleme izni ister; fotoğraflarını göremez.
+LIDA yalnızca fotoğraflarına ekleme izni ister; fotoğraflarını göremez.
 
 ## Mikrofon ve konuşma tanıma (telaffuz koçu)
 
 Söylediğin kelime, Apple'ın konuşma tanıma özelliğiyle yazıya çevrilir. Telefon destekliyorsa bu
 işlem önce telefonda yapılır. Telefonda yapılamazsa (telefon desteklemiyorsa ya da tanıma
 başarısız olursa) ses, Apple'ın konuşma tanıma hizmetine gönderilebilir (Apple'ın gizlilik
-politikası geçerlidir). Polyglow sesi kaydetmez ve saklamaz.
+politikası geçerlidir). LIDA sesi kaydetmez ve saklamaz.
 
 ## Çeviri
 
 Kelime avında sözlükte olmayan bir kelime, iOS 18 ve sonrasında Apple'ın Çeviri (Translation)
-özelliğiyle ana diline çevrilir. Polyglow bu metni kendi sunucusuna göndermez.
+özelliğiyle ana diline çevrilir. LIDA bu metni kendi sunucusuna göndermez.
 
 ## Hesap ve yedekleme (isteğe bağlı)
 
@@ -68,12 +68,12 @@ Ayarlar'dan Apple ya da Google ile giriş yaparsan:
 
 ## Satın alımlar
 
-Polyglow Premium satın alımları tamamen Apple tarafından işlenir. Ödeme bilgilerine erişimimiz
+LIDA Premium satın alımları tamamen Apple tarafından işlenir. Ödeme bilgilerine erişimimiz
 yoktur; uygulama yalnızca Premium'un açık olup olmadığını Apple'dan öğrenir.
 
 ## Çocuklar
 
-Polyglow çocuklardan bilerek veri toplamaz. Hesap açmak isteğe bağlıdır; giriş yapılmadıkça hiçbir
+LIDA çocuklardan bilerek veri toplamaz. Hesap açmak isteğe bağlıdır; giriş yapılmadıkça hiçbir
 kişisel veri toplanmaz.
 
 ## İletişim
@@ -84,7 +84,7 @@ Soru, istek ve geri bildirim için: <eng.feedback@gmail.com>
 
 ## Privacy Policy (English summary)
 
-Polyglow (formerly eng) can be used without an account; if you don't sign in, it does not collect any
+LIDA (formerly Polyglow, eng) can be used without an account; if you don't sign in, it does not collect any
 personal data. There are no ads, analytics or tracking. Your settings (including your exam goal)
 and progress (XP, streak, quests, badges, stars, review boxes) stay on your device and are
 shared only with the app's own widgets. Reminders (a daily one and, unless you turn them off
@@ -95,7 +95,7 @@ drawn on your iPhone and contain only what you see; saving one asks for add-only
 Speech for the pronunciation coach is transcribed with Apple's Speech framework, on your iPhone
 first when supported. If that can't be done on the device (not supported, or recognition fails),
 the audio may be sent to Apple's speech recognition service (Apple's privacy policy applies).
-Polyglow does not record or store audio. Translations use Apple's Translation framework. Purchases
+LIDA does not record or store audio. Translations use Apple's Translation framework. Purchases
 are processed entirely by Apple. Optional account: if you sign in with Apple or Google, sign-in is
 handled by Google Firebase Authentication (a user ID and your email address, or Apple's private
 relay address), and your progress is backed up to Google Cloud Firestore under your account so it

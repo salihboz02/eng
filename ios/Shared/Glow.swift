@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Polyglow'un ışıltı renkleri: altın → pembe → mor. İlerleme ekranı, seri widget'ı ve
+/// LIDA'nın ışıltı renkleri: altın → pembe → mor. İlerleme ekranı, seri widget'ı ve
 /// kutlama bildirimlerinde kullanılır.
 enum Glow {
     static let gold = Color(red: 1.0, green: 0.80, blue: 0.38)

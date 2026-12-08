@@ -337,7 +337,7 @@ struct WordWidgetView: View {
                 }
                 Spacer(minLength: 0)
                 HStack(alignment: .center) {
-                    Text("Polyglow · her gün yeni bir kelime")
+                    Text("LIDA · her gün yeni bir kelime")
                         .font(.caption2.weight(.medium))
                         .foregroundStyle(ink.opacity(0.6))
                     Spacer(minLength: 0)
@@ -451,7 +451,7 @@ struct WordWidgetView: View {
         }
         .foregroundStyle(ink)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .widgetURL(URL(string: "polyglow://premium"))
+        .widgetURL(URL(string: "lida://premium"))
     }
 
     /// Ücretsiz sürümde orta boy widget: büyük boydaki gibi kelime bulanık, "Sonraki"nin yerinde
@@ -496,7 +496,7 @@ struct WordWidgetView: View {
         }
         .foregroundStyle(ink)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .widgetURL(URL(string: "polyglow://premium"))
+        .widgetURL(URL(string: "lida://premium"))
     }
 
     private var header: some View {
