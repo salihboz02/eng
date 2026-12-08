@@ -8,9 +8,9 @@ enum Brand {
 
     /// Paylaşım kartlarındaki QR kodun açtığı sayfa (tanıtım sayfası). Uygulama mağazaya
     /// çıkınca App Store bağlantısıyla değiştirilecek. nil olursa kartlarda QR kod çıkmaz.
-    static let shareURL: URL? = URL(string: "https://salihboz02.github.io/polyglow/")
+    static let shareURL: URL? = URL(string: "https://lida.media/")
 
-    /// Kartların altında yazan kısa bağlantı ("salihboz02.github.io/polyglow").
+    /// Kartların altında yazan kısa bağlantı ("lida.media").
     static var shareLinkText: String? {
         guard let url = shareURL, let host = url.host() else { return nil }
         let path = url.path().trimmingCharacters(in: CharacterSet(charactersIn: "/"))

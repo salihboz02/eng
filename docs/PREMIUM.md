@@ -109,7 +109,7 @@ Her ürüne inceleme için ödeme ekranının bir ekran görüntüsünü ekle.
 
 ## 4. Uygulama sayfası
 
-- **Gizlilik politikası URL'si:** <https://salihboz02.github.io/polyglow/gizlilik.html>
+- **Gizlilik politikası URL'si:** <https://lida.media/#privacy>
 - **Kullanım koşulları:** Apple'ın standart EULA'sı yeterli. Uygulama açıklamasının sonuna
   şu bağlantıyı ekle: <https://www.apple.com/legal/internet-services/itunes/dev/stdeula/>
 - **Uygulama Gizliliği:** [MAGAZA.md](MAGAZA.md#uygulama-gizliliği-app-privacy)'deki tabloya göre

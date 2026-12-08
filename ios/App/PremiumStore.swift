@@ -162,7 +162,7 @@ enum DevSwitch {
 enum Links {
     /// Apple'ın standart kullanım koşulları (EULA).
     static let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
-    static let privacy = URL(string: "https://salihboz02.github.io/polyglow/gizlilik.html")!
+    static let privacy = URL(string: "https://lida.media/#privacy")!
 }
 
 /// Ücretsiz sürümdeki günlük kullanım hakları (telaffuz koçu, kelime avı).

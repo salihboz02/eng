@@ -32,9 +32,9 @@ anahtar kelimelerdeki eski `yds` çıkarıldı, yerine `sınav` kondu.
 Tanıtım sayfası `site/` klasöründe (QR kodun açtığı sayfa); salihboz02/polyglow deposundan GitHub
 Pages ile yayında. `site/` değişince `python3 tools/publish_site.py` ile güncellenir.
 
-- **Destek URL'si:** `https://salihboz02.github.io/polyglow/`
+- **Destek URL'si:** `https://lida.media/`
 - **Pazarlama URL'si:** aynı sayfa
-- **Gizlilik politikası URL'si:** `https://salihboz02.github.io/polyglow/gizlilik.html`
+- **Gizlilik politikası URL'si:** `https://lida.media/#privacy`
 
 Site ayrı bir public depoda olduğu için eng deposu gizli yapılsa da bu bağlantılar açılır.
 

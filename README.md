@@ -121,7 +121,7 @@ python3 tools/make_icon.py          # uygulama simgesi (normal, koyu, tinted) ve
 ```
 
 `site/` klasörü paylaşım kartlarındaki QR kodun açtığı tanıtım sayfası ve gizlilik politikasıdır.
-Yayında: <https://salihboz02.github.io/polyglow/> (ayrı depo salihboz02/polyglow, GitHub Pages).
+Yeni tanıtım sitesi <https://lida.media/> (gizlilik `#privacy`, koşullar `#terms`; Cloudflare Worker `lida-site`, statik tek `index.html`, kaynağı depo dışında). Eski sayfa <https://salihboz02.github.io/polyglow/> (ayrı depo salihboz02/polyglow, GitHub Pages) yedek olarak duruyor.
 Değiştirince:
 
 ```bash

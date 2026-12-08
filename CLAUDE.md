@@ -12,7 +12,7 @@ Bu bölüm ana oturum içindir; `.claude/agents/` altındaki bir alt ajansan bu 
 iPhone için 8 dilde kelime öğreten widget uygulaması. Kullanıcıyla Türkçe konuşulur;
 proje adım adım büyütülüyor (README'deki yol haritası). Android sürümü kullanıcının isteğiyle silindi.
 Görünen ad LIDA (Learn It Daily, Anywhere; mağaza: tr "LIDA: Kelime Öğren", diğer diller docs/MAGAZA.md);
-klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği, Keychain servisi (`polyglow.account`), site adresi
+klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği, Keychain servisi (`polyglow.account`), eski site adresi
 (`salihboz02.github.io/polyglow`) ve Eng.ipa adı eski kaldı.
 
 - Kelimeler iki kaynaktan gelir:
@@ -103,10 +103,13 @@ klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği, Keychain servisi (`po
   `FIREBASE_PLIST_B64` secret'ından yazar, yoksa giriş kapalı derlenir. SIDELOAD'da Apple ile giriş
   gizli. Kurulum: `docs/GIRIS.md`. Geri bildirim adresi `Brand.feedbackEmail`.
 - Mağaza: metinler `docs/MAGAZA.md`, gizlilik `docs/GIZLILIK.md` (kopyası `site/gizlilik.html`,
-  birlikte güncellenir), güvenlik denetimi `docs/GUVENLIK.md`. `site/` QR kodun açtığı tanıtım
-  ve gizlilik sayfası; https://salihboz02.github.io/polyglow/ adresinde yayında (ayrı public depo
-  salihboz02/polyglow, GitHub Pages, main kökü). `site/` değişince `python3 tools/publish_site.py`
-  ile gönderilir (tek commit, noreply kimliğiyle; force push yok).
+  birlikte güncellenir), güvenlik denetimi `docs/GUVENLIK.md`. Asıl site https://lida.media/ (QR kod
+  `Brand.shareURL`, uygulamadaki gizlilik bağlantısı `Links.privacy` = `#privacy`, koşullar `#terms`):
+  Cloudflare Worker `lida-site` (yalnızca statik `index.html`, panelden "New deployment" ile yüklenir);
+  kaynağı depo dışında `~/Masaüstü/lida-site-gemini/yayin/index.html`. Gizlilik metni değişince o
+  sayfa da güncellenir. Eski `site/` https://salihboz02.github.io/polyglow/ adresinde yedek (ayrı public
+  depo salihboz02/polyglow, GitHub Pages); değişince `python3 tools/publish_site.py` ile gönderilir
+  (tek commit, noreply kimliğiyle; force push yok).
 - Scriptable sürümü (`scriptable/eng.template.js`) Mac'siz eski alternatif; JS'i Browser pane'de yerel
   http.server üzerinden sahte Scriptable API ile test et.
 - Görseller: `python3 tools/make_backgrounds.py` (tema manzaraları), `python3 tools/make_icon.py`
