@@ -488,7 +488,7 @@ private struct ExamSetView: View {
     }
 
     private var style: ExamStyle { ExamStyle(pack: set.pack) }
-    private var hasSynonyms: Bool { set.words.contains { !$0.synonyms.isEmpty } }
+    private var hasSynonyms: Bool { self.set.words.contains { !$0.synonyms.isEmpty } }
 
     var body: some View {
         let progress = ExamPlan.progress(set.words, journey: model.journey, settings: model.settings)
