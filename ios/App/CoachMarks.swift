@@ -12,6 +12,7 @@ enum CoachMarkID: Hashable, CaseIterable {
     case examCard
     case practiceGames
     case journeyPath
+    case personalize
 }
 
 /// Turun durumu: açık mı, hangi adımda, işaretli yerlerin ekrandaki (global) çerçeveleri.
@@ -33,6 +34,11 @@ final class CoachTour {
     /// Ekranda görünmeyen yer: bu yeri içeren kaydırma alanı onu ortaya getirir (`ScrollViewReader`
     /// ile `.onChange`; yerin görünümünde `.id(CoachMarkID)` olmalı). Her adımın başında nil olur.
     var scrollTarget: CoachMarkID?
+    /// Artınca bütün işaretler çerçevelerini o anki düzenden yeniden ölçüp yazar. Tur her adımda
+    /// yeri göstermeden hemen önce artırır: `onGeometryChange` yalnız değişimde yazar; geçişle
+    /// yeniden yaratılan görünüm (ör. `.id` ile değişen kelime kartı) ya da SwiftUI düzeni dışında
+    /// kayan görünüm eski bir çerçeve bırakabilir.
+    var measureTick = 0
 
     /// Çerçeveyi yazan görünümler: yer → parça → (sahip, çerçeve) listesi (en son yazan sonda).
     /// Aynı parça bir an iki görünümde olabilir (ör. `.id` ile yeniden yaratılan kelime kartı);
@@ -111,19 +117,38 @@ private struct CoachMarkReporter: ViewModifier {
     @State private var owner = UUID()
     /// Son bilinen çerçeve: görünüm yeniden belirince (sekme dönüşü) çerçeve değişmemiş olsa da geri yazılır.
     @State private var lastFrame: CGRect?
+    /// Görünüm ekranda mı (onAppear ile onDisappear arası)? `measureTick` ölçümü yalnız görünür
+    /// işarette yazılır; gizli sekmedeki görünümün eski çerçevesi geri eklenmesin.
+    @State private var visible = false
 
     func body(content: Content) -> some View {
-        content
+        let tick = tour?.measureTick ?? 0
+        return content
             .onGeometryChange(for: CGRect.self) { proxy in
                 proxy.frame(in: .global)
             } action: { rect in
                 lastFrame = rect
                 report(rect)
             }
+            // Tur isteyince (adım gösterilmeden önce) çerçeve o anki düzenden yeniden okunur.
+            .background {
+                GeometryReader { proxy in
+                    Color.clear
+                        .onChange(of: tick) { _, _ in
+                            guard visible else { return }
+                            let rect = proxy.frame(in: .global)
+                            lastFrame = rect
+                            report(rect)
+                        }
+                }
+                .accessibilityHidden(true)
+            }
             .onAppear {
+                visible = true
                 if let lastFrame { report(lastFrame) }
             }
             .onDisappear {
+                visible = false
                 tour?.withdraw(id, part: part, owner: owner)
             }
             .onChange(of: enabled) { _, on in

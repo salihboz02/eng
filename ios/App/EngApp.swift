@@ -16,9 +16,9 @@ struct EngApp: App {
                 .environmentObject(model)
                 .environmentObject(premium)
                 .environmentObject(account)
-                // Düğmeler ve seçili sekme temanın renginde (Ayarlar → Tema).
+                // Düğmeler ve seçili sekme temanın renginde (Kişiselleştir → Tema).
                 .themeAccent(model.settings.activeTheme)
-                // Ayarlar → Görünüm: Otomatik (telefonu izle), Gündüz ya da Gece.
+                // Kişiselleştir → Görünüm: Otomatik (telefonu izle), Gündüz ya da Gece.
                 .preferredColorScheme(model.settings.appearance.colorScheme)
         }
         .onChange(of: scenePhase) { _, phase in
@@ -52,7 +52,8 @@ enum AppTab: Hashable {
     case lessons
     case practice
     case journey
-    case settings
+    /// Kişiselleştir (tema, görünüm, simge…); Ayarlar bu sekmenin sağ üstündeki dişliden açılır.
+    case personalize
 }
 
 struct RootView: View {
@@ -95,7 +96,7 @@ struct RootView: View {
     }
 }
 
-/// Sekmeler: Bugün · Pratik · İlerleme · Ayarlar.
+/// Sekmeler: Bugün · Dersler · Pratik · İlerleme · Kişiselleştir (Ayarlar onun sağ üstündeki dişlide).
 struct MainTabView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
@@ -121,9 +122,9 @@ struct MainTabView: View {
                 .classicTabBarBackground(dark: true)
                 .tabItem { Label("İlerleme", systemImage: "star.fill") }
                 .tag(AppTab.journey)
-            SettingsView()
-                .tabItem { Label("Ayarlar", systemImage: "gearshape.fill") }
-                .tag(AppTab.settings)
+            SettingsPersonalizeView()
+                .tabItem { Label("Kişiselleştir", systemImage: "paintpalette.fill") }
+                .tag(AppTab.personalize)
         }
         .minimizesTabBarOnScroll()
         // Uygulama turu: gerçek yerleri gösteren kaplama (CoachTourView); sekme çubuğunu da örter.
@@ -190,13 +191,20 @@ struct MainTabView: View {
         tour.start()
     }
 
-    /// Tur bitti ya da atlandı: biraz sonra ödeme ekranı kapısı denenir (kural izin verirse açılır).
-    /// Ayarlar'dan tekrar izlenen turdan sonra denenmez.
+    /// Tur bitti ya da atlandı: ödeme ekranı hemen açılır (kapı: Premium değilse, sıklık kuralı
+    /// izin veriyorsa; ilk turda kurulum gününün ilk gösterimi olduğu için açılır). Kaplamanın solması
+    /// (0,35 sn) beklenir; tur sırasında biriken bildirim (rozet, yıldız) varsa ekranın arkasında kalıp
+    /// görülmeden silinmesin diye onlar bitene dek, en çok 6 sn daha beklenir. Ayarlar'dan tekrar
+    /// izlenen turdan sonra açılmaz.
     private func tourEnded(_ replay: Bool) {
         guard !replay else { return }
         Task { @MainActor in
-            // Tur sırasında bekleyen ilk rozet/yıldız bildirimi önce görünsün, ödeme ekranı onu örtmesin.
-            try? await Task.sleep(for: .seconds(3))
+            try? await Task.sleep(for: .milliseconds(350))
+            let clock = ContinuousClock()
+            let deadline = clock.now.advanced(by: .seconds(6))
+            while !model.toasts.isEmpty && clock.now < deadline {
+                try? await Task.sleep(for: .milliseconds(200))
+            }
             gate.present(.tourEnd, model: model, premium: premium, tour: tour)
         }
     }

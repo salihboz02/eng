@@ -1,13 +1,19 @@
 import SwiftUI
 
 /// Ayarlar → Destek ve hakkında: geri bildirim, puanlama, öneri, yasal bağlantılar, sürüm, turu
-/// tekrar izleme ve (yalnız deneme sürümünde) Geliştirici bölümü. Ayarlar'ın yığınına itilir.
+/// tekrar izleme ve (yalnız deneme sürümünde) Geliştirici bölümü. Kişiselleştir sekmesinin yığınına
+/// (Ayarlar'ın üstüne) itilir (`SettingsRoute.about`).
 struct SettingsAboutView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
     @Environment(CoachTour.self) private var tour: CoachTour?
     @Environment(\.openURL) private var openURL
-    @Environment(\.dismiss) private var dismiss
+    /// Kişiselleştir yığınını köke döndürür (Ayarlar ve bu sayfa kapanır). Tekrar izlemede çağrılır.
+    var popToRoot: () -> Void = {}
+
+    init(popToRoot: @escaping () -> Void = {}) {
+        self.popToRoot = popToRoot
+    }
     @State private var showMail = false
     #if SIDELOAD
     @State private var devPremium = DevSwitch.premium
@@ -130,12 +136,12 @@ struct SettingsAboutView: View {
     }
     #endif
 
-    /// Bugün sekmesine geçer, bu sayfayı kapatır (Ayarlar'a dönünce ana liste görünür) ve sekme
-    /// geçişi bitince turu baştan başlatır.
+    /// Bugün sekmesine geçer, Kişiselleştir yığınını köke döndürür (turun son adımı oradaki tema
+    /// seçicidir) ve sekme geçişi bitince turu baştan başlatır.
     private func replayTour() {
         guard let tour else { return }
         model.tab = .today
-        dismiss()
+        popToRoot()
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(600))
             tour.start(replay: true)

@@ -95,7 +95,7 @@ Yöntem: otomatik tarama + statik inceleme. Cihaz üzerinde dinamik test yapıla
   kopyalanabilir.
 - Actions'ta 6 `Eng-ipa` artifact'i var, 4–5 Ocak 2027'ye kadar duruyorlar. Oturum açmadan indirme
   isteği 401 dönüyor, ama **GitHub hesabı olan herkes** indirebiliyor. Premium commit'inden sonra
-  derlenen son ikisinde Ayarlar → Geliştirici anahtarı var ve varsayılan olarak **açık**: indiren
+  derlenen son ikisinde Ayarlar → Destek ve hakkında → Geliştirici anahtarı var ve varsayılan olarak **açık**: indiren
   herkes Premium'u bedavaya kullanabilir. Bunun için IPA'yı kendi Apple ID'siyle imzalayıp her 7
   günde yenilemesi gerekir; zahmetli ama mümkün.
 - **Öneri:** App Store'a çıkmadan önce depoyu **özel** yap (dakika dengesi için §5). Bunun öncesinde
@@ -132,7 +132,7 @@ Ayrıntılar ve gerekçeler §3'te.
   (önbelleği yalnız uygulama yazar). StoreKit 1,5 saniyede cevap vermezse önbellek kullanılır; bu
   yalnız zaman aşımı içindir, StoreKit "hak yok" derse Premium kapalı sayılır. `getSnapshot` (widget
   galerisi önizlemesi) önbellekten okumaya devam ediyor; o yalnızca önizleme. İmzasız deneme
-  derlemesinde (`SIDELOAD`) satın alma olmadığı için widget önbelleği (Ayarlar → Geliştirici) okur.
+  derlemesinde (`SIDELOAD`) satın alma olmadığı için widget önbelleği (Ayarlar → Destek ve hakkında → Geliştirici) okur.
   Kalan boşluk: iOS widget zaman çizelgesini hemen yenilemeyebilir; deneme bittikten sonra widget,
   mevcut zaman çizelgesi bitene kadar (en çok birkaç saat) eski hâliyle kalabilir. Cihazda denenmedi
   (§7).

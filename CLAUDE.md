@@ -41,7 +41,8 @@ klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği, Keychain servisi (`po
 - Uygulamanın parçaları:
   - Sekmeler (`EngApp.swift`): Bugün (`HomeView`), Dersler (`LessonsView`: günlük ders, 5 kelime →
     kartlar → mini test; kelimeleri `LessonPlan` seçer, ücretsizde günde bir ders), Pratik (`PracticeView`
-    + motor `Practice.swift`), İlerleme (`JourneyView`, `StarSkyView`), Ayarlar.
+    + motor `Practice.swift`), İlerleme (`JourneyView`, `StarSkyView`), Kişiselleştir
+    (`SettingsPersonalizeView`, `AppTab.personalize`). Ayarlar sekme değil: Kişiselleştir'in sağ üstündeki dişli.
   - İlerleme verisi `Shared/Journey.swift`: XP, seviye, seri, görevler, rozetler, yıldızlar, tekrar
     kutuları, ders günleri (`lessons`); App Group'ta "journey" anahtarında JSON. Olaylar `AppModel.record(_:)` ile işlenir.
   - Seviye testi "Seviyemi bul": `App/PlacementView.swift` (12 soruluk uyarlanır test; Ayarlar → Seviye
@@ -51,13 +52,17 @@ klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği, Keychain servisi (`po
     uygulamayı açmadan "Sonraki" düğmesi (`NextWordIntent`; sırayı `shift`'te ilerletir, uygulama
     açılınca `AppModel.syncFromWidget()` alır). iOS widget'ı tek dokunuşla ekletmez: rehber
     `App/WidgetGuideView.swift`; widget ana ekranda yoksa Bugün ekranında hatırlatma çıkar.
-  - Ayarlar: ana liste `SettingsView` (Premium · Hesap · Öğrenme · Hatırlatma (+ Günün sorusu) · Kişiselleştir →
-    · Widget ekle · Destek ve hakkında →); alt sayfalar `SettingsPersonalizeView` (tema, görünüm, simge, kelime
-    aralığı, kategoriler, bildiklerim) ve `SettingsAboutView` (geri bildirim, gizlilik, sürüm, turu tekrar izle).
-    Uygulama simgesi 7 seçenek (Klasik ücretsiz + 6 Premium, Aurora dahil).
+  - Kişiselleştir sekmesi `SettingsPersonalizeView` (kendi `NavigationStack(path:)`'i; tema, görünüm, simge,
+    kelime aralığı, kategoriler, bildiklerim). Sağ üstteki dişli Ayarlar'ı aynı yığına iter (`SettingsRoute`:
+    `.settings` → `SettingsView`: Premium · Hesap · Öğrenme · Hatırlatma (+ Günün sorusu) · Widget ekle ·
+    Destek ve hakkında →; `.about` → `SettingsAboutView`: geri bildirim, gizlilik, sürüm, turu tekrar izle).
+    Tur başlayınca yığın köke döner. Uygulama simgesi 7 seçenek (Klasik ücretsiz + 6 Premium, Aurora dahil).
   - Uygulama turu: ayrı ekran değil, uygulamanın içinde gerçek yerleri vurgular (`CoachMarks.swift`:
-    `CoachMarkID`, `CoachTour`, `.coachMark(_:)`; görünüm `CoachTourView.swift`). Onboarding bitince bir kez
-    (`coachTourDone`), tekrar izleme ödeme ekranı açmaz. Ödeme ekranı sıklığı `PaywallGate.swift`
+    `CoachMarkID`, `CoachTour`, `.coachMark(_:)`; görünüm `CoachTourView.swift`). Adımlar: kelime kartı,
+    Sonraki, telaffuz koçu, kamera, arama, günün dersi, (sınav kartı), oyunlar, yol haritası, son adım
+    Kişiselleştir'deki tema seçici (`.personalize`). Her adımdan önce `measureTick` ile işaretler çerçevelerini
+    yeniden ölçer. Onboarding bitince bir kez (`coachTourDone`); tur bitince ya da atlanınca ödeme ekranı hemen
+    açılır (bekleyen bildirimler bitene dek, en çok ~6 sn; `PaywallGate`, `.tourEnd`), tekrar izleme açmaz. Ödeme ekranı sıklığı `PaywallGate.swift`
     (kurulum günü ≤3, sonra günde ≤2).
   - Paylaşım: `ShareStudio.swift` (stüdyo, paylaşım penceresi), `ShareCards.swift` (kartlar, QR).
   - Marka: `Shared/Brand.swift` (ad, QR bağlantısı `shareURL`, `appStoreID`). Logo: dört köşeli yıldız, ortada

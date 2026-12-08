@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-// Ana ekrandaki uygulama simgesi (Ayarlar → Uygulama simgesi). Klasik simge herkese açık, diğerleri
+// Ana ekrandaki uygulama simgesi (Kişiselleştir → Uygulama simgesi). Klasik simge herkese açık, diğerleri
 // Premium'a özel; Premium bitince AppIconManager simgeyi Klasik'e döndürür.
 // Alternatif simgeler Assets.xcassets'teki AppIcon-<Ad> setleridir (tools/make_icon.py üretir) ve
 // ios/project.yml'deki ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES listesinde durur. Alternatif
@@ -47,7 +47,7 @@ enum AppIcon: String, CaseIterable, Identifiable {
     }
 }
 
-/// Ayarlar → Uygulama simgesi. Kendi NavigationStack'i yok: Ayarlar'ın yığınına itilir.
+/// Kişiselleştir → Uygulama simgesi. Kendi NavigationStack'i yok: Kişiselleştir sekmesinin yığınına itilir.
 struct AppIconPickerView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore

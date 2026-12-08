@@ -405,7 +405,7 @@ struct PaywallView: View {
 
     private var unavailableHint: String {
         #if SIDELOAD
-        return String(localized: "Bu deneme sürümünde satın alma çalışmaz. Premium'u Ayarlar → Geliştirici bölümünden açıp kapatabilirsin.")
+        return String(localized: "Bu deneme sürümünde satın alma çalışmaz. Premium'u Kişiselleştir → Ayarlar (dişli) → Destek ve hakkında → Geliştirici bölümünden açıp kapatabilirsin.")
         #else
         return String(localized: "İnternet bağlantını kontrol edip tekrar dene.")
         #endif

@@ -368,7 +368,7 @@ struct OnboardingView: View {
                         SceneTile(theme: item, selected: theme == item) { theme = item }
                     }
                 }
-                Text("Daha fazla tema Ayarlar'da; çoğu Premium'a özel.")
+                Text("Daha fazla tema Kişiselleştir sekmesinde; çoğu Premium'a özel.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }

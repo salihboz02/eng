@@ -67,7 +67,7 @@ enum WidgetThemeOption: String, AppEnum {
     static var typeDisplayRepresentation: TypeDisplayRepresentation = "Tema"
 
     static var caseDisplayRepresentations: [WidgetThemeOption: DisplayRepresentation] = [
-        .app: DisplayRepresentation(title: "Uygulamadaki tema", subtitle: "Ayarlar'da seçtiğin tema"),
+        .app: DisplayRepresentation(title: "Uygulamadaki tema", subtitle: "Kişiselleştir'de seçtiğin tema"),
         .lake: DisplayRepresentation(title: "Dağ gölü", subtitle: "Doğa"),
         .seaside: DisplayRepresentation(title: "Sahil", subtitle: "Doğa · Premium"),
         .cappadocia: DisplayRepresentation(title: "Kapadokya", subtitle: "Doğa · Premium"),
@@ -163,7 +163,7 @@ struct WordEntry: TimelineEntry {
     let date: Date
     let word: Word?
     var theme: WordTheme = .fallback
-    /// Ayarlar → Görünüm: Otomatik (telefonu izle), Gündüz ya da Gece.
+    /// Kişiselleştir → Görünüm: Otomatik (telefonu izle), Gündüz ya da Gece.
     var appearance: Appearance = .auto
     /// Orta ve büyük widget Premium'a özel; ücretsiz sürümde kilitli önizleme gösterir. Varsayılan
     /// kapalı (unutulan bir yolda kilitli görünsün); gerçek kayıtlar `settings.premium` verir,

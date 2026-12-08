@@ -1,9 +1,16 @@
 import SwiftUI
 import StoreKit
 
-/// Ayarlar ana listesi: Premium · Hesap · Öğrenme · Hatırlatma · Kişiselleştir → · Widget ekle ·
-/// Destek ve hakkında →. Alt sayfalar: SettingsPersonalizeView.swift, SettingsAboutView.swift
-/// (ikisi de bu yığına itilir, kendi NavigationStack'leri yok).
+/// Kişiselleştir sekmesinin yığınındaki sayfalar: sağ üstteki dişli → Ayarlar → Destek ve hakkında.
+enum SettingsRoute: Hashable {
+    case settings
+    case about
+}
+
+/// Ayarlar ana listesi: Premium · Hesap · Öğrenme · Hatırlatma · Widget ekle · Destek ve hakkında →.
+/// Sekme değil: Kişiselleştir sekmesinin (SettingsPersonalizeView) sağ üstündeki dişliyle onun
+/// yığınına itilir; kendi NavigationStack'i yok. Destek ve hakkında (SettingsAboutView.swift) de
+/// aynı yığına itilir.
 struct SettingsView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
@@ -15,70 +22,52 @@ struct SettingsView: View {
     @State private var showWidgetGuide = false
 
     var body: some View {
-        NavigationStack {
-            Form {
-                premiumSection
+        Form {
+            premiumSection
 
-                AccountSection()
+            AccountSection()
 
-                learningSection
+            learningSection
 
-                reminderSection
+            reminderSection
 
-                Section {
-                    NavigationLink {
-                        SettingsPersonalizeView()
-                    } label: {
-                        HStack(spacing: 12) {
-                            Label("Kişiselleştir", systemImage: "paintpalette.fill")
-                            Spacer(minLength: 8)
-                            ThemeThumb(theme: model.settings.activeTheme)
-                        }
-                    }
-                } footer: {
-                    Text("Tema, görünüm, uygulama simgesi, widget ve kategoriler.")
+            Section {
+                Button {
+                    showWidgetGuide = true
+                } label: {
+                    Label("Widget ekle", systemImage: "apps.iphone.badge.plus")
                 }
+            } footer: {
+                Text("Kelimeler ana ekranında ve kilit ekranında dursun: adım adım rehber.")
+            }
 
-                Section {
-                    Button {
-                        showWidgetGuide = true
-                    } label: {
-                        Label("Widget ekle", systemImage: "apps.iphone.badge.plus")
-                    }
-                } footer: {
-                    Text("Kelimeler ana ekranında ve kilit ekranında dursun: adım adım rehber.")
-                }
-
-                Section {
-                    NavigationLink {
-                        SettingsAboutView()
-                    } label: {
-                        Label("Destek ve hakkında", systemImage: "info.circle.fill")
-                    }
+            Section {
+                NavigationLink(value: SettingsRoute.about) {
+                    Label("Destek ve hakkında", systemImage: "info.circle.fill")
                 }
             }
-            .navigationTitle("Ayarlar")
-            .task { notificationsDenied = await Reminders.isDenied() }
-            .sheet(isPresented: $showPaywall) {
-                PaywallView()
-                    .environmentObject(premium)
-                    .environmentObject(model)
-            }
-            .manageSubscriptionsSheet(isPresented: $showManage)
-            .sheet(isPresented: $showWidgetGuide) {
-                WidgetGuideView()
-                    .environmentObject(model)
-            }
-            .sheet(isPresented: $showPlacement) {
-                PlacementView(pair: pair, current: model.settings.level,
-                              onApply: { found in model.settings.level = found })
-                    .environmentObject(model)
-            }
-            .alert("LIDA Premium", isPresented: $premium.showsMessage) {
-                Button("Tamam", role: .cancel) {}
-            } message: {
-                Text(premium.message ?? "")
-            }
+        }
+        .navigationTitle("Ayarlar")
+        .task { notificationsDenied = await Reminders.isDenied() }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView()
+                .environmentObject(premium)
+                .environmentObject(model)
+        }
+        .manageSubscriptionsSheet(isPresented: $showManage)
+        .sheet(isPresented: $showWidgetGuide) {
+            WidgetGuideView()
+                .environmentObject(model)
+        }
+        .sheet(isPresented: $showPlacement) {
+            PlacementView(pair: pair, current: model.settings.level,
+                          onApply: { found in model.settings.level = found })
+                .environmentObject(model)
+        }
+        .alert("LIDA Premium", isPresented: $premium.showsMessage) {
+            Button("Tamam", role: .cancel) {}
+        } message: {
+            Text(premium.message ?? "")
         }
     }
 
@@ -294,29 +283,5 @@ struct SettingsView: View {
                 model.settings.reminderMinutes = (parts.hour ?? 20) * 60 + (parts.minute ?? 0)
             }
         )
-    }
-}
-
-/// "Kişiselleştir" satırındaki küçük tema önizlemesi: görselli temalarda küçük resim, diğerlerinde gradyan.
-private struct ThemeThumb: View {
-    let theme: WordTheme
-
-    private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: 7, style: .continuous) }
-
-    var body: some View {
-        Group {
-            if let thumb = theme.thumbName {
-                Image(thumb)
-                    .resizable()
-                    .scaledToFill()
-            } else {
-                Rectangle()
-                    .fill(theme.swatch)
-            }
-        }
-        .frame(width: 30, height: 30)
-        .clipShape(shape)
-        .overlay { shape.strokeBorder(Color.primary.opacity(0.12), lineWidth: 0.5) }
-        .accessibilityHidden(true)
     }
 }

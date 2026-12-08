@@ -1,42 +1,81 @@
 import SwiftUI
 
-/// Ayarlar → Kişiselleştir: tema galerisi, görünüm, uygulama simgesi, kelime değişim aralığı,
-/// kategoriler ve bildiklerim. Kendi NavigationStack'i yok: Ayarlar'ın yığınına itilir.
+/// Kişiselleştir sekmesi: tema galerisi, görünüm, uygulama simgesi, kelime değişim aralığı,
+/// kategoriler ve bildiklerim. Sekmenin kökü; kendi NavigationStack'i var. Öteki ayarlar
+/// (SettingsView) sağ üstteki dişliyle bu yığına itilir (Ayarlar → Destek ve hakkında da öyle).
+/// Uygulama turunun son adımı ilk tema ailesini gösterir (`CoachMarkID.personalize`).
 struct SettingsPersonalizeView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
+    @Environment(CoachTour.self) private var tour: CoachTour?
     @State private var confirmReset = false
     @State private var showPaywall = false
     @State private var paywallNote: String?
+    /// Yığındaki sayfalar (Ayarlar, Destek ve hakkında).
+    @State private var path: [SettingsRoute] = []
 
     var body: some View {
-        Form {
-            themeSection
+        NavigationStack(path: $path) {
+            ScrollViewReader { proxy in
+                Form {
+                    themeSection
 
-            appearanceSection
+                    appearanceSection
 
-            appIconSection
+                    appIconSection
 
-            widgetSection
+                    widgetSection
 
-            topicSection
+                    topicSection
 
-            Section("Bildiklerim") {
-                LabeledContent("Bildiğin kelimeler", value: "\(model.settings.known.count)")
-                Button("Bildiklerimi sıfırla", role: .destructive) { confirmReset = true }
-                    .disabled(model.settings.known.isEmpty)
+                    Section("Bildiklerim") {
+                        LabeledContent("Bildiğin kelimeler", value: "\(model.settings.known.count)")
+                        Button("Bildiklerimi sıfırla", role: .destructive) { confirmReset = true }
+                            .disabled(model.settings.known.isEmpty)
+                    }
+                }
+                // Uygulama turu tema seçiciyi isterse liste başa kaydırılır.
+                .onChange(of: tour?.scrollTarget, initial: true) { _, target in
+                    guard target == .personalize, let first = ThemeFamily.allCases.first else { return }
+                    withAnimation(.easeInOut(duration: 0.35)) {
+                        proxy.scrollTo(first.id, anchor: .top)
+                    }
+                }
+            }
+            .navigationTitle("Kişiselleştir")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        path.append(.settings)
+                    } label: {
+                        Image(systemName: "gearshape.fill")
+                    }
+                    .accessibilityLabel("Ayarlar")
+                }
+            }
+            .navigationDestination(for: SettingsRoute.self) { route in
+                switch route {
+                case .settings:
+                    SettingsView()
+                case .about:
+                    // Turu tekrar izle: yığın doğrudan köke döner (sekme gizliyken onChange'e güvenilmez).
+                    SettingsAboutView(popToRoot: { path.removeAll() })
+                }
+            }
+            .confirmationDialog("Bildiğin olarak işaretlediğin tüm kelimeler tekrar gösterilecek.",
+                                isPresented: $confirmReset, titleVisibility: .visible) {
+                Button("Sıfırla", role: .destructive) { model.resetKnown() }
+            }
+            .sheet(isPresented: $showPaywall) {
+                PaywallView(highlight: paywallNote)
+                    .environmentObject(premium)
+                    .environmentObject(model)
             }
         }
-        .navigationTitle("Kişiselleştir")
-        .navigationBarTitleDisplayMode(.inline)
-        .confirmationDialog("Bildiğin olarak işaretlediğin tüm kelimeler tekrar gösterilecek.",
-                            isPresented: $confirmReset, titleVisibility: .visible) {
-            Button("Sıfırla", role: .destructive) { model.resetKnown() }
-        }
-        .sheet(isPresented: $showPaywall) {
-            PaywallView(highlight: paywallNote)
-                .environmentObject(premium)
-                .environmentObject(model)
+        // Tur başlayınca yığın köke döner: turun son adımı bu sekmenin kökündeki tema seçiciyi gösterir.
+        // (Tekrar izlemede SettingsAboutView `popToRoot` ile zaten döndürür; bu ek bir güvence.)
+        .onChange(of: tour?.isActive ?? false) { _, active in
+            if active { path.removeAll() }
         }
     }
 
@@ -75,6 +114,8 @@ struct SettingsPersonalizeView: View {
                         .padding(.trailing, 16)
                     }
                 }
+                // Uygulama turu ilk aileyi (galerinin başı) gösterir.
+                .coachMark(.personalize, enabled: family == ThemeFamily.allCases.first)
                 .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 0))
             }
         } header: {

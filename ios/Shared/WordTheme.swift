@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// Tema kategorileri; Ayarlar'daki galeri bu sırayla gösterilir. Görünen kategoridir: temanın
+/// Tema kategorileri; Kişiselleştir sekmesindeki galeri bu sırayla gösterilir. Görünen kategoridir: temanın
 /// görselli mi renk (gradyan) mi olduğu ayrı bir özellikte (`WordTheme.isColor`).
 enum ThemeFamily: String, CaseIterable, Identifiable {
     case nature
@@ -483,7 +483,7 @@ enum WordTheme: String, CaseIterable, Identifiable {
         }
     }
 
-    /// Gündüz ve gece için ayrı renk; telefonun (ya da Ayarlar → Görünüm'ün) moduna göre seçilir.
+    /// Gündüz ve gece için ayrı renk; telefonun (ya da Kişiselleştir → Görünüm'ün) moduna göre seçilir.
     private static func dynamic(light: (Double, Double, Double), dark: (Double, Double, Double)) -> Color {
         Color(uiColor: UIColor { traits in
             let c = traits.userInterfaceStyle == .dark ? dark : light

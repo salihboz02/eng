@@ -8,13 +8,13 @@ import SwiftUI
 ///   çok 1 sn beklenir. Yer ekran dışındaysa kaydırma alanından ortaya getirilmesi istenir
 ///   (`CoachTour.scrollTarget`) ve 1 sn daha beklenir. Bulunamayan adım listeden çıkar; noktalar ve
 ///   "Adım n / toplam" kalan adımlara göre.
-/// - Boş bir yere dokununca sonraki adım; balondaki "Atla" turu kapatır. Son adımın düğmesi yol
-///   haritasına göre: "N. günü başlat" (gün başlatılabiliyorsa, tekrar izlemede değil) ya da
-///   "Yol haritama git".
+/// - Boş bir yere dokununca sonraki adım; balondaki "Atla" turu kapatır. Son adım Kişiselleştir
+///   sekmesi (düğmesi "Tamam"). Kişiselleştir adımı bulunamazsa son adım yol haritası olur; düğmesi
+///   "N. günü başlat" (gün başlatılabiliyorsa, tekrar izlemede değil) ya da "Yol haritama git".
 /// - VoiceOver: kaplama tek öğe; adımın başlığı ve açıklaması okunur ve her adımda duyurulur, Devam ve
 ///   Atla eylemleri var.
 /// - Tur bitince ya da atlanınca `coachTourDone` yazılır ve `onFinish(replay)` çağrılır (MainTabView
-///   tekrar izleme değilse ödeme ekranı kapısını dener).
+///   tekrar izleme değilse ödeme ekranını hemen açar).
 struct CoachTourView: View {
     /// Tur bir kez izlendi mi? (`UserDefaults.standard`)
     static let doneKey = "coachTourDone"  // l10n-ignore
@@ -251,14 +251,15 @@ struct CoachTourView: View {
 
     // MARK: - Son adım
 
-    /// Son adımın düğmesi bir yol günü başlatır mı? (İlk turda, yol haritası adımında ve gün
-    /// başlatılabiliyorsa.)
+    /// Son adımın düğmesi bir yol günü başlatır mı? (İlk turda, yol haritası adımı son adımsa ve gün
+    /// başlatılabiliyorsa. Normalde son adım Kişiselleştir'dir; yol haritası yalnız o adım
+    /// bulunamazsa son kalır.)
     private func startsPathDay(_ step: CoachStep) -> Bool {
         !tour.isReplay && step.mark == .journeyPath && model.journey.canStartPathDay()
     }
 
-    /// Son adımın düğme metni: "N. günü başlat", "Yol haritama git" ya da (yol haritası adımı
-    /// bulunamadıysa) "Tamam".
+    /// Son adımın düğme metni: Kişiselleştir adımında "Tamam"; yol haritası son kaldıysa
+    /// "N. günü başlat" ya da "Yol haritama git".
     private func finalAction(for step: CoachStep) -> String {
         if startsPathDay(step) {
             let n = model.journey.pathDay
@@ -349,10 +350,26 @@ struct CoachTourView: View {
             try? await Task.sleep(for: .milliseconds(50))
         }
         if Task.isCancelled || found == nil { return nil }
-        // Sekme yeni açıldıysa ya da kaydırıldıysa düzen otursun; en son çerçeve kullanılır.
+        // Sekme yeni açıldıysa ya da kaydırıldıysa düzen otursun.
         try? await Task.sleep(for: .milliseconds(scrolled ? 350 : 120))
         if Task.isCancelled { return nil }
-        guard let frame = tour.frames[step.mark] ?? found, isOnScreen(frame) else { return nil }
+        // Işık eski bir çerçeveye gitmesin: işaretler o anki düzenden yeniden ölçer (geçişle yeniden
+        // yaratılan görünüm, ör. `.id` ile değişen kelime kartındaki mikrofon düğmesi, değişmeyen
+        // bir çerçeveyi bir daha yazmayabilir). Çerçeve iki okumada aynı kalana dek (en çok ~0,5 sn)
+        // beklenir.
+        tour.measureTick &+= 1
+        var last = tour.frames[step.mark] ?? found
+        for _ in 0..<8 {
+            try? await Task.sleep(for: .milliseconds(60))
+            if Task.isCancelled { return nil }
+            let now = tour.frames[step.mark]
+            if let now, let previous = last, Self.same(now, previous) {
+                last = now
+                break
+            }
+            last = now ?? last
+        }
+        guard let frame = last, isOnScreen(frame) else { return nil }
         return frame
     }
 
@@ -411,6 +428,12 @@ struct CoachTourView: View {
         return clipped.isNull ? local : clipped
     }
 
+    /// İki çerçeve yarım noktadan az farklıysa aynı sayılır.
+    private static func same(_ a: CGRect, _ b: CGRect) -> Bool {
+        abs(a.minX - b.minX) < 0.5 && abs(a.minY - b.minY) < 0.5
+            && abs(a.width - b.width) < 0.5 && abs(a.height - b.height) < 0.5
+    }
+
     /// Yer görünür mü? Boyutu olmalı, ortası ekranda ve sekme çubuğunun üstünde olmalı.
     private func isOnScreen(_ frame: CGRect) -> Bool {
         guard frame.width > 1, frame.height > 1 else { return false }
@@ -456,6 +479,11 @@ struct CoachTourView: View {
         list.append(CoachStep(mark: .journeyPath, tab: .journey,
                               title: String(localized: "Gün gün yol haritan"),
                               detail: String(localized: "Her gün birkaç kısa görev seni bekliyor. Bitirdikçe yıldız ve XP kazanırsın.")))
+        // Son adım: Kişiselleştir sekmesi (tema seçici). Tur bitince (tekrar izleme değilse)
+        // MainTabView ödeme ekranını açar.
+        list.append(CoachStep(mark: .personalize, tab: .personalize,
+                              title: String(localized: "Kendine göre yap"),
+                              detail: String(localized: "Widget temasını, uygulama simgesini ve görünümü buradan değiştir.")))
         return list
     }
 }

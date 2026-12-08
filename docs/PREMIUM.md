@@ -36,7 +36,7 @@ kurmuş olanlar doğrudan günde en çok 2 kuralına girer. Satın alma durumu A
 açılış ya da tur sürerken veya başka bir pencere açıkken açılmaz. Kapat düğmesi hemen görünür;
 ücretsiz sürüm tam kullanılabilir.
 
-Ödeme ekranı ayrıca şuralarda açılır: ana ekrandaki davet kartında, Ayarlar → Kişiselleştir'deki
+Ödeme ekranı ayrıca şuralarda açılır: ana ekrandaki davet kartında, Kişiselleştir sekmesindeki
 kilitli tema, kategori ve uygulama simgelerinde, paylaşım stüdyosundaki kilitli temalarda, sınav
 ekranındaki kilitli bölümlerde, günlük hak (ders, pratik, av, koç) bitince, favori sınırı dolunca,
 yol haritasında ücretsizken "Hemen devam et"e basınca ve kilitli orta/büyük Günün Kelimesi ya da
@@ -123,7 +123,7 @@ TestFlight'taki sürümde satın alma gerçek gibi çalışır ama **ücret alı
 abonelikler birkaç dakikada bir yenilenir.
 
 iloader ile kurulan ücretsiz deneme sürümünde App Store'a bağlanılamadığı için satın alma
-çalışmaz. Orada Premium, **Ayarlar → Geliştirici (deneme sürümü)** anahtarıyla açılıp
+çalışmaz. Orada Premium, **Kişiselleştir → Ayarlar (dişli) → Destek ve hakkında → Geliştirici (deneme sürümü)** anahtarıyla açılıp
 kapanır; kapatınca ücretsiz sürümü ve ödeme ekranını görebilirsin. Bu anahtar App Store
 sürümünde yoktur.
 

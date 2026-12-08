@@ -127,7 +127,7 @@ enum PracticeBuilder {
         let pool = deck(settings: settings, store: store, favoritesOnly: favoritesOnly)
         let shortage = favoritesOnly
             ? String(localized: "Favorilerde en az 4 kelime olmalı. Bugün kartındaki kalple favori ekle.")
-            : String(localized: "Bu seviye ve kategorilerde yeterli kelime yok. Ayarlar'dan başka bir seviye ya da kategori seç.")
+            : String(localized: "Bu seviye ve kategorilerde yeterli kelime yok. Kişiselleştir'den başka bir kategori ya da Ayarlar'dan başka bir seviye seç.")
         guard pool.count >= 4 else { return .empty(shortage) }
         let count = mode.length
 

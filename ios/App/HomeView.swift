@@ -35,8 +35,9 @@ struct HomeView: View {
             topBar
 
             // Kart değişince (.id) eski ve yeni kart bir an birlikte durur; tur işareti ikisini
-            // saran kutuda, çerçevesi kaybolmasın.
-            ZStack {
+            // saran kutuda, çerçevesi kaybolmasın. Üste hizalı: boyları farklı iki kart bir arada
+            // dururken de kartın (ve mikrofon düğmesinin) üst kenarı yerinden oynamaz.
+            ZStack(alignment: .top) {
                 if let word {
                     WordCard(word: word,
                              theme: theme,
@@ -51,7 +52,7 @@ struct HomeView: View {
                 } else {
                     ContentUnavailableView("Kelime bulunamadı",
                                            systemImage: "text.book.closed",
-                                           description: Text("Ayarlardan başka bir seviye ya da kategori seç."))
+                                           description: Text("Kişiselleştir'den başka bir kategori ya da Ayarlar'dan başka bir seviye seç."))
                         .padding(.vertical, 24)
                         .background(Material.ultraThinMaterial,
                                     in: RoundedRectangle(cornerRadius: 28, style: .continuous))
@@ -235,8 +236,9 @@ struct WordCard: View {
                         .accessibilityLabel("Duygusal kelime")
                 }
                 Spacer()
+                // Tur işareti doğrudan düğmede; `enabled` ile (if/else değil) görünümün kimliği değişmez.
                 CircleButton(symbol: "mic.fill", label: String(localized: "Telaffuzunu dene"), action: onPractice)
-                    .coachMarkIf(marksCoach, .coachButton)
+                    .coachMark(.coachButton, enabled: marksCoach)
                 CircleButton(symbol: isFavorite ? "heart.fill" : "heart",
                              label: isFavorite ? String(localized: "Favorilerden çıkar") : String(localized: "Favorilere ekle"),
                              action: onFavorite)
@@ -397,17 +399,5 @@ struct ActionButton: View {
                         in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
         .buttonStyle(.plain)
-    }
-}
-
-private extension View {
-    /// `on` ise `.coachMark(id)`; değilse görünüm olduğu gibi kalır.
-    @ViewBuilder
-    func coachMarkIf(_ on: Bool, _ id: CoachMarkID) -> some View {
-        if on {
-            self.coachMark(id)
-        } else {
-            self
-        }
     }
 }
