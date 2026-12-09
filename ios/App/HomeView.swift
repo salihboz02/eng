@@ -31,6 +31,9 @@ struct HomeView: View {
     private var theme: WordTheme { model.settings.activeTheme }
     /// Manzaranın üstündeki cam yüzeylerin görünümü (koyu cam + beyaz yazı ya da tersi).
     private var glass: ColorScheme { theme.glassScheme(for: scheme) }
+    /// Gündüz görünümünde koyu cam (beyaz yazı) ince materyalde açık griye dönüyor, yazı zayıf kalıyordu:
+    /// o durumda cam koyulaşır. Gece görünümü değişmez.
+    private var strongGlass: Bool { scheme == .light && glass == .dark }
 
     var body: some View {
         // İçerik ekrana sığmazsa (büyük yazı boyu) kaydırılır; sığarsa ekranı doldurur, alttaki satırlar
@@ -146,7 +149,8 @@ struct HomeView: View {
 
             // Erişilebilirlik boylarında yan yana sığmaz ("Bil…"): alt alta. AnyLayout: kimlik değişmez.
             actionLayout {
-                ActionButton(title: String(localized: "Biliyorum"), symbol: "checkmark", filled: false) {
+                ActionButton(title: String(localized: "Biliyorum"), symbol: "checkmark", filled: false,
+                             strongGlass: strongGlass) {
                     guard let word else { return }
                     knownTick += 1
                     withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) {
@@ -168,7 +172,8 @@ struct HomeView: View {
 
             if !widgetTipHidden && !widgetOnHome {
                 WidgetTip(onOpen: { showWidgetGuide = true },
-                          onClose: { withAnimation { widgetTipHidden = true } })
+                          onClose: { withAnimation { widgetTipHidden = true } },
+                          strongGlass: strongGlass)
                     .environment(\.colorScheme, glass)
             } else if !premium.isActive {
                 PremiumNudge { model.paywallRequested = true }
@@ -377,6 +382,8 @@ private struct StreakPill: View {
     let streak: Int
     let done: Int
     let action: () -> Void
+    /// Erişilebilirlik boylarında "görev" sığmıyordu ("g…"): kelime gizlenir, noktalar kalır.
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         Button(action: action) {
@@ -386,6 +393,7 @@ private struct StreakPill: View {
                         .foregroundStyle(streak > 0 ? AnyShapeStyle(Glow.flame) : AnyShapeStyle(Color.secondary))
                     Text("\(streak)")
                         .monospacedDigit()
+                        .lineLimit(1)
                 }
                 Capsule()
                     .fill(Color.primary.opacity(0.2))
@@ -396,9 +404,12 @@ private struct StreakPill: View {
                             .fill(i < done ? AnyShapeStyle(Glow.gradient) : AnyShapeStyle(Color.primary.opacity(0.2)))
                             .frame(width: 8, height: 8)
                     }
-                    Text("görev")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                    if !typeSize.isAccessibilitySize {
+                        Text("görev")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
                 }
             }
             .font(.subheadline.weight(.bold))
@@ -453,6 +464,8 @@ struct ActionButton: View {
     let title: String
     let symbol: String
     let filled: Bool
+    /// Cam düğmede daha koyu zemin (gündüz görünümünde koyu cam + beyaz yazı okunsun).
+    var strongGlass: Bool = false
     let action: () -> Void
     @Environment(\.accentInk) private var accentInk
 
@@ -468,8 +481,19 @@ struct ActionButton: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 15)
             .foregroundStyle(filled ? accentInk : Color.primary)
-            .background(filled ? AnyShapeStyle(.tint) : AnyShapeStyle(Material.ultraThinMaterial),
-                        in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .background {
+                let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+                if filled {
+                    shape.fill(.tint)
+                } else if strongGlass {
+                    ZStack {
+                        shape.fill(Material.regularMaterial)
+                        shape.fill(Color.black.opacity(0.22))
+                    }
+                } else {
+                    shape.fill(Material.ultraThinMaterial)
+                }
+            }
         }
         .buttonStyle(.plain)
     }

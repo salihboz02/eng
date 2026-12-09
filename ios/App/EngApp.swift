@@ -144,17 +144,24 @@ struct MainTabView: View {
                 .classicTabBarBackground()
                 .tabItem { Label("Bugün", systemImage: "sun.max.fill") }
                 .tag(AppTab.today)
+            // En büyük erişilebilirlik boylarında ekranlar yatayda taşıyordu: Bugün gibi AX2'de durur
+            // (sekmelerin açtığı sayfalar da bu sınırı miras alır).
             LessonsView()
+                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                 .tabItem { Label("Dersler", systemImage: "book.fill") }
                 .tag(AppTab.lessons)
             PracticeView()
+                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                 .tabItem { Label("Pratik", systemImage: "gamecontroller.fill") }
                 .tag(AppTab.practice)
             JourneyView()
+                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                 .classicTabBarBackground(dark: true)
                 .tabItem { Label("İlerleme", systemImage: "star.fill") }
                 .tag(AppTab.journey)
+            // Ayarlar yığını (Ayarlar, Destek ve hakkında) bu sekmenin NavigationStack'inde: sınır onlara da geçer.
             SettingsPersonalizeView()
+                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                 .tabItem { Label("Kişiselleştir", systemImage: "paintpalette.fill") }
                 .tag(AppTab.personalize)
         }

@@ -127,9 +127,10 @@ ve tur değiştirip ekran görüntüsü almak içindir. Aşağıda paket kimliğ
 | `type xsmall…xxxlarge\|ax1…ax5\|system` | Yazı boyu (yalnız uygulama içinde, bu oturum) |
 | `tour start\|next\|stop`, `tour step <n>` | Uygulama turu (adım 1'den) |
 | `next [n]` | Bugün'de n kez "Sonraki" |
-| `scroll top\|bottom\|down\|up` | Ekrandaki (açık sayfa varsa onun) ana listeyi kaydırır |
+| `scroll top\|bottom\|down\|up` | Ekrandaki (açık sayfa varsa onun) ana listeyi kaydırır (liste yoksa ~1,5 sn yeniden dener) |
 | `onboarding` | Açılışı yeniden gösterir (veri silinmez; bitince ödeme ekranı → widget rehberi → tur) |
 | `onboarding-step <n>` | Açılışta n. adıma atlar (1'den) |
+| `onboarding finish` | Açılışı son "Başla" düğmesiyle bitirir (şu anki seçimlerle; kategori seçilmediyse Günlük Konuşma); sonrası normal akış: ödeme ekranı → widget rehberi → tur |
 | `lesson start` | Günün dersini açar (günlük kural atlanır) |
 | `game <mod>` | Oyunu açar: quiz, listen, blank, letters, match, truefalse, dictation, rain, memory, review |
 | `celebrate [toast\|path]` | Kutlama bildirimi ya da yol günü kutlama ekranı |

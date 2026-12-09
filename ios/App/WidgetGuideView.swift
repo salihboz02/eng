@@ -41,6 +41,8 @@ struct WidgetPresence: Equatable {
 struct WidgetTip: View {
     let onOpen: () -> Void
     let onClose: () -> Void
+    /// Daha koyu cam ve daha belirgin ikincil yazı (gündüz görünümünde koyu cam + beyaz yazı; HomeView).
+    var strongGlass: Bool = false
     @Environment(\.accentInk) private var ink
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -68,7 +70,17 @@ struct WidgetTip: View {
             }
         }
         .padding(14)
-        .background(Material.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .background {
+            let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
+            if strongGlass {
+                ZStack {
+                    shape.fill(Material.regularMaterial)
+                    shape.fill(Color.black.opacity(0.22))
+                }
+            } else {
+                shape.fill(Material.ultraThinMaterial)
+            }
+        }
     }
 
     /// Süs simgesi (VoiceOver okumaz; metin yeterli).
@@ -86,7 +98,7 @@ struct WidgetTip: View {
                 .fixedSize(horizontal: false, vertical: true)
             Text("Widget'ı eklemek bir dakika sürer")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(strongGlass ? AnyShapeStyle(Color.primary.opacity(0.85)) : AnyShapeStyle(HierarchicalShapeStyle.secondary))
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -109,7 +121,7 @@ struct WidgetTip: View {
         Button(action: onClose) {
             Image(systemName: "xmark")
                 .font(.caption.weight(.bold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(strongGlass ? AnyShapeStyle(Color.primary.opacity(0.85)) : AnyShapeStyle(HierarchicalShapeStyle.secondary))
                 .frame(width: 28, height: 28)
         }
         .buttonStyle(.plain)

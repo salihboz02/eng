@@ -203,7 +203,8 @@ struct SettingsPersonalizeView: View {
                     Toggle(isOn: binding(for: topic)) {
                         topicLabel(topic)
                     }
-                    .disabled(model.settings.activeTopics == [topic])
+                    // Listedeki son açık kategori kapatılamaz (anahtarlarla aynı küme: shownActiveTopics).
+                    .disabled(shownActiveTopics == [topic])
                 } else {
                     Button {
                         openPaywall(String(localized: "\(topic.title) Premium'a özel"))
@@ -235,15 +236,28 @@ struct SettingsPersonalizeView: View {
         }
     }
 
+    /// Bu dil çiftinin listesinde görünen ve fiilen açık olan kategoriler.
+    private var shownActiveTopics: [Topic] {
+        let offered = Set(model.store.topics(for: pair))
+        return model.settings.activeTopics.filter { offered.contains($0) }
+    }
+
+    /// Anahtarlar fiilen kullanılan kümeyi gösterir (`activeTopics`): kayıtlı küme boşsa ya da
+    /// ücretsiz sürümde yalnız Premium kategoriler varsa geri düşülen varsayılan (Günlük Konuşma) açık görünür.
+    /// Değişiklikte o küme kayda geçer; ücretsizde saklanan Premium seçimleri korunur.
     private func binding(for topic: Topic) -> Binding<Bool> {
         Binding(
-            get: { model.settings.topics.contains(topic) },
+            get: { model.settings.activeTopics.contains(topic) },
             set: { on in
+                let active = model.settings.activeTopics
+                var chosen = model.settings.topics.union(active)
                 if on {
-                    model.settings.topics.insert(topic)
-                } else if model.settings.topics.count > 1 {
-                    model.settings.topics.remove(topic)
+                    chosen.insert(topic)
+                } else {
+                    guard shownActiveTopics.count > 1 else { return }
+                    chosen.remove(topic)
                 }
+                model.settings.topics = chosen
             }
         )
     }

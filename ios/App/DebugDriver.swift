@@ -1,6 +1,6 @@
 #if DRIVER
 #if !SIDELOAD
-#error("DRIVER bayrağı SIDELOAD ile birlikte verilmeli (DevSwitch kullanılıyor)")
+#error("DRIVER bayrağı SIDELOAD ile birlikte verilmeli (DevSwitch kullanılıyor)")  // l10n-ignore
 #endif
 // Yalnız imzasız deneme derlemesinde (DRIVER bayrağı, ayrı "LIDA Test" uygulaması): uygulamayı komutla gezdirmek için. Dokunma
 // yapılamayan ortamda (USB + pymobiledevice3) ekran görüntüsü almak için sekme, sayfa, tema,
@@ -30,6 +30,8 @@ enum DriverAction {
     case game(PracticeMode)
     /// Açılış akışında adım (1'den).
     case onboardingStep(Int)
+    /// Açılışı son "Başla" düğmesiyle aynı yoldan bitir (şu anki seçimlerle).
+    case onboardingFinish
 }
 
 /// Sürücünün kendisinin açtığı sayfalar (MainTabView gösterir).
@@ -205,7 +207,7 @@ final class DebugDriver: ObservableObject {
 
         switch head {
         case "help":
-            report(raw, info: "tab|sheet|theme|premium|scheme|type|tour|next|scroll|onboarding|onboarding-step|lesson|game|celebrate|wait|state")  // l10n-ignore
+            report(raw, info: "tab|sheet|theme|premium|scheme|type|tour|next|scroll|onboarding [finish|step <n>]|onboarding-step|lesson|game|celebrate|wait|state")  // l10n-ignore
 
         case "wait":
             let seconds = Double(arg) ?? 1
@@ -280,7 +282,15 @@ final class DebugDriver: ObservableObject {
             report(raw, info: "shift=\(model.settings.shift)")  // l10n-ignore
 
         case "scroll":
-            let result = Self.scroll(arg)
+            // `tab X`'ten hemen sonra sekme henüz kurulmamış olabilir: kaydırma görünümü yoksa
+            // ~1,5 sn'ye kadar kısa aralıklarla yeniden dene.
+            var result = Self.scroll(arg)
+            var waited = 0
+            while Self.retriesScroll(result.error) && waited < 1500 {
+                try? await Task.sleep(for: .milliseconds(150))
+                waited += 150
+                result = Self.scroll(arg)
+            }
             if let error = result.error {
                 report(raw, error: error)
             } else {
@@ -290,6 +300,15 @@ final class DebugDriver: ObservableObject {
         case "onboarding":
             if arg == "step" {
                 await onboardingStep(words.count > 2 ? words[2] : "", raw: raw, model: model)
+            } else if arg == "finish" {
+                // Açılıştaki son "Başla" ile aynı yol (OnboardingView); sonrası normal akış
+                // (ödeme ekranı → widget rehberi → tur).
+                guard !model.settings.onboarded else {
+                    report(raw, error: "onboarding is not showing; send: onboarding")  // l10n-ignore
+                    return
+                }
+                actions.send(.onboardingFinish)
+                report(raw)
             } else {
                 // Ayarlar → Geliştirici → "Açılışı yeniden göster" ile aynı: veri silinmez; açılış biter
                 // bitmez ödeme ekranı → widget rehberi → tur.
@@ -518,6 +537,13 @@ final class DebugDriver: ObservableObject {
         return windows.first(where: { $0.isKeyWindow }) ?? windows.first
     }
 
+    private static let noScrollView = "no vertical scroll view on screen"  // l10n-ignore
+
+    /// Ekran henüz kurulmadığı için olabilecek hatalar (yeniden denenir).
+    private static func retriesScroll(_ error: String?) -> Bool {
+        error == noScrollView || error == "no view"  // l10n-ignore
+    }
+
     /// En üstteki ekranın (açık sayfa varsa onun) en büyük dikey kaydırma alanını kaydırır.
     /// SwiftUI ScrollView ve Form/List UIKit'te UIScrollView olduğu için her ekranda çalışır.
     private static func scroll(_ how: String) -> (error: String?, info: String?) {
@@ -553,7 +579,7 @@ final class DebugDriver: ObservableObject {
             for sub in view.subviews { visit(sub) }
         }
         visit(root)
-        guard let scroll = best else { return ("no vertical scroll view on screen", nil) }  // l10n-ignore
+        guard let scroll = best else { return (noScrollView, nil) }
 
         let inset = scroll.adjustedContentInset
         let minY = -inset.top

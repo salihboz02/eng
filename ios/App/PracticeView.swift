@@ -10,6 +10,8 @@ struct PracticeView: View {
     @State private var run: PracticeRun?
     @State private var showPaywall = false
     @State private var favoritesRun = false
+    /// Erişilebilirlik yazı boylarında hak rozeti tek satıra zorlanmaz (ekrandan taşıyordu).
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var remaining: Int { model.remainingUses(.practice) }
     private var locked: Bool { !premium.isActive && remaining == 0 }
@@ -129,7 +131,7 @@ struct PracticeView: View {
 
     /// Selamlama ve kalan hak. Hak rozeti hiç kesilmez (`fixedSize`): başlığın yanında en az ~120 pt
     /// yer kalıyorsa yan yana (başlık gerekirse iki satır), kalmıyorsa (dar ekran, uzun çeviri, büyük
-    /// yazı) rozet başlığın altına iner.
+    /// yazı) rozet başlığın altına iner. Erişilebilirlik boylarında rozet yatayda sabitlenmez, satır kaydırır.
     private var header: some View {
         ViewThatFits(in: .horizontal) {
             HStack(alignment: .center, spacing: 12) {
@@ -166,7 +168,7 @@ struct PracticeView: View {
         }
         .buttonStyle(PressScaleStyle())
         .disabled(premium.isActive)
-        .fixedSize()
+        .fixedSize(horizontal: !typeSize.isAccessibilitySize, vertical: true)
     }
 
     private var usesChip: some View {
@@ -179,7 +181,8 @@ struct PracticeView: View {
             }
         }
         .font(.footnote.weight(.bold))
-        .lineLimit(1)
+        .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+        .multilineTextAlignment(.leading)
         .foregroundStyle(premium.isActive ? AnyShapeStyle(Glow.gradient) : AnyShapeStyle(Color.primary))
         .padding(.horizontal, 12)
         .padding(.vertical, 8)

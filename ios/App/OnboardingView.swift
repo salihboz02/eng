@@ -110,10 +110,23 @@ struct OnboardingView: View {
         .onAppear(perform: chooseDefaults)
         #if DRIVER
         // Deneme derlemesi: komutla gezme (DebugDriver.swift): `onboarding-step <n>` (1'den).
+        // `onboarding finish`: son adımdaki "Başla" ile aynı yol (şu anki seçimlerle).
         .onDriver { action in
-            if case .onboardingStep(let n) = action {
+            switch action {
+            case .onboardingStep(let n):
                 let steps = visibleSteps
                 step = steps[min(max(n, 1), steps.count) - 1]
+            case .onboardingFinish:
+                // Kategori seçilmediyse varsayılan (Günlük Konuşma; çiftte yoksa ilk kategori).
+                if topics.isEmpty {
+                    let offered = store.topics(for: pair)
+                    topics = [offered.contains(.daily) ? .daily : (offered.first ?? .daily)]
+                }
+                // İlk kelime normalde "Hazırsın" adımı açılınca seçilir; o adıma gelinmediyse burada.
+                if firstWord == nil { firstWord = previewWord }
+                finish()
+            default:
+                break
             }
         }
         #endif
@@ -139,7 +152,7 @@ struct OnboardingView: View {
             Color.black
                 .opacity(scene.isLightPhoto ? 0.42 : (scene.isPhoto ? 0.12 : 0))
                 .animation(.easeInOut(duration: 0.4), value: scene)
-            LinearGradient(colors: [.black.opacity(0.55), .black.opacity(0.1), .black.opacity(0.7)],
+            LinearGradient(colors: [.black.opacity(0.55), .black.opacity(0.16), .black.opacity(0.72)],
                            startPoint: .top, endPoint: .bottom)
         }
         .environment(\.colorScheme, .dark)
@@ -512,12 +525,18 @@ struct OnboardingView: View {
                     .scaleEffect(wordShown || reduceMotion ? 1 : 0.92)
                     .animation(.spring(response: 0.5, dampingFraction: 0.72), value: wordShown)
                 }
+                // İpuçları dağ silüeti gibi parlak yerlerde kaybolmasın: kelime kartı gibi cam zemin.
                 VStack(alignment: .leading, spacing: 8) {
                     Label("Kilit ekranı: basılı tut → Özelleştir → widget ekle", systemImage: "lock.fill")
                     Label("Ana ekran: boş bir yere basılı tut → + → LIDA", systemImage: "apps.iphone")
                 }
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(Color.white.opacity(0.92))
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(14)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Material.ultraThinMaterial,
+                            in: RoundedRectangle(cornerRadius: 18, style: .continuous))
                 .opacity(wordShown ? 1 : 0)
                 .animation(.easeOut(duration: 0.4).delay(0.25), value: wordShown)
             }
@@ -860,7 +879,8 @@ private struct WelcomeIntro: View {
             VStack(alignment: .leading, spacing: 18) {
                 Text("Kilit ekranına her baktığında yeni bir kelime öğreneceksin. Sana uygun kelimeleri seçebilmem için birkaç kısa soru soracağım.")
                     .font(.title3)
-                    .foregroundStyle(.secondary)
+                    // Gri (.secondary) ışıklı fotoğrafta okunmuyordu: neredeyse beyaz.
+                    .foregroundStyle(Color.white.opacity(0.92))
                     .fixedSize(horizontal: false, vertical: true)
                 VStack(alignment: .leading, spacing: 10) {
                     feature("globe.europe.africa.fill", String(localized: "8 dil: ana dilinden istediğin dile"))
@@ -869,6 +889,8 @@ private struct WelcomeIntro: View {
                 }
                 .padding(.top, 4)
             }
+            // Parlak fotoğrafta metnin arkasında kenarı görünmeyen yumuşak karartma.
+            .background { TextScrim(opacity: 0.4) }
             .opacity(typed ? 1 : 0)
             .offset(y: typed || reduceMotion ? 0 : 12)
             .animation(.easeOut(duration: 0.5), value: typed)
@@ -910,14 +932,35 @@ private struct StepTitle: View {
             })
             .font(.system(size: 30, weight: .bold))
             Text(subtitle)
-                .foregroundStyle(.secondary)
+                .font(.body.weight(.medium))
+                // Gri (.secondary) açık fotoğraflarda zayıftı: neredeyse beyaz.
+                .foregroundStyle(Color.white.opacity(0.9))
+                .fixedSize(horizontal: false, vertical: true)
                 .opacity(typed ? 1 : 0)
                 .animation(.easeOut(duration: 0.35), value: typed)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .shadow(color: .black.opacity(0.5), radius: 6)
+        // Başlığın ve açıklamanın arkasında yumuşak karartma (gölgenin dışında: gölgesi çizilmez).
+        .background { TextScrim(opacity: 0.3) }
         .padding(.top, 24)
         .padding(.bottom, 8)
-        .shadow(color: .black.opacity(0.35), radius: 8)
         .contentShape(Rectangle())
         .onTapGesture { skip += 1 }
+    }
+}
+
+/// Parlak fotoğraf üstündeki metin bloğunun arkasında kenarları görünmeyen yumuşak karartma.
+/// Bloğun biraz dışına taşar ve bulanıklaşır; çerçeve gibi değil, gölge gibi durur.
+private struct TextScrim: View {
+    var opacity: Double = 0.3
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: 28, style: .continuous)
+            .fill(Color.black.opacity(opacity))
+            .padding(-16)
+            .blur(radius: 20)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
     }
 }

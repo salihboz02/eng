@@ -49,7 +49,8 @@ struct PathView: View {
             header
                 .coachMark(.journeyPath)
             trail
-                .padding(.top, 18)
+                // Bugünkü gün en üstteyse "Başla" balonu düğümün üstüne taşar: ona yer bırak.
+                .padding(.top, nodes.first?.kind == .current && balloonText != nil ? 56 : 18)
             Button {
                 Haptics.play(.select)
                 showOverview = true
@@ -145,9 +146,13 @@ struct PathView: View {
         let n = journey.pathStarsTotal
         return VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
+                // Büyük yazıda harf harf bölünmesin ("Yol / harit / an"): tek satır, gerekirse küçülür.
                 Label("Yol haritan", systemImage: "map.fill")
                     .font(.headline)
-                Spacer()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .layoutPriority(1)
+                Spacer(minLength: 8)
                 HStack(spacing: 4) {
                     Image(systemName: "star.fill")
                         .foregroundStyle(Glow.gold)
@@ -334,41 +339,60 @@ struct PathView: View {
         return path
     }
 
+    /// Düğümün çapı (etiket ve balon yerleşimi için; nodeView'daki çerçevelerle aynı).
+    private static func nodeSide(_ node: Node) -> CGFloat {
+        let big = PathPlan.isChest(node.day) || PathPlan.isFinale(node.day)
+        switch node.kind {
+        case .done: return big ? 68 : 60
+        case .current: return 84
+        case .locked: return big ? 68 : 56
+        }
+    }
+
+    /// Bir gün satırı: düğüm zikzaktaki yerinde, etiketi yanındaki boşlukta (düğüm sağdaysa solunda,
+    /// soldaysa sağında). Yerleşim elle hesaplanır (GeometryReader + position): eski alignmentGuide'lı
+    /// overlay düzeninde cihazda etiket ve "Başla" balonu düğümün üstüne biniyordu.
     private func row(_ node: Node) -> some View {
         let offset = Self.amplitude * Self.wave(node.day)
         let labelOnLeft = offset >= 0
+        let half = Self.nodeSide(node) / 2
+        let gap: CGFloat = 12
         let n = node.day
-        return Button {
-            open(node.day)
-        } label: {
-            nodeView(node)
-        }
-        .buttonStyle(PathNodeButtonStyle())
-        .overlay(alignment: .leading) {
-            if labelOnLeft {
-                caption(node, alignment: .trailing)
-                    .fixedSize()
-                    .alignmentGuide(.leading) { d in d[.trailing] + 14 }
-            }
-        }
-        .overlay(alignment: .trailing) {
-            if !labelOnLeft {
-                caption(node, alignment: .leading)
-                    .fixedSize()
-                    .alignmentGuide(.trailing) { d in d[.leading] - 14 }
-            }
-        }
-        .overlay(alignment: .top) {
-            if node.kind == .current, let text = balloonText {
-                StartBalloon(text: text, reduceMotion: reduceMotion)
-                    .fixedSize()
-                    .coachMark(.journeyPath, part: 2)
-                    .alignmentGuide(.top) { d in d[.bottom] + 4 }
+        return GeometryReader { geo in
+            let center = geo.size.width / 2 + offset
+            let midY = geo.size.height / 2
+            let leftWidth = max(center - half - gap, 0)
+            let rightStart = center + half + gap
+            let rightWidth = max(geo.size.width - rightStart, 0)
+            ZStack(alignment: .topLeading) {
+                caption(node, alignment: labelOnLeft ? .trailing : .leading)
+                    .frame(width: labelOnLeft ? leftWidth : rightWidth,
+                           alignment: labelOnLeft ? .trailing : .leading)
+                    .position(x: labelOnLeft ? leftWidth / 2 : rightStart + rightWidth / 2, y: midY)
                     .allowsHitTesting(false)
+                Button {
+                    open(node.day)
+                } label: {
+                    nodeView(node)
+                }
+                .buttonStyle(PathNodeButtonStyle())
+                // "Başla" balonu düğümün üstünde, ona değmeden: sıfır yükseklikli, alta hizalı çerçeve
+                // düğümün üst kenarına oturur; balonun alt ucu orada biter.
+                .overlay(alignment: .top) {
+                    if node.kind == .current, let text = balloonText {
+                        StartBalloon(text: text, reduceMotion: reduceMotion)
+                            .fixedSize()
+                            .coachMark(.journeyPath, part: 2)
+                            .frame(height: 0, alignment: .bottom)
+                            .offset(y: -6)
+                            .allowsHitTesting(false)
+                    }
+                }
+                .coachMark(.journeyPath, part: 1, enabled: node.kind == .current)
+                .position(x: center, y: midY)
             }
+            .frame(width: geo.size.width, height: geo.size.height)
         }
-        .coachMark(.journeyPath, part: 1, enabled: node.kind == .current)
-        .offset(x: offset)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("\(n). gün"))
         .accessibilityValue(nodeValue(node))
@@ -430,6 +454,8 @@ struct PathView: View {
             Text("\(n). gün")
                 .font(.subheadline.weight(.bold))
                 .foregroundStyle(Color.white.opacity(node.kind == .locked ? 0.55 : 1))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
             switch node.kind {
             case .done(let stars):
                 StarsRow(stars: stars, size: 11)
@@ -437,6 +463,9 @@ struct PathView: View {
                 Text(currentCaption)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Glow.gold)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+                    .multilineTextAlignment(alignment == .trailing ? .trailing : .leading)
             case .locked:
                 if PathPlan.isFinale(node.day) {
                     Text("Yolun sonu")
