@@ -91,12 +91,17 @@ final class PremiumStore: ObservableObject {
     /// (Billing Grace Period) aboneler gelir ve Premium'u korur.
     func refreshEntitlements() async {
         let active = await PremiumEntitlement.activeProductID()
+        let wasActive = isActive
         activeProductID = active
         #if SIDELOAD
         isActive = active != nil || DevSwitch.premium
         #else
         isActive = active != nil
         #endif
+        // Ödeme ekranı kapalıyken onaylanan bekleyen alım: bayrak açık kalırsa ileride başka yoldan
+        // gelen bir açılma yanlışlıkla "satın alındı" sayılır. Premium açıkken biterse sıfırlanır
+        // (onay beklenirken Premium zaten kapalı olduğundan o sırada bayrağa dokunulmaz).
+        if wasActive && !isActive { pendingPurchase = false }
         if !entitlementsChecked { entitlementsChecked = true }
     }
 

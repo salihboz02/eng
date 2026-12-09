@@ -119,14 +119,11 @@ struct RootView: View {
 struct MainTabView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
-    @EnvironmentObject private var account: AccountStore
     @Environment(\.requestReview) private var requestReview
     @Environment(\.scenePhase) private var scenePhase
     @Environment(CoachTour.self) private var tour: CoachTour?
     /// Kendiliğinden açılan ödeme ekranının kapısı (sıklık kuralı: PaywallSchedule).
     @State private var gate = PaywallGate()
-    /// Premium'dan sonra giriş yapılmadıysa açılışlarda gelen giriş daveti (AccountPrompt.swift).
-    @State private var accountGate = AccountPromptGate()
     /// İşlenen son ders/oyun anı (`model.paywallMoment`); nil: görünüm yeni kuruldu, eski an yeniden işlenmez.
     @State private var handledMoment: Int?
     /// Açılıştan sonraki widget rehberi (ödeme ekranından sonra, turdan önce; `presentOnboardingWidgetGuide`).
@@ -222,22 +219,6 @@ struct MainTabView: View {
             }
             gate.present(.launch, model: model, premium: premium, tour: tour)
         }
-        // Premium açık ama giriş yok: uygulama öne gelince (Premium durumu okununca, Premium açılınca,
-        // çıkış yapılınca) giriş daveti denenir. Sıklık: AccountPromptSchedule.
-        .task(id: "\(scenePhase)-\(premium.entitlementsChecked)-\(premium.isActive)-\(account.user == nil)") {
-            guard scenePhase == .active else { return }
-            do {
-                try await Task.sleep(for: .seconds(1.2))
-            } catch {
-                return
-            }
-            accountGate.present(model: model, premium: premium, account: account, tour: tour)
-        }
-        .sheet(isPresented: $accountGate.isPresented) {
-            AccountPromptView(reason: .reminder, onClose: { accountGate.isPresented = false })
-                .environmentObject(account)
-                .environmentObject(model)
-        }
         #if DRIVER
         .sheet(item: $driver.sheet) { sheet in
             switch sheet {
@@ -256,7 +237,6 @@ struct MainTabView: View {
         .onDriver { action in
             if case .close = action {
                 showWidgetGuide = false
-                accountGate.isPresented = false
             }
         }
         #endif

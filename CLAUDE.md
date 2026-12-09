@@ -67,17 +67,18 @@ klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği, Keychain servisi (`po
     (`PaywallGate`, `.onboarding`; `AppModel.paywallAfterOnboarding`), sonra widget yoksa widget rehberi
     (`WidgetGuideView(onboarding: true)`), kapanınca tur başlar; tur sonunda ödeme ekranı yok.
     Uygulama içinde ders ya da oyun turu bitip ekranı kapanınca da denenir (`.milestone`, `AppModel.notePaywallMoment`),
-    öne gelince `.launch`. Hepsi aynı sıklık kuralına bağlı `PaywallGate.swift` (kurulum günü ≤3 ve ≥60 dk ara,
-    sonra günde ≤2 ve ≥4 sa ara); tur sürerken, başka sayfa ya da giriş daveti açıkken açılmaz.
+    öne gelince `.launch`. Sıklık `PaywallGate.swift`: açılıştaki bir kez (kurulum günü), onun dışında `.launch`/`.milestone`
+    takvim gününde en çok 1 (o gün gösterildiyse, açılıştaki dahil, açılmaz); tur sürerken ya da başka sayfa açıkken açılmaz.
+    Başarılı satın almadan sonra ödeme ekranı içinde teşekkür ekranı (`App/PremiumWelcomeView.swift`; simge Klasik ise Aurora'ya geçer).
   - İlk kelime: açılışın bittiği dilim boyunca (en az ~15 dk; bu sürede başlayan dilimler de) Bugün'de ve widget'ta
     ilk kelime "welcome" (`travel:welcome` / `<dil>:d0377`); "Sonraki"ye basınca normal sıra
     (`AppSettings.pinWelcome`/`showsWelcome`, `WordStore.welcomeWord`).
   - Paylaşım: `ShareStudio.swift` (stüdyo, paylaşım penceresi), `ShareCards.swift` (kartlar, QR).
   - Pratik oyunları: motor `Practice.swift`, ekranlar `PracticeView.swift` + `PracticeGames.swift` (Doğru mu yanlış mı,
     Dikte, Kelime yağmuru, Hafıza kartları); en iyi skor `journey.counters["best.<mode>"]` (`AppModel.noteBest`).
-  - Giriş daveti `App/AccountPrompt.swift`: Premium satın alma/geri yüklemeden hemen sonra (kapatma yok, küçük "Sonra"),
-    girişsizse her soğuk açılışta tekrar (`AccountPromptSchedule`, `AccountPromptGate`; giriş mümkün değilse hiç açılmaz;
-    hesap silinince bir daha sormaz). `PaywallView` hesap deposunu `\.accountStore` ortam değerinden okur; `PresentationProbe`.
+  - Giriş daveti `App/AccountPrompt.swift`: yalnız Premium satın alma (teşekkür ekranından sonra) ya da geri yüklemeden
+    hemen sonra, ödeme ekranının içinde bir kez (kapatma yok, küçük "Sonra"); açılışlarda tekrar sorulmaz, giriş Ayarlar → Hesap'tan
+    (giriş mümkün değilse hiç açılmaz; hesap silinince bir daha sormaz: `AccountPromptSchedule.optOut`). `PaywallView` hesap deposunu `\.accountStore` ortam değerinden okur; `PresentationProbe`.
   - Marka: `Shared/Brand.swift` (ad, QR bağlantısı `shareURL`, `appStoreID`). Logo: dört köşeli yıldız, ortada
     daire pencere ve yedigen; uygulama içinde sade tek renk `LidaMark`, simge taklidi `LidaAppIcon`.
     Uygulama simgesi ve Premium alternatif simgeler (`AppIconPicker.swift`, `AppIconManager.enforce`)

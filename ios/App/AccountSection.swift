@@ -34,8 +34,6 @@ struct AccountSection: View {
         .confirmationDialog("Çıkış yapılsın mı?", isPresented: $confirmSignOut, titleVisibility: .visible) {
             Button("Çıkış yap", role: .destructive) {
                 account.signOut()
-                // Kendi isteğiyle çıkan Premium kullanıcıya giriş daveti hemen değil, en erken bir saat sonra.
-                AccountPromptSchedule.recordShown()
             }
         } message: {
             Text("Telefonundaki ilerleme yerinde kalır; yedeğin bulutta durur.")

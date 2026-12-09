@@ -10,9 +10,10 @@ import StoreKit
 /// vurulmuş tutardan daha belirgin; kapatma düğmesi en baştan görünür; geri yükleme, otomatik
 /// yenileme açıklaması, Kullanım Koşulları ve Gizlilik bağlantıları ekranda.
 ///
-/// Satın alma ya da geri yükleme Premium'u açınca, giriş yapılmamışsa ve bu derlemede giriş
-/// mümkünse ekran giriş davetine (AccountPromptView) döner: kapatma düğmesi ve kaydırarak kapatma
-/// yok, yalnız en altta "Sonra". Değilse ekran kapanır.
+/// Satın alma Premium'u açınca ekran önce teşekkür ekranına (PremiumWelcomeView) döner; "Başla"
+/// ile ya da geri yüklemede hemen, giriş yapılmamışsa ve bu derlemede giriş mümkünse giriş
+/// davetine (AccountPromptView) geçer: kapatma düğmesi ve kaydırarak kapatma yok, yalnız en altta
+/// "Sonra". Değilse ekran kapanır. Hepsi aynı sayfada; iki sayfa üst üste açılmaz.
 struct PaywallView: View {
     @EnvironmentObject private var premium: PremiumStore
     @EnvironmentObject private var model: AppModel
@@ -37,6 +38,8 @@ struct PaywallView: View {
     private enum Phase: Equatable {
         /// Planlar ve satın alma.
         case offer
+        /// Premium satın alındı: teşekkür ekranı (sonra giriş daveti ya da kapanış).
+        case welcome
         /// Premium açıldı: giriş daveti.
         case account(AccountPromptView.Reason)
     }
@@ -84,6 +87,10 @@ struct PaywallView: View {
                     .environmentObject(accountStore)
                     .environmentObject(model)
                     .transition(.opacity)
+            } else if phase == .welcome {
+                PremiumWelcomeView(onContinue: { continueAfterWelcome() })
+                    .environmentObject(model)
+                    .transition(.opacity)
             } else {
                 offer
             }
@@ -105,17 +112,30 @@ struct PaywallView: View {
         }
     }
 
-    /// Premium açıldı (satın alma, geri yükleme ya da bekleyen alımın onayı): giriş yoksa ve
-    /// yapılabiliyorsa giriş davetine geçilir, değilse ekran kapanır. Bir kez çalışır.
+    /// Premium açıldı (satın alma, geri yükleme ya da bekleyen alımın onayı). Satın almada önce
+    /// teşekkür ekranı; geri yüklemede doğrudan giriş daveti ya da kapanış. Bir kez çalışır.
     private func finishPurchase(_ reason: AccountPromptView.Reason) {
         guard !finished else { return }
         finished = true
+        if reason == .purchased {
+            phase = .welcome
+        } else {
+            offerAccountOrDismiss(.restored)
+        }
+    }
+
+    /// Teşekkür ekranında "Başla"ya basıldı.
+    private func continueAfterWelcome() {
+        offerAccountOrDismiss(.purchased)
+    }
+
+    /// Giriş yoksa ve yapılabiliyorsa giriş davetine geçilir, değilse ekran kapanır.
+    private func offerAccountOrDismiss(_ reason: AccountPromptView.Reason) {
         if let accountStore, accountStore.user == nil, accountStore.signInAvailable,
            !AccountPromptSchedule.optedOut {
             // Geri yüklemenin "Premium geri yüklendi." uyarısı davetin üstünde, giriş pencereleriyle
             // çakışarak açılmasın: davetin başlığı ("Tekrar hoş geldin") bunu zaten söylüyor.
             premium.message = nil
-            AccountPromptSchedule.recordShown()
             phase = .account(reason)
         } else {
             dismiss()
@@ -532,7 +552,7 @@ struct PaywallView: View {
 // MARK: - Görünüm parçaları
 
 /// Ödeme ekranının renkleri.
-private enum PaywallStyle {
+enum PaywallStyle {
     /// Işıltılı düğme ve şeritlerin üstündeki koyu yazı (gece plakasının tonu).
     static let ink = Color(red: 0.10, green: 0.06, blue: 0.22)
     /// Alttaki satın alma şeridinin zemini (gece arka planının alt tonu).

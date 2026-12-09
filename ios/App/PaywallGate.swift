@@ -5,12 +5,11 @@ import Observation
 /// Kendiliğinden açılan ödeme ekranının sıklık kuralı. Sayaçlar `UserDefaults.standard`'da
 /// (yalnız bu cihazda; widget okumaz). Ne zaman denendiği: açılış soruları biter bitmez (uygulama
 /// turundan önce; ekran kapanınca tur başlar), uygulama öne gelince ve bir ders ya da oyun turu bitip
-/// ekranı kapanınca. Hepsi aynı sayaca sayılır; toplam gösterim artmaz.
+/// ekranı kapanınca. Hepsi aynı sayaca sayılır.
 ///
-/// - Kurulum günü en çok 3 kez: ilki açılış soruları bitince, sonrakiler en az 60 dakika arayla.
-/// - Sonraki günler en çok 2 kez: ilki günün ilk uygun anında, ikincisi en az 4 saat sonra.
-/// - Güncellemeyle gelen (açılışı bu sürümden önce bitirmiş) kullanıcı "legacy": kurulum günü kuralı
-///   yok, ilk günden günde en çok 2.
+/// - Açılış (`.onboarding`): kurulum günü açılış soruları bitince bir kez.
+/// - Öne gelme ve ders/oyun sonu (`.launch`, `.milestone`): takvim gününde en çok 1 kez. O gün
+///   ödeme ekranı zaten gösterildiyse (açılıştaki dahil, elle açılan ders/oyun sınırı ekranı da) açılmaz.
 ///
 /// Ekran her zaman kapatılabilir (kapat düğmesi en baştan görünür); ücretsiz sürüm tam kullanılabilir.
 enum PaywallSchedule {
@@ -32,14 +31,8 @@ enum PaywallSchedule {
         static let legacy = "paywall.legacy"  // l10n-ignore
     }
 
-    /// Kurulum günü en çok kaç kez.
-    static let installDayLimit = 3
-    /// Sonraki günler en çok kaç kez.
-    static let dailyLimit = 2
-    /// Kurulum günü iki gösterim arası en kısa süre.
-    static let installDayGap: TimeInterval = 60 * 60
-    /// Sonraki günler iki gösterim arası en kısa süre.
-    static let dailyGap: TimeInterval = 4 * 60 * 60
+    /// Kendiliğinden açılan ekran (açılıştaki hariç) takvim gününde en çok kaç kez.
+    static let dailyLimit = 1
 
     private static var defaults: UserDefaults { .standard }
 
@@ -59,29 +52,12 @@ enum PaywallSchedule {
     }
 
     /// Kurala göre şimdi gösterilebilir mi? (Premium, tur, açık ekran gibi engellere `PaywallGate` bakar.)
+    /// Her tetikleyici için aynı kural: bugün henüz gösterilmediyse. Açılıştaki gösterim de sayıldığı
+    /// için kurulum günü başka açılmaz.
     static func allows(_ trigger: Trigger, now: Date = Date()) -> Bool {
         let today = Journey.day(now)
-        // Kurulum günü hiç yazılmamış ama açılış bitmiş: önceki sürümden güncelleyen kullanıcı.
-        if defaults.string(forKey: Key.firstDay) == nil {
-            defaults.set(today, forKey: Key.firstDay)
-            defaults.set(true, forKey: Key.legacy)
-        }
-        let legacy = defaults.bool(forKey: Key.legacy)
-        let installDay = !legacy && defaults.string(forKey: Key.firstDay) == today
         let count = defaults.string(forKey: Key.day) == today ? defaults.integer(forKey: Key.count) : 0
-        let elapsed: TimeInterval? = lastShown.map { now.timeIntervalSince($0) }
-
-        if installDay {
-            guard count < installDayLimit else { return false }
-            if count == 0 { return true }
-            return (elapsed ?? .infinity) >= installDayGap
-        }
-        guard count < dailyLimit else { return false }
-        if count == 0 {
-            // Günün ilk açılışı; gece yarısından hemen önce gösterildiyse bir saat beklenir.
-            return (elapsed ?? .infinity) >= installDayGap
-        }
-        return (elapsed ?? .infinity) >= dailyGap
+        return count < dailyLimit
     }
 
     /// Ekran gerçekten açıldı: günün sayacı artar.
@@ -92,15 +68,10 @@ enum PaywallSchedule {
         defaults.set(count + 1, forKey: Key.count)
         defaults.set(now.timeIntervalSince1970, forKey: Key.lastShown)
     }
-
-    private static var lastShown: Date? {
-        guard defaults.object(forKey: Key.lastShown) != nil else { return nil }
-        return Date(timeIntervalSince1970: defaults.double(forKey: Key.lastShown))
-    }
 }
 
 /// Kendiliğinden açılan ödeme ekranının kapısı: engellere bakar (Premium, uygulama turu, açık başka
-/// bir sayfa ya da giriş daveti), kurala uyuyorsa mevcut `model.paywallRequested` sayfasını açar ve
+/// bir sayfa; giriş daveti artık yalnız ödeme ekranının içinde, satın almadan sonra açılır), kurala uyuyorsa mevcut `model.paywallRequested` sayfasını açar ve
 /// nedenini anlatan notu verir. MainTabView'da bir tane. Tur henüz izlenmediyse yalnızca `.onboarding`
 /// açabilir (tur ondan sonra başlar).
 @Observable
@@ -164,7 +135,7 @@ final class PaywallGate {
     }
 }
 
-/// Kendiliğinden açılan ekranların (ödeme ekranı, giriş daveti) ortak engel denetimi.
+/// Kendiliğinden açılan ödeme ekranının engel denetimi.
 @MainActor
 enum PresentationProbe {
     /// Ekranda başka bir sayfa (sheet, tam ekran, uyarı) açık mı?

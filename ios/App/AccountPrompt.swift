@@ -1,39 +1,24 @@
 import SwiftUI
 import Observation
 
-// Premium'dan sonra giriş daveti: satın alma ya da geri yükleme biter bitmez ödeme ekranının içinde,
-// giriş yapılmadıysa sonraki açılışlarda da (MainTabView) gelir. Kapatma düğmesi ve kaydırarak
-// kapatma yok; en altta küçük "Sonra". Giriş bu derlemede mümkün değilse (Firebase ayarı yok,
-// imzasız derlemede Google da Facebook da yok: `AccountStore.signInAvailable`) hiç açılmaz. Giriş isteğe bağlıdır;
-// Premium Apple Hesabına bağlıdır, girişsiz de açık kalır.
+// Premium'dan sonra giriş daveti: satın alma ya da geri yükleme biter bitmez ödeme ekranının içinde
+// (PaywallView.finishPurchase; satın almada önce teşekkür ekranı) bir kez gelir; açılışlarda tekrar
+// sorulmaz, giriş Ayarlar → Hesap'tan yapılır. Kapatma düğmesi ve kaydırarak kapatma yok; en altta
+// küçük "Sonra". Giriş bu derlemede mümkün değilse (Firebase ayarı yok, imzasız derlemede Google da
+// Facebook da yok: `AccountStore.signInAvailable`) hiç açılmaz. Giriş isteğe bağlıdır; Premium Apple
+// Hesabına bağlıdır, girişsiz de açık kalır.
 
-// MARK: - Sıklık
+// MARK: - Tercih
 
-/// Giriş davetinin sıklık kuralı. Sayaçlar `UserDefaults.standard`'da (yalnız bu cihazda).
-///
-/// - Soğuk açılışta (bu çalışmada henüz gösterilmediyse) her zaman.
-/// - Bu çalışmada gösterildiyse, öne dönüşte son gösterimden en az 1 saat sonra.
-/// - Hesabını silen kullanıcıya bir daha hiç (`optOut`).
+/// Giriş davetiyle ilgili tek kayıt (`UserDefaults.standard`, yalnız bu cihazda): hesabını silen
+/// kullanıcıya bir daha hiç sorulmaz.
 @MainActor
 enum AccountPromptSchedule {
     private enum Key {
         static let optOut = "accountPrompt.optOut"  // l10n-ignore
-        static let lastShown = "accountPrompt.lastShown"  // l10n-ignore
     }
-
-    /// Aynı çalışmada iki gösterim arası en kısa süre.
-    static let gap: TimeInterval = 60 * 60
-
-    /// Bu çalışmada (uygulama açıldığından beri) gösterildi mi?
-    private static var shownThisLaunch = false
 
     private static var defaults: UserDefaults { .standard }
-
-    /// Davet gösterildi (ya da kullanıcı az önce kendi isteğiyle çıkış yaptı): saat yeniden başlar.
-    static func recordShown(now: Date = Date()) {
-        shownThisLaunch = true
-        defaults.set(now.timeIntervalSince1970, forKey: Key.lastShown)
-    }
 
     /// Bir daha hiç gösterme (hesap silindi).
     static func optOut() {
@@ -41,47 +26,6 @@ enum AccountPromptSchedule {
     }
 
     static var optedOut: Bool { defaults.bool(forKey: Key.optOut) }
-
-    /// Kurala göre şimdi gösterilebilir mi? (Premium, giriş, tur, açık ekran gibi engellere
-    /// `AccountPromptGate` bakar.)
-    static func allows(now: Date = Date()) -> Bool {
-        guard !optedOut else { return false }
-        guard shownThisLaunch, defaults.object(forKey: Key.lastShown) != nil else { return true }
-        let last = Date(timeIntervalSince1970: defaults.double(forKey: Key.lastShown))
-        return now.timeIntervalSince(last) >= gap
-    }
-}
-
-// MARK: - Kapı
-
-/// Kendiliğinden açılan giriş davetinin kapısı (MainTabView'da bir tane). Ödeme ekranının içinden
-/// açılan davet bu kapıdan geçmez (PaywallView.finishPurchase).
-@Observable
-@MainActor
-final class AccountPromptGate {
-    var isPresented = false
-
-    init() {}
-
-    /// Engel yoksa ve kural izin veriyorsa daveti açar; açtıysa true.
-    @discardableResult
-    func present(model: AppModel, premium: PremiumStore, account: AccountStore, tour: CoachTour?) -> Bool {
-        guard !isPresented,
-              premium.entitlementsChecked,
-              premium.isActive,
-              account.user == nil,
-              account.signInAvailable,
-              model.settings.onboarded,
-              UserDefaults.standard.bool(forKey: CoachTourView.doneKey),
-              tour?.isActive != true,
-              !model.paywallRequested,
-              !PresentationProbe.somethingPresented,
-              AccountPromptSchedule.allows()
-        else { return false }
-        AccountPromptSchedule.recordShown()
-        isPresented = true
-        return true
-    }
 }
 
 // MARK: - Ortam
@@ -109,8 +53,6 @@ struct AccountPromptView: View {
         case purchased
         /// Premium az önce geri yüklendi.
         case restored
-        /// Sonraki açılışlarda hatırlatma.
-        case reminder
     }
 
     let reason: Reason
@@ -178,7 +120,6 @@ struct AccountPromptView: View {
                 switch reason {
                 case .purchased: Text("Premium'un hazır")
                 case .restored: Text("Tekrar hoş geldin")
-                case .reminder: Text("İlerlemeni güvene al")
                 }
             }
             .font(.system(.title, design: .serif, weight: .heavy))
