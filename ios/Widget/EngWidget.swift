@@ -422,6 +422,8 @@ struct WordWidgetView: View {
             } else {
                 Label("Sonraki", systemImage: "arrow.forward")
                     .font(.system(size: 13, weight: .bold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 7)
                     .background(chip, in: Capsule())

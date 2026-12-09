@@ -42,40 +42,78 @@ struct WidgetTip: View {
     let onOpen: () -> Void
     let onClose: () -> Void
     @Environment(\.accentInk) private var ink
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: "apps.iphone.badge.plus")
-                .font(.title2)
-                .foregroundStyle(.tint)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Kelimeler ana ekranında da dursun")
-                    .font(.subheadline.weight(.semibold))
-                Text("Widget'ı eklemek bir dakika sürer")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+        Group {
+            if typeSize.isAccessibilitySize {
+                // Büyük yazıda "Ekle" metnin altına iner; metin kesilmez.
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack(alignment: .top, spacing: 12) {
+                        icon
+                        texts
+                        Spacer(minLength: 0)
+                        closeButton
+                    }
+                    addButton
+                }
+            } else {
+                HStack(spacing: 12) {
+                    icon
+                    texts
+                    Spacer(minLength: 0)
+                    addButton
+                    closeButton
+                }
             }
-            Spacer(minLength: 0)
-            Button(action: onOpen) {
-                Text("Ekle")
-                    .font(.subheadline.weight(.bold))
-                    .foregroundStyle(ink)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 8)
-                    .background(.tint, in: Capsule())
-            }
-            .buttonStyle(.plain)
-            Button(action: onClose) {
-                Image(systemName: "xmark")
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(.secondary)
-                    .frame(width: 28, height: 28)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Gizle")
         }
         .padding(14)
         .background(Material.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    /// Süs simgesi (VoiceOver okumaz; metin yeterli).
+    private var icon: some View {
+        Image(systemName: "apps.iphone.badge.plus")
+            .font(.title2)
+            .foregroundStyle(.tint)
+            .accessibilityHidden(true)
+    }
+
+    private var texts: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text("Kelimeler ana ekranında da dursun")
+                .font(.subheadline.weight(.semibold))
+                .fixedSize(horizontal: false, vertical: true)
+            Text("Widget'ı eklemek bir dakika sürer")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var addButton: some View {
+        Button(action: onOpen) {
+            Text("Ekle")
+                .font(.subheadline.weight(.bold))
+                .lineLimit(1)
+                .fixedSize()
+                .foregroundStyle(ink)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .background(.tint, in: Capsule())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var closeButton: some View {
+        Button(action: onClose) {
+            Image(systemName: "xmark")
+                .font(.caption.weight(.bold))
+                .foregroundStyle(.secondary)
+                .frame(width: 28, height: 28)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Gizle")
     }
 }
 

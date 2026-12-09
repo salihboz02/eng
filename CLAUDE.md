@@ -96,6 +96,8 @@ klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği, Keychain servisi (`po
 - Derleme: bu makine Linux (Xcode, Swift, node yok). Swift kodu yalnızca GitHub Actions'ta
   (`.github/workflows/ios.yml`, macos-26, en yeni kararlı Xcode ≥ 26) derlenir — dikkatli yaz, CI loguna göre düzelt.
   Her push'ta imzasız Eng.ipa artifact'i üretilir (ücretsiz deneme: `docs/TELEFONDA_DENE.md`);
+  Aynı işte ayrı deneme uygulaması LIDA-Test-ipa da çıkar (`SIDELOAD DRIVER`, önek `com.example.test`, ayrı App Group,
+  ad "LIDA Test"): telefonu USB'den komutla gezmek için `App/DebugDriver.swift` yalnız bunda (komutlar `docs/TELEFONDA_DENE.md`).
   TestFlight sadece elle tetiklenir (`docs/BULUT_MAC.md`). Kullanıcı şimdilik ücretsiz yolu seçti.
 - Premium: StoreKit 2 (`ios/App/PremiumStore.swift`, ödeme ekranı `PaywallView.swift`); ürün
   kimlikleri `lida.premium.yearly/monthly` (yalnızca iki abonelik, yıllıkta 1 hafta deneme) (App Store Connect adımları: `docs/PREMIUM.md`).

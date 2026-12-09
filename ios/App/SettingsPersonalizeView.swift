@@ -77,6 +77,22 @@ struct SettingsPersonalizeView: View {
         .onChange(of: tour?.isActive ?? false) { _, active in
             if active { path.removeAll() }
         }
+        #if DRIVER
+        // Deneme derlemesi: komutla gezme (DebugDriver.swift).
+        .onDriver { action in
+            switch action {
+            case .route(let routes):
+                showPaywall = false
+                path = routes
+            case .close:
+                showPaywall = false
+                confirmReset = false
+                path.removeAll()
+            default:
+                break
+            }
+        }
+        #endif
     }
 
     /// Kelimelerin geldiği dil çifti.

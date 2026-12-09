@@ -38,7 +38,7 @@ jobs:
     # Xcode 26'nın bütün kararlı sürümleri (26.0.1 … 26.6) macos-26 imajında; macos-15'te en yenisi 26.3.
     # Etiket sabit: macos-latest ileride kendiliğinden yeni macOS'a (ve yeni Xcode'a) geçerdi.
     runs-on: macos-26
-    timeout-minutes: 40
+    timeout-minutes: 60
     concurrency:
       group: ios-build-${{ github.ref }}
       cancel-in-progress: true
@@ -213,6 +213,60 @@ jobs:
             echo "::warning::SIDELOAD derlemesinde 'devPremium'/'DevSwitch' bulunamadı; TestFlight'taki sızıntı kontrolü bu anahtarı göremeyebilir (docs/GUVENLIK.md)."
           fi
 
+      # Ayrı deneme uygulaması "LIDA Test": komutla gezme sürücüsü (DRIVER, App/DebugDriver.swift) yalnız
+      # bunda var. Kimlik ve App Group farklı (BUNDLE_PREFIX sonuna .test), asıl LIDA'nın verisine karışmaz.
+      # Eng.ipa'ya bu kod girmez; bu adım kırılırsa asıl IPA yine yüklenmiş olur.
+      - name: LIDA Test derle
+        if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+        continue-on-error: true
+        id: testbuild
+        run: |
+          set -o pipefail
+          xcodebuild -project Eng.xcodeproj -scheme Eng -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/dd-test \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            BUNDLE_PREFIX=com.example.test \
+            SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) SIDELOAD DRIVER' \
+            build 2>&1 | tee build/xcodebuild-test.log | tail -20
+
+      - name: LIDA Test derleme hatalarını göster
+        if: ${{ steps.testbuild.outcome == 'failure' }}
+        run: |
+          [ -f build/xcodebuild-test.log ] || exit 0
+          grep -E "error:" build/xcodebuild-test.log | sort -u | head -30 | while IFS= read -r line; do
+            echo "::error::$line"
+          done
+
+      - name: LIDA Test paketle
+        if: ${{ steps.testbuild.outcome == 'success' }}
+        run: |
+          set -e
+          APP=build/dd-test/Build/Products/Release-iphoneos/Eng.app
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 'LIDA Test'" "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 'LIDA Test'" "$APP/PlugIns/EngWidget.appex/Info.plist"
+          cat > build/ent-test.plist <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>com.apple.security.application-groups</key>
+            <array><string>group.com.example.test.eng</string></array>
+          </dict></plist>
+          EOF
+          codesign -f -s - --entitlements build/ent-test.plist "$APP/PlugIns/EngWidget.appex"
+          codesign -f -s - --entitlements build/ent-test.plist "$APP"
+          mkdir -p build/ipa-test/Payload
+          cp -R "$APP" build/ipa-test/Payload/
+          (cd build/ipa-test && zip -qry ../LIDA-Test.ipa Payload)
+          ls -lh build/LIDA-Test.ipa
+
+      - name: LIDA Test IPA'yı indirilebilir yap
+        if: ${{ steps.testbuild.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: LIDA-Test-ipa
+          path: ios/build/LIDA-Test.ipa
+          retention-days: 14
+
   # Elle tetiklenince ve yalnızca main dalında: imzala, arşivle, kontrol et, TestFlight'a yükle.
   # Gizli bilgi taraması temiz değilse çalışmaz.
   testflight:
@@ -377,11 +431,11 @@ jobs:
           [ -d build/Eng.xcarchive/dSYMs ] && targets+=(build/Eng.xcarchive/dSYMs)
           # Swift 15 bayta kadar olan dizeleri komutların içine gömebilir; bu yüzden
           # tür adını (DevSwitch) da ararız: tür/alan adları ve semboller düz metin kalır.
-          if grep -R -l -a -F -e devPremium -e DevSwitch "${targets[@]}"; then
-            echo "::error::Sürüm derlemesinde 'devPremium'/'DevSwitch' bulundu (yukarıdaki dosyalar). Yalnızca SIDELOAD'da olması gereken geliştirici anahtarı mağazaya gidemez; yükleme durduruldu."
+          if grep -R -l -a -F -e devPremium -e DevSwitch -e DebugDriver -e lida-cmd.txt "${targets[@]}"; then
+            echo "::error::Sürüm derlemesinde 'devPremium'/'DevSwitch'/'DebugDriver' bulundu (yukarıdaki dosyalar). Yalnızca SIDELOAD/LIDA Test'te olması gereken geliştirici kodu mağazaya gidemez; yükleme durduruldu."
             exit 1
           fi
-          echo "Temiz: arşivde 'devPremium' ve 'DevSwitch' yok."
+          echo "Temiz: arşivde 'devPremium', 'DevSwitch' ve 'DebugDriver' yok."
 
       # Mağaza, gerekçeli API (UserDefaults) kullanan her pakette gizlilik bildirimi ister:
       # hem uygulamada hem widget'ta. Eksikse yükleme App Store Connect'te geri çevrilir.

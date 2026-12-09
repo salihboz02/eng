@@ -102,3 +102,61 @@ Telefonu tak, iloader'ı aç, aynı Eng.ipa'yı tekrar kur (5. adımın 1–2'si
   çalışmazsa denenebilir.
 - **Hiç kurulum istemezsen:** Scriptable sürümü (README'de) bugün, 7 gün sınırı olmadan
   çalışır; ama uygulama değil, sadece widget'tır.
+
+## Komutla gezme (geliştirici)
+
+Yalnız ayrı deneme uygulaması **LIDA Test**'te var (Actions → Artifacts → **LIDA-Test-ipa**;
+`DRIVER` bayrağı, kod `ios/App/DebugDriver.swift`). Eng.ipa'da, TestFlight'ta ve App Store'da yok.
+LIDA Test'in paket kimliği ve App Group'u farklıdır (`com.example.test.eng`), asıl LIDA'nın
+yanına ayrı uygulama olarak kurulur, verileri karışmaz (ücretsiz hesapta 2 uygulama kimliği daha
+kullanır; aynı anda en çok 3 yan yüklenmiş uygulama, haftada 10 kimlik sınırı geçerli). Telefona dokunmadan (USB + pymobiledevice3) sekme, sayfa, tema, görünüm, yazı boyu
+ve tur değiştirip ekran görüntüsü almak içindir. Aşağıda paket kimliği örnek olarak
+`com.example.test.eng.J88H8WCTC5`; kendi kimliğin için `pymobiledevice3 apps list | grep test`.
+
+**Komutlar** (boşluk yerine `:` de olur, ör. `tab:lessons`):
+
+| Komut | Ne yapar |
+| --- | --- |
+| `tab today\|lessons\|practice\|journey\|personalize` | Sekme seçer |
+| `sheet paywall\|widgetguide\|widgetguide-onboarding\|placement` | Sayfayı açar (başka sayfa açıksa hata) |
+| `sheet settings\|about` | Kişiselleştir → Ayarlar / Destek ve hakkında |
+| `sheet close` | Açık sayfaları ve Ayarlar yığınını kapatır |
+| `theme <ad>` | Tema (`WordTheme` adı, ör. `pastelsky`); Premium kapalıysa kilitli tema etkin olmaz |
+| `premium on\|off` | Geliştirici bölümündeki "Premium açık" düğmesi |
+| `scheme light\|dark\|system\|app` | Görünüm (yalnız bu oturum; `app`: uygulamanın ayarı) |
+| `type xsmall…xxxlarge\|ax1…ax5\|system` | Yazı boyu (yalnız uygulama içinde, bu oturum) |
+| `tour start\|next\|stop`, `tour step <n>` | Uygulama turu (adım 1'den) |
+| `next [n]` | Bugün'de n kez "Sonraki" |
+| `scroll top\|bottom\|down\|up` | Ekrandaki (açık sayfa varsa onun) ana listeyi kaydırır |
+| `onboarding` | Açılışı yeniden gösterir (veri silinmez; bitince ödeme ekranı → widget rehberi → tur) |
+| `onboarding-step <n>` | Açılışta n. adıma atlar (1'den) |
+| `lesson start` | Günün dersini açar (günlük kural atlanır) |
+| `game <mod>` | Oyunu açar: quiz, listen, blank, letters, match, truefalse, dictation, rain, memory, review |
+| `celebrate [toast\|path]` | Kutlama bildirimi ya da yol günü kutlama ekranı |
+| `wait <sn>` | Sıradaki komuttan önce bekler |
+| `state` | Sekme, tema, görünüm, açık sayfa, tur adımı (tek satır JSON) |
+| `help` | Komut adları |
+
+Her komuttan sonra çıktıya `LIDA-DRIVER ok <komut>` ya da `LIDA-DRIVER err <komut>: <neden>`
+yazılır ve uygulamanın `Documents/lida-driver.log` dosyasına eklenir.
+
+**Açılışta** (`-lida` birden çok kez verilebilir, sırayla uygulanır):
+
+```bash
+pymobiledevice3 developer dvt launch \
+  'com.example.test.eng.J88H8WCTC5 -lida "tab lessons" -lida "theme pastelsky" -lida "scheme dark"' \
+  --kill-existing --stream | grep LIDA-DRIVER
+```
+
+**Çalışırken** (uygulama öndeyken yarım saniyede bir okunur, okununca silinir; her satır bir komut):
+
+```bash
+printf 'tab journey\nscroll down\nstate\n' > /tmp/lida-cmd.txt
+pymobiledevice3 apps push com.example.test.eng.J88H8WCTC5 /tmp/lida-cmd.txt Documents/lida-cmd.txt
+# Kayıt:
+pymobiledevice3 apps pull com.example.test.eng.J88H8WCTC5 Documents/lida-driver.log /tmp/
+# Ekran görüntüsü:
+pymobiledevice3 developer dvt screenshot /tmp/ekran.png
+```
+
+Not: dosya satır sonuyla bitmeli (`printf '…\n'`); bitmiyorsa bir yoklama beklenip öyle alınır.

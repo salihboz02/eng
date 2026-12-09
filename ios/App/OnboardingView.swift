@@ -108,6 +108,15 @@ struct OnboardingView: View {
         }
         .animation(.spring(response: 0.45, dampingFraction: 0.9), value: step)
         .onAppear(perform: chooseDefaults)
+        #if DRIVER
+        // Deneme derlemesi: komutla gezme (DebugDriver.swift): `onboarding-step <n>` (1'den).
+        .onDriver { action in
+            if case .onboardingStep(let n) = action {
+                let steps = visibleSteps
+                step = steps[min(max(n, 1), steps.count) - 1]
+            }
+        }
+        #endif
         // Kilitli temaya dokununca ödeme ekranı (koyu görünüm zorlamasının dışında: kendi zemini var).
         // Satın alma sonrası giriş daveti PaywallView içinde akar; `accountStore` ortamı kökten miras.
         .sheet(item: $paywallTheme, onDismiss: paywallClosed) { item in

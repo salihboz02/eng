@@ -10,6 +10,18 @@ struct EngApp: App {
     @StateObject private var premium = PremiumStore()
     @StateObject private var account = AccountStore()
     @Environment(\.scenePhase) private var scenePhase
+    #if DRIVER
+    /// Deneme derlemesi: komutla gezme (DebugDriver.swift); görünüm geçersiz kılması buradan.
+    @StateObject private var driver = DebugDriver.shared
+    #endif
+
+    /// Kişiselleştir → Görünüm (deneme derlemesinde sürücünün `scheme` komutu öne geçer).
+    private var colorScheme: ColorScheme? {
+        #if DRIVER
+        if let override = driver.scheme { return override.colorScheme }
+        #endif
+        return model.settings.appearance.colorScheme
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -22,7 +34,7 @@ struct EngApp: App {
                 // Düğmeler ve seçili sekme temanın renginde (Kişiselleştir → Tema).
                 .themeAccent(model.settings.activeTheme)
                 // Kişiselleştir → Görünüm: Otomatik (telefonu izle), Gündüz ya da Gece.
-                .preferredColorScheme(model.settings.appearance.colorScheme)
+                .preferredColorScheme(colorScheme)
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
@@ -78,6 +90,10 @@ struct RootView: View {
         .overlay(alignment: .top) { ToastOverlay() }
         .animation(.easeInOut(duration: 0.35), value: model.settings.onboarded)
         .environment(tour)
+        #if DRIVER
+        // Deneme derlemesi: komutla gezme (açılış argümanları ve Documents/lida-cmd.txt).
+        .debugDriver(model: model, premium: premium, tour: tour)
+        #endif
         // Premium durumu ayarlara yazılır ki widget da görsün.
         .onChange(of: premium.isActive, initial: true) { _, active in
             model.setPremium(active)
@@ -117,6 +133,10 @@ struct MainTabView: View {
     @State private var showWidgetGuide = false
     /// Açılış rehberi ekranda göründü mü? (Görünmezse istek bırakılır, tur beklemez.)
     @State private var widgetGuideAppeared = false
+    #if DRIVER
+    /// Deneme derlemesi: sürücünün açtığı sayfalar (DebugDriver.swift).
+    @ObservedObject private var driver = DebugDriver.shared
+    #endif
 
     var body: some View {
         TabView(selection: $model.tab) {
@@ -211,6 +231,28 @@ struct MainTabView: View {
                 .environmentObject(account)
                 .environmentObject(model)
         }
+        #if DRIVER
+        .sheet(item: $driver.sheet) { sheet in
+            switch sheet {
+            case .widgetGuide:
+                WidgetGuideView()
+                    .environmentObject(model)
+            case .widgetGuideOnboarding:
+                WidgetGuideView(onboarding: true)
+                    .environmentObject(model)
+            case .placement:
+                PlacementView(pair: model.store.effectivePair(model.settings), current: model.settings.level,
+                              onApply: { found in model.settings.level = found })
+                    .environmentObject(model)
+            }
+        }
+        .onDriver { action in
+            if case .close = action {
+                showWidgetGuide = false
+                accountGate.isPresented = false
+            }
+        }
+        #endif
         // Premium kapanınca (abonelik bitti, iade) seçili uygulama simgesi ücretsiz kurala göre
         // düzeltilir (AppIconManager, AppIconPicker.swift). Açılışta da bakılır: Premium kapalıyken
         // kalmış alternatif simge sıfırlanır (simge zaten varsayılansa hiçbir şey yapılmaz).

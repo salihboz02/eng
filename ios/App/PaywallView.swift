@@ -724,8 +724,12 @@ struct PremiumBadge: View {
     var body: some View {
         HStack(spacing: 3) {
             Image(systemName: "crown.fill")
+                .accessibilityHidden(true)
             Text("PREMIUM")
+                .lineLimit(1)
         }
+        // Rozet küçük; dar yerde sıkışıp kesilmesin.
+        .fixedSize()
         .font(.system(size: 10, weight: .heavy))
         .foregroundStyle(.white)
         .padding(.horizontal, 7)
@@ -747,6 +751,7 @@ struct PremiumNudge: View {
                     .frame(width: 38, height: 38)
                     .background(WordTheme.rose.gradient(for: .love),
                                 in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("LIDA Premium")
                         .font(.subheadline.weight(.bold))
@@ -760,6 +765,7 @@ struct PremiumNudge: View {
                 Image(systemName: "chevron.right")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
             }
             .padding(12)
             .background(Color(.secondarySystemGroupedBackground),

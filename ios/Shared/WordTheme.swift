@@ -466,6 +466,8 @@ struct ThemedBackground: View {
                     Image(name)
                         .resizable()
                         .scaledToFill()
+                        // Süs: VoiceOver görsel adını ("mistlake-tall") okumasın.
+                        .accessibilityHidden(true)
                 }
                 .clipped()
                 .overlay {
@@ -480,6 +482,7 @@ struct ThemedBackground: View {
                     Image(systemName: topic.symbol)
                         .font(.system(size: symbolSize, weight: .bold))
                         .foregroundStyle(.white.opacity(0.09))
+                        .accessibilityHidden(true)
                         .rotationEffect(.degrees(-14))
                         .position(x: geo.size.width - symbolSize * 0.35,
                                   y: geo.size.height - symbolSize * 0.3)

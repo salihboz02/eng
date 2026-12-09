@@ -20,6 +20,8 @@ struct HomeView: View {
     @State private var favoriteTick = 0
     /// "Sonraki"ye her basışta artar; dokunma titreşimi bu değere bağlı.
     @State private var nextTick = 0
+    /// Erişilebilirlik yazı boylarında Biliyorum/Sonraki alt alta dizilir.
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var slot: Int { model.settings.slot() }
     private var word: Word? {
@@ -31,76 +33,21 @@ struct HomeView: View {
     private var glass: ColorScheme { theme.glassScheme(for: scheme) }
 
     var body: some View {
-        VStack(spacing: 20) {
-            topBar
-
-            // Kart değişince (.id) eski ve yeni kart bir an birlikte durur; tur işareti ikisini
-            // saran kutuda, çerçevesi kaybolmasın. Üste hizalı: boyları farklı iki kart bir arada
-            // dururken de kartın (ve mikrofon düğmesinin) üst kenarı yerinden oynamaz.
-            ZStack(alignment: .top) {
-                if let word {
-                    WordCard(word: word,
-                             theme: theme,
-                             onSpeak: { model.speak(word.text, language: word.language) },
-                             onPractice: { showCoach = true },
-                             isFavorite: model.isFavorite(word),
-                             onFavorite: { toggleFavorite(word) },
-                             marksCoach: true)
-                        .id(word.id)
-                        .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
-                                                removal: .move(edge: .leading).combined(with: .opacity)))
-                } else {
-                    ContentUnavailableView("Kelime bulunamadı",
-                                           systemImage: "text.book.closed",
-                                           description: Text("Kişiselleştir'den başka bir kategori ya da Ayarlar'dan başka bir seviye seç."))
-                        .padding(.vertical, 24)
-                        .background(Material.ultraThinMaterial,
-                                    in: RoundedRectangle(cornerRadius: 28, style: .continuous))
-                        .environment(\.colorScheme, glass)
-                }
+        // İçerik ekrana sığmazsa (büyük yazı boyu) kaydırılır; sığarsa ekranı doldurur, alttaki satırlar
+        // dipte kalır ve kaydırma sekmez. Üst düğme satırı her boyda güvenli alanın altında kalır.
+        GeometryReader { geo in
+            ScrollView {
+                content
+                    .padding(.horizontal, 20)
+                    .padding(.top, 8)
+                    .padding(.bottom, 16)
+                    .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .top)
             }
-            .coachMark(.wordCard)
-
-            HStack(spacing: 12) {
-                ActionButton(title: String(localized: "Biliyorum"), symbol: "checkmark", filled: false) {
-                    guard let word else { return }
-                    knownTick += 1
-                    withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) {
-                        model.markKnown(word)
-                    }
-                }
-                ActionButton(title: String(localized: "Sonraki"), symbol: "arrow.right", filled: true) {
-                    nextTick += 1
-                    withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) { model.next() }
-                }
-                .coachMark(.nextButton)
-            }
-            .environment(\.colorScheme, glass)
-            .disabled(word == nil)
-            .haptic(.success, trigger: knownTick)
-            .haptic(.tap, trigger: nextTick)
-
-            Spacer(minLength: 0)
-
-            if !widgetTipHidden && !widgetOnHome {
-                WidgetTip(onOpen: { showWidgetGuide = true },
-                          onClose: { withAnimation { widgetTipHidden = true } })
-                    .environment(\.colorScheme, glass)
-            } else if !premium.isActive {
-                PremiumNudge { model.paywallRequested = true }
-            }
-
-            Text("\(model.settings.known.count) kelime biliyorsun · \(poolCount) kelime sırada")
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(.primary)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 7)
-                .background(Material.ultraThinMaterial, in: Capsule())
-                .environment(\.colorScheme, glass)
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollIndicators(.hidden)
         }
-        .padding(.horizontal, 20)
-        .padding(.top, 8)
-        .padding(.bottom, 16)
+        // En büyük erişilebilirlik boylarında ekran dağılmasın: AX2'de durur.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         // "Kategoriye göre" temada düğmeler de kelimenin kategorisinin renginde.
         .themeAccent(theme, topic: word?.topic ?? .daily)
         .background {
@@ -144,6 +91,96 @@ struct HomeView: View {
         .task(id: "\(scenePhase)-\(model.isPremium)") {
             guard scenePhase == .active else { return }
             widgetOnHome = await WidgetPresence.current(premium: model.isPremium).home
+        }
+        #if DRIVER
+        // Deneme derlemesi: komutla gezme (DebugDriver.swift): `sheet close` bu ekranın sayfalarını kapatır.
+        .onDriver { action in
+            if case .close = action {
+                shareRequest = nil
+                showCoach = false
+                showHunt = false
+                showWidgetGuide = false
+                showSearch = false
+                showFavoritePaywall = false
+            }
+        }
+        #endif
+    }
+
+    /// Biliyorum/Sonraki düğmelerinin dizilişi: normalde yan yana, erişilebilirlik boylarında alt alta.
+    private var actionLayout: AnyLayout {
+        typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 12)) : AnyLayout(HStackLayout(spacing: 12))
+    }
+
+    /// Ekranın içeriği: üst çubuk, kelime kartı, düğmeler, hatırlatma ya da Premium daveti, sayaç.
+    private var content: some View {
+        VStack(spacing: 20) {
+            topBar
+
+            // Kart değişince (.id) eski ve yeni kart bir an birlikte durur; tur işareti ikisini
+            // saran kutuda, çerçevesi kaybolmasın. Üste hizalı: boyları farklı iki kart bir arada
+            // dururken de kartın (ve mikrofon düğmesinin) üst kenarı yerinden oynamaz.
+            ZStack(alignment: .top) {
+                if let word {
+                    WordCard(word: word,
+                             theme: theme,
+                             onSpeak: { model.speak(word.text, language: word.language) },
+                             onPractice: { showCoach = true },
+                             isFavorite: model.isFavorite(word),
+                             onFavorite: { toggleFavorite(word) },
+                             marksCoach: true)
+                        .id(word.id)
+                        .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                                                removal: .move(edge: .leading).combined(with: .opacity)))
+                } else {
+                    ContentUnavailableView("Kelime bulunamadı",
+                                           systemImage: "text.book.closed",
+                                           description: Text("Kişiselleştir'den başka bir kategori ya da Ayarlar'dan başka bir seviye seç."))
+                        .padding(.vertical, 24)
+                        .background(Material.ultraThinMaterial,
+                                    in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+                        .environment(\.colorScheme, glass)
+                }
+            }
+            .coachMark(.wordCard)
+
+            // Erişilebilirlik boylarında yan yana sığmaz ("Bil…"): alt alta. AnyLayout: kimlik değişmez.
+            actionLayout {
+                ActionButton(title: String(localized: "Biliyorum"), symbol: "checkmark", filled: false) {
+                    guard let word else { return }
+                    knownTick += 1
+                    withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) {
+                        model.markKnown(word)
+                    }
+                }
+                ActionButton(title: String(localized: "Sonraki"), symbol: "arrow.right", filled: true) {
+                    nextTick += 1
+                    withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) { model.next() }
+                }
+                .coachMark(.nextButton)
+            }
+            .environment(\.colorScheme, glass)
+            .disabled(word == nil)
+            .haptic(.success, trigger: knownTick)
+            .haptic(.tap, trigger: nextTick)
+
+            Spacer(minLength: 0)
+
+            if !widgetTipHidden && !widgetOnHome {
+                WidgetTip(onOpen: { showWidgetGuide = true },
+                          onClose: { withAnimation { widgetTipHidden = true } })
+                    .environment(\.colorScheme, glass)
+            } else if !premium.isActive {
+                PremiumNudge { model.paywallRequested = true }
+            }
+
+            Text("\(model.settings.known.count) kelime biliyorsun · \(poolCount) kelime sırada")
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(.primary)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 7)
+                .background(Material.ultraThinMaterial, in: Capsule())
+                .environment(\.colorScheme, glass)
         }
     }
 
@@ -216,40 +253,37 @@ struct WordCard: View {
     /// Mikrofon düğmesi uygulama turunda gösterilsin mi? (Yalnız Bugün ekranındaki kart.)
     var marksCoach: Bool = false
     @Environment(\.colorScheme) private var scheme
+    /// Kelimenin boyu yazı boyuyla biraz büyür (üst sınırlı); kartın en baskın öğesi kalır.
+    @ScaledMetric(relativeTo: .largeTitle) private var wordSize: CGFloat = 44
 
     var body: some View {
         let ink = theme.ink(for: scheme)
-        let chip = theme.chip(for: scheme)
         VStack(alignment: .leading, spacing: 18) {
-            HStack(spacing: 8) {
-                Label(word.topic.shortTitle, systemImage: word.topic.symbol)
-                    .font(.caption.weight(.semibold))
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .background(chip, in: Capsule())
-                Text(word.level.cefr)
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(ink.opacity(0.7))
-                if word.feel {
-                    Text(verbatim: "💖")
-                        .font(.caption)
-                        .accessibilityLabel("Duygusal kelime")
+            // Kapsül, seviye ve düğmeler tek satıra sığmazsa (büyük yazı boyu) düğmeler alta iner.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) {
+                    tags(ink: ink)
+                    Spacer(minLength: 0)
+                    buttons
                 }
-                Spacer()
-                // Tur işareti doğrudan düğmede; `enabled` ile (if/else değil) görünümün kimliği değişmez.
-                CircleButton(symbol: "mic.fill", label: String(localized: "Telaffuzunu dene"), action: onPractice)
-                    .coachMark(.coachButton, enabled: marksCoach)
-                CircleButton(symbol: isFavorite ? "heart.fill" : "heart",
-                             label: isFavorite ? String(localized: "Favorilerden çıkar") : String(localized: "Favorilere ekle"),
-                             action: onFavorite)
-                CircleButton(symbol: "speaker.wave.2.fill", label: String(localized: "Okunuşu dinle"), action: onSpeak)
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(spacing: 8) {
+                        tags(ink: ink)
+                        Spacer(minLength: 0)
+                    }
+                    HStack(spacing: 8) {
+                        Spacer(minLength: 0)
+                        buttons
+                    }
+                }
             }
 
             VStack(alignment: .leading, spacing: 6) {
                 Text(word.text)
-                    .font(.system(size: 44, weight: .heavy, design: .serif))
+                    .font(.system(size: min(wordSize, 60), weight: .heavy, design: .serif))
                     .minimumScaleFactor(0.5)
                     .lineLimit(2)
+                    .layoutPriority(1)
                 if let reading = word.readingLine {
                     Text(reading)
                         .font(.title3.weight(.medium))
@@ -296,6 +330,45 @@ struct WordCard: View {
                 .strokeBorder(Color.white.opacity(0.25), lineWidth: 1)
         }
         .shadow(color: .black.opacity(0.18), radius: 18, y: 8)
+    }
+
+    /// Kategori kapsülü, seviye ve duygusal kelime işareti.
+    private func tags(ink: Color) -> some View {
+        HStack(spacing: 8) {
+            // Etiket hiçbir zaman harf harf bölünmesin: tek satır, gerekirse biraz küçülür.
+            Label(word.topic.shortTitle, systemImage: word.topic.symbol)
+                .font(.caption.weight(.semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(theme.chip(for: scheme), in: Capsule())
+                .layoutPriority(2)
+            Text(word.level.cefr)
+                .font(.caption.weight(.medium))
+                .foregroundStyle(ink.opacity(0.7))
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+                .layoutPriority(1)
+            if word.feel {
+                Text(verbatim: "💖")
+                    .font(.caption)
+                    .accessibilityLabel("Duygusal kelime")
+            }
+        }
+    }
+
+    /// Telaffuz koçu, favori ve okunuş düğmeleri.
+    private var buttons: some View {
+        HStack(spacing: 8) {
+            // Tur işareti doğrudan düğmede; `enabled` ile (if/else değil) görünümün kimliği değişmez.
+            CircleButton(symbol: "mic.fill", label: String(localized: "Telaffuzunu dene"), action: onPractice)
+                .coachMark(.coachButton, enabled: marksCoach)
+            CircleButton(symbol: isFavorite ? "heart.fill" : "heart",
+                         label: isFavorite ? String(localized: "Favorilerden çıkar") : String(localized: "Favorilere ekle"),
+                         action: onFavorite)
+            CircleButton(symbol: "speaker.wave.2.fill", label: String(localized: "Okunuşu dinle"), action: onSpeak)
+        }
     }
 }
 
@@ -426,6 +499,8 @@ struct ThemedScreenBackdrop: View {
                 }
             }
             .ignoresSafeArea()
+            // Arka plan süs: VoiceOver okumaz.
+            .accessibilityHidden(true)
     }
 }
 

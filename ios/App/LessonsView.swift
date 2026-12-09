@@ -115,6 +115,25 @@ struct LessonsView: View {
         .task(id: planKey) {
             lesson = LessonPlan.words(settings: model.settings, journey: model.journey, store: model.store)
         }
+        #if DRIVER
+        // Deneme derlemesi: komutla gezme (DebugDriver.swift). Ders günlük kuralı atlanarak açılır.
+        .onDriver { action in
+            switch action {
+            case .lessonStart:
+                if lesson.isEmpty {
+                    lesson = LessonPlan.words(settings: model.settings, journey: model.journey, store: model.store)
+                }
+                if !lesson.isEmpty { running = LessonRun(words: lesson) }
+            case .close:
+                running = nil
+                showPaywall = false
+                showExam = false
+                showExamPicker = false
+            default:
+                break
+            }
+        }
+        #endif
         .fullScreenCover(item: $running) { run in
             LessonSessionView(words: run.words)
                 .environmentObject(model)
@@ -160,6 +179,8 @@ struct LessonsView: View {
                     Text("Sınavım")
                         .font(.caption.weight(.bold))
                         .textCase(.uppercase)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
                         .background(Color.white.opacity(0.2), in: Capsule())
@@ -172,6 +193,8 @@ struct LessonsView: View {
                         .foregroundStyle(Color.white.opacity(0.85))
                     Label("Devam et", systemImage: "play.fill")
                         .font(.subheadline.weight(.bold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                         .foregroundStyle(style.tint)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 8)
@@ -182,6 +205,7 @@ struct LessonsView: View {
                     ExamRing(fraction: progress.fraction, lineWidth: 9)
                     Image(systemName: progress.fraction >= 1 ? "trophy.fill" : exam.symbol)
                         .font(.title2.weight(.bold))
+                        .accessibilityHidden(true)
                 }
                 .frame(width: 86, height: 86)
             }
@@ -197,6 +221,7 @@ struct LessonsView: View {
                         .rotationEffect(.degrees(-12))
                         .offset(x: 30, y: -24)
                 }
+                .accessibilityHidden(true)
             }
             .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
             .shadow(color: style.tint.opacity(0.28), radius: 14, y: 6)
@@ -216,6 +241,7 @@ struct LessonsView: View {
                     .foregroundStyle(.tint)
                     .frame(width: 36, height: 36)
                     .background(.tint.opacity(0.14), in: Circle())
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Sınava mı hazırlanıyorsun?")
                         .font(.subheadline.weight(.semibold))
@@ -227,6 +253,7 @@ struct LessonsView: View {
                 Image(systemName: "chevron.right")
                     .font(.footnote)
                     .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
             }
             .padding(12)
             .screenGlass(RoundedRectangle(cornerRadius: 18, style: .continuous))
@@ -304,6 +331,8 @@ struct LessonsView: View {
                 (doneToday == 0 ? Text("Bugünün dersi") : Text("Ders \(doneToday + 1)"))
                     .font(.caption.weight(.bold))
                     .textCase(.uppercase)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
                     .background(.ultraThinMaterial, in: Capsule())
@@ -408,6 +437,7 @@ struct LessonsView: View {
                     .foregroundStyle(.tint)
                     .frame(width: 44, height: 44)
                     .background(.tint.opacity(0.14), in: Circle())
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Tekrar zamanı")
                         .font(.headline)
@@ -418,6 +448,7 @@ struct LessonsView: View {
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right")
                     .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
             }
             .padding(16)
             .screenGlass(RoundedRectangle(cornerRadius: 20, style: .continuous))
@@ -444,6 +475,7 @@ struct LessonsView: View {
                 .font(.body.weight(.semibold))
                 .foregroundStyle(.tint)
                 .frame(width: 28)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.subheadline.weight(.semibold))
@@ -613,6 +645,8 @@ struct LessonSessionView: View {
                 VStack(spacing: 12) {
                     Text(verbatim: word.posLabel)
                         .font(.caption.weight(.semibold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                         .foregroundStyle(.secondary)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 4)

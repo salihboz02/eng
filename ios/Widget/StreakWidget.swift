@@ -254,6 +254,8 @@ struct StreakWidgetView: View {
                 Spacer(minLength: 0)
                 Text("Sv \(entry.level)")
                     .font(.system(size: 11, weight: .bold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                     .padding(.horizontal, 7)
                     .padding(.vertical, 3)
                     .background(Color.white.opacity(0.16), in: Capsule())

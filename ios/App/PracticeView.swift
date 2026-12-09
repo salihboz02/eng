@@ -108,31 +108,65 @@ struct PracticeView: View {
                 // Sıklık sayacına sayılır (PaywallSchedule): kısa süre içinde kendiliğinden bir daha açılmasın.
                 .onAppear { PaywallSchedule.recordShown() }
         }
+        #if DRIVER
+        // Deneme derlemesi: komutla gezme (DebugDriver.swift). Oyun günlük hak düşmeden açılır.
+        .onDriver { action in
+            switch action {
+            case .game(let mode):
+                run = PracticeRun(mode: mode, creditAs: nil)
+            case .close:
+                run = nil
+                favoritesRun = false
+                showPaywall = false
+            default:
+                break
+            }
+        }
+        #endif
     }
 
     // MARK: Üst bölüm
 
+    /// Selamlama ve kalan hak. Hak rozeti hiç kesilmez (`fixedSize`): başlığın yanında en az ~120 pt
+    /// yer kalıyorsa yan yana (başlık gerekirse iki satır), kalmıyorsa (dar ekran, uzun çeviri, büyük
+    /// yazı) rozet başlığın altına iner.
     private var header: some View {
-        HStack(alignment: .center, spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(greeting)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                Text("Bugün ne oynayalım?")
-                    .font(.title2.weight(.bold))
-                    .fixedSize(horizontal: false, vertical: true)
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .center, spacing: 12) {
+                headerTitle
+                    .frame(minWidth: 0, idealWidth: 120, maxWidth: .infinity, alignment: .leading)
+                usesButton
             }
-            Spacer(minLength: 8)
-            Button {
-                if !premium.isActive { showPaywall = true }
-            } label: {
-                usesChip
+            VStack(alignment: .leading, spacing: 10) {
+                headerTitle
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                usesButton
             }
-            .buttonStyle(PressScaleStyle())
-            .disabled(premium.isActive)
         }
         .padding(14)
         .screenGlass(RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    private var headerTitle: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(greeting)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.secondary)
+            Text("Bugün ne oynayalım?")
+                .font(.title2.weight(.bold))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var usesButton: some View {
+        Button {
+            if !premium.isActive { showPaywall = true }
+        } label: {
+            usesChip
+        }
+        .buttonStyle(PressScaleStyle())
+        .disabled(premium.isActive)
+        .fixedSize()
     }
 
     private var usesChip: some View {
@@ -287,6 +321,8 @@ private struct FeaturedGameCard: View {
                 HStack(spacing: 8) {
                     Label("Günün oyunu", systemImage: "sparkles")
                         .font(.caption.weight(.heavy))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
                         .background(Color.white.opacity(0.22), in: Capsule())
@@ -324,6 +360,8 @@ private struct FeaturedGameCard: View {
                 HStack(spacing: 10) {
                     Label("Oyna", systemImage: "play.fill")
                         .font(.headline)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                         .foregroundStyle(Color.black.opacity(0.85))
                         .padding(.horizontal, 18)
                         .padding(.vertical, 10)
@@ -389,6 +427,8 @@ private struct GameTile: View {
                     } else if isNew {
                         Text("Yeni")
                             .font(.system(size: 11, weight: .heavy))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
                             .foregroundStyle(Color.black.opacity(0.8))
                             .padding(.horizontal, 8)
                             .padding(.vertical, 4)
@@ -409,6 +449,8 @@ private struct GameTile: View {
                 if let value = best {
                     Label("En iyi: \(value)", systemImage: "trophy.fill")
                         .font(.caption.weight(.bold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 3)
                         .background(Color.white.opacity(0.22), in: Capsule())
@@ -451,6 +493,7 @@ private struct FavoritesRow: View {
                     .foregroundStyle(.white)
                     .frame(width: 50, height: 50)
                     .background(Glow.gradient, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Favorilerim")
                         .font(.headline)
@@ -465,6 +508,7 @@ private struct FavoritesRow: View {
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right")
                     .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
             }
             .padding(14)
             .screenGlass(RoundedRectangle(cornerRadius: 20, style: .continuous))
@@ -487,6 +531,7 @@ private struct ReviewBanner: View {
                         .font(.system(size: 22, weight: .bold))
                         .frame(width: 52, height: 52)
                         .background(Color.white.opacity(0.18), in: RoundedRectangle(cornerRadius: 15, style: .continuous))
+                        .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 3) {
                         Text("Tekrar")
                             .font(.title3.weight(.bold))
@@ -499,6 +544,7 @@ private struct ReviewBanner: View {
                         .font(.system(size: 16, weight: .bold))
                         .frame(width: 40, height: 40)
                         .background(Color.white.opacity(0.22), in: Circle())
+                        .accessibilityHidden(true)
                 }
                 HStack(alignment: .bottom, spacing: 8) {
                     ForEach(0..<5, id: \.self) { i in
@@ -1320,6 +1366,8 @@ private struct PracticeResultView: View {
                 if newRecord {
                     Label("Yeni rekor!", systemImage: "trophy.fill")
                         .font(.headline.weight(.heavy))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                         .foregroundStyle(.white)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
@@ -1400,6 +1448,8 @@ private struct StatChip: View {
     var body: some View {
         Label(text, systemImage: symbol)
             .font(.subheadline.weight(.bold))
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
             .background(Color(.secondarySystemGroupedBackground), in: Capsule())

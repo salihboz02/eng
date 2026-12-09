@@ -46,12 +46,32 @@ struct JourneyView: View {
         .scrollIndicators(.hidden)
         .foregroundStyle(.white)
         .background { NightBackground(dust: 70).ignoresSafeArea() }
+        // Gezinme çubuğu yok: kaydırınca içerik saatin ve pilin altına girmesin diye durum çubuğunun
+        // arkasında cam şerit ve altında yumuşak bir geçiş.
+        .overlay(alignment: .top) { StatusBarShade() }
         .environment(\.colorScheme, .dark)
         .sheet(item: $shareRequest) { request in
             ShareStudioView(request: request)
                 .environmentObject(model)
                 .environmentObject(premium)
         }
+    }
+}
+
+/// Durum çubuğunun arkasındaki cam şerit (yalnız güvenli alanın üstünü örter) ve altında kısa,
+/// yumuşak bir karartma. Dokunmaları ve VoiceOver'ı etkilemez.
+private struct StatusBarShade: View {
+    var body: some View {
+        VStack(spacing: 0) {
+            Color.clear
+                .frame(height: 0)
+                .background(.ultraThinMaterial, ignoresSafeAreaEdges: .top)
+            LinearGradient(colors: [Color.black.opacity(0.35), Color.black.opacity(0)],
+                           startPoint: .top, endPoint: .bottom)
+                .frame(height: 16)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
 
@@ -229,6 +249,7 @@ private struct QuestsCard: View {
                     .background(journey.bonusEarned() ? AnyShapeStyle(Glow.gradient)
                                                       : AnyShapeStyle(Color.white.opacity(0.1)),
                                 in: Circle())
+                    .accessibilityHidden(true)
                 Text(journey.bonusEarned() ? "Bonus kazanıldı" : "Üçünü de bitir")
                     .font(.subheadline.weight(.semibold))
                 Spacer()
@@ -255,6 +276,7 @@ private struct QuestRow: View {
                 .frame(width: 38, height: 38)
                 .background(done ? AnyShapeStyle(Glow.gradient) : AnyShapeStyle(Color.white.opacity(0.1)),
                             in: Circle())
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 6) {
                 Text(quest.title)
                     .font(.subheadline.weight(.semibold))
@@ -390,6 +412,8 @@ private struct BadgeTile: View {
                             .background(Color.black.opacity(0.55), in: Circle())
                     }
                 }
+                // Durum accessibilityValue'da ("Kazanıldı"/"Henüz kazanılmadı"); simge süs.
+                .accessibilityHidden(true)
             Text(badge.title)
                 .font(.caption.weight(.semibold))
                 .lineLimit(1)
