@@ -239,7 +239,7 @@ bilgisini diske değil, 24 saatlik bellek önbelleğine yazıyor; bu iyi.)
 
 ### Hesap ve yedekleme (sonradan eklendi)
 
-Ayarlar → Hesap: Apple ya da Google ile giriş, ilerlemenin Firestore'a yedeklenmesi
+Ayarlar → Hesap: Apple, Google ya da Facebook ile giriş, ilerlemenin Firestore'a yedeklenmesi
 (`ios/App/Account.swift`, kurulum [GIRIS.md](GIRIS.md)). SDK yok; Firebase'in REST arayüzü HTTPS ile.
 - Apple girişinde tek kullanımlık nonce (SHA-256), Google girişinde PKCE ve `state` denetimi.
 - Yenileme anahtarı yalnızca Keychain'de, "bu cihaz, ilk kilit açıldıktan sonra"; uygulama silinip
@@ -253,6 +253,22 @@ Ayarlar → Hesap: Apple ya da Google ile giriş, ilerlemenin Firestore'a yedekl
   ([GIRIS.md](GIRIS.md), 7. adım).
 - `GoogleService-Info.plist` repoya girmez (`.gitignore`, tarama betiği de yakalar); CI secret'tan
   yazar.
+- Facebook ile giriş (isteğe bağlı; yalnız `FACEBOOK_APP_ID` varsa görünür): SDK'sız implicit akış
+  (`response_type=token`, ASWebAuthenticationSession). PKCE ve nonce yok, koruma yalnızca rastgele
+  `state`: önce `state` doğrulanır (uymayan hata dönüşü sessizce yok sayılır), `access_token` yalnızca
+  adresin `#` parçasından okunur. İzinler yalnız `public_profile,email`.
+- Facebook erişim belirteci yalnızca bellekte: Firebase'e verilip bırakılır; Keychain'e, diske ya da
+  loga yazılmaz.
+- Hesap silinirken yeniden girişteki belirteçle `DELETE /me/permissions` çağrılır (Graph API sürümü
+  `FirebaseClient.facebookGraphVersion`); LIDA kullanıcının Facebook "Uygulamalar ve web siteleri"
+  listesinden kalkar. Hata yok sayılır (Apple'daki geri almayla aynı kalıp).
+- Facebook App Secret yalnızca Firebase konsolundadır; uygulamaya ve CI'a girmez. `FACEBOOK_APP_ID`
+  gizli değildir (Info.plist'e yazılır, IPA'da görünür); secret olması yalnızca isteğe bağlı açma içindir.
+- **Kabul edilen risk:** kötü niyetli bir uygulama aynı `client_id` ile Facebook giriş penceresi açıp
+  belirteç alabilir (Google akışıyla aynı sınıf; implicit akışta belirteç uygulamaya bağlanmaz).
+  Korunan veri düşük değerlidir (ilerleme yedeği). Önlemler: `fb<ID>://authorize/` Facebook'un geçerli
+  yönlendirme listesine ancak gerekirse eklenir; mağaza öncesi Firebase API anahtarı paket kimliğine
+  kısıtlanır.
 
 ## 3. CI'da yapılan değişiklikler (`.github/workflows/ios.yml`)
 

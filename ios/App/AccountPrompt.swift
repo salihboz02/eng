@@ -4,7 +4,7 @@ import Observation
 // Premium'dan sonra giriş daveti: satın alma ya da geri yükleme biter bitmez ödeme ekranının içinde,
 // giriş yapılmadıysa sonraki açılışlarda da (MainTabView) gelir. Kapatma düğmesi ve kaydırarak
 // kapatma yok; en altta küçük "Sonra". Giriş bu derlemede mümkün değilse (Firebase ayarı yok,
-// imzasız derlemede Google yok: `AccountStore.signInAvailable`) hiç açılmaz. Giriş isteğe bağlıdır;
+// imzasız derlemede Google da Facebook da yok: `AccountStore.signInAvailable`) hiç açılmaz. Giriş isteğe bağlıdır;
 // Premium Apple Hesabına bağlıdır, girişsiz de açık kalır.
 
 // MARK: - Sıklık

@@ -2,7 +2,7 @@ import SwiftUI
 import AuthenticationServices
 import MessageUI
 
-/// Ayarlar → Hesap: Apple ya da Google ile giriş, yedekleme, çıkış ve hesabı silme.
+/// Ayarlar → Hesap: Apple, Google ya da Facebook ile giriş, yedekleme, çıkış ve hesabı silme.
 struct AccountSection: View {
     @EnvironmentObject private var account: AccountStore
     @EnvironmentObject private var model: AppModel
@@ -113,6 +113,7 @@ struct AccountSection: View {
         switch user.provider {
         case .apple: appleDelete = true
         case .google: Task { await google(forDelete: true) }
+        case .facebook: Task { await facebook(forDelete: true) }
         }
     }
 
@@ -158,11 +159,29 @@ struct AccountSection: View {
             account.reportAuthError(error)
         }
     }
+
+    // MARK: - Facebook
+
+    private func facebook(forDelete: Bool) async {
+        guard let request = account.facebookRequest() else { return }
+        do {
+            let callback = try await webAuthenticationSession.authenticate(using: request.url,
+                                                                           callbackURLScheme: request.scheme)
+            if forDelete {
+                await account.deleteWithFacebook(callback: callback, request: request)
+            } else {
+                await account.completeFacebook(callback: callback, request: request, model: model)
+            }
+        } catch {
+            account.reportAuthError(error)
+        }
+    }
 }
 
 // MARK: - Ortak giriş parçaları
 
-/// Apple (imzasız SIDELOAD derlemesinde gizli) ve Google ile giriş düğmeleri, sürerken dönen çark.
+/// Apple (imzasız SIDELOAD derlemesinde gizli), Google ve Facebook ile giriş düğmeleri (Google ve
+/// Facebook yalnız ayarlıysa), sürerken dönen çark.
 /// Ayarlar → Hesap ve giriş daveti (AccountPromptView) kullanır. Ortamda `AccountStore` ve
 /// `AppModel` olmalı. `card`: liste dışında (davet ekranı) büyük, tam genişlik düğmeler.
 struct SignInButtons: View {
@@ -186,32 +205,41 @@ struct SignInButtons: View {
         .disabled(account.busy)
         #endif
         if account.supportsGoogle {
-            if card {
-                Button {
-                    Task { await google() }
-                } label: {
-                    Label("Google ile giriş yap", systemImage: "g.circle.fill")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 50)
-                        .background(Color.primary.opacity(0.08),
-                                    in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                        .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                }
-                .buttonStyle(.plain)
-                .disabled(account.busy)
-            } else {
-                Button {
-                    Task { await google() }
-                } label: {
-                    Label("Google ile giriş yap", systemImage: "g.circle.fill")
-                }
-                .disabled(account.busy)
+            providerButton(Label("Google ile giriş yap", systemImage: "g.circle.fill")) {
+                Task { await google() }
+            }
+        }
+        if account.supportsFacebook {
+            providerButton(Label("Facebook ile giriş yap", systemImage: "f.circle.fill")) {
+                Task { await facebook() }
             }
         }
         if account.busy {
             ProgressView()
                 .frame(maxWidth: .infinity)
+        }
+    }
+
+    /// Google/Facebook düğmesi: davet ekranında (`card`) büyük ve tam genişlik, listede düz satır.
+    @ViewBuilder
+    private func providerButton(_ label: Label<Text, Image>, action: @escaping () -> Void) -> some View {
+        if card {
+            Button(action: action) {
+                label
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 50)
+                    .background(Color.primary.opacity(0.08),
+                                in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            }
+            .buttonStyle(.plain)
+            .disabled(account.busy)
+        } else {
+            Button(action: action) {
+                label
+            }
+            .disabled(account.busy)
         }
     }
 
@@ -221,6 +249,17 @@ struct SignInButtons: View {
             let callback = try await webAuthenticationSession.authenticate(using: request.url,
                                                                            callbackURLScheme: request.scheme)
             await account.completeGoogle(callback: callback, request: request, model: model)
+        } catch {
+            account.reportAuthError(error)
+        }
+    }
+
+    private func facebook() async {
+        guard let request = account.facebookRequest() else { return }
+        do {
+            let callback = try await webAuthenticationSession.authenticate(using: request.url,
+                                                                           callbackURLScheme: request.scheme)
+            await account.completeFacebook(callback: callback, request: request, model: model)
         } catch {
             account.reportAuthError(error)
         }

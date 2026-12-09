@@ -11,6 +11,9 @@ settings:
   base:
     BUNDLE_PREFIX: com.example          # CI'da BUNDLE_PREFIX secret'ı ile değişir
     APP_GROUP: group.$(BUNDLE_PREFIX).eng
+    # Facebook ile giriş (docs/GIRIS.md). CI isteğe bağlı FACEBOOK_APP_ID secret'ını yapı ayarı olarak
+    # verir; boşsa Info.plist'teki FacebookAppID boş kalır ve Facebook düğmesi görünmez.
+    FACEBOOK_APP_ID: ""
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "5.0"
@@ -46,6 +49,10 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         AppGroup: $(APP_GROUP)
+        # Facebook ile giriş (App/Account.swift). Geri dönüş şeması fb<kimlik> URL türü olarak kayıtlı
+        # değil: ASWebAuthenticationSession onu kendisi yakalar (Google'ın şeması gibi); böylece değer
+        # boşken de "fb" diye anlamsız bir şema kaydedilmez.
+        FacebookAppID: $(FACEBOOK_APP_ID)
         ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]

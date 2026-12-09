@@ -107,11 +107,12 @@ klasör, Xcode hedefleri (Eng, EngWidget), paket kimliği, Keychain servisi (`po
   11–50 Premium; Premium biterse süren gün bitirilebilir, yenisi başlamaz.
   İmzasız CI derlemesi `SIDELOAD` derleme bayrağıyla gelir: satın alma çalışmadığı için Premium
   Ayarlar → Destek ve hakkında → Geliştirici'den açılır/kapanır; TestFlight/App Store derlemesinde bu kod yok.
-- Hesap (isteğe bağlı): `App/Account.swift` (Firebase Auth + Firestore REST, SDK yok; Apple ve Google
-  ile giriş, yedek `users/{uid}` belgesinde), arayüz `App/AccountSection.swift` (Ayarlar → Hesap; geri
+- Hesap (isteğe bağlı): `App/Account.swift` (Firebase Auth + Firestore REST, SDK yok; Apple, Google ve
+  Facebook ile giriş (Google/Facebook ASWebAuthenticationSession ile; Facebook yalnızca isteğe bağlı
+  `FACEBOOK_APP_ID` secret'ı → Info.plist `FacebookAppID` varsa görünür), yedek `users/{uid}` belgesinde), arayüz `App/AccountSection.swift` (Ayarlar → Hesap; geri
   bildirim penceresi Ayarlar → Destek ve hakkında'da). Firebase ayarı `ios/App/GoogleService-Info.plist` commit edilmez; CI
   `FIREBASE_PLIST_B64` secret'ından yazar, yoksa giriş kapalı derlenir. SIDELOAD'da Apple ile giriş
-  gizli. Kurulum: `docs/GIRIS.md`. Geri bildirim adresi `Brand.feedbackEmail`.
+  gizli. Kurulum: `docs/GIRIS.md` (adım adım: `docs/APPLE_KURULUM.md`, `docs/FACEBOOK_KURULUM.md`). Geri bildirim adresi `Brand.feedbackEmail`.
 - Mağaza: metinler `docs/MAGAZA.md`, gizlilik `docs/GIZLILIK.md` (kopyası `site/gizlilik.html`,
   birlikte güncellenir), güvenlik denetimi `docs/GUVENLIK.md`. Asıl site https://lida.media/ (QR kod
   `Brand.shareURL`, uygulamadaki gizlilik bağlantısı `Links.privacy` = `#privacy`, koşullar `#terms`):

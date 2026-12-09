@@ -4,7 +4,7 @@ import AuthenticationServices
 import CryptoKit
 import Security
 
-// İsteğe bağlı hesap: Apple ya da Google ile giriş ve ilerlemenin buluta yedeklenmesi.
+// İsteğe bağlı hesap: Apple, Google ya da Facebook ile giriş ve ilerlemenin buluta yedeklenmesi.
 // Firebase Authentication ve Cloud Firestore'un REST arayüzü kullanılır; SDK yok.
 // Kurulum (Firebase projesi, GitHub secret'ı): docs/GIRIS.md
 
@@ -18,6 +18,9 @@ struct FirebaseConfig {
     let projectID: String
     let googleClientID: String?
     let reversedClientID: String?
+    /// Facebook Uygulama Kimliği (yalnız rakam). Info.plist'teki FacebookAppID anahtarından gelir; CI onu
+    /// isteğe bağlı FACEBOOK_APP_ID secret'ından yapı ayarı olarak verir. Boşsa Facebook ile giriş kapalı.
+    let facebookAppID: String?
 
     static let current: FirebaseConfig? = {
         guard let url = Bundle.main.url(forResource: "GoogleService-Info", withExtension: "plist"),
@@ -30,28 +33,48 @@ struct FirebaseConfig {
         let reversed = plist["REVERSED_CLIENT_ID"] as? String
         return FirebaseConfig(apiKey: apiKey, projectID: projectID,
                               googleClientID: (client?.isEmpty ?? true) ? nil : client,
-                              reversedClientID: (reversed?.isEmpty ?? true) ? nil : reversed)
+                              reversedClientID: (reversed?.isEmpty ?? true) ? nil : reversed,
+                              facebookAppID: facebookAppIDFromInfo())
     }()
 
+    /// Info.plist'teki FacebookAppID; boş ya da yalnız rakam değilse (ör. açılmamış "$(...)") nil.
+    private static func facebookAppIDFromInfo() -> String? {
+        let raw = (Bundle.main.object(forInfoDictionaryKey: "FacebookAppID") as? String) ?? ""  // l10n-ignore
+        let value = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !value.isEmpty, value.allSatisfy({ $0.isASCII && $0.isNumber }) else { return nil }
+        return value
+    }
+
     var supportsGoogle: Bool { googleClientID != nil && reversedClientID != nil }
+    var supportsFacebook: Bool { facebookAppID != nil }
 }
 
 // MARK: - Kullanıcı
 
 /// Giriş yapmış kullanıcı. Anahtar zincirinde (Keychain) saklanır; yenileme anahtarı içerir.
+/// Sağlayıcı yedeğe (Backup) yazılmaz. Kayıtlı kullanıcının sağlayıcısı bu sürümün tanımadığı bir değerse
+/// çözme hata verir ve AccountStore oturumu sessizce kapatır (çökmez); kullanıcı yeniden giriş yapar.
 struct AccountUser: Codable, Equatable {
     enum Provider: String, Codable {
         case apple = "apple.com"
         case google = "google.com"
+        case facebook = "facebook.com"
 
         var title: String {
             switch self {
             case .apple: return "Apple"  // l10n-ignore
             case .google: return "Google"  // l10n-ignore
+            case .facebook: return "Facebook"  // l10n-ignore
             }
         }
 
-        var symbol: String { self == .apple ? "applelogo" : "g.circle.fill" }
+        var symbol: String {
+            switch self {
+            case .apple: return "applelogo"
+            case .google: return "g.circle.fill"
+            case .facebook: return "f.circle.fill"
+            }
+        }
     }
 
     var uid: String
@@ -212,9 +235,16 @@ struct FirebaseClient {
 
     // MARK: Kimlik
 
-    /// Apple ya da Google'ın kimlik belirteciyle Firebase'e girer (hesap yoksa açılır).
+    /// Sağlayıcının belirteciyle Firebase'e girer (hesap yoksa açılır). Apple ve Google kimlik belirteci
+    /// (id_token), Facebook erişim belirteci (access_token) verir.
     func signIn(idpToken: String, provider: AccountUser.Provider, nonce: String?) async throws -> Session {
-        var postBody = "id_token=\(idpToken)&providerId=\(provider.rawValue)"
+        var postBody: String
+        switch provider {
+        case .facebook:
+            postBody = "access_token=\(Self.percentEncode(idpToken))&providerId=\(provider.rawValue)"
+        case .apple, .google:
+            postBody = "id_token=\(idpToken)&providerId=\(provider.rawValue)"
+        }
         if let nonce { postBody += "&nonce=\(nonce)" }
         let json = try await send(
             "https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key=\(config.apiKey)",
@@ -254,6 +284,13 @@ struct FirebaseClient {
         _ = try await send("https://identitytoolkit.googleapis.com/v1/accounts:revokeToken?key=\(config.apiKey)",
                            json: ["providerId": "apple.com", "tokenType": "CODE",
                                   "token": authorizationCode, "idToken": idToken])
+    }
+
+    /// Hesap silinirken LIDA'nın Facebook iznini geri alır (Facebook'ta "Uygulamalar ve web siteleri"nden
+    /// kalkar). Belirteç yalnızca bu istekte kullanılır; loglanmaz, saklanmaz.
+    func revokeFacebook(accessToken: String) async throws {
+        let address = "https://graph.facebook.com/\(Self.facebookGraphVersion)/me/permissions"  // l10n-ignore
+        _ = try await send(address, method: "DELETE", bearer: accessToken)
     }
 
     // MARK: Google girişi (OAuth, PKCE)
@@ -303,6 +340,70 @@ struct FirebaseClient {
                                          "code_verifier": request.verifier])
         guard let idToken = json["id_token"] as? String else { throw Failure(code: "NO_ID_TOKEN") }
         return idToken
+    }
+
+    // MARK: Facebook girişi (OAuth, belirteç akışı; SDK yok)
+
+    struct FacebookRequest {
+        let url: URL
+        /// Geri dönüş şeması: fb<Uygulama Kimliği>. ASWebAuthenticationSession bu şemayı kendisi yakalar;
+        /// Info.plist'te URL türü olarak kayıtlı olması gerekmez (Google'ınki de kayıtlı değil).
+        let scheme: String
+        let state: String
+    }
+
+    /// Graph API sürümü (giriş penceresi ve izin geri alma). Facebook bir sürümü ~2 yıl destekler;
+    /// o kadar zamanda bir buradan güncellenir.
+    static let facebookGraphVersion = "v23.0"  // l10n-ignore
+
+    func facebookRequest() -> FacebookRequest? {
+        guard let appID = config.facebookAppID,
+              var components = URLComponents(string: "https://www.facebook.com/\(Self.facebookGraphVersion)/dialog/oauth")
+        else { return nil }
+        let scheme = "fb\(appID)"
+        let state = Self.randomString(24)
+        components.queryItems = [
+            URLQueryItem(name: "client_id", value: appID),
+            URLQueryItem(name: "redirect_uri", value: "\(scheme)://authorize/"),
+            URLQueryItem(name: "response_type", value: "token"),
+            URLQueryItem(name: "scope", value: "public_profile,email"),  // l10n-ignore
+            URLQueryItem(name: "state", value: state),
+        ]
+        guard let url = components.url else { return nil }
+        return FacebookRequest(url: url, scheme: scheme, state: state)
+    }
+
+    /// Facebook'un geri dönüş adresinden erişim belirtecini (access_token) okur. Önce `state` doğrulanır.
+    /// Belirteç yalnızca adresin parçasından (#...) okunur; hata ise sorguda (?error=...) ya da parçada
+    /// olabilir. Kullanıcı izni reddettiyse ya da `state`'i uymayan bir hata dönüşüyse "USER_CANCELED"
+    /// (sessiz geçilir). Belirteç loglanmaz, saklanmaz.
+    func facebookAccessToken(callback: URL, request: FacebookRequest) throws -> String {
+        let components = URLComponents(url: callback, resolvingAgainstBaseURL: false)
+        // Parça elle ayrıştırılır (ad=değer&...); Facebook bazen sona "#_=_" ekler, zararsız.
+        let fragmentItems: [URLQueryItem] = (components?.percentEncodedFragment ?? "")
+            .split(separator: "&")
+            .map { pair in
+                let parts = pair.split(separator: "=", maxSplits: 1, omittingEmptySubsequences: false)
+                let name = String(parts[0]).removingPercentEncoding ?? String(parts[0])
+                let raw = parts.count > 1 ? String(parts[1]) : ""
+                return URLQueryItem(name: name, value: raw.removingPercentEncoding ?? raw)
+            }
+        let items = (components?.queryItems ?? []) + fragmentItems
+        func value(_ name: String) -> String? { items.first { $0.name == name }?.value }
+        let error = value("error")
+        guard value("state") == request.state else {
+            // State'i olmayan ya da uymayan bir hata dönüşü bu isteğe ait değil: sessizce iptal.
+            throw Failure(code: error == nil ? "STATE_MISMATCH" : "USER_CANCELED")
+        }
+        if let error {
+            if error == "access_denied" || value("error_reason") == "user_denied" {
+                throw Failure(code: "USER_CANCELED")
+            }
+            throw Failure(code: error)
+        }
+        guard let token = fragmentItems.first(where: { $0.name == "access_token" })?.value, !token.isEmpty
+        else { throw Failure(code: "NO_ACCESS_TOKEN") }
+        return token
     }
 
     // MARK: Yedek (Firestore: users/{uid}; kurallar yalnızca sahibine izin verir)
@@ -404,12 +505,14 @@ struct FirebaseClient {
     }
 
     private static func formEncode(_ form: [String: String]) -> String {
+        form.map { key, value in "\(key)=\(percentEncode(value))" }
+            .joined(separator: "&")
+    }
+
+    private static func percentEncode(_ value: String) -> String {
         var allowed = CharacterSet.alphanumerics
         allowed.insert(charactersIn: "-._~")
-        return form.map { key, value in
-            "\(key)=\(value.addingPercentEncoding(withAllowedCharacters: allowed) ?? value)"
-        }
-        .joined(separator: "&")
+        return value.addingPercentEncoding(withAllowedCharacters: allowed) ?? value
     }
 }
 
@@ -457,14 +560,15 @@ final class AccountStore: ObservableObject {
 
     var isConfigured: Bool { client != nil }
     var supportsGoogle: Bool { client?.config.supportsGoogle ?? false }
+    var supportsFacebook: Bool { client?.config.supportsFacebook ?? false }
 
     /// Bu derlemede giriş yapılabilir mi? Firebase ayarı yoksa hayır; imzasız (SIDELOAD) derlemede
-    /// Apple ile giriş gizli olduğundan yalnız Google ayarlıysa. Giriş daveti (AccountPrompt.swift)
-    /// buna bakar: giriş mümkün değilse hiç açılmaz.
+    /// Apple ile giriş gizli olduğundan yalnız Google ya da Facebook ayarlıysa. Giriş daveti
+    /// (AccountPrompt.swift) buna bakar: giriş mümkün değilse hiç açılmaz.
     var signInAvailable: Bool {
         guard isConfigured else { return false }
         #if SIDELOAD
-        return supportsGoogle
+        return supportsGoogle || supportsFacebook
         #else
         return true
         #endif
@@ -527,9 +631,24 @@ final class AccountStore: ObservableObject {
         }
     }
 
-    /// Giriş penceresi kapatıldıysa sessiz kal; başka bir hatayı göster.
+    // MARK: Facebook
+
+    func facebookRequest() -> FirebaseClient.FacebookRequest? { client?.facebookRequest() }
+
+    func completeFacebook(callback: URL, request: FirebaseClient.FacebookRequest, model: AppModel) async {
+        guard let client else { return }
+        do {
+            let token = try client.facebookAccessToken(callback: callback, request: request)
+            await signIn(idpToken: token, provider: .facebook, nonce: nil, name: nil, model: model)
+        } catch {
+            reportAuthError(error)
+        }
+    }
+
+    /// Giriş penceresi kapatıldıysa (ya da Facebook'ta izin verilmediyse) sessiz kal; başka bir hatayı göster.
     func reportAuthError(_ error: Error) {
         if let webError = error as? ASWebAuthenticationSessionError, webError.code == .canceledLogin { return }
+        if (error as? FirebaseClient.Failure)?.code == "USER_CANCELED" { return }
         report(error)
     }
 
@@ -696,6 +815,16 @@ final class AccountStore: ObservableObject {
         }
     }
 
+    func deleteWithFacebook(callback: URL, request: FirebaseClient.FacebookRequest) async {
+        guard let client else { return }
+        do {
+            let token = try client.facebookAccessToken(callback: callback, request: request)
+            await deleteAccount(idpToken: token, nonce: nil, appleCode: nil)
+        } catch {
+            reportAuthError(error)
+        }
+    }
+
     /// Hesabı ve buluttaki yedeği siler. Önce aynı hesapla yeniden giriş istenir: Firebase yakın
     /// zamanda giriş ister, Apple da yetkinin geri alınmasını ister.
     private func deleteAccount(idpToken: String, nonce: String?, appleCode: String?) async {
@@ -708,6 +837,10 @@ final class AccountStore: ObservableObject {
             try? await client.deleteBackup(uid: fresh.uid, idToken: fresh.idToken)
             if user.provider == .apple, let appleCode {
                 try? await client.revokeApple(authorizationCode: appleCode, idToken: fresh.idToken)
+            }
+            if user.provider == .facebook {
+                // Yeniden girişteki erişim belirteciyle Facebook izni geri alınır; hata yok sayılır.
+                try? await client.revokeFacebook(accessToken: idpToken)
             }
             try await client.deleteAccount(idToken: fresh.idToken)
             signOut()

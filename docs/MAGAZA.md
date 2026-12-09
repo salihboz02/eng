@@ -15,7 +15,7 @@ Karakter sınırları App Store Connect'inkiler; parantez içindeki sayılar met
 | Kategori | Eğitim (birincil), Başvuru (ikincil) | |
 | Yaş derecesi | 4+ | Reklam, sohbet, kullanıcılar arası içerik yok. YDT seçimi lise öğrencisi kullanıcıları ima eder; uygulama 4+ kalır ve veri toplamaz (yedek isteğe bağlı) |
 | Fiyat | Ücretsiz, uygulama içi satın alma var | |
-| Uygulama gizliliği | Giriş açıksa e-posta, kullanıcı kimliği, ilerleme yedeği; takip yok | [Aşağıda](#uygulama-gizliliği-app-privacy) · [GIZLILIK.md](GIZLILIK.md) |
+| Uygulama gizliliği | Giriş açıksa e-posta, ad, kullanıcı kimliği, ilerleme yedeği; takip yok | [Aşağıda](#uygulama-gizliliği-app-privacy) · [GIZLILIK.md](GIZLILIK.md) |
 
 **Ad müsait mi?** App Store'da aynı ad başka uygulamadaysa kayıt açılmaz. Kayıt açarken
 aşağıdaki "LIDA: Kelime Öğren" adını dene; olmazsa "LIDA – Kelime Widget'ı" ya da "LIDA Words".
@@ -146,8 +146,8 @@ Her gün yeni bir kelime: 48 temalı widget'lar, günlük görevler, oyunlar ve 
 > WhatsApp durumu için hazır kartlarla paylaş.
 >
 > GİZLİLİĞİN SENİN
-> Hesap gerekmez, reklam yok, takip yok. İlerlemen telefonunda durur; istersen Apple ya da
-> Google ile girip buluta yedeklersin.
+> Hesap gerekmez, reklam yok, takip yok. İlerlemen telefonunda durur; istersen Apple, Google ya da
+> Facebook ile girip buluta yedeklersin.
 >
 > LIDA PREMIUM
 > Bütün kategoriler (Duygular ve ilişkiler, İş, Seyahat, Sağlık, Mühendislik, Akademik/YDS), bütün
@@ -220,7 +220,7 @@ sky where every word you learn becomes a star.
 >
 > YOUR PRIVACY
 > No account needed, no ads, no tracking. Your progress stays on your iPhone, or sign in with
-> Apple or Google to back it up.
+> Apple, Google or Facebook to back it up.
 >
 > LIDA PREMIUM
 > All categories, all themes, every section of the exam packs, days 11–50 of the roadmap, medium
@@ -267,6 +267,7 @@ App Store Connect → Uygulama Gizliliği. Bu yanıtlar giriş açık derlemeye 
 | Veri türü | Ne için | Kimliğe bağlı | Takip |
 |---|---|---|---|
 | İletişim bilgisi → E-posta adresi | Uygulama işlevi (hesap) | Evet | Hayır |
+| İletişim bilgisi → Ad | Uygulama işlevi (hesap) | Evet | Hayır |
 | Tanımlayıcılar → Kullanıcı kimliği | Uygulama işlevi (hesap) | Evet | Hayır |
 | Kullanıcı içeriği → Diğer kullanıcı içeriği | Uygulama işlevi (ilerleme yedeği) | Evet | Hayır |
 
@@ -276,7 +277,7 @@ uyduğu için ayrıca beyan gerekmez. Aynı bilgiler `ios/Shared/PrivacyInfo.xcp
 
 ## İnceleme notu (App Review)
 
-> LIDA hesap gerektirmez. Ayarlar → Hesap'taki Apple ya da Google ile giriş isteğe bağlıdır
+> LIDA hesap gerektirmez. Ayarlar → Hesap'taki Apple, Google ya da Facebook ile giriş isteğe bağlıdır
 > ve yalnızca ilerlemeyi yedekler; hesap aynı yerden "Hesabı sil" ile uygulamanın içinde silinir.
 > Premium özellikleri denemek için ödeme ekranındaki sandbox satın alma kullanılabilir.
 > Ödeme ekranı her zaman kapatılabilir; ücretsiz sürüm tam kullanılabilir. Kamera kelime avı ve

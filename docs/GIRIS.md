@@ -1,7 +1,10 @@
 # Giriş ve bulut yedeği (Firebase) kurulumu
 
-Ayarlar → Hesap'taki Apple ve Google ile giriş Firebase'i kullanır. Kurulum yapılmazsa uygulama
+Ayarlar → Hesap'taki Apple, Google ve Facebook ile giriş Firebase'i kullanır. Kurulum yapılmazsa uygulama
 girişsiz derlenir ve geri kalan her şey aynen çalışır. Bütün adımlar ücretsiz (Firebase Spark planı).
+
+Ekran ekran, tıklama tıklama anlatım: Apple için [APPLE_KURULUM.md](APPLE_KURULUM.md), Facebook için
+[FACEBOOK_KURULUM.md](FACEBOOK_KURULUM.md).
 
 ## 1. Firebase projesi
 
@@ -13,9 +16,10 @@ girişsiz derlenir ve geri kalan her şey aynen çalışır. Bütün adımlar ü
 Authentication → **Başlayın** → **Oturum açma yöntemi**:
 - **Google**: Etkinleştir, listeden bir destek e-postası seç, Kaydet.
 - **Apple**: Etkinleştir, Kaydet. Diğer alanları şimdilik boş bırak (7. adım).
+- **Facebook** (isteğe bağlı): 8. adım.
 
 Authentication → **Ayarlar** → **Kullanıcı hesabı bağlama** → "Her kimlik sağlayıcı için birden
-fazla hesap oluştur" seç. Böylece aynı e-postayla Apple ve Google ayrı hesap olur, giriş takılmaz.
+fazla hesap oluştur" seç. Böylece aynı e-postayla Apple, Google ve Facebook ayrı hesap olur, giriş takılmaz.
 
 ## 3. iOS uygulaması ve ayar dosyası
 
@@ -78,7 +82,7 @@ Sonraki push'ta CI logunda "Firebase ayarı yazıldı (giriş açık)" görünü
 
 ## 6. Telefonda dene
 
-- İmzasız deneme derlemesinde (iloader) yalnızca **Google ile giriş** var. Ücretsiz Apple hesabı
+- İmzasız deneme derlemesinde (iloader) yalnızca **Google ile giriş** (ve ayarlıysa **Facebook ile giriş**) var. Ücretsiz Apple hesabı
   "Apple ile giriş" iznini veremediği için o düğme gizli.
 - Ayarlar → Hesap → Google ile giriş yap → Şimdi yedekle. Firestore'da `users/<kimlik>` belgesi
   görünmeli.
@@ -98,3 +102,35 @@ Sonraki push'ta CI logunda "Firebase ayarı yazıldı (giriş açık)" görünü
 
    Deneme derlemesinde iloader paket kimliğini değiştirdiği için bu kısıtlamayı mağaza
    sürümünden önce yap.
+
+## 8. Facebook ile giriş (isteğe bağlı)
+
+Ücretsiz (Facebook geliştirici hesabı ve Facebook Girişi ücret istemez). Ayarlanmazsa Facebook düğmesi
+hiç görünmez. SDK yok; giriş Safari penceresinde yapılır.
+
+1. <https://developers.facebook.com> → **Uygulamalarım** → **Uygulama oluştur** → kullanım durumu
+   **"Facebook Girişi ile kimlik doğrulama ve veri isteme"** (uygulama türü sorulursa **Tüketici**) → ad: `LIDA`.
+2. Sol menü → **Facebook Girişi** (Kullanım durumları → Özelleştir) → izinlerde `public_profile` ve
+   `email` olsun. Bu ikisi için Uygulama İncelemesi gerekmez.
+3. **Ayarlar → Temel** → en alttaki **Platform ekle → iOS** → Paket kimliği: `<BUNDLE_PREFIX>.eng`
+   (şimdilik `com.example.eng`) → Kaydet.
+4. Aynı sayfada:
+   - **Uygulama Kimliği** ve **Uygulama Gizli Anahtarı**'nı (Göster) not al;
+   - Gizlilik Politikası URL'si: `https://lida.media/#privacy`;
+   - Kullanıcı verisi silme → **Veri silme talimatları URL'si**: `https://lida.media/#privacy`
+     (gizlilik metni "Ayarlar → Hesap → Hesabı sil"i anlatır);
+   - kategori ve uygulama simgesi (1024×1024) → **Değişiklikleri kaydet**.
+5. Firebase → Authentication → **Oturum açma yöntemi** → **Yeni sağlayıcı ekle → Facebook** →
+   Etkinleştir → Uygulama Kimliği ve Uygulama Gizli Anahtarı'nı yapıştır. Altta görünen
+   **OAuth yönlendirme URI'sini** (`https://<proje>.firebaseapp.com/__/auth/handler`) kopyala → Kaydet.
+6. Facebook → **Facebook Girişi → Ayarlar** → **Geçerli OAuth Yönlendirme URI'leri**'ne 5. adımdaki
+   adresi yapıştır. "İstemci OAuth Girişi" ve "Web OAuth Girişi" açık olsun → Değişiklikleri kaydet.
+   Girişte "URL engellendi" hatası çıkarsa ayrıntılar ve çözüm [FACEBOOK_KURULUM.md](FACEBOOK_KURULUM.md),
+   7. adım ("Çıkabilecek hatalar").
+7. GitHub → **Settings → Secrets and variables → Actions → New repository secret** →
+   Name: `FACEBOOK_APP_ID`, Secret: yalnızca Uygulama Kimliği (rakamlar). Gizli anahtar GitHub'a
+   **konmaz**; yalnızca Firebase'de durur.
+8. Sonraki push'ta Ayarlar → Hesap'ta "Facebook ile giriş yap" görünür. Uygulama **Geliştirme**
+   modundayken yalnızca uygulamada rolü olanlar (sen ve eklediğin test kullanıcıları) giriş yapabilir.
+9. Herkese açmak için Facebook panelinin üstündeki **Yayınla / Canlı** düğmesiyle uygulamayı **Canlı**
+   moda al (gizlilik ve veri silme adresleri girilmiş olmalı).

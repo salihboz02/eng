@@ -120,7 +120,7 @@ jobs:
         working-directory: .
         run: python3 tools/build_strings.py --github
 
-      # İsteğe bağlı hesap (Apple/Google ile giriş) için Firebase ayarı (docs/GIRIS.md). Secret yoksa
+      # İsteğe bağlı hesap (Apple/Google/Facebook ile giriş) için Firebase ayarı (docs/GIRIS.md). Secret yoksa
       # ya da bozuksa giriş kapalı derlenir (uyarı); TestFlight'ta bozuk secret derlemeyi durdurur.
       # Dosya commit edilmez; secret'ın değeri loga yazılmaz.
       - name: Firebase ayarını yaz (varsa)
@@ -149,13 +149,17 @@ jobs:
 
       # SIDELOAD: satın alma çalışmadığı için Premium, Ayarlar → Geliştirici'den açılıp
       # kapanır. TestFlight/App Store derlemesinde bu bayrak yoktur.
+      # FACEBOOK_APP_ID (isteğe bağlı secret): Facebook ile giriş; yoksa boş, düğme görünmez.
       - name: iPhone için imzasız derle
+        env:
+          FACEBOOK_APP_ID: ${{ secrets.FACEBOOK_APP_ID }}
         run: |
           set -o pipefail
           mkdir -p build
           xcodebuild -project Eng.xcodeproj -scheme Eng -configuration Release \
             -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/dd \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            FACEBOOK_APP_ID="${FACEBOOK_APP_ID:-}" \
             SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) SIDELOAD' \
             build 2>&1 | tee build/xcodebuild.log | tail -40
 
@@ -220,12 +224,15 @@ jobs:
         if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
         continue-on-error: true
         id: testbuild
+        env:
+          FACEBOOK_APP_ID: ${{ secrets.FACEBOOK_APP_ID }}
         run: |
           set -o pipefail
           xcodebuild -project Eng.xcodeproj -scheme Eng -configuration Release \
             -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/dd-test \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             BUNDLE_PREFIX=com.example.test \
+            FACEBOOK_APP_ID="${FACEBOOK_APP_ID:-}" \
             SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) SIDELOAD DRIVER' \
             build 2>&1 | tee build/xcodebuild-test.log | tail -20
 
@@ -352,7 +359,7 @@ jobs:
         working-directory: .
         run: python3 tools/build_strings.py --github
 
-      # İsteğe bağlı hesap (Apple/Google ile giriş) için Firebase ayarı (docs/GIRIS.md). Secret yoksa
+      # İsteğe bağlı hesap (Apple/Google/Facebook ile giriş) için Firebase ayarı (docs/GIRIS.md). Secret yoksa
       # ya da bozuksa giriş kapalı derlenir (uyarı); TestFlight'ta bozuk secret derlemeyi durdurur.
       # Dosya commit edilmez; secret'ın değeri loga yazılmaz.
       - name: Firebase ayarını yaz (varsa)
@@ -401,6 +408,8 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           BUILD_NUMBER: ${{ github.run_number }}
+          # İsteğe bağlı: Facebook ile giriş (docs/GIRIS.md); secret yoksa boş, düğme görünmez.
+          FACEBOOK_APP_ID: ${{ secrets.FACEBOOK_APP_ID }}
         run: |
           set -o pipefail
           AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey.p8"
@@ -409,6 +418,7 @@ jobs:
             -destination 'generic/platform=iOS' -archivePath build/Eng.xcarchive \
             DEVELOPMENT_TEAM="$TEAM_ID" BUNDLE_PREFIX="$BUNDLE_PREFIX" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            FACEBOOK_APP_ID="${FACEBOOK_APP_ID:-}" \
             "${AUTH[@]}" archive | tail -60
 
       # Ayarlar → Geliştirici'deki Premium anahtarı yalnızca SIDELOAD derlemesinin kodu;

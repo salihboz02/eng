@@ -35,12 +35,12 @@
 
   <main>
     <h1>Gizlilik Politikası</h1>
-    <p class="date">Son güncelleme: 8 Aralık 2026 · <a href="#en" hreflang="en">English</a></p>
+    <p class="date">Son güncelleme: 9 Aralık 2026 · <a href="#en" hreflang="en">English</a></p>
 
     <p>LIDA, kilit ekranında, ana ekranda ve uygulamada her gün yeni bir kelime gösteren bir iPhone
       uygulamasıdır (eski adları: Polyglow, eng). LIDA'yı hesap açmadan kullanabilirsin; <strong>giriş yapmazsan LIDA hiçbir
-      kişisel veri toplamaz.</strong> Reklam göstermez, analiz veya takip aracı kullanmaz. İstersen Apple ya da
-      Google ile giriş yapıp ilerlemeni yedekleyebilirsin; o zaman aşağıdaki "Hesap ve yedekleme" bölümü geçerlidir.</p>
+      kişisel veri toplamaz.</strong> Reklam göstermez, analiz veya takip aracı kullanmaz. İstersen Apple, Google ya da
+      Facebook ile giriş yapıp ilerlemeni yedekleyebilirsin; o zaman aşağıdaki "Hesap ve yedekleme" bölümü geçerlidir.</p>
 
     <h2>Telefonunda saklananlar</h2>
     <ul>
@@ -80,18 +80,25 @@
       diline çevrilir. LIDA bu metni kendi sunucusuna göndermez.</p>
 
     <h2>Hesap ve yedekleme (isteğe bağlı)</h2>
-    <p>Ayarlar'dan Apple ya da Google ile giriş yaparsan:</p>
+    <p>Ayarlar'dan Apple, Google ya da Facebook ile giriş yaparsan:</p>
     <ul>
-      <li>giriş, Google'ın Firebase Authentication hizmetiyle yapılır. Firebase'e bir kullanıcı kimliği ve
-        e-posta adresin kaydedilir (Apple ile girişte "E-postamı Gizle"yi seçersen Apple'ın verdiği gizli
-        adres kullanılır);</li>
+      <li>giriş, Google'ın Firebase Authentication hizmetiyle yapılır. Firebase'e bir kullanıcı kimliği, giriş
+        yaptığın hizmetin (Apple, Google ya da Facebook) sana verdiği kullanıcı kimliği ve e-posta adresin
+        kaydedilir (Apple ile girişte "E-postamı Gizle"yi seçersen Apple'ın verdiği gizli adres kullanılır).
+        Google ya da Facebook ile girişte, bu hizmet paylaşırsa genel profilindeki adın ve profil fotoğrafının
+        bağlantısı da Firebase'e kaydedilir. Facebook ile girişte LIDA yalnızca genel profilini ve e-posta
+        adresini ister. LIDA Facebook'ta senin adına paylaşım yapmaz, arkadaş listene ya da paylaşımlarına
+        erişmez. Giriş Facebook üzerinden yapıldığı için Facebook'un kendi gizlilik koşulları da geçerlidir;</li>
       <li>ilerlemen (ayarların, bildiğin kelimeler, XP, seri, görevler, rozetler, yıldızlar, tekrar
         kutuları, yol haritası ilerlemesi, oyun rekorları, kelime avı koleksiyonu) başka bir telefonda geri gelebilmesi için Google Cloud Firestore'da hesabına bağlı olarak
         saklanır. Bu kayda yalnızca senin hesabın erişebilir;</li>
       <li>bu bilgiler reklam, analiz ya da takip için kullanılmaz, satılmaz, kimseyle paylaşılmaz. Firebase
         Google'ın hizmetidir; Google'ın gizlilik koşulları da geçerlidir;</li>
       <li>Ayarlar → Hesap → "Hesabı sil" ile hesabını ve buluttaki bütün kayıtlarını istediğin zaman
-        silebilirsin. Çıkış yaparsan telefonundaki ilerleme yerinde kalır.</li>
+        silebilirsin; Facebook ile girdiysen hesap silinirken LIDA'nın Facebook'taki izni de geri alınır.
+        Uygulama artık telefonunda yoksa <a href="mailto:eng.feedback@gmail.com">eng.feedback@gmail.com</a>
+        adresine yaz, hesabını ve yedeğini silelim. LIDA'yı Facebook ayarlarındaki Uygulamalar ve web siteleri
+        bölümünden de kaldırabilirsin. Çıkış yaparsan telefonundaki ilerleme yerinde kalır.</li>
     </ul>
 
     <h2>Satın alımlar</h2>
@@ -109,7 +116,7 @@
 
     <section id="en" lang="en">
       <h1>Privacy Policy</h1>
-      <p class="date">Last updated: December 8, 2026</p>
+      <p class="date">Last updated: December 9, 2026</p>
       <p>You can use LIDA (formerly Polyglow, eng) without an account. <strong>If you don't sign in, LIDA does not collect
         any personal data.</strong> There are no ads, analytics or tracking.</p>
       <p>Your settings (including your exam goal) and progress (XP, streak, quests, badges, stars,
@@ -125,12 +132,20 @@
         the audio may be sent to Apple's speech recognition service (Apple's privacy policy applies).
         LIDA does not record or store audio. Translations use Apple's Translation framework.
         Purchases are processed entirely by Apple.</p>
-      <p><strong>Optional account.</strong> If you sign in with Apple or Google, sign-in is handled by
-        Google Firebase Authentication, which stores a user ID and your email address (or Apple's private
-        relay address if you choose "Hide My Email"). Your progress is backed up to Google Cloud Firestore
+      <p><strong>Optional account.</strong> If you sign in with Apple, Google or Facebook, sign-in is handled by
+        Google Firebase Authentication, which stores a user ID, the user ID assigned by the sign-in provider
+        and your email address (or Apple's private relay address if you choose "Hide My Email"). With Google
+        or Facebook, Firebase also stores your public profile name and profile photo link if the provider
+        shares them. With Facebook, LIDA asks only for your public profile and email address; it never posts
+        on Facebook on your behalf and cannot access your friend list or posts. Because sign-in goes through
+        Facebook, Facebook's own privacy terms also apply. Your progress is backed up to Google Cloud Firestore
         under your account so it can be restored on another device; only your account can access it. This
         data is never used for ads, analytics or tracking and is never sold or shared. You can delete your
-        account and all cloud data at any time in Settings → Account → Delete account.</p>
+        account and all cloud data at any time in Settings → Account → Delete account; if you signed in with
+        Facebook, LIDA's Facebook permission is also removed when the account is deleted. If the app is no
+        longer on your phone, write to <a href="mailto:eng.feedback@gmail.com">eng.feedback@gmail.com</a>
+        and we will delete your account and backup. You can also remove LIDA in your Facebook settings under
+        Apps and websites.</p>
       <p>Contact: <a href="mailto:eng.feedback@gmail.com">eng.feedback@gmail.com</a></p>
     </section>
   </main>
