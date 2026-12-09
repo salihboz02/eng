@@ -246,7 +246,7 @@ Bunun için Firebase'e bir anahtar verilir.
 5. <https://console.firebase.google.com> → LIDA projesi → **Authentication** → **Sign-in method**
    (Oturum açma yöntemi) → **Apple** satırındaki kalem:
    - **Enable** açık olsun.
-   - **Services ID**: boş bırak (yalnızca web için).
+   - **Services ID**: paket kimliği (`ÖNEK.eng`, ör. `com.salihboz02.eng`). Firebase OAuth bölümü doluyken bunu boş bırakmaya izin vermiyor; yerel uygulamanın yetki kodu da bu kimlikle geri alınır.
    - **OAuth code flow configuration** bölümü:
      - **Apple team ID**: 1. adımdaki Team ID
      - **Key ID**: bu adımdaki Key ID
