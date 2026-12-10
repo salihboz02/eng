@@ -176,3 +176,4 @@ pulse|n|nabız|The nurse checked my pulse.
 blood pressure|n|tansiyon|Check your blood pressure.
 lungs|n|akciğerler|Smoking damages your lungs.
 eye drops|n|göz damlası|Use these eye drops.
+ice pack|n|buz torbası|The ice pack is in the freezer.

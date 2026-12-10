@@ -234,3 +234,10 @@ cash flow|n|nakit akışı|Cash flow is a problem.
 asset|n|varlık|Our people are our biggest asset.
 loss-making|adj|zarar eden|The branch is loss-making.
 break-even|n|başa baş noktası|We'll break even next year.
+shared drive|n|ortak sürücü|Save the file on the shared drive.
+meeting minutes|n|toplantı tutanağı|I sent the meeting minutes this morning.
+out-of-office reply|n|ofis dışında otomatik yanıt|She set an out-of-office reply before leaving.
+handover|n|iş devri|The handover took half an hour.
+expense claim|n|masraf iade talebi|Submit your expense claim by Friday.
+whiteboard marker|n|yazı tahtası kalemi|This whiteboard marker is dry.
+duty roster|n|görev çizelgesi|Check the duty roster for tomorrow.

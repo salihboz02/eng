@@ -21,7 +21,7 @@ struct WordWidget: Widget {
         }
         .configurationDisplayName("Günün Kelimesi")
         // Küçük boy ve kilit ekranı ücretsiz; orta ve büyük boy Premium'da (ücretsizde kilitli önizleme).
-        .description("Seçtiğin kategori ve seviyede yeni bir kelime. Küçük boy ve kilit ekranı ücretsiz; orta ve büyük boy Premium.")
+        .description("Ana ekran widget’ları ilk 3 gün ücretsiz, sonra Premium.")
         .supportedFamilies([
             .accessoryRectangular,
             .accessoryInline,
@@ -151,6 +151,23 @@ struct WordEntry: TimelineEntry {
     var premium: Bool = false
 }
 
+enum HomeWidgetTrial {
+    private static let key = "homeWidgetTrialEnd"
+    private static let lock = NSLock()
+
+    static func end(for family: WidgetFamily, start: Bool) -> Date? {
+        guard [.systemSmall, .systemMedium, .systemLarge].contains(family) else { return nil }
+        lock.lock()
+        defer { lock.unlock() }
+        let defaults = AppSettings.defaults
+        if let end = defaults.object(forKey: key) as? Date { return end }
+        guard start else { return nil }
+        let end = Date().addingTimeInterval(72 * 3600)
+        defaults.set(end, forKey: key)
+        return end
+    }
+}
+
 struct WordProvider: AppIntentTimelineProvider {
     func placeholder(in context: Context) -> WordEntry {
         WordEntry(date: Date(), word: .sample, premium: true)
@@ -163,7 +180,7 @@ struct WordProvider: AppIntentTimelineProvider {
         return WordEntry(date: Date(), word: word,
                          theme: Self.theme(for: configuration, settings: settings),
                          appearance: settings.appearance,
-                         premium: settings.premium)
+                         premium: settings.premium || context.isPreview || (HomeWidgetTrial.end(for: context.family, start: false) ?? .distantPast) > Date())
     }
 
     func timeline(for configuration: WordWidgetIntent, in context: Context) async -> Timeline<WordEntry> {
@@ -172,18 +189,24 @@ struct WordProvider: AppIntentTimelineProvider {
         // zaman çizelgesi için, önbelleğe yazılmaz. Cevap gecikirse önbellek kullanılır.
         settings.premium = await PremiumEntitlement.widgetPremium(cached: settings.premium)
         let theme = Self.theme(for: configuration, settings: settings)
+        let now = Date()
+        let end = HomeWidgetTrial.end(for: context.family, start: !context.isPreview)
         let first = settings.slot()
         // En az ~6–12 saati kapsa ki iOS'un yenileme hakkı erken bitmesin. Görselli temalarda
         // zaman çizelgesi büyümesin diye en çok 72 kayıt (5 dakikada birde 6 saat).
         let count = min(max(24, 720 / max(settings.intervalMinutes, 1)), 72)
-        let entries = (0..<count).map { i -> WordEntry in
+        var entries = (0..<count).map { i -> WordEntry in
             let slot = first + i
             return WordEntry(date: settings.slotStart(slot),
                              word: WordStore.shared.word(at: settings.wordIndex(forSlot: slot),
                                                          settings: settings),
                              theme: theme,
                              appearance: settings.appearance,
-                             premium: settings.premium)
+                             premium: settings.premium || (end ?? .distantPast) > max(now, settings.slotStart(slot)))
+        }
+        if !settings.premium, let end, end > now, let last = entries.last, end <= last.date.addingTimeInterval(Double(settings.intervalMinutes) * 60) {
+            entries.removeAll { $0.date >= end }
+            entries.append(WordEntry(date: end, word: nil, theme: theme, appearance: settings.appearance))
         }
         return Timeline(entries: entries, policy: .atEnd)
     }
@@ -370,6 +393,11 @@ struct WordWidgetView: View {
             }
             .foregroundStyle(ink)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+
+        case .systemSmall where !entry.premium:
+            Label("Premium ile aç", systemImage: "lock.fill")
+                .foregroundStyle(ink)
+                .widgetURL(URL(string: "lida://premium"))
 
         default: // systemSmall
             VStack(alignment: .leading, spacing: 3) {

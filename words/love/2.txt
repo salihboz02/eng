@@ -94,3 +94,8 @@ fate|n|kader, alın yazısı|Fate brought us together on a rainy Tuesday.
 mutual|adj|karşılıklı|The feeling was mutual from the very beginning.
 soothing|adj|yatıştırıcı, huzur veren|Her voice was soothing, like waves at night.
 heartache|n|gönül yarası|Some songs are made of pure heartache.
+reassurance|n|güvence|Her words gave me reassurance.
+overwhelmed|adj|bunalmış|I felt overwhelmed by all the changes.
+awkward silence|n|rahatsız edici sessizlik|An awkward silence followed his joke.
+homesick|adj|evini özleyen|I felt homesick on my first night away.
+open up|v|içini açmak|He opened up about his worries.

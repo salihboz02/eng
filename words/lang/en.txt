@@ -1014,3 +1014,53 @@ h0102|hygiene|||Simple hand hygiene prevents infections across busy schools.
 h0103|dehydration|||Sip water regularly outdoors to prevent summer dehydration.
 h0104|inner peace|||Slow breathing quietly invites lasting inner peace inside.
 h0105|pulse|||Her calm pulse slowed right after deep breathing.
+d0475|shoelace|||My shoelace came undone.
+d0476|colander|||Drain the pasta in a colander.
+d0477|doormat|||Wipe your shoes on the doormat.
+d0478|firefly|||We saw a firefly by the river.
+d0479|hedgehog|||A hedgehog crossed the path.
+d0480|thimble|||She wore a thimble while sewing.
+d0481|woodpecker|||A woodpecker tapped on the trunk.
+d0482|lint roller|||Use a lint roller on your coat.
+t0187|aisle seat|||Can I get an aisle seat?
+t0188|boarding gate|||Our boarding gate changed.
+t0189|roadworks|||Roadworks delayed the bus.
+t0190|luggage rack|||Put your bag on the luggage rack.
+t0191|toll booth|||We paid at the toll booth.
+t0192|left-luggage office|||The left-luggage office closes at six.
+l0136|reassurance|||Her words gave me reassurance.
+l0137|self-doubt|||Self-doubt stopped her from applying.
+l0138|awkward silence|||An awkward silence followed his joke.
+l0139|ambivalence|||She felt ambivalence about moving abroad.
+b0116|paper clip|||Fasten the pages with a paper clip.
+b0117|shared drive|||Save the file on the shared drive.
+b0118|meeting minutes|||I sent the meeting minutes this morning.
+b0119|out-of-office reply|||She set an out-of-office reply before leaving.
+b0120|handover|||The handover took half an hour.
+b0121|expense claim|||Submit your expense claim by Friday.
+b0122|bottleneck|||Approvals are the main bottleneck.
+b0123|contingency plan|||We need a contingency plan if the launch slips.
+h0106|sprain|||The doctor examined my ankle sprain.
+h0107|migraine|||I had a migraine yesterday.
+h0108|heartburn|||Coffee gives me heartburn.
+h0109|nausea|||She felt nausea on the boat.
+h0110|bruise|||I have a bruise on my arm.
+h0111|eye drops|||Where did I put my eye drops?
+h0112|runny nose|||I have a runny nose today.
+h0113|checkup|||I have a checkup on Tuesday.
+d0483|shoebox|||Keep the letters in a shoebox.
+d0484|water bottle|||I left my water bottle at home.
+d0485|coat hanger|||Put your jacket on a coat hanger.
+d0486|charging cable|||Can I borrow your charging cable?
+d0487|seedling|||The seedling needs more light.
+t0193|room key|||I left the room key at reception.
+t0194|window seat|||I'd like a window seat, please.
+t0195|bike lane|||Stay in the bike lane.
+t0196|viewpoint|||We watched the sunset from the viewpoint.
+t0197|folding map|||She opened the folding map.
+b0124|name tag|||Wear your name tag at the meeting.
+b0125|whiteboard marker|||This whiteboard marker is dry.
+b0126|duty roster|||Check the duty roster for tomorrow.
+l0140|homesick|||I felt homesick on my first night away.
+l0141|open up|||He opened up about his worries.
+h0114|ice pack|||The ice pack is in the freezer.

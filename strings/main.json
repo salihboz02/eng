@@ -1,4 +1,6 @@
 {
+ "Kendi kelimelerimle çalış": {"en": "Practise my own words", "es": "Practicar mis palabras", "de": "Meine Wörter üben", "fr": "Réviser mes mots", "it": "Ripassa le mie parole", "ja": "自分の単語を練習する", "ko": "내 단어 연습하기"},
+ "Tekrarda hatırlanan: %lld": {"en": "Recalled in review: %lld", "es": "Recordadas en el repaso: %lld", "de": "Bei der Wiederholung erinnert: %lld", "fr": "Retrouvés en révision : %lld", "it": "Ricordate nel ripasso: %lld", "ja": "復習で思い出せた単語：%lld", "ko": "복습에서 기억한 단어: %lld"},
  "//": "Arayüz çevirileri: sekmeler, Bugün, İlerleme ve Dersler (EngApp, HomeView, SearchView, JourneyView, LessonsView).",
 
  "Bugün": {"en": "Today", "es": "Hoy", "de": "Heute", "fr": "Aujourd'hui", "it": "Oggi", "ja": "今日", "ko": "오늘"},

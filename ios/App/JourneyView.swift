@@ -24,7 +24,8 @@ struct JourneyView: View {
                     LevelCard(journey: journey)
                     StreakCard(journey: journey)
                     QuestsCard(journey: journey, seed: seed)
-                    SkyCard(stars: journey.stars, seed: seed) {
+                    SkyCard(stars: journey.stars, seed: seed,
+                            recalled: Set(journey.stars.filter { (journey.review[$0]?.box ?? 0) >= 2 })) {
                         shareRequest = ShareRequest(subject: .sky)
                     }
                     BadgesCard(journey: journey) { badge in
@@ -318,16 +319,22 @@ private struct GlowBar: View {
 private struct SkyCard: View {
     let stars: [String]
     let seed: UInt64
+    let recalled: Set<String>
     let onShare: () -> Void
 
     var body: some View {
         Card(title: String(localized: "Gökyüzün"), symbol: "sparkles") {
-            StarSkyView(stars: stars, seed: seed)
+            StarSkyView(stars: stars, seed: seed, recalled: recalled)
                 .frame(height: 250)
                 .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
             Text(summary)
                 .font(.footnote)
                 .foregroundStyle(Color.white.opacity(0.8))
+            if !recalled.isEmpty {
+                Text("Tekrarda hatırlanan: \(recalled.count)")
+                    .font(.footnote)
+                    .foregroundStyle(Color.white.opacity(0.8))
+            }
         }
         .overlay(alignment: .topTrailing) {
             ShareCornerButton(label: String(localized: "Gökyüzünü paylaş"), action: onShare)

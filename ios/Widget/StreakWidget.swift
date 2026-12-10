@@ -10,7 +10,7 @@ struct StreakWidget: Widget {
             StreakWidgetView(entry: entry)
         }
         .configurationDisplayName("Seri ve görevler")
-        .description("Gün serin, seviyen ve bugünkü görevlerin; kilit ekranında da. Premium'a özel.")
+        .description("Ana ekran widget’ları ilk 3 gün ücretsiz, sonra Premium.")
         .supportedFamilies([.systemSmall, .accessoryCircular, .accessoryRectangular, .accessoryInline])
     }
 }
@@ -53,16 +53,17 @@ struct StreakProvider: TimelineProvider {
 
     func getSnapshot(in context: Context, completion: @escaping (StreakEntry) -> Void) {
         let settings = AppSettings.load()
+        let accessible = settings.premium || context.isPreview || (HomeWidgetTrial.end(for: context.family, start: false) ?? .distantPast) > Date()
         // Widget galerisinde, henüz hiç çalışılmadıysa örnek göster.
         guard let journey = Journey.stored() else {
             var entry = context.isPreview ? StreakEntry.sample
                                           : StreakEntry(date: Date(), journey: Journey(), seed: 0,
-                                                        premium: settings.premium)
-            entry.premium = settings.premium  // örnek de Premium durumuna göre (kilitli/açık) görünsün
+                                                        premium: accessible)
+            entry.premium = accessible  // örnek de Premium durumuna göre (kilitli/açık) görünsün
             completion(entry)
             return
         }
-        completion(StreakEntry(date: Date(), journey: journey, seed: settings.seed, premium: settings.premium))
+        completion(StreakEntry(date: Date(), journey: journey, seed: settings.seed, premium: accessible))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<StreakEntry>) -> Void) {
@@ -78,8 +79,11 @@ struct StreakProvider: TimelineProvider {
             // Premium açılıp kapanınca uygulama widget'ları yeniler (AppModel.settings).
             let tomorrow = calendar.startOfDay(for: calendar.date(byAdding: .day, value: 1, to: now) ?? now)
             let dayAfter = calendar.date(byAdding: .day, value: 1, to: tomorrow) ?? tomorrow
-            let entries = [now, tomorrow, dayAfter].map {
-                StreakEntry(date: $0, journey: journey, seed: settings.seed, premium: premium)
+            let end = HomeWidgetTrial.end(for: context.family, start: !context.isPreview)
+            var dates = [now, tomorrow, dayAfter]
+            if let end, end > now, end < dayAfter { dates.append(end) }
+            let entries = Set(dates).sorted().map {
+                StreakEntry(date: $0, journey: journey, seed: settings.seed, premium: premium || (end ?? .distantPast) > $0)
             }
             completion(Timeline(entries: entries, policy: .atEnd))
         }

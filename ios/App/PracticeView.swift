@@ -606,7 +606,7 @@ struct PracticeSessionView: View {
     /// Bu turda en iyi skor geçildi mi (Doğru mu yanlış mı, Kelime yağmuru) ve güncel en iyi skor.
     @State private var newRecord = false
     @State private var best: Int?
-    /// En az bir tur bitti: ekran kapanınca ödeme ekranı için uygun an (PaywallGate .milestone).
+    /// Tamamlanan tur kapanınca MainTabView ödeme ekranının günlük sınırını kontrol eder.
     @State private var finishedRound = false
     /// Oturumda (günlük hak bitince) ödeme ekranı gösterildi: kapanınca bir daha denenmez.
     @State private var paywallShown = false

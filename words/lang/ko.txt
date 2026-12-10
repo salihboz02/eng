@@ -1014,3 +1014,53 @@ h0102|위생|위생, 청결|wisaeng|간단한 손 위생이 붐비는 학교의 
 h0103|탈수|탈수, 탈수증|talsu|여름철 탈수를 막기 위해 야외에서 규칙적으로 물을 마시세요.
 h0104|내면의 평화|내면의 평화, 마음의 평온|naemyeonui pyeonghwa|천천히 호흡하는 것은 조용히 오래가는 내면의 평화를 불러옵니다.
 h0105|맥박||maekbak|깊은 호흡 직후 그녀의 차분한 맥박이 느려졌습니다.
+d0475|신발 끈||sinbal kkeun|신발 끈이 풀렸어요.
+d0476|채반||chaeban|채반에 면을 밭쳐요.
+d0477|현관 매트||hyeongwan maeteu|현관 매트에 신발을 털어요.
+d0478|반딧불이||banditburi|강가에서 반딧불이를 봤어요.
+d0479|고슴도치||goseumdochi|고슴도치가 오솔길을 건넜어요.
+d0480|골무||golmu|바느질할 때 골무를 꼈어요.
+d0481|딱따구리||ttakttaguri|딱따구리가 나무줄기를 쪼고 있었어요.
+d0482|먼지 제거 롤러||meonji jegeo rolleo|코트에 먼지 제거 롤러를 써요.
+t0187|통로 쪽 좌석||tongno jjok jwaseok|통로 쪽 좌석으로 받을 수 있을까요?
+t0188|탑승구||tapseunggu|탑승구가 바뀌었어요.
+t0189|도로 공사||doro gongsa|도로 공사 때문에 버스가 늦었어요.
+t0190|짐 선반||jim seonban|가방을 짐 선반에 올려요.
+t0191|요금소||yogeumso|요금소에서 통행료를 냈어요.
+t0192|수하물 보관소||suhamul bogwanso|수하물 보관소는 여섯 시에 문을 닫아요.
+l0136|안도감||andogam|그녀의 말을 듣고 안도감을 느꼈어요.
+l0137|자기 의심||jagi uisim|자기 의심 때문에 지원하지 못했어요.
+l0138|어색한 침묵||eosaekan chimmuk|그의 농담 뒤에 어색한 침묵이 흘렀어요.
+l0139|양가감정||yanggagamjeong|해외로 이사하는 데 양가감정을 느꼈어요.
+b0116|종이 클립||jongi keullip|종이 클립으로 서류를 고정해요.
+b0117|공유 드라이브||gongyu deuraibeu|파일을 공유 드라이브에 저장해요.
+b0118|회의록||hoeuirok|오늘 아침에 회의록을 보냈어요.
+b0119|부재중 자동 회신||bujaejung jadong hoesin|떠나기 전에 부재중 자동 회신을 설정했어요.
+b0120|인수인계||insu ingye|인수인계에 30분이 걸렸어요.
+b0121|비용 정산서||biyong jeongsanseo|금요일까지 비용 정산서를 제출해요.
+b0122|병목||byeongmok|승인 과정이 가장 큰 병목이에요.
+b0123|비상 계획||bisang gyehoek|출시가 늦어질 경우를 대비해 비상 계획이 필요해요.
+h0106|염좌||yeomjwa|의사가 발목 염좌를 진찰했어요.
+h0107|편두통||pyeondutong|어제 편두통이 있었어요.
+h0108|속쓰림||soksseurim|커피를 마시면 속쓰림이 생겨요.
+h0109|메스꺼움||meseukkeoum|배에서 메스꺼움을 느꼈어요.
+h0110|멍||meong|팔에 멍이 들었어요.
+h0111|안약||anyak|안약을 어디에 뒀지?
+h0112|콧물||konmul|오늘 콧물이 나요.
+h0113|건강 검진||geongang geomjin|화요일에 건강 검진이 있어요.
+d0483|신발 상자||sinbal sangja|편지를 신발 상자에 보관해요.
+d0484|물병||mulbyeong|물병을 집에 두고 왔어요.
+d0485|옷걸이||otgeori|재킷을 옷걸이에 걸어요.
+d0486|충전 케이블||chungjeon keibeul|충전 케이블 좀 빌려줄래요?
+d0487|모종||mojong|모종에 빛이 더 필요해요.
+t0193|객실 열쇠||gaeksil yeolsoe|객실 열쇠를 프런트에 맡겼어요.
+t0194|창가 자리||changga jari|창가 자리로 주세요.
+t0195|자전거 전용 차로||jajeongeo jeonyong charo|자전거 전용 차로로 가요.
+t0196|전망대||jeonmangdae|전망대에서 일몰을 봤어요.
+t0197|접이식 지도||jeobisik jido|접이식 지도를 펼쳤어요.
+b0124|명찰||myeongchal|회의 때 명찰을 달아요.
+b0125|화이트보드 마커||hwaiteubodeu makeo|이 화이트보드 마커는 말랐어요.
+b0126|근무표||geunmupyo|내일 근무표를 확인해요.
+l0140|집이 그립다||jibi geuripda|떠나온 첫날 밤부터 집이 그리웠어요.
+l0141|속마음을 털어놓다||songmaeumeul teoreonota|그는 걱정하던 일을 털어놓았어요.
+h0114|얼음찜질 팩||eoreumjjimjil paek|얼음찜질 팩은 냉동실에 있어요.

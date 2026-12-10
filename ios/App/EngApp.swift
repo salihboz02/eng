@@ -120,13 +120,12 @@ struct MainTabView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
     @Environment(\.requestReview) private var requestReview
-    @Environment(\.scenePhase) private var scenePhase
     @Environment(CoachTour.self) private var tour: CoachTour?
     /// Kendiliğinden açılan ödeme ekranının kapısı (sıklık kuralı: PaywallSchedule).
     @State private var gate = PaywallGate()
     /// İşlenen son ders/oyun anı (`model.paywallMoment`); nil: görünüm yeni kuruldu, eski an yeniden işlenmez.
     @State private var handledMoment: Int?
-    /// Açılıştan sonraki widget rehberi (ödeme ekranından sonra, turdan önce; `presentOnboardingWidgetGuide`).
+    /// Uygulama turundan önceki widget rehberi.
     @State private var showWidgetGuide = false
     /// Açılış rehberi ekranda göründü mü? (Görünmezse istek bırakılır, tur beklemez.)
     @State private var widgetGuideAppeared = false
@@ -184,8 +183,7 @@ struct MainTabView: View {
                 .environmentObject(model)
                 .onAppear { widgetGuideAppeared = true }
         }
-        // Açılış yeni bittiyse önce ödeme ekranı; sonra tur bir kez: açılış bitince (yeni kullanıcı) ya da
-        // güncellemeden sonraki ilk açılışta.
+        // Açılıştan sonra widget rehberi ve uygulama turu.
         .task {
             await startTourIfNeeded()
         }
@@ -207,17 +205,7 @@ struct MainTabView: View {
             }
             await waitForToasts()
             guard !Task.isCancelled, !model.reviewRequested else { return }
-            gate.present(.milestone, model: model, premium: premium, tour: tour)
-        }
-        // Uygulama öne gelince (ve Premium durumu ilk kez okununca) ödeme ekranı kapısı denenir.
-        .task(id: "\(scenePhase)-\(premium.entitlementsChecked)") {
-            guard scenePhase == .active else { return }
-            do {
-                try await Task.sleep(for: .seconds(0.8))
-            } catch {
-                return
-            }
-            gate.present(.launch, model: model, premium: premium, tour: tour)
+            gate.present(model: model, premium: premium, tour: tour)
         }
         #if DRIVER
         .sheet(item: $driver.sheet) { sheet in
@@ -260,26 +248,22 @@ struct MainTabView: View {
         }
     }
 
-    /// Açılış yeni bittiyse önce ödeme ekranı denenir (kapı: Premium değilse; kurulum gününün ilk
-    /// gösterimi). Ekran kapanınca (satın almadan sonraki giriş daveti ekranın içinde akar) ya da hiç
-    /// açılmadıysa hemen, widget rehberi gelir (widget ana ekranda yoksa); o da kapanınca tur hiç
-    /// izlenmediyse Bugün sekmesinde başlar. Tur bitince ödeme ekranı açılmaz.
+    /// Açılış yeni bittiyse widget rehberi gelir. Ardından uygulama turu başlar.
     private func startTourIfNeeded() async {
-        let paywallFirst = model.paywallAfterOnboarding
+        let justOnboarded = model.justFinishedOnboarding
         // Tur başlayana dek kutlamalar sırada bekler (ToastOverlay); her durumda en sonda bırakılır.
         defer {
-            if model.paywallAfterOnboarding { model.paywallAfterOnboarding = false }
+            if model.justFinishedOnboarding { model.justFinishedOnboarding = false }
         }
         guard let tour, !tour.isActive else { return }
         let tourPending = !UserDefaults.standard.bool(forKey: CoachTourView.doneKey)
-        guard paywallFirst || tourPending else { return }
+        guard justOnboarded || tourPending else { return }
         do {
             try await Task.sleep(for: .seconds(0.8))
         } catch {
             return
         }
-        if paywallFirst {
-            await presentOnboardingPaywall()
+        if justOnboarded {
             await presentOnboardingWidgetGuide()
         }
         guard tourPending, !Task.isCancelled, !tour.isActive, !model.paywallRequested, !showWidgetGuide else { return }
@@ -287,33 +271,10 @@ struct MainTabView: View {
         tour.start()
     }
 
-    /// Açılıştan hemen sonraki ödeme ekranı: Premium durumu henüz okunmadıysa en çok 3 sn beklenir;
-    /// ekran açıldıysa kapanana ve kapanma animasyonu bitene dek beklenir. Sayfa 4 sn içinde görünmezse
-    /// istek bırakılır (tur başlasın, kutlamalar süresiz beklemesin).
-    private func presentOnboardingPaywall() async {
-        let clock = ContinuousClock()
-        let deadline = clock.now.advanced(by: .seconds(3))
-        while !premium.entitlementsChecked && clock.now < deadline && !Task.isCancelled {
-            try? await Task.sleep(for: .milliseconds(200))
-        }
-        guard !Task.isCancelled,
-              gate.present(.onboarding, model: model, premium: premium, tour: tour) else { return }
-        let appearBy = clock.now.advanced(by: .seconds(4))
-        while model.paywallRequested && !Task.isCancelled {
-            if !gate.sheetVisible && clock.now >= appearBy {
-                model.paywallRequested = false
-                gate.sheetDismissed()
-                break
-            }
-            try? await Task.sleep(for: .milliseconds(300))
-        }
-        try? await Task.sleep(for: .milliseconds(500))
-    }
-
-    /// Açılıştan sonra (ödeme ekranı kapandıktan ya da hiç açılmadıktan sonra) widget rehberi bir kez:
+    /// Açılıştan sonra widget rehberi bir kez gösterilir:
     /// ana ekranda LIDA widget'ı zaten varsa ya da başka bir sayfa açıksa açılmaz. Rehber açıkken
     /// ödeme ekranı ve giriş daveti açılmaz (tur henüz izlenmedi; `PresentationProbe`), kutlamalar
-    /// `paywallAfterOnboarding` sürdükçe bekler. Kapanana ve kapanma animasyonu bitene dek beklenir;
+    /// `justFinishedOnboarding` sürdükçe bekler. Kapanana ve kapanma animasyonu bitene dek beklenir;
     /// sayfa (uygulama öndeyken geçen) 4 sn içinde görünmezse istek bırakılır (tur başlasın).
     private func presentOnboardingWidgetGuide() async {
         guard !Task.isCancelled, !model.paywallRequested, !showWidgetGuide,

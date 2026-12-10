@@ -324,3 +324,6 @@ floor|n|zemin; kat|My office is on the third floor.
 wall|n|duvar|There's a clock on the wall.
 garden|n|bahçe|We have a small garden.
 tired out|phr|bitap|After the trip, I was tired out.
+shoebox|n|ayakkabı kutusu|Keep the letters in a shoebox.
+water bottle|n|su matarası|I left my water bottle at home.
+coat hanger|n|elbise askısı|Put your jacket on a coat hanger.

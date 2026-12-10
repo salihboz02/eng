@@ -9,6 +9,7 @@ struct StarSkyView: View {
     var showsGhosts = true
     /// Gece zemini çizilsin mi? (Paylaşım kartında zemini kart çizer, sınır görünmesin diye.)
     var drawsBackground = true
+    var recalled: Set<String> = []
 
     var body: some View {
         Canvas { context, size in
@@ -41,8 +42,8 @@ struct StarSkyView: View {
                     context.fill(Path(ellipseIn: CGRect(x: point.x - r, y: point.y - r,
                                                         width: r * 2, height: r * 2)),
                                  with: .color(tint))
-                    if first + offset == stars.count - 1 {
-                        // En yeni yıldız: altın bir hale.
+                    if recalled.contains(id) || first + offset == stars.count - 1 {
+                        // Hatırlanan kelimeler ve en yeni yıldız için altın hale.
                         let halo = CGRect(x: point.x - r * 4, y: point.y - r * 4, width: r * 8, height: r * 8)
                         context.stroke(Path(ellipseIn: halo), with: .color(Glow.gold.opacity(0.85)), lineWidth: 1)
                     }

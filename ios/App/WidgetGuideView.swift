@@ -24,10 +24,10 @@ struct WidgetPresence: Equatable {
                         switch info.family {
                         case .accessoryCircular, .accessoryRectangular, .accessoryInline:
                             if premium || info.kind == Self.freeKind { presence.lock = true }
-                        case .systemSmall:
-                            if premium || info.kind == Self.freeKind { presence.home = true }
+                        case .systemSmall, .systemMedium, .systemLarge:
+                            presence.home = true
                         default:
-                            if premium { presence.home = true }
+                            break
                         }
                     }
                 }
@@ -281,9 +281,7 @@ struct WidgetGuideView: View {
                 Step(symbol: "hand.tap.fill", text: "Ana ekranda boş bir yere basılı tut; simgeler sallanmaya başlar."),
                 Step(symbol: "plus.circle.fill", text: "Sol üstteki **Düzenle**'ye, sonra **Widget Ekle**'ye dokun (iOS 17'de sol üstteki **+**)."),
                 Step(symbol: "magnifyingglass", text: "Listede **LIDA**'yı bul ya da arama kutusuna yaz."),
-                premium
-                    ? Step(symbol: "square.grid.2x2.fill", text: "Küçük, orta ya da büyük boyutu seç ve **Widget Ekle**'ye dokun.")
-                    : Step(symbol: "square.grid.2x2.fill", text: "**Küçük** boyutu seç ve **Widget Ekle**'ye dokun. Orta ve büyük boy Premium'a özel."),
+                Step(symbol: "square.grid.2x2.fill", text: "Küçük, orta ya da büyük boyutu seç ve **Widget Ekle**'ye dokun."),
                 Step(symbol: "arrow.forward.circle.fill", text: "Widget'taki **›** düğmesiyle uygulamayı açmadan sıradaki kelimeye geç."),
             ]
         case .lock:
@@ -304,7 +302,7 @@ struct WidgetGuideView: View {
             HStack(spacing: 10) {
                 Image(systemName: "checkmark.circle.fill")
                     .foregroundStyle(.green)
-                Text("Günün Kelimesi: küçük boy ve kilit ekranı")
+                Text("Kilit ekranında Günün Kelimesi")
                     .font(.subheadline)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
@@ -315,7 +313,7 @@ struct WidgetGuideView: View {
             HStack(spacing: 10) {
                 Image(systemName: "crown.fill")
                     .foregroundStyle(WordTheme.rose.gradient(for: .love))
-                Text("Orta ve büyük boy, Seri ve görevler")
+                Text("Ana ekran widget’ları ilk 3 gün ücretsiz, sonra Premium.")
                     .font(.subheadline)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)

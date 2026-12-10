@@ -1014,3 +1014,53 @@ h0102|l'hygiène|||Une bonne hygiène des mains prévient les infections.
 h0103|la déshydratation|||Bois de l'eau souvent dehors pour éviter la déshydratation.
 h0104|la paix intérieure|||Respirer lentement invite doucement la paix intérieure.
 h0105|le pouls|||Son pouls calme a ralenti après la respiration.
+d0475|le lacet|||Mon lacet s’est défait.
+d0476|la passoire|||Égoutte les pâtes dans la passoire.
+d0477|le paillasson|||Essuie tes chaussures sur le paillasson.
+d0478|la luciole|||On a vu une luciole près de la rivière.
+d0479|le hérisson|||Un hérisson a traversé le sentier.
+d0480|le dé à coudre|||Elle a mis un dé à coudre pour coudre.
+d0481|le pic|||Un pic frappait le tronc du bec.
+d0482|le rouleau antipeluche|||Passe le rouleau antipeluche sur ton manteau.
+t0187|la place côté couloir|||Puis-je avoir une place côté couloir ?
+t0188|la porte d’embarquement|||Notre porte d’embarquement a changé.
+t0189|les travaux routiers|||Les travaux routiers ont retardé le bus.
+t0190|le porte-bagages|||Mets ton sac sur le porte-bagages.
+t0191|la cabine de péage|||On a payé à la cabine de péage.
+t0192|la consigne à bagages|||La consigne à bagages ferme à six heures.
+l0136|le réconfort|||Ses paroles m’ont apporté du réconfort.
+l0137|le doute de soi|||Le doute de soi l’a empêchée de postuler.
+l0138|le silence gênant|||Sa blague a été suivie d’un silence gênant.
+l0139|l’ambivalence|||Elle ressentait une certaine ambivalence à l’idée de partir vivre à l’étranger.
+b0116|le trombone|||Attache les feuilles avec un trombone.
+b0117|le lecteur partagé|||Enregistre le fichier sur le lecteur partagé.
+b0118|le compte rendu de réunion|||J’ai envoyé le compte rendu de réunion ce matin.
+b0119|la réponse d’absence|||Elle a activé sa réponse d’absence avant de partir.
+b0120|la passation|||La passation a duré une demi-heure.
+b0121|la note de frais|||Envoie ta note de frais d’ici vendredi.
+b0122|le goulet d’étranglement|||Les validations sont le principal goulet d’étranglement.
+b0123|le plan de secours|||Préparons un plan de secours au cas où le lancement tarderait.
+h0106|l’entorse|||Le médecin a examiné mon entorse à la cheville.
+h0107|la migraine|||J’ai eu une migraine hier.
+h0108|les brûlures d’estomac|||Le café me donne des brûlures d’estomac.
+h0109|la nausée|||Elle a eu la nausée sur le bateau.
+h0110|le bleu|||J’ai un bleu sur le bras.
+h0111|le collyre|||Où ai-je mis mon collyre ?
+h0112|le nez qui coule|||Aujourd’hui, j’ai le nez qui coule.
+h0113|le bilan de santé|||J’ai un bilan de santé mardi.
+d0483|la boîte à chaussures|||Garde les lettres dans une boîte à chaussures.
+d0484|la gourde|||J’ai oublié ma gourde à la maison.
+d0485|le cintre|||Mets ta veste sur un cintre.
+d0486|le câble de charge|||Je peux emprunter ton câble de charge ?
+d0487|le jeune plant|||Le jeune plant a besoin de plus de lumière.
+t0193|la clé de la chambre|||J’ai laissé la clé de la chambre à la réception.
+t0194|la place côté fenêtre|||Je voudrais une place côté fenêtre.
+t0195|la bande cyclable|||Reste sur la bande cyclable.
+t0196|le belvédère|||On a regardé le coucher du soleil depuis le belvédère.
+t0197|la carte pliable|||Elle a déplié la carte.
+b0124|le badge nominatif|||Porte ton badge nominatif pendant la réunion.
+b0125|le feutre pour tableau blanc|||Ce feutre pour tableau blanc est sec.
+b0126|le planning de service|||Consulte le planning de service pour demain.
+l0140|qui a le mal du pays|||J’ai eu le mal du pays dès la première nuit.
+l0141|se confier|||Il s’est confié sur ses inquiétudes.
+h0114|la poche de glace|||La poche de glace est au congélateur.

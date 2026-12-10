@@ -188,3 +188,4 @@ make an appointment|phr|randevu almak|I'd like to make an appointment.
 under the weather|phr|keyifsiz|I'm a bit under the weather.
 in good shape|phr|formda|He's in good shape.
 out of breath|phr|nefes nefese|I was out of breath after the stairs.
+checkup|n|sağlık kontrolü|I have a checkup on Tuesday.

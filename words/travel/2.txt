@@ -182,3 +182,9 @@ What do you recommend?|phr|Ne önerirsiniz?|What do you recommend from the menu?
 Could I have the Wi-Fi password?|phr|Wi-Fi şifresini alabilir miyim?|Could I have the Wi-Fi password, please?
 Is there a discount for students?|phr|Öğrenci indirimi var mı?|Is there a discount for students?
 I'd like to check out|phr|Çıkış yapmak istiyorum|I'd like to check out, please.
+roadworks|n|yol çalışması|Roadworks delayed the bus.
+luggage rack|n|bagaj rafı|Put your bag on the luggage rack.
+toll booth|n|gişe|We paid at the toll booth.
+left-luggage office|n|emanet bagaj bürosu|The left-luggage office closes at six.
+bike lane|n|bisiklet yolu|Stay in the bike lane.
+folding map|n|katlanır harita|She opened the folding map.

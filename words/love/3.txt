@@ -94,3 +94,6 @@ everlasting|adj|sonsuz, ölümsüz|They believed in an everlasting kind of love.
 oblivion|n|unutuluş, hiçlik|Without him, the days slipped into oblivion.
 reverence|n|derin saygı, hürmet|He touched her old letters with reverence.
 kismet|n|kısmet, kader|They called their chance meeting kismet.
+resentment|n|içerleme|Years of resentment slowly faded.
+self-doubt|n|kendinden kuşku duyma|Self-doubt stopped her from applying.
+ambivalence|n|karışık duygular|She felt ambivalence about moving abroad.

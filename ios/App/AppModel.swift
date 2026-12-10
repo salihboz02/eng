@@ -33,11 +33,10 @@ final class AppModel: ObservableObject {
     /// Puan isteme penceresi gösterilsin (MainTabView gösterir).
     @Published var reviewRequested = false
     /// Ödeme ekranı için uygun an (ders ya da oyun turu bitti); her seferinde artar, MainTabView
-    /// kapıyı (`PaywallGate`, `.milestone`) dener. Sıklık kuralı PaywallSchedule'da.
+    /// PaywallGate günlük sınırı kontrol eder.
     @Published private(set) var paywallMoment = 0
-    /// Açılış az önce bitti: ana ekranda tur başlamadan önce ödeme ekranı denenir (MainTabView alır,
-    /// tur başlayınca sıfırlar; o zamana dek kutlamalar sırada bekler). Kalıcı değil.
-    @Published var paywallAfterOnboarding = false
+    /// Widget rehberi ve tur başlamadan önce kutlamaları sırada tutar. Kalıcı değil.
+    @Published var justFinishedOnboarding = false
     @Published private(set) var usage = DailyUsage.load()
     /// Biten yol günü için kutlama ekranı; İlerleme sekmesindeki yol (PathView) gösterir ve temizler.
     @Published var pathCelebration: PathCelebration?
@@ -137,6 +136,23 @@ final class AppModel: ObservableObject {
 
     /// Şu anki öğrenilen dile ait favori sayısı.
     var favoriteCount: Int { store.favoriteWords(settings: settings).count }
+
+    /// Eski kamera kayıtlarının dil alanı yok. Yalnız seçilen çiftte aynı yazım ve anlamla
+    /// bulunan sözlük kayıtları çalışmaya alınır. Favoriler kararlı kelime kimliğinden çözülür.
+    var personalPracticeWords: [Word] {
+        let pair = store.effectivePair(settings)
+        let offered = store.topics(for: pair).filter { isPremium || $0.isFree }
+        let matches = Set(settings.hunted)
+        let candidates = matches.isEmpty ? [] : offered.flatMap { store.words(in: $0, pair: pair) }
+        let collected = candidates.filter {
+            matches.contains("\($0.text)|\($0.meaning)") ||
+                matches.contains("\($0.bareText)|\($0.meaning)")
+        }
+        var seen = Set<String>()
+        return (store.favoriteWords(settings: settings) + collected).filter {
+            offered.contains($0.topic) && seen.insert($0.id).inserted
+        }
+    }
 
     /// Metni seslendirir; dil verilmezse öğrenilen dil.
     func speak(_ text: String, language: Language? = nil) {

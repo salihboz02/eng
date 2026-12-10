@@ -50,6 +50,8 @@ struct LessonsView: View {
     private struct LessonRun: Identifiable {
         let id = UUID()
         let words: [Word]
+        var kind: LessonSessionView.Kind = .lesson
+        var questions: [ChoiceQuestion]? = nil
     }
 
     private var doneToday: Int { model.journey.lessonsDone() }
@@ -86,6 +88,9 @@ struct LessonsView: View {
                             .id(CoachMarkID.lessonsToday)
                         if !model.journey.dueReviews().isEmpty {
                             reviewCard
+                        }
+                        if !model.personalPracticeWords.isEmpty {
+                            personalPracticeCard
                         }
                         steps
                         // Sınav paketleri yalnızca İngilizce–Türkçe çiftinde (AppSettings.activeExam).
@@ -135,7 +140,7 @@ struct LessonsView: View {
         }
         #endif
         .fullScreenCover(item: $running) { run in
-            LessonSessionView(words: run.words)
+            LessonSessionView(words: run.words, kind: run.kind, questions: run.questions)
                 .environmentObject(model)
         }
         .sheet(isPresented: $showPaywall) {
@@ -426,6 +431,22 @@ struct LessonsView: View {
 
     // MARK: Tekrar ve nasıl çalışır
 
+    private var personalPracticeCard: some View {
+        Button {
+            let words = Array(model.personalPracticeWords.shuffled().prefix(5))
+            guard !words.isEmpty else { return }
+            let questions = LessonPlan.quiz(words, native: model.settings.nativeLanguage, store: model.store)
+            running = LessonRun(words: words, kind: .study, questions: questions)
+        } label: {
+            Label("Kendi kelimelerimle çalış", systemImage: "bookmark")
+                .font(.headline)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(16)
+                .screenGlass(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
     private var reviewCard: some View {
         let due = model.journey.dueReviews().count
         return Button {
@@ -595,7 +616,7 @@ struct LessonSessionView: View {
         .haptic(trigger: tick) { _, _ in lastRight ? HapticEvent.success : HapticEvent.error }
         // Kart çevirme (sonraki/önceki kart).
         .haptic(.tap, trigger: card)
-        // Oturum bitmiş olarak kapandıysa ödeme ekranı için uygun an (MainTabView, PaywallGate .milestone).
+        // Tamamlanan oturum kapanınca MainTabView ödeme ekranının günlük sınırını kontrol eder.
         // Oturumun içinde ödeme ekranı yok; o yüzden ayrı bir "gösterildi" denetimi gerekmez.
         .onDisappear {
             if phase == .done { model.notePaywallMoment() }

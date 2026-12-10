@@ -11,8 +11,7 @@ let onboardingGradient = LinearGradient(
 /// amaç (kategoriler) → manzara (tema) → hatırlatma → ilk kelime → ana ekran.
 /// Kelime değişim aralığı sorulmaz: yeni kurulumda 5 dakika (AppSettings), Kişiselleştir'den değişir.
 /// Her adımda arkadaki manzara fotoğrafı değişir; başlıklar harf harf yazılır (dokununca tamamlanır).
-/// "Başla" seçimleri kaydeder; ana ekranda önce ödeme ekranı kapısı (PaywallGate, `.onboarding`)
-/// denenir, ekran kapanınca uygulama turu (CoachTourView) gerçek yerleri gösterir.
+/// "Başla" seçimleri kaydeder. Widget rehberi ve uygulama turu ana ekranda açılır.
 struct OnboardingView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
@@ -680,10 +679,7 @@ struct OnboardingView: View {
         if store.welcomeWord(settings: s) != nil {
             s.pinWelcome()
         }
-        // Bugün kurulum günü: ödeme ekranı kuralı buna göre (PaywallSchedule).
-        PaywallSchedule.markNewInstall()
-        // Ana ekranda önce ödeme ekranı denenir, kapanınca uygulama turu başlar (MainTabView).
-        model.paywallAfterOnboarding = true
+        model.justFinishedOnboarding = true
         model.settings = s
         // "Hazırsın" adımında gösterilen ilk kelime gerçekten öğrenilmiş sayılsın: gökyüzüne ilk yıldız
         // olarak ve tekrar kutusuna girer (dersteki gibi; "Biliyorum" listesine girmez, sırada kalır).

@@ -219,3 +219,4 @@ scrutinize|v|incelemek|Investors scrutinize every number.
 solicit|v|talep etmek|We solicited feedback from clients.
 supersede|v|yerini almak|This policy supersedes the old one.
 ascertain|v|tespit etmek|We need to ascertain the facts.
+contingency plan|n|alternatif eylem planı|We need a contingency plan if the launch slips.

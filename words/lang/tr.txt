@@ -1014,3 +1014,53 @@ h0102|hijyen|hijyen, temizlik||Basit el hijyeni kalabalık okullarda enfeksiyonl
 h0103|dehidrasyon|dehidrasyon, su kaybı||Yazın su kaybını önlemek için dışarıda düzenli su için.
 h0104|iç huzur|||Yavaş nefes almak sessizce kalıcı iç huzuru davet eder.
 h0105|nabız|||Derin nefes aldıktan hemen sonra sakin nabzı yavaşladı.
+d0475|ayakkabı bağı|||Ayakkabı bağım çözüldü.
+d0476|süzgeç|||Makarnayı süzgeçte süz.
+d0477|kapı paspası|||Ayakkabılarını kapı paspasına sil.
+d0478|ateş böceği|||Nehir kenarında bir ateş böceği gördük.
+d0479|kirpi|||Bir kirpi patikadan geçti.
+d0480|yüksük|||Dikiş dikerken yüksük taktı.
+d0481|ağaçkakan|||Bir ağaçkakan ağacın gövdesini gagaladı.
+d0482|tüy toplama rulosu|||Montuna tüy toplama rulosu sür.
+t0187|koridor koltuğu|||Koridor koltuğu alabilir miyim?
+t0188|biniş kapısı|||Biniş kapımız değişti.
+t0189|yol çalışması|||Yol çalışması otobüsü geciktirdi.
+t0190|bagaj rafı|||Çantanı bagaj rafına koy.
+t0191|gişe|||Ücreti gişede ödedik.
+t0192|emanet bagaj bürosu|||Emanet bagaj bürosu altıda kapanıyor.
+l0136|güvence|||Sözleri bana güven verdi.
+l0137|kendinden kuşku duyma|||Kendinden kuşku duyduğu için başvurmadı.
+l0138|rahatsız edici sessizlik|||Şakasının ardından rahatsız edici bir sessizlik oldu.
+l0139|karışık duygular|||Yurt dışına taşınma konusunda karışık duygular içindeydi.
+b0116|ataş|||Sayfaları ataşla tuttur.
+b0117|ortak sürücü|||Dosyayı ortak sürücüye kaydet.
+b0118|toplantı tutanağı|||Bu sabah toplantı tutanağını gönderdim.
+b0119|ofis dışında otomatik yanıt|||Çıkmadan önce ofis dışında otomatik yanıt ayarladı.
+b0120|iş devri|||İş devri yarım saat sürdü.
+b0121|masraf iade talebi|||Masraf iade talebini cumaya kadar gönder.
+b0122|darboğaz|||Onaylar en büyük darboğaz.
+b0123|alternatif eylem planı|||Lansman gecikirse alternatif bir eylem planı gerekiyor.
+h0106|burkulma|||Doktor ayak bileğimdeki burkulmayı muayene etti.
+h0107|migren|||Dün migrenim tuttu.
+h0108|mide yanması|||Kahve içince midem yanıyor.
+h0109|mide bulantısı|||Teknede midesi bulandı.
+h0110|morluk|||Kolumda morluk var.
+h0111|göz damlası|||Göz damlamı nereye koydum?
+h0112|burun akıntısı|||Bugün burnum akıyor.
+h0113|sağlık kontrolü|||Salı günü sağlık kontrolüm var.
+d0483|ayakkabı kutusu|||Mektupları ayakkabı kutusunda sakla.
+d0484|su matarası|||Su mataramı evde unuttum.
+d0485|elbise askısı|||Ceketini askıya as.
+d0486|şarj kablosu|||Şarj kablonu ödünç alabilir miyim?
+d0487|fide|||Fidenin daha çok ışığa ihtiyacı var.
+t0193|oda anahtarı|||Oda anahtarını resepsiyona bıraktım.
+t0194|cam kenarı koltuk|||Cam kenarında bir koltuk istiyorum, lütfen.
+t0195|bisiklet yolu|||Bisiklet yolundan git.
+t0196|seyir noktası|||Gün batımını seyir noktasından izledik.
+t0197|katlanır harita|||Katlanır haritayı açtı.
+b0124|yaka kartı|||Toplantıda yaka kartını tak.
+b0125|yazı tahtası kalemi|||Bu tahta kalemi kurumuş.
+b0126|görev çizelgesi|||Yarının görev çizelgesine bak.
+l0140|evini özleyen|||Evden uzaktaki ilk gecemde evimi özledim.
+l0141|içini açmak|||Endişelerini anlatıp içini açtı.
+h0114|buz torbası|||Buz torbası dondurucuda.

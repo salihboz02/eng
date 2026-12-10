@@ -1014,3 +1014,53 @@ h0102|l'igiene|||Una semplice igiene delle mani previene molte infezioni.
 h0103|la disidratazione|||Bevi acqua spesso fuori per evitare la disidratazione.
 h0104|la pace interiore|||Respirare piano invita una dolce pace interiore.
 h0105|il polso|||Il suo polso calmo ha rallentato subito dopo.
+d0475|il laccio|||Mi si è slacciato un laccio.
+d0476|lo scolapasta|||Scola la pasta nello scolapasta.
+d0477|lo zerbino|||Pulisci le scarpe sullo zerbino.
+d0478|la lucciola|||Abbiamo visto una lucciola vicino al fiume.
+d0479|il riccio|||Un riccio ha attraversato il sentiero.
+d0480|il ditale|||Si è messa un ditale per cucire.
+d0481|il picchio|||Un picchio beccava il tronco.
+d0482|il rullo levapelucchi|||Passa il rullo levapelucchi sul cappotto.
+t0187|il posto lato corridoio|||Posso avere un posto lato corridoio?
+t0188|il gate d’imbarco|||Il nostro gate d’imbarco è cambiato.
+t0189|i lavori stradali|||I lavori stradali hanno rallentato l’autobus.
+t0190|il portabagagli|||Metti la borsa sul portabagagli.
+t0191|il casello|||Abbiamo pagato al casello.
+t0192|il deposito bagagli|||Il deposito bagagli chiude alle sei.
+l0136|la rassicurazione|||Le sue parole mi hanno rassicurato.
+l0137|il dubbio su di sé|||Il dubbio su di sé le ha impedito di candidarsi.
+l0138|il silenzio imbarazzante|||Dopo la sua battuta è calato un silenzio imbarazzante.
+l0139|l’ambivalenza|||Provava ambivalenza all’idea di trasferirsi all’estero.
+b0116|la graffetta|||Unisci i fogli con una graffetta.
+b0117|l’unità condivisa|||Salva il file nell’unità condivisa.
+b0118|il verbale della riunione|||Stamattina ho inviato il verbale della riunione.
+b0119|la risposta fuori sede|||Ha impostato la risposta fuori sede prima di partire.
+b0120|il passaggio di consegne|||Il passaggio di consegne è durato mezz’ora.
+b0121|la nota spese|||Invia la nota spese entro venerdì.
+b0122|il collo di bottiglia|||Le approvazioni sono il principale collo di bottiglia.
+b0123|il piano di emergenza|||Serve un piano di emergenza se il lancio slitta.
+h0106|la distorsione|||Il medico ha esaminato la mia caviglia dopo la distorsione.
+h0107|l’emicrania|||Ieri ho avuto un’emicrania.
+h0108|il bruciore di stomaco|||Il caffè mi fa venire il bruciore di stomaco.
+h0109|la nausea|||Ha avuto la nausea in barca.
+h0110|il livido|||Ho un livido sul braccio.
+h0111|il collirio|||Dove ho messo il collirio?
+h0112|il naso che cola|||Oggi ho il naso che cola.
+h0113|il controllo medico|||Martedì ho un controllo medico.
+d0483|la scatola da scarpe|||Tieni le lettere in una scatola da scarpe.
+d0484|la borraccia|||Ho lasciato la borraccia a casa.
+d0485|la gruccia|||Metti la giacca su una gruccia.
+d0486|il cavo di ricarica|||Mi presti il cavo di ricarica?
+d0487|la piantina|||La piantina ha bisogno di più luce.
+t0193|la chiave della camera|||Ho lasciato la chiave della camera alla reception.
+t0194|il posto lato finestrino|||Vorrei un posto lato finestrino.
+t0195|la corsia ciclabile|||Resta sulla corsia ciclabile.
+t0196|il belvedere|||Abbiamo visto il tramonto dal belvedere.
+t0197|la mappa pieghevole|||Ha aperto la mappa pieghevole.
+b0124|il cartellino con il nome|||Indossa il cartellino con il nome alla riunione.
+b0125|il pennarello per lavagna bianca|||Questo pennarello per lavagna bianca è secco.
+b0126|il prospetto dei turni|||Controlla il prospetto dei turni per domani.
+l0140|nostalgico di casa|||La prima notte lontano ho sentito nostalgia di casa.
+l0141|aprirsi|||Si è aperto e ha parlato delle sue preoccupazioni.
+h0114|la borsa del ghiaccio|||La borsa del ghiaccio è nel congelatore.

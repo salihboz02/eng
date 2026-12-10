@@ -12,8 +12,8 @@ kurulumu bitmiş olmalı.
 | Kategoriler | Günlük Konuşma, Duygular ve ilişkiler, Seyahat, İş & Ofis | Ücretsiz kategorilere ek olarak Sağlık, Mühendislik & Teknoloji ve Akademik/YDS |
 | Sınav paketleri (YDS/YÖKDİL, YDT, IELTS/TOEFL; İngilizce–Türkçe) | Her paketin ilk bölümü ve testleri | hepsi |
 | Temalar | 8 tema: Dağ gölü, Sakura, Boğaz, Neon şehir, Pamuk (kedi), Yağmurda klasik, Sisli göl, Kategoriye göre | 48 temanın hepsi (5 çizim + 35 fotoğraf + 8 renk) |
-| Günün Kelimesi widget'ı | Küçük boy ve kilit ekranı aksesuarları | + orta ve büyük boy |
-| "Seri ve görevler" widget'ı | Kilitli önizleme | Ana ekran ve kilit ekranı |
+| Günün Kelimesi widget'ı | Ana ekranda ilk 72 saat, kilit ekranında süresiz | Ana ekranda tüm boylar süresiz |
+| "Seri ve görevler" widget'ı | Ana ekranda ilk 72 saat | Ana ekran ve kilit ekranı |
 | Uygulama simgesi | Klasik | 7 simgenin hepsi: Klasik + Gece, Gün batımı, Okyanus, Sakura, Altın, Kutup ışığı (Aurora) |
 | Dersler | Günde 1 ders | Sınırsız |
 | Yol haritası (İlerleme sekmesi, 50 gün) | 1–10. günler; takvim gününde 1 yeni plan günü (ertesi gün kendiliğinden açılır) | 50 günün hepsi (11–50. günler Premium); gün bitince "Hemen devam et" ile sıradaki gün. Premium biterse süren gün yine bitirilebilir, yenisi açılmaz |
@@ -30,14 +30,10 @@ kurulumu bitmiş olmalı.
 ücretsiz, gerisi Premium. Ücretsiz 8 tema (`WordTheme.isFree`: lake, sakura, bosphorus, neon, kitten,
 rainycar, mistlake, auto) yukarıdaki tabloda; Mor (`violet`) ve Gece mavisi dahil geri kalan her şey Premium.
 
-**Ödeme ekranı ne sıklıkla kendiliğinden açılır** (Premium olmayanlara; açılış soruları bitince turdan
-önce, uygulama öne gelince ve bir ders ya da oyun turu bitip ekranı kapanınca denenir):
-kurulum gününde en çok 3 kez (ilki açılış soruları bitince, sonrakiler en az 60 dakika
-arayla), sonraki günlerde en çok 2 kez (en az 4 saat arayla). Ders ya da oyun içinde günlük hak
-bitince açılan ödeme ekranı da bu sayaca sayılır. Bu sürümden önce
-kurmuş olanlar doğrudan günde en çok 2 kuralına girer. Satın alma durumu App Store'dan öğrenilmeden,
-açılış ya da tur sürerken veya başka bir pencere açıkken açılmaz. Kapat düğmesi hemen görünür;
-ücretsiz sürüm tam kullanılabilir.
+**Ödeme ekranı otomatik olarak** tamamlanan ders veya oyun ekranı kapandıktan sonra,
+günde en çok bir kez açılabilir. Ders ya da oyun hakkı bitince açılan ödeme ekranı
+da bu sayaca girer. Satın alma durumu öğrenilene, uygulama turu bitene ve diğer
+açık pencereler kapanana kadar otomatik gösterim bekler.
 
 Ödeme ekranı ayrıca şuralarda açılır: ana ekrandaki davet kartında, Kişiselleştir sekmesindeki
 kilitli tema, kategori ve uygulama simgelerinde, paylaşım stüdyosundaki kilitli temalarda, sınav

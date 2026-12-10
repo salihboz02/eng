@@ -1014,3 +1014,53 @@ h0102|die Hygiene|||Einfache Handhygiene verhindert Infektionen in vollen Schule
 h0103|die Dehydrierung|Dehydrierung, Flüssigkeitsmangel||Trinke draußen regelmäßig Wasser gegen sommerliche Dehydrierung.
 h0104|der innere Frieden|||Langsames Atmen lädt leise bleibenden inneren Frieden ein.
 h0105|der Puls|||Ihr ruhiger Puls verlangsamte sich nach tiefem Atmen.
+d0475|der Schnürsenkel|||Mein Schnürsenkel hat sich gelöst.
+d0476|das Nudelsieb|||Gieß die Nudeln in das Nudelsieb ab.
+d0477|die Fußmatte|||Wisch dir die Schuhe an der Fußmatte ab.
+d0478|das Glühwürmchen|||Am Fluss sahen wir ein Glühwürmchen.
+d0479|der Igel|||Ein Igel lief über den Weg.
+d0480|der Fingerhut|||Beim Nähen trug sie einen Fingerhut.
+d0481|der Specht|||Ein Specht klopfte gegen den Stamm.
+d0482|die Fusselrolle|||Geh mit der Fusselrolle über deinen Mantel.
+t0187|der Gangplatz|||Kann ich einen Gangplatz bekommen?
+t0188|das Abfluggate|||Unser Abfluggate hat sich geändert.
+t0189|die Straßenarbeiten|||Wegen der Straßenarbeiten hatte der Bus Verspätung.
+t0190|die Gepäckablage|||Leg deine Tasche auf die Gepäckablage.
+t0191|die Mautstelle|||Wir haben an der Mautstelle bezahlt.
+t0192|die Gepäckaufbewahrung|||Die Gepäckaufbewahrung schließt um sechs.
+l0136|die Beruhigung|||Ihre Worte wirkten beruhigend auf mich.
+l0137|der Selbstzweifel|||Aus Selbstzweifel hat sie sich nicht beworben.
+l0138|das peinliche Schweigen|||Auf seinen Witz folgte peinliches Schweigen.
+l0139|die Ambivalenz|||Sie empfand Ambivalenz angesichts des Umzugs ins Ausland.
+b0116|die Büroklammer|||Heft die Blätter mit einer Büroklammer zusammen.
+b0117|das gemeinsame Laufwerk|||Speichere die Datei auf dem gemeinsamen Laufwerk.
+b0118|das Sitzungsprotokoll|||Heute Morgen habe ich das Sitzungsprotokoll verschickt.
+b0119|die Abwesenheitsnotiz|||Vor der Abreise richtete sie eine Abwesenheitsnotiz ein.
+b0120|die Übergabe|||Die Übergabe dauerte eine halbe Stunde.
+b0121|der Erstattungsantrag|||Reiche den Erstattungsantrag bis Freitag ein.
+b0122|der Engpass|||Die Freigaben sind der größte Engpass.
+b0123|der Notfallplan|||Falls sich der Start verzögert, brauchen wir einen Notfallplan.
+h0106|die Verstauchung|||Die Ärztin untersuchte die Verstauchung am Knöchel.
+h0107|die Migräne|||Gestern hatte ich Migräne.
+h0108|das Sodbrennen|||Von Kaffee bekomme ich Sodbrennen.
+h0109|die Übelkeit|||Auf dem Boot wurde ihr übel.
+h0110|der blaue Fleck|||Ich habe einen blauen Fleck am Arm.
+h0111|die Augentropfen|||Wo habe ich die Augentropfen hingelegt?
+h0112|die laufende Nase|||Heute habe ich eine laufende Nase.
+h0113|die Vorsorgeuntersuchung|||Am Dienstag habe ich eine Vorsorgeuntersuchung.
+d0483|der Schuhkarton|||Bewahr die Briefe in einem Schuhkarton auf.
+d0484|die Trinkflasche|||Ich habe meine Trinkflasche zu Hause vergessen.
+d0485|der Kleiderbügel|||Häng deine Jacke auf einen Kleiderbügel.
+d0486|das Ladekabel|||Kann ich dein Ladekabel ausleihen?
+d0487|der Setzling|||Der Setzling braucht mehr Licht.
+t0193|der Zimmerschlüssel|||Ich habe den Zimmerschlüssel an der Rezeption abgegeben.
+t0194|der Fensterplatz|||Ich hätte gern einen Fensterplatz.
+t0195|der Radfahrstreifen|||Bleib auf dem Radfahrstreifen.
+t0196|der Aussichtspunkt|||Vom Aussichtspunkt aus sahen wir den Sonnenuntergang.
+t0197|die Faltkarte|||Sie faltete die Karte auseinander.
+b0124|das Namensschild|||Trag bei der Besprechung dein Namensschild.
+b0125|der Whiteboardmarker|||Dieser Whiteboardmarker ist ausgetrocknet.
+b0126|der Dienstplan|||Schau in den Dienstplan für morgen.
+l0140|von Heimweh geplagt|||In der ersten Nacht hatte ich Heimweh.
+l0141|sich öffnen|||Er öffnete sich und sprach über seine Sorgen.
+h0114|der Kühlbeutel|||Der Kühlbeutel liegt im Gefrierfach.

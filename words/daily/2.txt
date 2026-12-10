@@ -279,3 +279,13 @@ pack|v|bavul hazırlamak|Have you packed yet?
 upgrade|v|yükseltmek|I upgraded my phone.
 download|v|indirmek|Download the app first.
 charge|v|şarj etmek; ücret almak|I need to charge my phone.
+shoelace|n|ayakkabı bağı|My shoelace came undone.
+colander|n|süzgeç|Drain the pasta in a colander.
+doormat|n|kapı paspası|Wipe your shoes on the doormat.
+firefly|n|ateş böceği|We saw a firefly by the river.
+hedgehog|n|kirpi|A hedgehog crossed the path.
+thimble|n|yüksük|She wore a thimble while sewing.
+woodpecker|n|ağaçkakan|A woodpecker tapped on the trunk.
+lint roller|n|tüy toplama rulosu|Use a lint roller on your coat.
+charging cable|n|şarj kablosu|Can I borrow your charging cable?
+seedling|n|fide|The seedling needs more light.

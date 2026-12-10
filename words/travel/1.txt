@@ -193,3 +193,4 @@ foreign|adj|yabancı|I love foreign countries.
 abroad|adv|yurt dışında|I've never been abroad.
 everywhere|adv|her yerde|There are tourists everywhere.
 together|adv|birlikte|We travel together.
+room key|n|oda anahtarı|I left the room key at reception.

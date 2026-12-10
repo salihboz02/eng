@@ -2,59 +2,27 @@ import SwiftUI
 import UIKit
 import Observation
 
-/// Kendiliğinden açılan ödeme ekranının sıklık kuralı. Sayaçlar `UserDefaults.standard`'da
-/// (yalnız bu cihazda; widget okumaz). Ne zaman denendiği: açılış soruları biter bitmez (uygulama
-/// turundan önce; ekran kapanınca tur başlar), uygulama öne gelince ve bir ders ya da oyun turu bitip
-/// ekranı kapanınca. Hepsi aynı sayaca sayılır.
-///
-/// - Açılış (`.onboarding`): kurulum günü açılış soruları bitince bir kez.
-/// - Öne gelme ve ders/oyun sonu (`.launch`, `.milestone`): takvim gününde en çok 1 kez. O gün
-///   ödeme ekranı zaten gösterildiyse (açılıştaki dahil, elle açılan ders/oyun sınırı ekranı da) açılmaz.
-///
-/// Ekran her zaman kapatılabilir (kapat düğmesi en baştan görünür); ücretsiz sürüm tam kullanılabilir.
+/// Ders veya oyun turundan sonra açılabilen ödeme ekranı için günlük sınır.
+/// Sayaçlar cihazda saklanır. Ders ve oyun hakkı ekranları da aynı sayaca girer.
 enum PaywallSchedule {
-    /// Ödeme ekranını ne açmak istiyor?
-    enum Trigger {
-        /// Açılış soruları bitti (yeni kurulum); uygulama turu ekran kapanınca başlar.
-        case onboarding
-        /// Uygulama öne geldi (açılış ya da geri dönüş).
-        case launch
-        /// Bir ders ya da oyun turu bitti ve ekranı kapandı (kullanıcının işini bölmeyen an).
-        case milestone
-    }
-
     private enum Key {
-        static let firstDay = "paywall.firstDay"  // l10n-ignore
         static let day = "paywall.day"  // l10n-ignore
         static let count = "paywall.count"  // l10n-ignore
-        static let lastShown = "paywall.lastShown"  // l10n-ignore
-        static let legacy = "paywall.legacy"  // l10n-ignore
     }
 
-    /// Kendiliğinden açılan ekran (açılıştaki hariç) takvim gününde en çok kaç kez.
+    /// Kendiliğinden açılan ekran takvim gününde en çok kaç kez.
     static let dailyLimit = 1
 
     private static var defaults: UserDefaults { .standard }
 
-    /// Açılış bu sürümde bitti: bugün kurulum günü sayılır. `OnboardingView.finish` çağırır.
-    static func markNewInstall(now: Date = Date()) {
-        guard defaults.string(forKey: Key.firstDay) == nil else { return }
-        defaults.set(Journey.day(now), forKey: Key.firstDay)
-        defaults.set(false, forKey: Key.legacy)
-    }
-
-    /// Bütün sayaçları siler (kurulum günü, günlük sayı, son gösterim). Yalnız deneme sürümündeki
-    /// "Açılışı yeniden göster" kullanır; açılış yeniden bitince kurulum günü baştan sayılır.
+    /// Deneme sürümündeki "Açılışı yeniden göster" işlemi günlük sayacı sıfırlar.
     static func reset() {
-        for key in [Key.firstDay, Key.day, Key.count, Key.lastShown, Key.legacy] {
+        for key in [Key.day, Key.count] {
             defaults.removeObject(forKey: key)
         }
     }
 
-    /// Kurala göre şimdi gösterilebilir mi? (Premium, tur, açık ekran gibi engellere `PaywallGate` bakar.)
-    /// Her tetikleyici için aynı kural: bugün henüz gösterilmediyse. Açılıştaki gösterim de sayıldığı
-    /// için kurulum günü başka açılmaz.
-    static func allows(_ trigger: Trigger, now: Date = Date()) -> Bool {
+    static func allows(now: Date = Date()) -> Bool {
         let today = Journey.day(now)
         let count = defaults.string(forKey: Key.day) == today ? defaults.integer(forKey: Key.count) : 0
         return count < dailyLimit
@@ -66,14 +34,11 @@ enum PaywallSchedule {
         let count = defaults.string(forKey: Key.day) == today ? defaults.integer(forKey: Key.count) : 0
         defaults.set(today, forKey: Key.day)
         defaults.set(count + 1, forKey: Key.count)
-        defaults.set(now.timeIntervalSince1970, forKey: Key.lastShown)
     }
 }
 
-/// Kendiliğinden açılan ödeme ekranının kapısı: engellere bakar (Premium, uygulama turu, açık başka
-/// bir sayfa; giriş daveti artık yalnız ödeme ekranının içinde, satın almadan sonra açılır), kurala uyuyorsa mevcut `model.paywallRequested` sayfasını açar ve
-/// nedenini anlatan notu verir. MainTabView'da bir tane. Tur henüz izlenmediyse yalnızca `.onboarding`
-/// açabilir (tur ondan sonra başlar).
+/// Ders veya oyun tamamlandıktan sonra ödeme ekranını açmadan önce Premium durumunu,
+/// uygulama turunu, diğer açık sayfaları ve günlük sınırı kontrol eder.
 @Observable
 @MainActor
 final class PaywallGate {
@@ -82,23 +47,20 @@ final class PaywallGate {
     /// Şu an açık ödeme ekranını kapı mı açtı? (Sayaç yalnız bunlarda artar.)
     private var opened = false
     private var counted = false
-    /// Ana ekranın ödeme ekranı şu an görünüyor mu? (Açılıştan sonraki bekleyiş buna bakar.)
-    private(set) var sheetVisible = false
-
     init() {}
 
     /// Engel yoksa ve kural izin veriyorsa ödeme ekranını açar; açtıysa true.
     @discardableResult
-    func present(_ trigger: PaywallSchedule.Trigger, model: AppModel, premium: PremiumStore, tour: CoachTour?) -> Bool {
+    func present(model: AppModel, premium: PremiumStore, tour: CoachTour?) -> Bool {
         guard premium.entitlementsChecked,
               !premium.isActive, !model.isPremium,
               model.settings.onboarded,
-              trigger == .onboarding || UserDefaults.standard.bool(forKey: CoachTourView.doneKey),
+              UserDefaults.standard.bool(forKey: CoachTourView.doneKey),
               tour?.isActive != true,
               !model.paywallRequested,
               !PresentationProbe.somethingPresented
         else { return false }
-        guard PaywallSchedule.allows(trigger) else { return false }
+        guard PaywallSchedule.allows() else { return false }
         note = Self.note(for: model)
         opened = true
         counted = false
@@ -108,7 +70,6 @@ final class PaywallGate {
 
     /// Ödeme ekranı göründü: kapı açtıysa sayaç bir kez artar.
     func sheetAppeared() {
-        sheetVisible = true
         guard opened, !counted else { return }
         counted = true
         PaywallSchedule.recordShown()
@@ -116,7 +77,6 @@ final class PaywallGate {
 
     /// Ödeme ekranı kapandı: not temizlenir (başka yerden açılan ekranda görünmesin).
     func sheetDismissed() {
-        sheetVisible = false
         opened = false
         counted = false
         note = nil

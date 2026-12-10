@@ -1033,3 +1033,53 @@ h0102|health|3|n|hygiene
 h0103|health|3|n|dehydration
 h0104|health|3|n|inner peace|feel
 h0105|health|3|n|pulse
+d0475|daily|2|n|shoelace
+d0476|daily|2|n|colander
+d0477|daily|2|n|doormat
+d0478|daily|2|n|firefly
+d0479|daily|2|n|hedgehog
+d0480|daily|2|n|thimble
+d0481|daily|2|n|woodpecker
+d0482|daily|2|n|lint roller
+t0187|travel|2|n|aisle seat
+t0188|travel|2|n|boarding gate
+t0189|travel|2|n|roadworks
+t0190|travel|2|n|luggage rack
+t0191|travel|2|n|toll booth
+t0192|travel|2|n|left-luggage office
+l0136|love|2|n|reassurance
+l0137|love|3|n|self-doubt
+l0138|love|2|n|awkward silence
+l0139|love|3|n|ambivalence
+b0116|business|1|n|paper clip
+b0117|business|2|n|shared drive
+b0118|business|2|n|meeting minutes
+b0119|business|2|n|out-of-office reply
+b0120|business|2|n|handover
+b0121|business|2|n|expense claim
+b0122|business|3|n|bottleneck
+b0123|business|3|n|contingency plan
+h0106|health|2|n|sprain
+h0107|health|2|n|migraine
+h0108|health|2|n|heartburn
+h0109|health|2|n|nausea
+h0110|health|2|n|bruise
+h0111|health|2|n|eye drops
+h0112|health|2|n|runny nose
+h0113|health|2|n|checkup
+d0483|daily|1|n|shoebox
+d0484|daily|1|n|water bottle
+d0485|daily|1|n|coat hanger
+d0486|daily|2|n|charging cable
+d0487|daily|2|n|seedling
+t0193|travel|1|n|room key
+t0194|travel|1|n|window seat
+t0195|travel|2|n|bike lane
+t0196|travel|2|n|viewpoint
+t0197|travel|2|n|folding map
+b0124|business|1|n|name tag
+b0125|business|2|n|whiteboard marker
+b0126|business|2|n|duty roster
+l0140|love|2|adj|homesick
+l0141|love|2|v|open up
+h0114|health|1|n|ice pack

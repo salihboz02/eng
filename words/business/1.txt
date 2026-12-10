@@ -250,3 +250,4 @@ stock|n|stok|This item is out of stock.
 warehouse|n|depo|The goods are in the warehouse.
 box|n|kutu|Put the files in the box.
 package|n|paket|A package arrived for you.
+name tag|n|yaka kartı|Wear your name tag at the meeting.

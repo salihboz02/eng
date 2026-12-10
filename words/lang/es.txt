@@ -1014,3 +1014,53 @@ h0102|la higiene|||La buena higiene de manos previene infecciones escolares.
 h0103|la deshidratación|||Bebe agua seguido afuera para evitar la deshidratación.
 h0104|la paz interior|||Respirar lento invita una serena paz interior.
 h0105|el pulso|||Su pulso tranquilo bajó justo tras respirar hondo.
+d0475|cordón|||Se me desató un cordón.
+d0476|el colador|||Escurre la pasta en el colador.
+d0477|el felpudo|||Límpiate los zapatos en el felpudo.
+d0478|la luciérnaga|||Vimos una luciérnaga junto al río.
+d0479|el erizo|||Un erizo cruzó el sendero.
+d0480|el dedal|||Se puso un dedal para coser.
+d0481|el pájaro carpintero|||Un pájaro carpintero picoteaba el tronco.
+d0482|el rodillo quitapelusas|||Pasa el rodillo quitapelusas por el abrigo.
+t0187|el asiento de pasillo|||¿Me puede dar un asiento de pasillo?
+t0188|la puerta de embarque|||Cambió nuestra puerta de embarque.
+t0189|las obras|||Las obras retrasaron el autobús.
+t0190|el portaequipajes|||Pon tu bolsa en el portaequipajes.
+t0191|la cabina de peaje|||Pagamos en la cabina de peaje.
+t0192|la consigna|||La consigna cierra a las seis.
+l0136|la tranquilidad|||Sus palabras me dieron tranquilidad.
+l0137|la inseguridad|||La inseguridad le impidió presentar su solicitud.
+l0138|el silencio incómodo|||Tras su chiste hubo un silencio incómodo.
+l0139|la ambivalencia|||Sentía ambivalencia ante la idea de mudarse al extranjero.
+b0116|el clip|||Sujeta las hojas con un clip.
+b0117|la unidad compartida|||Guarda el archivo en la unidad compartida.
+b0118|el acta de la reunión|||Envié el acta de la reunión esta mañana.
+b0119|la respuesta de ausencia|||Activó la respuesta de ausencia antes de irse.
+b0120|el traspaso de tareas|||El traspaso de tareas duró media hora.
+b0121|la solicitud de reembolso|||Envía la solicitud de reembolso antes del viernes.
+b0122|el cuello de botella|||Las aprobaciones son el principal cuello de botella.
+b0123|el plan de contingencia|||Necesitamos un plan de contingencia si se retrasa el lanzamiento.
+h0106|el esguince|||El médico me examinó el esguince de tobillo.
+h0107|la migraña|||Ayer tuve migraña.
+h0108|la acidez|||El café me da acidez.
+h0109|las náuseas|||Sintió náuseas en el barco.
+h0110|el moretón|||Tengo un moretón en el brazo.
+h0111|las gotas para los ojos|||¿Dónde puse las gotas para los ojos?
+h0112|el goteo nasal|||Hoy me gotea la nariz.
+h0113|el chequeo|||Tengo un chequeo el martes.
+d0483|la caja de zapatos|||Guarda las cartas en una caja de zapatos.
+d0484|la botella de agua|||Dejé mi botella de agua en casa.
+d0485|la percha|||Cuelga la chaqueta en una percha.
+d0486|el cable de carga|||¿Me prestas el cable de carga?
+d0487|la plántula|||La plántula necesita más luz.
+t0193|la llave de la habitación|||Dejé la llave de la habitación en recepción.
+t0194|el asiento de ventanilla|||Quisiera un asiento de ventanilla, por favor.
+t0195|el carril bici|||Sigue por el carril bici.
+t0196|el mirador|||Vimos la puesta de sol desde el mirador.
+t0197|el mapa plegable|||Abrió el mapa plegable.
+b0124|la acreditación|||Lleva puesta tu acreditación durante la reunión.
+b0125|el rotulador de pizarra|||Este rotulador de pizarra está seco.
+b0126|el cuadrante de turnos|||Consulta el cuadrante de turnos de mañana.
+l0140|con nostalgia de casa|||La primera noche fuera sentí nostalgia de casa.
+l0141|sincerarse|||Se sinceró sobre sus preocupaciones.
+h0114|la bolsa de hielo|||La bolsa de hielo está en el congelador.

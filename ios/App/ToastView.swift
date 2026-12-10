@@ -29,7 +29,7 @@ struct ToastOverlay: View {
 
     /// Şu an gösterilecek kutlama; tur sürerken ya da ana ekranın ödeme ekranı açıkken yok (sıra korunur).
     private var visibleToast: Toast? {
-        if tour?.isActive == true || model.paywallRequested || model.paywallAfterOnboarding { return nil }
+        if tour?.isActive == true || model.paywallRequested || model.justFinishedOnboarding { return nil }
         return model.toasts.first
     }
 
