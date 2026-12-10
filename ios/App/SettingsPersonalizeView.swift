@@ -1,14 +1,13 @@
 import SwiftUI
 
 /// Kişiselleştir sekmesi: tema galerisi, görünüm, uygulama simgesi, kelime değişim aralığı,
-/// kategoriler ve bildiklerim. Sekmenin kökü; kendi NavigationStack'i var. Öteki ayarlar
+/// kategoriler. Sekmenin kökü; kendi NavigationStack'i var. Öteki ayarlar
 /// (SettingsView) sağ üstteki dişliyle bu yığına itilir (Ayarlar → Destek ve hakkında da öyle).
 /// Uygulama turunun son adımı ilk tema ailesini gösterir (`CoachMarkID.personalize`).
 struct SettingsPersonalizeView: View {
     @EnvironmentObject private var model: AppModel
     @EnvironmentObject private var premium: PremiumStore
     @Environment(CoachTour.self) private var tour: CoachTour?
-    @State private var confirmReset = false
     @State private var showPaywall = false
     @State private var paywallNote: String?
     /// Yığındaki sayfalar (Ayarlar, Destek ve hakkında).
@@ -27,12 +26,6 @@ struct SettingsPersonalizeView: View {
                     widgetSection
 
                     topicSection
-
-                    Section("Bildiklerim") {
-                        LabeledContent("Bildiğin kelimeler", value: "\(model.settings.known.count)")
-                        Button("Bildiklerimi sıfırla", role: .destructive) { confirmReset = true }
-                            .disabled(model.settings.known.isEmpty)
-                    }
                 }
                 // Uygulama turu tema seçiciyi isterse liste başa kaydırılır.
                 .onChange(of: tour?.scrollTarget, initial: true) { _, target in
@@ -62,10 +55,6 @@ struct SettingsPersonalizeView: View {
                     SettingsAboutView(popToRoot: { path.removeAll() })
                 }
             }
-            .confirmationDialog("Bildiğin olarak işaretlediğin tüm kelimeler tekrar gösterilecek.",
-                                isPresented: $confirmReset, titleVisibility: .visible) {
-                Button("Sıfırla", role: .destructive) { model.resetKnown() }
-            }
             .sheet(isPresented: $showPaywall) {
                 PaywallView(highlight: paywallNote)
                     .environmentObject(premium)
@@ -86,7 +75,6 @@ struct SettingsPersonalizeView: View {
                 path = routes
             case .close:
                 showPaywall = false
-                confirmReset = false
                 path.removeAll()
             default:
                 break

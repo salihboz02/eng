@@ -60,12 +60,11 @@ struct PaywallView: View {
 
     private var pair: LanguagePair { model.store.effectivePair(model.settings) }
 
-    /// İngilizce–Türkçe listede 7 kategori ve 6.000+ kelime var. Diğer dil çiftlerinde kategori
-    /// ve kelime daha az; orada sayı vermeden, o çiftte gerçekten açılan kategorileri sayıyoruz.
+    /// Sınav paketleri İngilizce–Türkçe çiftinde sunulur.
     private var isClassic: Bool { pair.isClassic }
 
     private var premiumTopics: String {
-        model.store.topics(for: pair).filter { $0 != .daily }
+        model.store.topics(for: pair).filter { !$0.isFree }
             .map(\.shortTitle).joined(separator: ", ")
     }
 
@@ -214,13 +213,7 @@ struct PaywallView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
 
-            Group {
-                if isClassic {
-                    Text("Duygular ve ilişkiler dahil 7 kategori, bütün temalar ve sınırsız pratik.")
-                } else {
-                    Text("Duygular ve ilişkiler dahil bütün kategoriler, bütün temalar ve sınırsız pratik.")
-                }
-            }
+            Text("Tüm temalar ve sınırsız pratik")
             .font(.subheadline)
             .foregroundStyle(.white.opacity(0.75))
             .multilineTextAlignment(.center)
@@ -445,11 +438,6 @@ struct PaywallView: View {
     private var featureList: [Feature] {
         let n: Int = AppSettings.freeFavoriteLimit
         var list: [Feature] = [
-            Feature(symbol: "books.vertical.fill", tint: .pink,
-                    title: isClassic ? String(localized: "7 kategori, 6.000+ kelime")
-                                     : String(localized: "Bütün kategoriler"),
-                    detail: isClassic ? String(localized: "Duygular ve ilişkiler, İş, Mühendislik, Akademik/YDS, Seyahat, Sağlık")
-                                      : premiumTopics),
             Feature(symbol: "infinity", tint: .purple,
                     title: String(localized: "Sınırsız ders, pratik ve kelime avı"),
                     detail: String(localized: "Telaffuz koçu da sınırsız; günlük sınırlar kalkar")),
@@ -466,6 +454,11 @@ struct PaywallView: View {
                     title: String(localized: "Sınırsız favori"),
                     detail: String(localized: "Ücretsiz sürümdeki \(n) favori sınırı kalkar")),
         ]
+        let topics = premiumTopics
+        if !topics.isEmpty {
+            list.insert(Feature(symbol: "books.vertical.fill", tint: .pink,
+                                title: String(localized: "Premium kelime kategorileri"), detail: topics), at: 0)
+        }
         let count = ExamPack.allCases.reduce(0) { $0 + model.store.examWords($1).count }
         if isClassic && count > 0 {
             list.append(Feature(symbol: "graduationcap.fill", tint: .blue,
@@ -775,7 +768,7 @@ struct PremiumNudge: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("LIDA Premium")
                         .font(.subheadline.weight(.bold))
-                    Text("Duygular ve ilişkiler, tüm temalar, sınırsız pratik")
+                    Text("Tüm temalar ve sınırsız pratik")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(2)

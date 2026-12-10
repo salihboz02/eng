@@ -546,6 +546,8 @@ struct DictationGame: View {
                 .disabled(hint)
                 Button(action: reveal) {
                     Label("Göster", systemImage: "eye")
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.bordered)
@@ -925,6 +927,7 @@ struct MemoryGame: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var cards: [MemoryCard] = []
+    @State private var previewing = true
     @State private var faceUp: [Int] = []
     @State private var matched: Set<String> = []
     @State private var seen: Set<Int> = []
@@ -951,8 +954,14 @@ struct MemoryGame: View {
         VStack(spacing: 14) {
             HStack {
                 Label {
-                    Text(start, style: .timer)
-                        .monospacedDigit()
+                    Group {
+                        if previewing {
+                            Text(verbatim: "0:00")
+                        } else {
+                            Text(start, style: .timer)
+                        }
+                    }
+                    .monospacedDigit()
                 } icon: {
                     Image(systemName: "stopwatch")
                 }
@@ -982,20 +991,29 @@ struct MemoryGame: View {
         }
         .padding(20)
         .haptic(trigger: tick) { _, _ in lastRight ? HapticEvent.success : HapticEvent.error }
-        .onAppear {
-            guard cards.isEmpty else { return }
-            let pairs = words.flatMap { word in
-                [(word.id, word.text, true), (word.id, word.shortMeaning, false)]
-            }.shuffled()
-            cards = pairs.enumerated().map { MemoryCard(id: $0.offset, wordID: $0.element.0,
-                                                        text: $0.element.1, isWord: $0.element.2) }
+        .task {
+            guard previewing else { return }
+            if cards.isEmpty {
+                let pairs = words.flatMap { word in
+                    [(word.id, word.text, true), (word.id, word.shortMeaning, false)]
+                }.shuffled()
+                cards = pairs.enumerated().map { MemoryCard(id: $0.offset, wordID: $0.element.0,
+                                                            text: $0.element.1, isWord: $0.element.2) }
+            }
+            do {
+                try await Task.sleep(for: .seconds(3))
+                try Task.checkCancellation()
+            } catch {
+                return
+            }
             start = Date()
+            withAnimation(flip) { previewing = false }
         }
         .onDisappear { gone = true }
     }
 
     private func isUp(_ card: MemoryCard) -> Bool {
-        faceUp.contains(card.id) || matched.contains(card.wordID)
+        previewing || faceUp.contains(card.id) || matched.contains(card.wordID)
     }
 
     private func cardButton(_ card: MemoryCard, height: CGFloat) -> some View {

@@ -167,10 +167,6 @@ final class AppModel: ObservableObject {
         record(.learn(word.id))
     }
 
-    func resetKnown() {
-        settings.known.removeAll()
-    }
-
     // MARK: - İlerleme
 
     /// Bir öğrenme olayını kaydeder (XP, seri, görevler, rozetler); önemli anlarda kutlar.
