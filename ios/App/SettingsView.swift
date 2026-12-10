@@ -21,9 +21,23 @@ struct SettingsView: View {
     @State private var showPlacement = false
     @State private var showWidgetGuide = false
 
+    #if SIDELOAD
+    @State private var showPremiumTest = false
+    #endif
+
     var body: some View {
         Form {
             premiumSection
+
+            #if SIDELOAD
+            Section {
+                Button {
+                    showPremiumTest = true
+                } label: {
+                    Label("Geliştirici (deneme sürümü)", systemImage: "wrench.and.screwdriver")
+                }
+            }
+            #endif
 
             AccountSection()
 
@@ -47,6 +61,13 @@ struct SettingsView: View {
                 }
             }
         }
+        #if SIDELOAD
+        .sheet(isPresented: $showPremiumTest) {
+            NavigationStack {
+                PremiumTestView()
+            }
+        }
+        #endif
         .navigationTitle("Ayarlar")
         .task { notificationsDenied = await Reminders.isDenied() }
         .sheet(isPresented: $showPaywall) {
@@ -285,3 +306,29 @@ struct SettingsView: View {
         )
     }
 }
+
+
+#if SIDELOAD
+private struct PremiumTestView: View {
+    @EnvironmentObject private var premium: PremiumStore
+    @Environment(\.dismiss) private var dismiss
+    @State private var devPremium = DevSwitch.premium
+
+    var body: some View {
+        Form {
+            Toggle("Premium açık", isOn: $devPremium)
+        }
+        .navigationTitle("Geliştirici (deneme sürümü)")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Tamam") { dismiss() }
+            }
+        }
+        .onChange(of: devPremium) { _, value in
+            DevSwitch.premium = value
+            Task { await premium.refreshEntitlements() }
+        }
+    }
+}
+#endif

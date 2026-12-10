@@ -5,7 +5,6 @@ import SwiftUI
 /// (Ayarlar'ın üstüne) itilir (`SettingsRoute.about`).
 struct SettingsAboutView: View {
     @EnvironmentObject private var model: AppModel
-    @EnvironmentObject private var premium: PremiumStore
     @Environment(CoachTour.self) private var tour: CoachTour?
     @Environment(\.openURL) private var openURL
     /// Kişiselleştir yığınını köke döndürür (Ayarlar ve bu sayfa kapanır). Tekrar izlemede çağrılır.
@@ -15,9 +14,6 @@ struct SettingsAboutView: View {
         self.popToRoot = popToRoot
     }
     @State private var showMail = false
-    #if SIDELOAD
-    @State private var devPremium = DevSwitch.premium
-    #endif
 
     var body: some View {
         Form {
@@ -36,7 +32,6 @@ struct SettingsAboutView: View {
 
             #if SIDELOAD
             Section {
-                Toggle("Premium açık", isOn: $devPremium)
                 Button("Açılışı yeniden göster", action: resetOnboarding)
             } header: {
                 Text("Geliştirici (deneme sürümü)")
@@ -55,12 +50,6 @@ struct SettingsAboutView: View {
             }
             .ignoresSafeArea()
         }
-        #if SIDELOAD
-        .onChange(of: devPremium) { _, value in
-            DevSwitch.premium = value
-            Task { await premium.refreshEntitlements() }
-        }
-        #endif
     }
 
     /// Geri bildirim, gizlilik politikası ve kullanım koşulları.
