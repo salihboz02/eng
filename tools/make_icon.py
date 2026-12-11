@@ -192,9 +192,7 @@ def draw(size, variant="normal"):
 #   shade: iç gölgenin rengi, shine: parlamanın gücü
 #   window: penceredeki zemin tonu
 #   dust / waves / petals / sun / rays / aurora / sparkles: süs
-ALTERNATES = {
-    # Gece: grafit siyahı zemin, soğuk gümüş ay ışığı, yıldız tozu, parlak gümüş logo.
-    "Night": dict(
+SILVER = dict(
         plate=[(0, (30, 32, 38)), (0.55, (12, 13, 16)), (1, (3, 3, 5))], angle=90,
         glow=((200, 214, 235), 0.16, (0.5, 0.42), 0.62),
         vignette=0.55,
@@ -204,6 +202,13 @@ ALTERNATES = {
         shade=(40, 44, 56), shine=0.55,
         window=(8, 8, 11),
         dust=110,
+    )
+
+ALTERNATES = {
+    "Night": dict(
+        plate=[(0, (54, 57, 115)), (1, (10, 12, 38))], glow=((139, 148, 246), .24, (.25,.15),.7),
+        logo=[(0,(251,248,255)),(.45,(186,190,255)),(.52,(107,113,196)),(1,(220,226,255))],
+        halo=((149,157,237),.23), shade=(35,37,87), shine=.65, window=(29,30,69), dust=36,
     ),
     # Gün batımı: altından mora gökyüzü, logonun arkasında güneş, ufukta sıcak ışık, fildişi logo.
     "Sunset": dict(
@@ -441,6 +446,10 @@ def draw_alternate(size, style):
     img = over(img, (0, 0, 0), blur(shift(star_m, 0, int(big * 0.018)), big * 0.02) * 0.32)
 
     logo = linear((big, big), style["logo"], angle_deg=style.get("logo_angle", 45))
+    # İnce metal yüzeyler dört uçta yön değiştirir.
+    dx, dy = x - big / 2, y - big / 2
+    facet = np.where(dx * dy >= 0, 1.10, 0.84)
+    logo = np.clip(logo * facet[..., None], 0, 255)
     img = over(img, logo, star_m)
     img = bevel(img, star_m, big, style["shade"], style["shine"])
 
@@ -552,9 +561,9 @@ def main():
         return
 
     ICONSET.mkdir(parents=True, exist_ok=True)
-    draw(1024, "normal").save(ICONSET / "icon-1024.png", optimize=True)
-    draw(1024, "dark").save(ICONSET / "icon-1024-dark.png", optimize=True)
-    draw(1024, "tinted").convert("L").save(ICONSET / "icon-1024-tinted.png", optimize=True)
+    draw_alternate(1024, SILVER).save(ICONSET / "icon-1024.png", optimize=True)
+    draw_alternate(1024, dict(SILVER, plate=[(0,(15,16,20)),(1,(3,3,5))])).save(ICONSET / "icon-1024-dark.png", optimize=True)
+    draw_alternate(1024, SILVER).convert("L").save(ICONSET / "icon-1024-tinted.png", optimize=True)
     contents = {
         "images": [
             {"filename": "icon-1024.png", "idiom": "universal", "platform": "ios", "size": "1024x1024"},
